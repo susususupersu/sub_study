@@ -2,7 +2,7 @@
 
 5명이 4주 동안 KOSIS 중견기업기본통계(중견기업, 2015년 이후)를 분석하는 공동 프로젝트입니다.
 
-**현재 상태: 초기 환경 구축본.** 실제 통계표 전수 목록, 분야 확정, 팀원 환경 검사, 공동 DB 및 실제 분석은 진행 전입니다. 샘플은 합성 테스트 데이터이며 공식 통계가 아닙니다.
+**현재 상태: 초기 환경 v0.1.0 프리릴리스 배포 완료.** [검수된 초기 환경](https://github.com/susususupersu/sub_study/releases/tag/v0.1.0) · [KOSIS 1차 목록 81개](docs/guides/kosis-web-inventory.md). 전수 목록, 분야 확정, 팀원 환경 검사, 공동 DB 및 실제 분석은 진행 전입니다. 샘플은 합성 테스트 데이터이며 공식 통계가 아닙니다.
 
 ## 처음 참여하는 사람
 [AI 스킬 선택표](ai/skill-index.md) · [Git 실습](docs/guides/git-lab.md) · [SQL 실습](docs/guides/sql-lab.md) · [보고서 틀](docs/templates/report.md) · [발표 틀](docs/templates/presentation.md)

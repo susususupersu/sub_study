@@ -8,7 +8,7 @@
 - [x] Windows/Linux .venv 설치·pip check 및 재검수: https://github.com/susususupersu/sub_study/actions/runs/48026890569 ; Bug #21 종료
 - [x] 16종 스킬 구조 및 8개 초기 노트북 실행: https://github.com/susususupersu/sub_study/actions/runs/48026890569
 - [x] 후보 CSV의 로컬 PostgreSQL 적재·중복·충돌 롤백: https://github.com/susususupersu/sub_study/actions/runs/48027389699
-- [ ] 연도 가로형/복합 헤더 합성 처리 및 검수된 로컬 통계 조회 UI (신규 CI)
+- [x] 연도 가로형/복합 헤더 합성 처리 및 로컬 통계 조회 UI: https://github.com/susususupersu/sub_study/actions/runs/48028047912
 - [ ] 5인 운영체제/Python/커널/한글폰트/설치 재현
 - [ ] 조직 Projects/Discussion/권한 설정 및 실제 PR 실습
 - [ ] KOSIS 전수 목록, 대상 분류 ID 및 이용조건
@@ -19,6 +19,8 @@
 - [ ] 5인 모듈/AI/리뷰/발표/기여
 - [ ] 실제 대시보드 6페이지, 최종 보고서, Release
 
-- [ ] 가로형 합성 CSV → 검수 후보 → 임시 PostgreSQL → 동일 계열 조회 (신규 통합시험)
-- [ ] 소스 ZIP 무결성 및 다른 경로에서 설치/전체 노트북 복원 시험
-- [ ] 초기 버전 v0.1.0 후보 확정 (최신 CI 및 복원 시험 통과 후; 실제 5인 및 공동 DB는 미검증 표시)
+- [x] 가로형 합성 CSV → 검수 후보 → 임시 PostgreSQL → 동일 계열 조회: https://github.com/susususupersu/sub_study/actions/runs/48028461706
+- [x] 소스 ZIP 및 별도 경로 복원: https://github.com/susususupersu/sub_study/actions/runs/48028461741 (169개 파일, 22개 테스트, 8개 노트북)
+- [x] 초기 v0.1.0 프리릴리스 및 ZIP/manifest 실제 등록: https://github.com/susususupersu/sub_study/releases/tag/v0.1.0
+- [x] KOSIS 화면 6개 열린 분류 81개 명칭/수록기간 관찰; 5개 접힌 분류와 공식 ID 미확인
+- [ ] KOSIS 1차 목록 구조 및 수정 경로 신규 CI 재검수

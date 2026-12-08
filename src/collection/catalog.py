@@ -53,7 +53,7 @@ def inventory(root_id, fetch=list_children, max_nodes=500):
     return [tables[k] for k in sorted(tables)]
 
 # Official KOSIS topic tree root per API guide (not a guessed subtree ID).
-TARGET_PATH = ("기업경영", "중견기업기본통계", "중견기업(2015년 이후)")
+TARGET_PATH = ("기업경영", "중견기업 기본통계", "중견기업", "2015년 이후")
 
 def _normalized(name):
     return "".join(str(name).split())
