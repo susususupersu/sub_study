@@ -20,3 +20,5 @@ if __name__ == "__main__":
     run("-m", "compileall", "-q", "src", "scripts", "dashboard")
     run("scripts/prepare_data.py", "--input", "tests/fixtures/synthetic_flat.csv", "--mapping",
         "tests/fixtures/synthetic_mapping.yaml", "--output-name", "synthetic_ci.csv")
+    run("scripts/prepare_data.py", "--input", "tests/fixtures/synthetic_wide.csv", "--mapping",
+        "tests/fixtures/synthetic_wide_mapping.yaml", "--output-name", "synthetic_wide_ci.csv")

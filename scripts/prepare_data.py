@@ -8,6 +8,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.common.paths import ROOT
 from src.preprocessing.standardize import standardize
+from src.preprocessing.wide import read_source, reshape_annual
 from src.preprocessing.validation import sha256_file
 
 def main():
@@ -25,7 +26,15 @@ def main():
     if output.exists() or evidence.exists():
         raise FileExistsError("Existing candidate must be preserved; choose a new version")
     before = sha256_file(source)
-    frame = pd.read_csv(source, encoding=config["encoding"], dtype="string", keep_default_na=False)
+    layout = config.get("layout", "flat")
+    if layout == "flat":
+        frame = pd.read_csv(source, encoding=config["encoding"], dtype="string", keep_default_na=False)
+    elif layout == "annual_wide":
+        frame = read_source(source, config["encoding"], config.get("header_rows", 1),
+                            config.get("delimiter", ","))
+        frame = reshape_annual(frame, config["id_columns"], config["year_columns"])
+    else:
+        raise ValueError("Unknown layout; review the source")
     result = standardize(frame, config["mapping"], config["constants"], config["missing_codes"])
     if sha256_file(source) != before:
         raise RuntimeError("Source changed during processing")
