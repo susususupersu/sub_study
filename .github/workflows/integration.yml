@@ -1,0 +1,36 @@
+name: PostgreSQL fixture validation
+on:
+  pull_request:
+    paths: ['database/**', 'src/**', 'scripts/load_database.py', '.github/workflows/integration.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  db:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: mid_enterprise_dev
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: synthetic_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U test -d mid_enterprise_dev"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql+psycopg://test:synthetic_test_only@localhost:5432/mid_enterprise_dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - run: python scripts/load_database.py
+      - run: python scripts/load_database.py
+      - run: python -c "from src.common.db import engine; from sqlalchemy import text; c=engine().connect(); assert c.execute(text('SELECT count(*) FROM core.observation')).scalar() == 1; c.close()"
+

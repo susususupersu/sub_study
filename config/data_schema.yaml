@@ -1,0 +1,4 @@
+status: provisional
+required: [table_id, year, population_code, classification_version, grain, dimension_key, metric_code, unit, value, missing_reason]
+join_policy: approved_registry_only
+
