@@ -14,3 +14,6 @@ https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating
 https://docs.github.com/en/graphql/reference/projects
 https://docs.github.com/en/issues/planning-and-tracking-with-projects/creating-projects/creating-a-project
 실제 Project URL, 필드, 보기, Issue 수, 자동 추가 및 권한을 확인할 때까지 Issue #6 종료하지 않음. 별도 승인 대상(조직 사용자 초대, 토큰 발급, 조직 보안정책, 공동 DB)은 변경하지 않음.
+
+## 실제 값 재조회 검수
+별도 인증수단이 승인되어 제공된 환경에서 `python scripts/bootstrap_org_project.py --check`를 실행하면 대상 프로젝트를 조회만 하며, 기존 업무의 상태를 바꾸지 않는다. 기본 필드, 사용자 정의 필드 종류/옵션, 보기 레이아웃/필터, 저장소 연결, Issue 17개 존재 여부와 상태·분야·우선순위 값을 실제 응답으로 검증한다. 새로 등록한 업무는 초기 값 일치도 확인한다. 기존 업무의 유효한 진행 상태는 보존한다. 누락·오류가 있으면 완료로 처리하지 않는다. 현재 인증 기반 실증은 미실시. 공식 규격: https://docs.github.com/en/graphql/reference/projects .

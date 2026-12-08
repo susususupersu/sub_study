@@ -26,3 +26,23 @@ def test_safe_status_migration_and_pagination():
         status_options(field,False)
     with pytest.raises(ValueError):
         nodes({"pageInfo":{"hasNextPage":True},"nodes":[]})
+
+def test_actual_values_and_preservation():
+    from scripts.bootstrap_org_project import verify_project, STATUS, FIELDS, VIEWS
+    def conn(rows):
+        return {"pageInfo":{"hasNextPage":False},"nodes":rows}
+    def field(name,kind,options=()):
+        return {"id":name,"name":name,"dataType":kind,"options":[{"name":x} for x in options]}
+    p={"url":"https://example.invalid","number":1,"public":False,
+       "repositories":conn([{"id":"r"}]),
+       "fields":conn([field("Assignees","ASSIGNEES"),field("Milestone","MILESTONE"),field("Status","SINGLE_SELECT",STATUS)]+[field(n,k,o) for n,(k,o) in FIELDS.items()]),
+       "views":conn([{"name":n,"layout":l,"filter":f} for n,(l,f) in VIEWS.items()]),
+       "items":conn([{"id":"p1","content":{"id":"i1"},"isArchived":False,
+                      "status":{"name":"Review"},"area":{"name":"common"},"priority":{"name":"Normal"}}])}
+    issues={5:{"id":"i1","state":"OPEN"}}
+    defaults={5:{"Status":"Ready","Area":"common","Priority":"Normal"}}
+    assert verify_project(p,{"id":"r"},issues,defaults)["problems"]==[]
+    assert verify_project(p,{"id":"r"},issues,defaults,{5})["problems"]==["Issue #5: initial Status value did not persist"]
+    p["items"]["nodes"][0]["area"]=None
+    assert "Issue #5: missing or invalid Area" in verify_project(p,{"id":"r"},issues,defaults)["problems"]
+    assert p["items"]["nodes"][0]["status"]["name"]=="Review"
