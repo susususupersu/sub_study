@@ -29,4 +29,5 @@
 - [x] 최신 PostgreSQL 통합 재검수: https://github.com/susususupersu/sub_study/actions/runs/48030712706
 - [x] 최신 소스 178개, 23개 테스트, 8개 초기 노트북 복원: https://github.com/susususupersu/sub_study/actions/runs/48030712716
 - [x] KOSIS 공식 국내 통계 일반 이용조건 확인 (개별 표 예외 검수 미완료)
-- [ ] v0.1.1 개선 환경 실제 Release 생성 확인
+- [x] v0.1.1 개선 환경 Release 및 ZIP/manifest 실제 등록: https://github.com/susususupersu/sub_study/releases/tag/v0.1.1
+- [x] KOSIS 목록받기 > 기업경영 공식 UI 확인 (실제 목록 파일 확보 및 전수 검증은 미완료)

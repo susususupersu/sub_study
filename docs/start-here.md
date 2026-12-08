@@ -20,3 +20,14 @@
 
 ## 실제 데이터 착수 전
 [최신 초기 환경 배포](https://github.com/susususupersu/sub_study/releases) · [실제 데이터 착수 순서](guides/data-start-gate.md) · [KOSIS 통계 활용·공개 기준](guides/data-rights.md).
+
+## 팀원 업무 시작 순서 및 현재 진행 가능 범위
+| 시작 단계 | 지금 가능한 일 | 다음 단계 진입 조건 |
+|---|---|---|
+| 공통 환경 | Clone, 설치, 합성 실습, Git 연습 | 5인 실제 PC 증빙 (#7) |
+| 데이터 조사 | 81개 화면 목록 대조, 공식 목록받기 | 11개 분류 전수 목록, 공식 ID, 자료 정의 (#9) |
+| 데이터 수집 | 대표 통계표 조회 및 다운로드 준비 | 실제 파일/권리/원문 검수 (#10) |
+| 분야 분석 | 분석 틀 및 코드 실습 | 전체 목록 확인, 담당자 및 질문 합의 (#12~16) |
+| 통합 | 합성 전처리/SQL/대시보드 실습 | 검수된 실데이터·병합 계약 및 공동 DB 승인 (#8, #11) |
+| 업무 관리 | Issues, Milestones, Labels로 추적 | 조직 Projects 및 관리자 설정 확인 (#6) |
+조직 Project 설정을 완료하기 전에도 [열린 Issues](https://github.com/susususupersu/sub_study/issues)와 [Milestones](https://github.com/susususupersu/sub_study/milestones)로 업무 진행이 가능하다. 별도의 중복 업무 저장소나 외부 서비스는 개설하지 않는다. v0.1.1은 초기 환경 검수본이며 실제 분석 완료본이 아니다.
