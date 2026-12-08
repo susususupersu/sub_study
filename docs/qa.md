@@ -23,4 +23,6 @@
 - [x] 소스 ZIP 및 별도 경로 복원: https://github.com/susususupersu/sub_study/actions/runs/48028461741 (169개 파일, 22개 테스트, 8개 노트북)
 - [x] 초기 v0.1.0 프리릴리스 및 ZIP/manifest 실제 등록: https://github.com/susususupersu/sub_study/releases/tag/v0.1.0
 - [x] KOSIS 화면 6개 열린 분류 81개 명칭/수록기간 관찰; 5개 접힌 분류와 공식 ID 미확인
-- [ ] KOSIS 1차 목록 구조 및 수정 경로 신규 CI 재검수
+- [x] KOSIS 1차 목록 구조 및 수정 경로 합성 CI 재검수: https://github.com/susususupersu/sub_study/actions/runs/48029730539
+- [x] 동일 변경의 PostgreSQL 통합 재검수: https://github.com/susususupersu/sub_study/actions/runs/48029730429
+- [ ] Windows Python 자동 탐색 개선 및 잘못된 경로 거부/기존 venv 보존 (신규 CI)

@@ -27,5 +27,15 @@ jobs:
         if: runner.os == 'Linux'
         shell: bash
         run: bash scripts/setup.sh
+      - name: Reject invalid explicit interpreter without modifying existing venv
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $before = (Get-FileHash .venv\pyvenv.cfg).Hash
+          cmd /d /c 'call scripts\setup.bat "Z:\nonexistent-sub-study\python.exe"'
+          if ($LASTEXITCODE -eq 0) { throw "Invalid interpreter accepted" }
+          if ((Get-FileHash .venv\pyvenv.cfg).Hash -ne $before) { throw "Existing venv changed" }
+          & .venv\Scripts\python.exe -c "import sys; assert sys.version_info[:2] == (3,12)"
+          if ($LASTEXITCODE -ne 0) { throw "Existing venv damaged" }
       - name: Validate isolated environment and notebooks
         run: python scripts/ci_validate.py
