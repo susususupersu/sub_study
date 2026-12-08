@@ -1,5 +1,8 @@
 name: PostgreSQL fixture validation
 on:
+  push:
+    branches: [main]
+    paths: ['database/**', 'src/**', 'scripts/load_database.py', '.github/workflows/integration.yml']
   pull_request:
     paths: ['database/**', 'src/**', 'scripts/load_database.py', '.github/workflows/integration.yml']
   workflow_dispatch:

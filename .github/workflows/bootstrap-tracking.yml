@@ -1,0 +1,27 @@
+name: Initialize issue tracking
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/bootstrap-tracking.yml', 'scripts/bootstrap_tracking.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: bootstrap-tracking
+  cancel-in-progress: false
+jobs:
+  tracking:
+    if: github.repository == 'susususupersu/sub_study' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/bootstrap_tracking.py
+        env:
+          GH_TOKEN: ${{ github.token }}

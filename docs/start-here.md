@@ -1,0 +1,12 @@
+# 지금 바로 시작하기
+현재 초기 환경 구축본. 첫 번째 주에 아래 업무부터 진행한다. 팀원 배정은 킥오프 후.
+- [#5 킥오프](https://github.com/susususupersu/sub_study/issues/5)
+- [#6 GitHub 운영 설정](https://github.com/susususupersu/sub_study/issues/6)
+- [#7 환경 실증](https://github.com/susususupersu/sub_study/issues/7)
+- [#8 PostgreSQL](https://github.com/susususupersu/sub_study/issues/8)
+- [#9 KOSIS 전수 목록](https://github.com/susususupersu/sub_study/issues/9)
+- [#10 데이터 수집](https://github.com/susususupersu/sub_study/issues/10)
+- [#11 공통 전처리 및 DB](https://github.com/susususupersu/sub_study/issues/11)
+- [#12 구조](https://github.com/susususupersu/sub_study/issues/12) / [#13 경영](https://github.com/susususupersu/sub_study/issues/13) / [#14 고용](https://github.com/susususupersu/sub_study/issues/14) / [#15 혁신](https://github.com/susususupersu/sub_study/issues/15) / [#16 시장](https://github.com/susususupersu/sub_study/issues/16)
+- [#17 통합](https://github.com/susususupersu/sub_study/issues/17) / [#18 대시보드](https://github.com/susususupersu/sub_study/issues/18) / [#19 보고서](https://github.com/susususupersu/sub_study/issues/19) / [#20 최종 검수](https://github.com/susususupersu/sub_study/issues/20)
+첫날: Clone, 설치 및 환경 검사, Git 실습, KOSIS 공식 목록화 시작. 팀원별 실측 환경을 기록하고 분야별 분석 계약을 확정하기 전 실제 데이터의 병합 금지.
