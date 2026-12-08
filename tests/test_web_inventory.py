@@ -12,5 +12,6 @@ def test_partial_web_inventory():
     assert len({(r["category"],r["table_name"]) for r in rows}) == len(rows)
     assert all(r["status"] == "web_list_observed_id_pending" for r in rows)
     assert all(2015 <= int(r["start_year_displayed"]) <= int(r["end_year_displayed"]) for r in rows)
-    assert sum(int(g["visible_table_count"] or 0) for g in groups) == len(rows)
-    assert len([g for g in groups if g["status"] == "collapsed_not_counted" and not g["visible_table_count"]]) == 5
+    assert len(groups) == 11
+    assert sum(int(g["visible_table_count"] or 0) for g in groups) == 137
+    assert all(g["status"] == "all_direct_children_observed" for g in groups)
