@@ -37,3 +37,13 @@ jobs:
       - run: python scripts/load_database.py
       - run: python -c "from src.common.db import engine; from sqlalchemy import text; c=engine().connect(); assert c.execute(text('SELECT count(*) FROM core.observation')).scalar() == 1; c.close()"
 
+      - name: Backup and restore isolated fixture database
+        shell: bash
+        env:
+          DB_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          docker exec "$DB_CONTAINER" pg_dump -U test -Fc mid_enterprise_dev > fixture.dump
+          docker exec "$DB_CONTAINER" createdb -U test fixture_restore
+          docker exec -i "$DB_CONTAINER" pg_restore -U test -d fixture_restore --exit-on-error < fixture.dump
+          count=$(docker exec "$DB_CONTAINER" psql -U test -d fixture_restore -Atc "SELECT count(*) FROM core.observation")
+          test "$count" = "1"

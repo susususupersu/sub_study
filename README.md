@@ -5,6 +5,8 @@
 **현재 상태: 초기 환경 구축본.** 실제 통계표 전수 목록, 분야 확정, 팀원 환경 검사, 공동 DB 및 실제 분석은 진행 전입니다. 샘플은 합성 테스트 데이터이며 공식 통계가 아닙니다.
 
 ## 처음 참여하는 사람
+[공통 전처리·대시보드 실습](docs/guides/data-processing.md) · [분야별 통합 계약](docs/specification/field-contract.md)
+
 [첫 회의 진행표](docs/guides/first-meeting.md) · [KOSIS 전수 목록 수집 가이드](docs/guides/kosis-catalog.md)
 
 [업무별 바로가기 및 첫날 순서](docs/start-here.md) · [공동 DB 후보 비교](docs/guides/cloud-db-comparison.md)

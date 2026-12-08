@@ -1,0 +1,15 @@
+# Synthetic demonstration only; not a real KOSIS mapping.
+encoding: utf-8
+mapping:
+  year: year
+  dimension_key: industry
+  value: number
+constants:
+  table_id: TEST_ONLY
+  population_code: synthetic
+  classification_version: test
+  grain: industry
+  metric_code: synthetic_metric
+  unit: test_unit
+missing_codes:
+  "-": synthetic_not_available

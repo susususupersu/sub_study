@@ -8,7 +8,11 @@ permissions:
   contents: read
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -20,5 +24,6 @@ jobs:
       - run: python scripts/check_environment.py
       - run: python -m pytest
       - run: python -m compileall -q src scripts dashboard
-      - run: jupyter nbconvert --to notebook --execute notebooks/00_environment.ipynb --output /tmp/environment.executed.ipynb
+      - run: jupyter nbconvert --to notebook --execute notebooks/00_environment.ipynb --output environment.executed.ipynb
+      - run: python scripts/prepare_data.py --input tests/fixtures/synthetic_flat.csv --mapping tests/fixtures/synthetic_mapping.yaml --output-name synthetic_ci.csv
 

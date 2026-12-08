@@ -1,5 +1,2 @@
-import streamlit as st
-st.title("투자·혁신")
-st.info("담당자 분석 및 검수된 mart 데이터 연결 후 구현")
-st.caption("실제 통계 수치 없음")
-
+from dashboard.components.common import domain_page
+domain_page("투자·혁신")
