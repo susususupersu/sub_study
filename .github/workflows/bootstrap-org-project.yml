@@ -1,0 +1,47 @@
+name: Configure organization project (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Apply approved project changes (false = dry run)'
+        type: boolean
+        default: false
+      resume_number:
+        description: 'Existing verified project number, blank for new project'
+        type: string
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: sub-study-organization-project
+  cancel-in-progress: false
+jobs:
+  bootstrap:
+    if: github.repository == 'susususupersu/sub_study' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Print scope only
+        if: ${{ !inputs.apply }}
+        run: python scripts/bootstrap_org_project.py
+      - name: Apply with separately authorized organization project token
+        if: ${{ inputs.apply }}
+        env:
+          SUB_STUDY_PROJECT_TOKEN: ${{ secrets.SUB_STUDY_PROJECT_TOKEN }}
+          RESUME_NUMBER: ${{ inputs.resume_number }}
+        run: |
+          if [ -z "$SUB_STUDY_PROJECT_TOKEN" ]; then
+            echo "Missing approved organization Projects credential. No changes."
+            exit 1
+          fi
+          if [ -n "$RESUME_NUMBER" ]; then
+            python scripts/bootstrap_org_project.py --apply --resume-number "$RESUME_NUMBER"
+          else
+            python scripts/bootstrap_org_project.py --apply
+          fi

@@ -11,3 +11,5 @@
 - Releases: v0.1.0 환경, v0.2.0 데이터, v0.3.0 분야, v0.4.0 통합, v1.0.0 검수. 실제 검수 전 Release 완료 표시 금지.
 기존 라벨 STAR/TIL/회고 등은 보존. 공식 가이드 https://docs.github.com/en/issues/planning-and-tracking-with-projects
 
+
+[Organization Projects 전용 초기화 및 검수 가이드](organization-project.md): 실제 생성 및 권한 확인 전까지 미완료. 인증 없이 계획만 검수 가능.
