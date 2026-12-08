@@ -1,0 +1,8 @@
+name: mid_enterprise
+python_candidate: "3.12"
+postgres_candidate: "16"
+alpha: 0.05
+random_seed: 42
+data_status: pending_catalog
+domains: [structure, finance, employment, innovation, market]
+

@@ -1,0 +1,4 @@
+figure_size: [10, 5]
+dpi: 120
+font_candidates: [Malgun Gothic, AppleGothic, NanumGothic, Noto Sans CJK KR]
+

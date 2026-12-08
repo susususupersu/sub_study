@@ -1,0 +1,1 @@
+Follow AGENTS.md and docs/specification/data.md. Use relevant project skills only. Preserve raw data, distinguish synthetic fixtures, use validated join keys, never expose secrets, explain statistical assumptions. Work in issue-scoped changes; human review and tests before merge.

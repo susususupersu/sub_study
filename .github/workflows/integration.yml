@@ -1,0 +1,57 @@
+name: PostgreSQL fixture validation
+on:
+  push:
+    branches: [main]
+    paths: ['database/**', 'src/**', 'scripts/**', 'tests/fixtures/**', 'dashboard/**', '.github/workflows/integration.yml']
+  pull_request:
+    paths: ['database/**', 'src/**', 'scripts/**', 'tests/fixtures/**', 'dashboard/**', '.github/workflows/integration.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  db:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: mid_enterprise_dev
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: synthetic_test_only
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U test -d mid_enterprise_dev"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql+psycopg://test:synthetic_test_only@localhost:5432/mid_enterprise_dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - run: python scripts/load_database.py
+      - run: python scripts/load_database.py
+      - run: python -c "from src.common.db import engine; from sqlalchemy import text; c=engine().connect(); assert c.execute(text('SELECT count(*) FROM core.observation')).scalar() == 1; c.close()"
+
+      - name: Backup and restore isolated fixture database
+        shell: bash
+        env:
+          DB_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          docker exec "$DB_CONTAINER" pg_dump -U test -Fc mid_enterprise_dev > fixture.dump
+          docker exec "$DB_CONTAINER" createdb -U test fixture_restore
+          docker exec -i "$DB_CONTAINER" pg_restore -U test -d fixture_restore --exit-on-error < fixture.dump
+          count=$(docker exec "$DB_CONTAINER" psql -U test -d fixture_restore -Atc "SELECT count(*) FROM core.observation")
+          test "$count" = "1"
+
+      - name: Validate reviewed candidate import into local fixture DB
+        run: python scripts/prepare_data.py --input tests/fixtures/synthetic_flat.csv --mapping tests/fixtures/synthetic_mapping.yaml --output-name synthetic_db_ci.csv
+      - run: python scripts/test_db_import.py
+
+      - name: Validate full wide CSV to local preview pipeline
+        run: python scripts/prepare_data.py --input tests/fixtures/synthetic_wide.csv --mapping tests/fixtures/synthetic_wide_mapping.yaml --output-name synthetic_wide_db_ci.csv
+      - run: python scripts/test_db_preview.py

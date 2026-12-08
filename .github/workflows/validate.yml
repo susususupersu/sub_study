@@ -1,0 +1,41 @@
+name: Initial validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install project environment (Windows)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: call scripts\setup.bat
+      - name: Install project environment (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: bash scripts/setup.sh
+      - name: Reject invalid explicit interpreter without modifying existing venv
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $before = (Get-FileHash .venv\pyvenv.cfg).Hash
+          cmd /d /c 'call scripts\setup.bat "Z:\nonexistent-sub-study\python.exe"'
+          if ($LASTEXITCODE -eq 0) { throw "Invalid interpreter accepted" }
+          if ((Get-FileHash .venv\pyvenv.cfg).Hash -ne $before) { throw "Existing venv changed" }
+          & .venv\Scripts\python.exe -c "import sys; assert sys.version_info[:2] == (3,12)"
+          if ($LASTEXITCODE -ne 0) { throw "Existing venv damaged" }
+      - name: Validate isolated environment and notebooks
+        run: python scripts/ci_validate.py
