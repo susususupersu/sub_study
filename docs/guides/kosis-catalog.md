@@ -9,3 +9,9 @@
 7. 통계자료 API는 공식 URL 생성 도구에서 분류·항목·수록주기를 확인한 뒤 대표 통계표 1개를 수동 결과와 대조. API 오류/자료 제한/누락은 실패 기록.
 8. 산업통상부 2024년 중견기업 기본통계 발표(https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/171400/view)는 일반현황과 실태조사 분석 방향 참고용. 이 자료만으로 KOSIS 전체 목록을 확정하지 않는다.
 공식 API 출처: https://kosis.kr/openapi/devGuide/devGuide_0101List.do 및 https://kosis.kr/openapi/devGuide/devGuide_0203List.do .
+
+## 대상 분류 ID 탐색 보완
+개인 KOSIS API 키 설정 후 `python scripts/discover_kosis_scope.py` 실행. 공식 주제별 루트 A부터 기업경영 → 중견기업기본통계 → 중견기업(2015년 이후) 정확한 경로를 탐색한다. 이름은 공백만 정규화하며, 누락/복수 일치 시 중단. 출력한 경로와 ID를 KOSIS 웹에서 대조한 뒤 collect_catalog.py 실행. 실제 인증 조회는 아직 미실시.
+## 통계 작성 기준 확인
+산업통상자원부 2025-01-06 발표(2023년 결산 기준)는 기업수·매출·종사자 등 일반현황과 중견기업 1,800개 대상 투자·기술개발 등 실태조사를 구분한다. 일반현황과 표본 실태조사를 동일 관측 집단으로 취급하지 않는다. 이는 조사 정의 검수 참고용이며 KOSIS 전체 표 개수나 실제 표 ID를 대체하지 않는다.
+출처: https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/170007/view

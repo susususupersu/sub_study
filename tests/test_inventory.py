@@ -20,3 +20,16 @@ def test_fail_closed():
         inventory("root", fetch=lambda _: [
             {"ORG_ID":"TEST", "TBL_ID":"SYNTH", "TBL_NM":"A"},
             {"ORG_ID":"TEST", "TBL_ID":"SYNTH", "TBL_NM":"B"}])
+
+def test_exact_scope_and_ambiguity():
+    from src.collection.catalog import discover_scope
+    rows = {
+        "A": [{"LIST_ID":"a", "LIST_NM":"기업경영"}],
+        "a": [{"LIST_ID":"b", "LIST_NM":"중견기업 기본통계"}],
+        "b": [{"LIST_ID":"c", "LIST_NM":"중견기업(2015년 이후)"},
+              {"LIST_ID":"d", "LIST_NM":"중견기업 후보기업"}],
+    }
+    assert discover_scope(fetch=rows.__getitem__)[0] == "c"
+    rows["b"].append({"LIST_ID":"e", "LIST_NM":"중견기업(2015년이후)"})
+    with pytest.raises(ValueError):
+        discover_scope(fetch=rows.__getitem__)

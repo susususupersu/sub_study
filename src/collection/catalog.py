@@ -51,3 +51,24 @@ def inventory(root_id, fetch=list_children, max_nodes=500):
     if not tables:
         raise ValueError("No tables found; verify subtree and access")
     return [tables[k] for k in sorted(tables)]
+
+# Official KOSIS topic tree root per API guide (not a guessed subtree ID).
+TARGET_PATH = ("기업경영", "중견기업기본통계", "중견기업(2015년 이후)")
+
+def _normalized(name):
+    return "".join(str(name).split())
+
+def discover_scope(fetch=list_children, root="A", path=TARGET_PATH):
+    """Follow the exact approved topic path, never select ambiguous matches."""
+    node = root
+    evidence = []
+    for segment in path:
+        matches = [r for r in fetch(node)
+                   if r.get("LIST_ID") and not r.get("TBL_ID")
+                   and _normalized(r.get("LIST_NM", "")) == _normalized(segment)]
+        if len(matches) != 1:
+            raise ValueError(f"Expected one exact category: {segment}; found {len(matches)}")
+        row = matches[0]
+        node = str(row["LIST_ID"])
+        evidence.append({"name": str(row["LIST_NM"]), "list_id": node})
+    return node, evidence

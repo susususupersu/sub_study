@@ -47,3 +47,7 @@ jobs:
           docker exec -i "$DB_CONTAINER" pg_restore -U test -d fixture_restore --exit-on-error < fixture.dump
           count=$(docker exec "$DB_CONTAINER" psql -U test -d fixture_restore -Atc "SELECT count(*) FROM core.observation")
           test "$count" = "1"
+
+      - name: Validate reviewed candidate import into local fixture DB
+        run: python scripts/prepare_data.py --input tests/fixtures/synthetic_flat.csv --mapping tests/fixtures/synthetic_mapping.yaml --output-name synthetic_db_ci.csv
+      - run: python scripts/test_db_import.py
