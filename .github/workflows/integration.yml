@@ -2,9 +2,9 @@ name: PostgreSQL fixture validation
 on:
   push:
     branches: [main]
-    paths: ['database/**', 'src/**', 'scripts/load_database.py', '.github/workflows/integration.yml']
+    paths: ['database/**', 'src/**', 'scripts/**', 'tests/fixtures/**', 'dashboard/**', '.github/workflows/integration.yml']
   pull_request:
-    paths: ['database/**', 'src/**', 'scripts/load_database.py', '.github/workflows/integration.yml']
+    paths: ['database/**', 'src/**', 'scripts/**', 'tests/fixtures/**', 'dashboard/**', '.github/workflows/integration.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -51,3 +51,7 @@ jobs:
       - name: Validate reviewed candidate import into local fixture DB
         run: python scripts/prepare_data.py --input tests/fixtures/synthetic_flat.csv --mapping tests/fixtures/synthetic_mapping.yaml --output-name synthetic_db_ci.csv
       - run: python scripts/test_db_import.py
+
+      - name: Validate full wide CSV to local preview pipeline
+        run: python scripts/prepare_data.py --input tests/fixtures/synthetic_wide.csv --mapping tests/fixtures/synthetic_wide_mapping.yaml --output-name synthetic_wide_db_ci.csv
+      - run: python scripts/test_db_preview.py

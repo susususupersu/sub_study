@@ -1,0 +1,34 @@
+name: Starter source snapshot
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Archive tracked source and verify paths
+        run: python scripts/verify_snapshot.py --output-dir "${{ runner.temp }}/starter-snapshot"
+      - name: Restore source into a different directory
+        run: python -m zipfile -e "${{ runner.temp }}/starter-snapshot/sub_study_starter.zip" "${{ runner.temp }}/restored-project"
+      - name: Install and test restored project
+        working-directory: ${{ runner.temp }}/restored-project
+        run: |
+          bash scripts/setup.sh
+          .venv/bin/python -m ipykernel install --sys-prefix --name python3
+          .venv/bin/python scripts/run_all.py --mode starter
+      - name: Upload checked source snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: sub_study_starter
+          path: ${{ runner.temp }}/starter-snapshot/
+          retention-days: 14

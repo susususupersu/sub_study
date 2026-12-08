@@ -10,3 +10,10 @@
 - [#12 구조](https://github.com/susususupersu/sub_study/issues/12) / [#13 경영](https://github.com/susususupersu/sub_study/issues/13) / [#14 고용](https://github.com/susususupersu/sub_study/issues/14) / [#15 혁신](https://github.com/susususupersu/sub_study/issues/15) / [#16 시장](https://github.com/susususupersu/sub_study/issues/16)
 - [#17 통합](https://github.com/susususupersu/sub_study/issues/17) / [#18 대시보드](https://github.com/susususupersu/sub_study/issues/18) / [#19 보고서](https://github.com/susususupersu/sub_study/issues/19) / [#20 최종 검수](https://github.com/susususupersu/sub_study/issues/20)
 첫날: Clone, 설치 및 환경 검사, Git 실습, KOSIS 공식 목록화 시작. 팀원별 실측 환경을 기록하고 분야별 분석 계약을 확정하기 전 실제 데이터의 병합 금지.
+
+## 첫날 실행 확인 (실제 데이터 불필요)
+- Windows: 저장소 루트에서 scripts\setup.bat, 이후 .venv\Scripts\python.exe scripts\run_all.py --mode starter.
+- macOS/Linux: bash scripts/setup.sh, 이후 .venv/bin/python scripts/run_all.py --mode starter.
+- 대시보드: scripts\run_dashboard.bat 또는 bash scripts/run_dashboard.sh. 합성 실습 체크박스로 필터/그래프 확인.
+- [복원 가이드](guides/restore.md). ZIP은 복원용, 정상 협업은 Clone.
+- 팀원별 환경 실측은 #7, 실제 표 목록은 #9, 공동 DB 승인은 #8에서 진행.
