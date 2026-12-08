@@ -25,4 +25,8 @@
 - [x] KOSIS 화면 6개 열린 분류 81개 명칭/수록기간 관찰; 5개 접힌 분류와 공식 ID 미확인
 - [x] KOSIS 1차 목록 구조 및 수정 경로 합성 CI 재검수: https://github.com/susususupersu/sub_study/actions/runs/48029730539
 - [x] 동일 변경의 PostgreSQL 통합 재검수: https://github.com/susususupersu/sub_study/actions/runs/48029730429
-- [ ] Windows Python 자동 탐색 개선 및 잘못된 경로 거부/기존 venv 보존 (신규 CI)
+- [x] Windows Python 자동 탐색 개선 및 잘못된 경로 거부/기존 venv 보존: https://github.com/susususupersu/sub_study/actions/runs/48030712675
+- [x] 최신 PostgreSQL 통합 재검수: https://github.com/susususupersu/sub_study/actions/runs/48030712706
+- [x] 최신 소스 178개, 23개 테스트, 8개 초기 노트북 복원: https://github.com/susususupersu/sub_study/actions/runs/48030712716
+- [x] KOSIS 공식 국내 통계 일반 이용조건 확인 (개별 표 예외 검수 미완료)
+- [ ] v0.1.1 개선 환경 실제 Release 생성 확인

@@ -17,3 +17,6 @@
 - 대시보드: scripts\run_dashboard.bat 또는 bash scripts/run_dashboard.sh. 합성 실습 체크박스로 필터/그래프 확인.
 - [복원 가이드](guides/restore.md). ZIP은 복원용, 정상 협업은 Clone.
 - 팀원별 환경 실측은 #7, 실제 표 목록은 #9, 공동 DB 승인은 #8에서 진행.
+
+## 실제 데이터 착수 전
+[최신 초기 환경 배포](https://github.com/susususupersu/sub_study/releases) · [실제 데이터 착수 순서](guides/data-start-gate.md) · [KOSIS 통계 활용·공개 기준](guides/data-rights.md).
