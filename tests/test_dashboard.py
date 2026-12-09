@@ -25,11 +25,13 @@ def test_catalog_summary_uses_current_repository_metadata():
     summary = summarize_catalog(catalog, merge_registry)
 
     assert summary["total_tables"] == len(catalog)
-    assert summary["assigned_tables"] + summary["unassigned_tables"] == len(catalog)
+    assert (summary["assigned_tables"] + summary["unassigned_tables"] + summary["unknown_domain_tables"]) == len(catalog)
     assert summary["approved_tables"] == int(
         catalog["status"].eq("approved_for_analysis").sum()
     )
     assert summary["merge_registry_rows"] == len(merge_registry)
+    if merge_registry.empty:
+        assert summary["approved_merges"] == 0
     assert len(summary["domains"]) == 5
 
 
