@@ -132,13 +132,20 @@ def summarize_catalog(catalog, merge_registry):
     complete_review = merge_registry[list(required_merge_evidence)].apply(
         lambda column: column.str.strip().ne("")
     ).all(axis=1)
-    approved_merges = (
-        merge_registry["status"].str.lower().eq("approved")
-        & complete_review
-        & merge_registry["left_table"].isin(approved_table_ids)
-        & merge_registry["right_table"].isin(approved_table_ids)
-        & merge_registry["left_table"].ne(merge_registry["right_table"])
-    )
+    if merge_registry.empty:
+        approved_merges = pd.Series(False, index=merge_registry.index, dtype=bool)
+    else:
+        approved_merges = (
+            merge_registry["status"].str.lower().eq("approved")
+            & complete_review
+            & merge_registry["left_table"].isin(approved_table_ids)
+            & merge_registry["right_table"].isin(approved_table_ids)
+            & merge_registry["left_table"].ne(merge_registry["right_table"])
+        )
+
+    known_domains = [domain["key"] for domain in DOMAIN_PAGES]
+    recognized_domain = domain_values.isin(known_domains)
+    unknown_domain = domain_values.ne("") & ~recognized_domain
 
     domains = []
     for domain in DOMAIN_PAGES:
@@ -163,8 +170,9 @@ def summarize_catalog(catalog, merge_registry):
 
     return {
         "total_tables": len(catalog),
-        "assigned_tables": int(domain_values.ne("").sum()),
+        "assigned_tables": int(recognized_domain.sum()),
         "unassigned_tables": int(domain_values.eq("").sum()),
+        "unknown_domain_tables": int(unknown_domain.sum()),
         "approved_tables": int(statuses.eq("approved_for_analysis").sum()),
         "merge_registry_rows": len(merge_registry),
         "approved_merges": int(approved_merges.sum()),
