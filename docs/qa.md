@@ -37,3 +37,21 @@
 - [ ] 전수 목록 변경 자동검수 및 팀원 교차 검토
 
 - [ ] Organization Projects 실제 생성/연결/17개 업무/필드·뷰/자동 추가 검수: 별도 승인된 조직 Projects 인증 또는 브라우저 조작 필요. 수동 초기화 프로그램 및 무변경 계획 테스트 추가.
+
+
+## 2026-12-09 문서화·코드 주석·실습 예제 PR #33 후속
+
+PR: https://github.com/susususupersu/sub_study/pull/33
+- [x] 한국어 주석·Docstring 보강: `src/`, `scripts/`, `dashboard/`, `database/`, `config/`, Notebook 8개
+- [x] 초보자용 코드 읽기 안내: `docs/code-reading-guide.md`
+- [x] 실제 테스트 fixture를 활용한 함수별 입력·처리·출력 예제: `docs/code-examples.md`
+- [x] Flat CSV 표준화 기대값을 `tests/test_standardize.py`와 대조
+- [x] 2행 헤더 wide→long 변환 기대값을 `tests/test_wide.py`와 대조
+- [x] 1:1 병합의 unmatched 처리 및 승인 게이트를 `tests/test_validation.py`와 대조
+- [x] 분야 결과의 행 방향 결합 및 중복 키 차단을 `tests/test_integration.py`와 대조
+- [x] DB 적재·조회는 로컬 DB 및 승인 게이트 설명만 추가, 실제 DB 접속/쓰기 미실시
+- [x] 문서 허브·코드 읽기 안내·Repository Map에 코드 예제 문서 링크 추가
+- [ ] 새 코드 예제 문서 추가 후 PR #33 최신 커밋의 GitHub Actions 재실행 완료 대기
+- [ ] 팀원 동료 리뷰 및 사용자 최종 승인
+
+**검수 한계:** 코드 예제의 입력·출력 표는 저장소의 합성 fixture와 자동 테스트의 assertion을 근거로 한 기대 결과입니다. 이 작업 세션에서 실제 KOSIS 원자료, 공동 DB, 팀원 5인 PC를 실행한 결과가 아닙니다. `TEST_ONLY` 및 `synthetic` 표식은 유지합니다.
