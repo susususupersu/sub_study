@@ -36,7 +36,7 @@
 - database/: PostgreSQL 스키마·마이그레이션·SQL
 - src/: 공통 및 분야별 Python 모듈
 - notebooks/: 독립 분석 5개 + 종합
-- dashboard/: Streamlit/Plotly 공통 틀
+- dashboard/: 통합 현황 대시보드(app.py) + 분야별 독립 페이지 5개 + 공통 컴포넌트 ([구조·실행·데이터 승인 기준](dashboard/README.md))
 - ai/ 및 .github/skills/: 팀 공통 AI 지침
 - portfolio/: 개인별 기여 증빙
 - scripts/ 및 tests/: 설치·실행·검수
