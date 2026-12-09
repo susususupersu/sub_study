@@ -44,11 +44,18 @@ if summary["unassigned_tables"]:
         f"현재 {summary['unassigned_tables']:,}개 통계표가 분야에 배정되지 않았습니다. "
         "분야명과 담당자는 팀 합의 후 catalog.csv에 반영해야 합니다."
     )
+if summary["unknown_domain_tables"]:
+    st.warning(
+        f"{summary['unknown_domain_tables']:,}개 통계표의 분야 코드가 등록된 5개 분야와 일치하지 않습니다. "
+        "분야 코드를 확인한 뒤 배정해야 합니다."
+    )
 if summary["approved_tables"] == 0:
     st.info(
         "현재 분석 승인된 통계표가 없습니다. 실제 분석 수치와 종합 KPI는 표시하지 않습니다. "
         "통계표 정의·모집단·단위·이용조건을 검수한 뒤 연결합니다."
     )
+elif summary["approved_merges"] == 0:
+    st.info("분야별 승인 자료는 있으나 승인된 분야 간 병합 조합이 없어 교차분석 KPI는 표시하지 않습니다.")
 
 st.subheader("분야별 분석 현황")
 domain_frame = pd.DataFrame(summary["domains"])
@@ -79,7 +86,7 @@ readiness = pd.DataFrame(
             "통합 조건": "5개 분야 배정",
             "현재 상태": (
                 "대기"
-                if summary["unassigned_tables"]
+                if summary["unassigned_tables"] or summary["unknown_domain_tables"]
                 else "배정 완료"
             ),
             "통과 기준": "팀 합의 후 담당 분야·담당자·분석 대상 확정",
