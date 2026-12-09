@@ -450,3 +450,31 @@ sub_study/
 | `notebooks/04_innovation/analysis.ipynb` | 투자·혁신 분야 분석 Notebook |
 | `notebooks/05_market/analysis.ipynb` | 시장·성장전략 분야 분석 Notebook |
 | `notebooks/99_integration/integration.ipynb` | 분야별 검수 결과 종합 Notebook |
+
+### 코드 읽기·주석 안내
+
+| 경로 | 역할 |
+|---|---|
+| `docs/code-reading-guide.md` | 한국어 주석·Docstring 읽는 법, Python/SQL/YAML 해설, 데이터 흐름 및 안전한 실행·수정 순서 |
+
+### 이번 문서화 PR에서 주석·Docstring을 보강한 실제 소스
+
+| 경로 | 설명 추가 범위 |
+|---|---|
+| `src/collection/catalog.py` | 분류 트리 순회, 중복 제거, 정확한 분류명 탐색 |
+| `src/collection/kosis.py` | 로컬 API 키, 허용 endpoint, 요청/오류 처리 |
+| `src/common/db.py`, `src/common/paths.py` | DB 엔진 생성, 저장소 루트 경로 |
+| `src/common/local_import.py` | 해시·스키마 검증, 승인된 로컬 적재, 트랜잭션 |
+| `src/common/reviewed_query.py` | 승인 카탈로그, 읽기 전용 조회, 시계열 선택 |
+| `src/preprocessing/standardize.py` | 명시적 열 매핑, 숫자·결측 코드, 관측값 검증 |
+| `src/preprocessing/wide.py` | 다중 헤더, wide→long 변환 |
+| `src/preprocessing/validation.py` | SHA-256, 1:1 병합 검증 |
+| `src/integration/results.py` | 표준 관측 결과의 세로 결합 |
+| `src/visualization/style.py` | PC별 한글 글꼴 탐색 |
+| `scripts/*.py` | 환경 검사, KOSIS 목록, 전처리, DB 적재/조회, 테스트, 스냅샷, GitHub 구성 스크립트 |
+| `dashboard/app.py`, `dashboard/components/common.py`, `dashboard/pages/*.py` | Streamlit 진입점, 공통 화면, 분야별 화면 호출 구조 |
+| `database/schema/*.sql`, `database/fixtures/*.sql`, `database/queries/**/*.sql` | 스키마·기본키·외래키·합성 fixture·JOIN·GROUP BY·CTE 실습 |
+| `config/*.yaml` | 프로젝트·데이터 스키마·시각화 설정값의 의미 |
+| `notebooks/**/*.ipynb` | 저장소 루트 자동 탐색, 원본 보존, 표준화·병합·SQL 예시 코드 주석 |
+
+주석은 초보자가 코드의 목적과 위험 경계를 이해하도록 추가했습니다. 실행 로직은 변경하지 않는 것을 목표로 했으며, 최종 diff와 테스트로 다시 확인합니다.
