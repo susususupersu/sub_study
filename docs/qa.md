@@ -57,4 +57,6 @@ PR: https://github.com/susususupersu/sub_study/pull/33
 **검수 한계:** 코드 예제의 입력·출력 표는 저장소의 합성 fixture와 자동 테스트의 assertion을 근거로 한 기대 결과입니다. 이 작업 세션에서 실제 KOSIS 원자료, 공동 DB, 팀원 5인 PC를 실행한 결과가 아닙니다. `TEST_ONLY` 및 `synthetic` 표식은 유지합니다.
 
 - [x] 코드 예제 문서 포함 최신 PR 커밋 `202cf91b4d044189021132d13f342ffb2fde03a7` CI 재검수 완료: Ubuntu 28 tests passed + Notebook 8개 실행, Windows starter tests + Notebook 8개 실행, PostgreSQL fixture validation success.
-- [!] Windows Notebook 실행 로그에서 pyzmq/tornado Proactor 관련 RuntimeWarning 및 종료 시 Connection reset 메시지가 관찰되었으나, workflow job은 success로 종료됨. 현재 기능 실패는 확인되지 않았으며 추후 Windows 실행 안정성 관찰 대상으로 남김.
+- [ ] Windows Notebook 실행 로그에서 pyzmq/tornado Proactor 관련 RuntimeWarning이 반복 관찰되었으나 workflow job은 success로 종료됨. 최신 실행에서 기능 실패나 Connection reset은 확인되지 않았으며, Windows 커널 실행 안정성 관찰 대상으로 남김.
+
+- [x] 문서 허브·시작 안내 갱신 후 최신 head `f4f3ea84cf69a358f903d86e27f4306c9cd1fa27` 재검수: Initial validation Ubuntu/Windows success (https://github.com/susususupersu/sub_study/actions/runs/48246337412), PostgreSQL fixture validation success (https://github.com/susususupersu/sub_study/actions/runs/48246337533). Linux/Windows 각각 28 tests 및 Notebook 8개 실행.
