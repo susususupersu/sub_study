@@ -1,8 +1,36 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-python3.12 -m venv .venv
+
+is_supported_python() {
+  "$1" -c "import sys; raise SystemExit(sys.version_info[:2] not in ((3, 12), (3, 13)))" >/dev/null 2>&1
+}
+
+if [[ -x ".venv/bin/python" ]]; then
+  if ! is_supported_python ".venv/bin/python"; then
+    echo "Existing .venv is not Python 3.12/3.13. It has NOT been deleted or modified." >&2
+    echo "Preserve or rename it manually before rebuilding. See docs/guides/setup.md." >&2
+    exit 1
+  fi
+elif [[ -e ".venv" ]]; then
+  echo "Existing .venv is incomplete. It has NOT been deleted or modified." >&2
+  exit 1
+else
+  PYTHON_BIN=""
+  for candidate in python3.12 python3.13; do
+    if command -v "$candidate" >/dev/null 2>&1 && is_supported_python "$candidate"; then
+      PYTHON_BIN="$candidate"
+      break
+    fi
+  done
+  if [[ -z "$PYTHON_BIN" ]]; then
+    echo "Python 3.12 or 3.13 is required; no automatic install or PATH change performed." >&2
+    exit 1
+  fi
+  "$PYTHON_BIN" -m venv .venv
+fi
+
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m pip check
+.venv/bin/python -m ipykernel install --sys-prefix --name sub_study --display-name "sub_study (.venv)"
 .venv/bin/python scripts/check_environment.py
-
