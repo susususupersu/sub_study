@@ -44,3 +44,15 @@ https://docs.github.com/en/issues/planning-and-tracking-with-projects/creating-p
 - Discussions 카테고리 구성 및 팀원 실제 접근
 
 따라서 신규 Issue 자동 추가·Backlog 초기 상태·Done 시 자동 종료 동작은 QA #23 근거로 확인 처리한다. Workflow 내부 규칙, 권한·Discussion·각 View 설정 검수는 미완료로 유지한다. 이번 UI 읽기 확인 중 프로젝트 데이터나 권한은 변경하지 않았다.
+
+
+## 2026-12-09 추가 UI 재확인 — 현재 화면 상태와 검수 제한
+브라우저에서 Project #1의 `전체 업무` 화면을 다시 읽기 전용으로 확인했다.
+
+- 현재 표에 Issue #5~#21 및 #23, 총 18개 항목이 표시된다.
+- 현재 표시 Status는 Backlog 8 / In Progress 7 / Done 3.
+- #5~#21 및 #23 항목이 화면에 나타나는 것을 확인했으며, #22는 현재 화면에 표시되지 않는다. 이것만으로 #22의 삭제·종료 여부를 추론하지 않는다.
+- 5개 View 탭 이름과 13개 필드 헤더는 이전 기록과 동일하게 보인다.
+- 화면에는 `Make a copy` / `Copy as template` 대화상자가 열려 있고, Owner 선택 로딩 실패 및 `You can’t perform that action at this time` 오류 문구가 노출된다. 또한 다른 탭에서 로그인 상태가 변경되었다는 세션 알림이 보인다.
+
+**판단 및 조치:** 대화상자·프로젝트 설정·행 데이터는 조작하지 않았다. 현재 UI 세션은 정상 조작/설정 검수 상태라고 보기 어렵다. 페이지 새로고침 또는 재인증 후 다시 확인해야 하므로, 각 View 필터·그룹·정렬 및 Project Workflow 개별 규칙은 미검증으로 유지한다. 화면에서 보이는 4 enabled는 활성 개수 표시일 뿐 규칙별 실행 성공 증거가 아니다.
