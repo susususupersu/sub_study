@@ -35,6 +35,7 @@ LABELS = {
 }
 
 def api(path, method="GET", payload=None):
+    """GitHub REST API 호출 래퍼. 토큰은 환경변수에서만 읽습니다."""
     req = Request(BASE + path, method=method,
         headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
                  "Accept": "application/vnd.github+json",
@@ -45,6 +46,7 @@ def api(path, method="GET", payload=None):
         return json.load(response)
 
 def paginated(path):
+    """100개 단위 페이지를 끝까지 읽어 기존 정의를 빠짐없이 확인합니다."""
     page = 1
     while True:
         rows = api(path + ("&" if "?" in path else "?") + f"per_page=100&page={page}")
@@ -54,6 +56,7 @@ def paginated(path):
         page += 1
 
 def main():
+    """저장소 라벨·마일스톤을 추가하되 기존 분류와 우선순위는 보존합니다."""
     if os.getenv("GITHUB_REPOSITORY") != REPO or os.getenv("GITHUB_REF") != "refs/heads/main":
         raise SystemExit("Only approved repository main is allowed")
     known = {x["name"] for x in paginated("/labels")}
@@ -71,7 +74,7 @@ def main():
         if not item.get("milestone"):
             api(f"/issues/{number}", "PATCH", {"milestone": known_ms[MILESTONES[stage][0]]["number"]})
         current = {x["name"] for x in item["labels"]}
-        # Preserve existing classification and priority decisions.
+        # 기존 분류·우선순위가 있으면 유지하고, 비어 있는 항목에만 기본값을 보충합니다.
         desired = []
         for prefix, name in [("type:", f"type: {kind}"), ("area:", f"area: {area}"), ("priority:", "priority: normal")]:
             if not any(x.startswith(prefix) for x in current):
