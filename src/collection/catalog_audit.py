@@ -1,4 +1,5 @@
 """Read-only audit of catalog completeness and approval readiness."""
+from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 import pandas as pd
@@ -82,6 +83,8 @@ def audit_catalog(path=None):
     for row in frame.to_dict("records"):
         dataset_id = row["dataset_id"] or "(missing dataset_id)"
         issues = []
+        if row["dataset_id"] in duplicate_ids:
+            issues.append("duplicate_dataset_id")
         missing = [field for field in METADATA_FIELDS if not row[field]]
         if missing:
             issues.append("missing:" + ",".join(missing))
