@@ -54,3 +54,14 @@
 
 - [x] Project 신규 Issue 자동 추가·Backlog 초기 상태·Done 시 자동 종료 동작: QA Issue #23에서 실증 및 기존 #5~#21의 Status/Priority/Area 보존 확인 (https://github.com/susususupersu/sub_study/issues/23)
 - [ ] Workflow 4개의 개별 이름·트리거·필터·실행 이력 직접 조회
+
+
+## 2026-12-09 재확인 — UI 세션 장애 및 미검증 범위
+- [x] 전체 업무 화면 재확인: #5~#21 및 #23 총 18개, Backlog 8 / In Progress 7 / Done 3.
+- [x] 5개 View 탭명과 13개 필드 헤더 재확인.
+- [!] 현재 화면에서 Make a copy / Copy as template 모달이 열린 상태이며 Owner 로딩 실패, `You can’t perform that action at this time`, 다른 탭에서 로그인 상태 변경 알림이 표시됨.
+- [ ] 세션 새로고침/재인증 후 각 View의 필터·그룹·정렬 확인.
+- [ ] Project Workflow 4개의 개별 규칙과 실행 이력 확인.
+- [ ] Project UI에서 실제 변경 작업이 가능한 정상 세션 확보.
+
+**안전조치:** 이번 회차는 읽기 전용 관찰만 수행. Project 복사·템플릿 생성·필드/뷰/Workflow 변경은 하지 않음. UI 세션 상태가 복구되기 전 설정 검수를 완료 처리하지 않음.
