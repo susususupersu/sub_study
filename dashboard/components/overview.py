@@ -114,9 +114,30 @@ def summarize_catalog(catalog, merge_registry):
     """Return counts only; never combine values with incompatible units or populations."""
     domain_values = catalog["domain"].fillna("").astype("string").str.strip()
     statuses = catalog["status"].fillna("").astype("string").str.strip()
+    approved_table_ids = set(
+        catalog.loc[statuses.eq("approved_for_analysis"), "dataset_id"].astype(str)
+    )
+    required_merge_evidence = (
+        "left_table",
+        "right_table",
+        "keys",
+        "population_match",
+        "grain_match",
+        "classification_match",
+        "unit_review",
+        "denominator_review",
+        "cardinality",
+        "reviewer",
+    )
+    complete_review = merge_registry[list(required_merge_evidence)].apply(
+        lambda column: column.str.strip().ne("")
+    ).all(axis=1)
     approved_merges = (
         merge_registry["status"].str.lower().eq("approved")
-        & merge_registry["reviewer"].str.strip().ne("")
+        & complete_review
+        & merge_registry["left_table"].isin(approved_table_ids)
+        & merge_registry["right_table"].isin(approved_table_ids)
+        & merge_registry["left_table"].ne(merge_registry["right_table"])
     )
 
     domains = []
