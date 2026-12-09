@@ -16,13 +16,20 @@ elif [[ -e ".venv" ]]; then
   echo "Existing .venv is incomplete. It has NOT been deleted or modified." >&2
   exit 1
 else
-  PYTHON_BIN=""
-  for candidate in python3.12 python3.13; do
-    if command -v "$candidate" >/dev/null 2>&1 && is_supported_python "$candidate"; then
-      PYTHON_BIN="$candidate"
-      break
+  PYTHON_BIN="${1:-}"
+  if [[ -n "$PYTHON_BIN" ]]; then
+    if ! command -v "$PYTHON_BIN" >/dev/null 2>&1 || ! is_supported_python "$PYTHON_BIN"; then
+      echo "Requested interpreter must be Python 3.12 or 3.13; existing files were not changed." >&2
+      exit 1
     fi
-  done
+  else
+    for candidate in python3.12 python3.13; do
+      if command -v "$candidate" >/dev/null 2>&1 && is_supported_python "$candidate"; then
+        PYTHON_BIN="$candidate"
+        break
+      fi
+    done
+  fi
   if [[ -z "$PYTHON_BIN" ]]; then
     echo "Python 3.12 or 3.13 is required; no automatic install or PATH change performed." >&2
     exit 1
