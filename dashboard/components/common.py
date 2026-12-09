@@ -12,7 +12,7 @@ def domain_page(title, domain=None):
     st.title(title)
     st.info("실제 KOSIS 통계 미연결. 담당 분석이 검수되면 지표를 연결합니다.")
     # 화면 레이아웃 확인용 합성값입니다. 공식 통계나 분석 결과로 인용하면 안 됩니다.
-    if st.checkbox("합성 데이터로 화면 기능 실습", key="demo"): 
+    if st.checkbox("합성 데이터로 화면 기능 실습", key="demo"):
         st.warning("합성 예시 — 실제 중견기업 통계가 아닙니다.")
         data = pd.DataFrame({"year": [2022, 2023, 2024], "value": [1, 3, 2]})
         years = st.multiselect("연도", data["year"].tolist(), default=data["year"].tolist())
@@ -27,7 +27,7 @@ def domain_page(title, domain=None):
     st.caption("실제 분석에는 검수된 mart 데이터와 공식 출처·단위·기준연도가 필요합니다.")
 
     # 실제 자료 조회는 사용자가 명시적으로 선택한 경우에만 시도합니다.
-    if st.checkbox("검수된 로컬 PostgreSQL 통계표 조회", key="local_reviewed"): 
+    if st.checkbox("검수된 로컬 PostgreSQL 통계표 조회", key="local_reviewed"):
         from src.common.db import engine
         from src.common.reviewed_query import approved_catalog, query_table, series_keys, select_series
         try:
