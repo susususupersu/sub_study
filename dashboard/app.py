@@ -2,29 +2,17 @@
 import pandas as pd
 import streamlit as st
 
-from dashboard.components.overview import (
-    DOMAIN_PAGES,
-    load_catalog,
-    load_merge_registry,
-    summarize_catalog,
-)
+from dashboard.components.overview import DOMAIN_PAGES, load_catalog, load_merge_registry, summarize_catalog
 from src.common.reviewed_query import approved_catalog
 
-st.set_page_config(
-    page_title="중견기업 종합 분석 대시보드",
-    page_icon="📊",
-    layout="wide",
-)
-
+st.set_page_config(page_title="중견기업 종합 분석 대시보드", page_icon="📊", layout="wide")
 st.title("대한민국 중견기업 종합 분석 대시보드")
-st.caption(
-    "KOSIS 중견기업기본통계(2015년 이후) · 5개 분야 독립 분석과 최종 통합을 위한 공통 현황"
-)
+st.caption("KOSIS 중견기업기본통계(2015년 이후) · 5개 분야 독립 분석과 최종 통합을 위한 공통 현황")
 
 try:
     catalog = load_catalog()
     merge_registry = load_merge_registry()
-    # This is the same canonical gate used by local imports and read-only DB previews.
+    # The same canonical approval gate is used by imports and read-only DB previews.
     approved = approved_catalog()
     summary = summarize_catalog(catalog, merge_registry, approved)
 except (OSError, ValueError, pd.errors.ParserError) as exc:
@@ -40,26 +28,16 @@ metric_columns[2].metric("검증된 분석 승인 통계표", f"{summary['approv
 metric_columns[3].metric("병합 승인 조합", f"{summary['approved_merges']:,}개")
 
 if summary["unassigned_tables"]:
-    st.warning(
-        f"현재 {summary['unassigned_tables']:,}개 통계표가 분야에 배정되지 않았습니다. "
-        "분야명과 담당자는 팀 합의 후 catalog.csv에 반영해야 합니다."
-    )
+    st.warning(f"현재 {summary['unassigned_tables']:,}개 통계표가 분야에 배정되지 않았습니다. 분야명과 담당자는 팀 합의 후 catalog.csv에 반영해야 합니다.")
 if summary["unknown_domain_tables"]:
-    st.warning(
-        f"{summary['unknown_domain_tables']:,}개 통계표의 분야 코드가 등록된 5개 분야와 일치하지 않습니다. "
-        "분야 코드를 확인한 뒤 배정해야 합니다."
-    )
+    st.warning(f"{summary['unknown_domain_tables']:,}개 통계표의 분야 코드가 등록된 5개 분야와 일치하지 않습니다. 분야 코드를 확인한 뒤 배정해야 합니다.")
 if summary["approved_tables"] == 0:
-    st.info(
-        "현재 분석 승인 요건을 모두 통과한 통계표가 없습니다. 실제 분석 수치와 종합 KPI는 표시하지 않습니다. "
-        "통계표 정의·모집단·단위·이용조건을 검수한 뒤 연결합니다."
-    )
+    st.info("현재 분석 승인 요건을 모두 통과한 통계표가 없습니다. 실제 분석 수치와 종합 KPI는 표시하지 않습니다. 통계표 정의·모집단·단위·이용조건을 검수한 뒤 연결합니다.")
 elif summary["approved_merges"] == 0:
     st.info("분야별 승인 자료는 있으나 승인된 분야 간 병합 조합이 없어 교차분석 KPI는 표시하지 않습니다.")
 
 st.subheader("분야별 분석 현황")
 st.dataframe(pd.DataFrame(summary["domains"]), hide_index=True, use_container_width=True)
-
 st.subheader("분야별 분석 페이지")
 st.caption("각 담당자는 아래 독립 페이지에서 분석을 진행합니다. 현재 분야명은 잠정 분류이며 팀 합의 전입니다.")
 for start in range(0, len(DOMAIN_PAGES), 3):
@@ -90,20 +68,14 @@ with st.expander("전체 KOSIS 통계표 목록"):
     status_filter = st.selectbox("검수 상태", ["전체", *status_values], key="catalog_status_filter")
     filtered = catalog.copy()
     if search.strip():
-        mask = (
-            filtered["table_name"].str.contains(search.strip(), case=False, regex=False)
-            | filtered["table_id"].str.contains(search.strip(), case=False, regex=False)
-        )
+        mask = filtered["table_name"].str.contains(search.strip(), case=False, regex=False) | filtered["table_id"].str.contains(search.strip(), case=False, regex=False)
         filtered = filtered.loc[mask]
     if status_filter != "전체":
         filtered = filtered.loc[filtered["status"].eq(status_filter)]
-    display = filtered[[
-        "dataset_id", "table_name", "domain", "start_year", "end_year",
-        "unit", "usage_rights", "status", "source_url",
-    ]].rename(columns={
-        "dataset_id": "표준 ID", "table_name": "통계표명", "domain": "분야",
-        "start_year": "시작연도", "end_year": "종료연도", "unit": "단위",
-        "usage_rights": "이용조건", "status": "검수 상태", "source_url": "KOSIS 원문 URL",
+    display = filtered[["dataset_id", "table_name", "domain", "start_year", "end_year", "unit", "usage_rights", "status", "source_url"]].rename(columns={
+        "dataset_id": "표준 ID", "table_name": "통계표명", "domain": "분야", "start_year": "시작연도",
+        "end_year": "종료연도", "unit": "단위", "usage_rights": "이용조건", "status": "검수 상태",
+        "source_url": "KOSIS 원문 URL",
     })
     display["분야"] = display["분야"].replace("", "미배정")
     st.caption(f"검색 결과 {len(display):,}개 / 전체 {len(catalog):,}개")
