@@ -1,8 +1,13 @@
+# 저장소 프로젝트 식별자 및 공통 실행/분석 설정입니다.
 name: mid_enterprise
+# 팀 공통 Python 후보 버전입니다. 팀원별 설치 완료 상태를 뜻하지 않습니다.
 python_candidate: "3.12"
 postgres_candidate: "16"
+# 통계 검정의 유의수준 기본 후보입니다. 질문/검정 설계에 따라 사전 결정합니다.
 alpha: 0.05
+# 무작위 표본추출/모의실험의 재현성을 위한 기본 시드입니다.
 random_seed: 42
+# 실제 통계표 메타데이터 검수가 완료되기 전의 상태입니다.
 data_status: pending_catalog
 domains: [structure, finance, employment, innovation, market]
 
