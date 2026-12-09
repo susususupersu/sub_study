@@ -56,3 +56,17 @@ https://docs.github.com/en/issues/planning-and-tracking-with-projects/creating-p
 - 화면에는 `Make a copy` / `Copy as template` 대화상자가 열려 있고, Owner 선택 로딩 실패 및 `You can’t perform that action at this time` 오류 문구가 노출된다. 또한 다른 탭에서 로그인 상태가 변경되었다는 세션 알림이 보인다.
 
 **판단 및 조치:** 대화상자·프로젝트 설정·행 데이터는 조작하지 않았다. 현재 UI 세션은 정상 조작/설정 검수 상태라고 보기 어렵다. 페이지 새로고침 또는 재인증 후 다시 확인해야 하므로, 각 View 필터·그룹·정렬 및 Project Workflow 개별 규칙은 미검증으로 유지한다. 화면에서 보이는 4 enabled는 활성 개수 표시일 뿐 규칙별 실행 성공 증거가 아니다.
+
+
+## 2026-12-09 08:35 KST 추가 읽기 전용 재확인
+브라우저에서 Project #1 전체 업무 화면을 다시 읽기 전용으로 확인했다.
+
+- 페이지 제목은 `전체 업무 · 중견기업 종합 분석 프로젝트`로 표시된다. 상단 breadcrumb에는 `@yunsuseol's untitled project` 문구도 함께 노출되어 프로젝트 소유/표시명 메타데이터가 일관적인지 추가 확인이 필요하다. 이 문구만으로 소유자나 프로젝트 이름이 변경되었다고 단정하지 않는다.
+- View 탭 5개: 전체 업무, 진행 보드, 4주 로드맵, 검수·승인, 장애 업무.
+- 전체 업무 표에는 #5~#21 및 #23, 총 18개 행이 표시된다. #5 Done, #6~#11 In Progress, #12~#17 Backlog, #18 In Progress, #19~#20 Backlog, #21 Done, #23 Done으로 읽힌다.
+- 컬럼 헤더 13개: Title, Assignees, Status, Linked pull requests, Sub-issues progress, Review owner, Blocker, Evidence, Start date, Due date, Effort, Priority, Area.
+- Workflows 링크는 4개, 텍스트는 `Workflows (4 enabled)`로 표시된다.
+- Make a copy 및 Copy as template 모달이 동시에 열린 상태이며, 두 모달 모두 Owner 로딩 실패와 reload 안내가 표시된다. 로그인 상태가 다른 탭에서 바뀌었다는 경고도 남아 있다.
+- 화면 하단의 새 항목 입력부와 `You can’t perform that action at this time` 오류도 표시된다.
+
+**판단:** 실제 표의 업무 행·상태·컬럼·View 탭을 읽을 수 있으므로 이전의 “UI 전체 접근 불가” 표현은 과도했다. 정확히는 읽기 전용 표면 정보는 확인 가능하지만, 모달의 Owner 로딩과 세션/액션 오류 때문에 상세 설정 열람 및 변경 동작은 검증하지 못한 상태다. 이번 재확인에서도 프로젝트, 이슈, 뷰, 권한, 워크플로를 변경하지 않았다.
