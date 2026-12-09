@@ -129,12 +129,12 @@ def summarize_catalog(catalog, merge_registry):
         "cardinality",
         "reviewer",
     )
-    complete_review = merge_registry[list(required_merge_evidence)].apply(
-        lambda column: column.str.strip().ne("")
-    ).all(axis=1)
     if merge_registry.empty:
         approved_merges = pd.Series(False, index=merge_registry.index, dtype=bool)
     else:
+        complete_review = merge_registry[list(required_merge_evidence)].apply(
+            lambda column: column.str.strip().ne("")
+        ).all(axis=1)
         approved_merges = (
             merge_registry["status"].str.lower().eq("approved")
             & complete_review
