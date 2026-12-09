@@ -77,6 +77,7 @@ def test_summary_counts_only_fully_reviewed_pairs_of_approved_tables():
             {"dataset_id": "115:A", "domain": "structure", "status": "approved_for_analysis"},
             {"dataset_id": "115:B", "domain": "finance", "status": "approved_for_analysis"},
             {"dataset_id": "115:C", "domain": "", "status": "listed_metadata_pending"},
+            {"dataset_id": "115:D", "domain": "unknown-domain", "status": "listed_metadata_pending"},
         ]
     )
     review = {
@@ -104,9 +105,10 @@ def test_summary_counts_only_fully_reviewed_pairs_of_approved_tables():
 
     summary = summarize_catalog(catalog, merge_registry)
 
-    assert summary["total_tables"] == 3
+    assert summary["total_tables"] == 4
     assert summary["assigned_tables"] == 2
     assert summary["unassigned_tables"] == 1
+    assert summary["unknown_domain_tables"] == 1
     assert summary["approved_tables"] == 2
     assert summary["merge_registry_rows"] == 4
     assert summary["approved_merges"] == 1
