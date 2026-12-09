@@ -24,7 +24,7 @@ if __name__ == "__main__":
     approved = pd.DataFrame({"dataset_id":[source["table_id"]]})
     db = engine()
     try:
-        assert import_local(db, data, source, approved=True) == 4
+        assert import_local(db, data, source, approved=True, allow_synthetic=True) == 4
         actual = query_table(db, approved, source["table_id"])
         assert len(actual) == 4
         keys = series_keys(actual)
