@@ -59,3 +59,55 @@ jobs:
       - name: Validate full wide CSV to local preview pipeline
         run: python scripts/prepare_data.py --input tests/fixtures/synthetic_wide.csv --mapping tests/fixtures/synthetic_wide_mapping.yaml --output-name synthetic_wide_db_ci.csv
       - run: python scripts/test_db_preview.py
+
+  cross_version_restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      source16:
+        image: postgres:16
+        env:
+          POSTGRES_DB: fixture_source
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: synthetic_test_only
+        options: >-
+          --health-cmd "pg_isready -U test -d fixture_source"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      target18:
+        image: postgres:18
+        env:
+          POSTGRES_DB: fixture_target
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: synthetic_test_only
+        options: >-
+          --health-cmd "pg_isready -U test -d fixture_target"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore PostgreSQL 16 synthetic fixture into PostgreSQL 18
+        shell: bash
+        env:
+          SOURCE: ${{ job.services.source16.id }}
+          TARGET: ${{ job.services.target18.id }}
+        run: |
+          set -euo pipefail
+          docker exec "$SOURCE" psql -U test -d fixture_source -Atc "SHOW server_version_num" | grep -E '^16[0-9]{4}$'
+          docker exec "$TARGET" psql -U test -d fixture_target -Atc "SHOW server_version_num" | grep -E '^18[0-9]{4}$'
+          docker exec -i "$SOURCE" psql -X -v ON_ERROR_STOP=1 -U test -d fixture_source < database/schema/001_init.sql
+          docker exec -i "$SOURCE" psql -X -v ON_ERROR_STOP=1 -U test -d fixture_source < database/fixtures/synthetic.sql
+          docker exec -i "$SOURCE" psql -X -v ON_ERROR_STOP=1 -U test -d fixture_source < database/fixtures/synthetic.sql
+          test "$(docker exec "$SOURCE" psql -X -U test -d fixture_source -Atc "SELECT count(*) FROM core.observation")" = "1"
+          docker exec "$SOURCE" pg_dump -U test -Fc --quote-all-identifiers --no-owner --no-acl fixture_source > cross_version_fixture.dump
+          test -s cross_version_fixture.dump
+          docker exec -i "$TARGET" pg_restore -U test -d fixture_target --exit-on-error --no-owner --no-acl < cross_version_fixture.dump
+          for table in meta.source_table core.observation mart.observation; do
+            docker exec "$SOURCE" psql -X -v ON_ERROR_STOP=1 -U test -d fixture_source -Atc "SELECT row_to_json(t) FROM $table t ORDER BY row_to_json(t)::text" > source.rows
+            docker exec "$TARGET" psql -X -v ON_ERROR_STOP=1 -U test -d fixture_target -Atc "SELECT row_to_json(t) FROM $table t ORDER BY row_to_json(t)::text" > target.rows
+            test -s source.rows
+            diff -u source.rows target.rows
+          done
+          test "$(docker exec "$TARGET" psql -X -U test -d fixture_target -Atc "SELECT count(*) FROM core.observation")" = "1"
