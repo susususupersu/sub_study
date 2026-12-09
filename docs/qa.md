@@ -49,3 +49,5 @@
 - [ ] 실제 KOSIS 개별 표 메타데이터·이용조건 검수 및 실제 원본 수집
 - [ ] 5인 로컬 환경에서 승인 게이트 재현
 - [ ] 공동 DB 개설·쓰기 권한·복원 검증 (별도 승인 전 미실시)
+
+- [x] 137개 KOSIS catalog 읽기 전용 완전성/승인 준비도 감사 CLI 및 strict CI 검사 추가 (`scripts/audit_catalog.py`, `src/collection/catalog_audit.py`). 공란/ID/URL/연도/권리 상태를 보고하며 catalog 자동 변경·자동 승인은 하지 않음.
