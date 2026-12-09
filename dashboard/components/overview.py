@@ -1,0 +1,151 @@
+"""Read-only catalogue summaries for the integrated Streamlit home page."""
+from pathlib import Path
+
+import pandas as pd
+
+from src.common.paths import ROOT
+
+DOMAIN_PAGES = (
+    {
+        "key": "structure",
+        "label": "기업 구조",
+        "page": "pages/1_structure.py",
+        "icon": "🏢",
+        "focus": "기업 수·산업·규모와 성장 구조",
+    },
+    {
+        "key": "finance",
+        "label": "경영·재무",
+        "page": "pages/2_finance.py",
+        "icon": "💹",
+        "focus": "매출·수익성·자산·부채와 투자",
+    },
+    {
+        "key": "employment",
+        "label": "고용·인재",
+        "page": "pages/3_employment.py",
+        "icon": "👥",
+        "focus": "인력·채용·이직·근속 특성",
+    },
+    {
+        "key": "innovation",
+        "label": "투자·혁신",
+        "page": "pages/4_innovation.py",
+        "icon": "🔬",
+        "focus": "기술개발·혁신·신사업 활동",
+    },
+    {
+        "key": "market",
+        "label": "시장·성장전략",
+        "page": "pages/5_market.py",
+        "icon": "🌐",
+        "focus": "국제화·시장 진출과 성장전략",
+    },
+)
+
+CATALOG_COLUMNS = (
+    "dataset_id",
+    "org_id",
+    "table_id",
+    "table_name",
+    "domain",
+    "source_url",
+    "start_year",
+    "end_year",
+    "unit",
+    "usage_rights",
+    "status",
+)
+
+MERGE_COLUMNS = (
+    "left_table",
+    "right_table",
+    "keys",
+    "population_match",
+    "grain_match",
+    "classification_match",
+    "unit_review",
+    "denominator_review",
+    "cardinality",
+    "status",
+    "reviewer",
+    "reason",
+)
+
+
+def load_catalog(path=None):
+    """Load and validate the project catalogue without changing the source file."""
+    source = Path(path) if path is not None else ROOT / "data/metadata/catalog.csv"
+    frame = pd.read_csv(source, dtype="string", keep_default_na=False)
+    missing = set(CATALOG_COLUMNS) - set(frame.columns)
+    if missing:
+        raise ValueError(f"Catalog columns missing: {', '.join(sorted(missing))}")
+
+    for column in CATALOG_COLUMNS:
+        frame[column] = frame[column].astype("string").fillna("").str.strip()
+
+    if frame.empty:
+        return frame
+    if frame["dataset_id"].eq("").any() or frame["dataset_id"].duplicated().any():
+        raise ValueError("Catalog dataset_id is blank or duplicated")
+    if frame["org_id"].eq("").any() or frame["table_id"].eq("").any():
+        raise ValueError("Catalog source table identity is incomplete")
+    canonical_ids = frame["org_id"] + ":" + frame["table_id"]
+    if not frame["dataset_id"].eq(canonical_ids).all():
+        raise ValueError("Catalog dataset_id does not match org_id:table_id")
+    if not frame["source_url"].str.startswith("https://kosis.kr/").all():
+        raise ValueError("Catalog contains a non-KOSIS or blank source URL")
+    return frame
+
+
+def load_merge_registry(path=None):
+    """Load the human-reviewed merge registry; an empty registry is valid."""
+    source = Path(path) if path is not None else ROOT / "data/metadata/merge_registry.csv"
+    frame = pd.read_csv(source, dtype="string", keep_default_na=False)
+    missing = set(MERGE_COLUMNS) - set(frame.columns)
+    if missing:
+        raise ValueError(f"Merge registry columns missing: {', '.join(sorted(missing))}")
+    for column in MERGE_COLUMNS:
+        frame[column] = frame[column].astype("string").fillna("").str.strip()
+    return frame
+
+
+def summarize_catalog(catalog, merge_registry):
+    """Return counts only; never combine values with incompatible units or populations."""
+    domain_values = catalog["domain"].fillna("").astype("string").str.strip()
+    statuses = catalog["status"].fillna("").astype("string").str.strip()
+    approved_merges = (
+        merge_registry["status"].str.lower().eq("approved")
+        & merge_registry["reviewer"].str.strip().ne("")
+    )
+
+    domains = []
+    for domain in DOMAIN_PAGES:
+        subset = catalog.loc[domain_values.eq(domain["key"])]
+        approved = subset["status"].eq("approved_for_analysis")
+        count = len(subset)
+        approved_count = int(approved.sum())
+        if count == 0:
+            state = "분야 배정 대기"
+        elif approved_count == 0:
+            state = "정의·이용조건 검수 대기"
+        else:
+            state = "분석 승인 자료 확보"
+        domains.append(
+            {
+                "분야": domain["label"],
+                "등록 통계표": count,
+                "분석 승인": approved_count,
+                "진행 상태": state,
+            }
+        )
+
+    return {
+        "total_tables": len(catalog),
+        "assigned_tables": int(domain_values.ne("").sum()),
+        "unassigned_tables": int(domain_values.eq("").sum()),
+        "approved_tables": int(statuses.eq("approved_for_analysis").sum()),
+        "merge_registry_rows": len(merge_registry),
+        "approved_merges": int(approved_merges.sum()),
+        "domains": domains,
+    }
