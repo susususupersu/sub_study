@@ -15,6 +15,7 @@
 | 결과물 확인 | [05. Output Guide](output-guide.md) | 표·그래프·보고서·대시보드·포트폴리오의 경로와 규칙 |
 | 협업 절차 | [06. Workflow Guide](workflow-guide.md) | Issue→Branch→개발→테스트→PR→Review→Merge→Release |
 | 코드 읽기 | [07. Code Reading Guide](code-reading-guide.md) | 한국어 주석·Docstring·함수·변수·실행 흐름 이해 |
+| 코드 예제 | [08. Code Examples](code-examples.md) | 실제 fixture 기반 함수 호출·입력·출력·오류 사례 |
 
 ## 저장소 최상위 문서와 역할
 
