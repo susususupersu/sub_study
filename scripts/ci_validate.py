@@ -7,9 +7,11 @@ ROOT = Path(__file__).resolve().parents[1]
 PY = ROOT / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
 
 def run(*args):
+    """프로젝트 가상환경 Python으로 명령을 실행하고 실패 시 즉시 중단합니다."""
     subprocess.run([str(PY), *args], cwd=ROOT, check=True)
 
 if __name__ == "__main__":
+    # CI가 전역 Python을 우연히 사용하는 일을 막고 저장소 .venv를 요구합니다.
     if not PY.is_file():
         raise SystemExit("Project virtual environment missing; run setup first.")
     run("-c", "import sys; assert sys.prefix != sys.base_prefix")
