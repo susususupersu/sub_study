@@ -27,6 +27,7 @@ def test_audit_reports_pending_catalog_without_mutating(tmp_path):
     path = tmp_path / "catalog.csv"
     original = pd.DataFrame([row()])
     original.to_csv(path, index=False)
+    original_bytes = path.read_bytes()
 
     report = audit_catalog(path)
 
@@ -37,7 +38,7 @@ def test_audit_reports_pending_catalog_without_mutating(tmp_path):
     assert report["approved_but_invalid"] == 0
     assert report["usage_rights_counts"] == {"individual_rights_pending": 1}
     assert report["missing_metadata_counts"]["population"] == 0
-    pd.testing.assert_frame_equal(pd.read_csv(path), original)
+    assert path.read_bytes() == original_bytes
 
 
 def test_audit_counts_eligible_and_approved_rows(tmp_path):
