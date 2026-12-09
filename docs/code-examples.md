@@ -136,11 +136,11 @@ observations = standardize(
 | dimension_key | year | value | missing_reason |
 |---|---:|---:|---|
 | A | 2023 | 1200 | 비어 있음 |
-| A | 2024 | 0 | 비어 있음 |
 | B | 2023 | 비어 있음 | synthetic_not_available |
+| A | 2024 | 0 | 비어 있음 |
 | B | 2024 | 12.5 | 비어 있음 |
 
-표의 위 행은 개념적으로 읽기 쉽게 정리한 것이며, 함수의 실제 행 순서는 `melt()`의 열 기준 변환 순서입니다. `tests/test_wide.py`는 그 순서에 맞춰 값 배열 `[1200, None, 0, 12.5]`를 검증합니다.
+이는 `melt()`가 연도 열을 순서대로 펼치는 실제 행 순서입니다. `tests/test_wide.py`는 값 배열 `[1200, None, 0, 12.5]`를 검증합니다.
 
 이 순서는 `tests/test_wide.py::test_multiline_headers_to_annual`의 실제 테스트 흐름입니다.
 
