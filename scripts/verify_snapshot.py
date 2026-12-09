@@ -12,10 +12,12 @@ REQUIRED = {"README.md","AGENTS.md","requirements.txt","scripts/setup.bat","scri
             "data/metadata/catalog.csv","docs/qa.md","docs/start-here.md"}
 
 def verify(archive):
+    """ZIP 내부 경로·비밀정보·데이터 포함 여부를 검사하고 파일 해시를 계산합니다."""
     with ZipFile(archive) as z:
         names = [name for name in z.namelist() if not name.endswith("/")]
         if len(names) != len(set(names)) or not REQUIRED <= set(names):
             raise ValueError("Duplicate or missing archive paths")
+        # 압축 해제 경로 탈출, 로컬 비밀정보, 실제 데이터/생성물 포함을 차단합니다.
         for name in names:
             path = Path(name)
             if path.is_absolute() or ".." in path.parts or "\\" in name:
@@ -42,6 +44,7 @@ if __name__ == "__main__":
     manifest = out / "snapshot_manifest.json"
     if archive.exists() or manifest.exists():
         raise FileExistsError("Preserve previous snapshot; choose a new output directory")
+    # 현재 체크아웃된 Git 커밋을 기준으로 소스 아카이브를 만듭니다.
     sha = subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
     subprocess.run(["git","archive","--format=zip","--output",str(archive),sha],cwd=ROOT,check=True)
     report = verify(archive)
