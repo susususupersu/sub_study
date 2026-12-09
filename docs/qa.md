@@ -51,7 +51,10 @@ PR: https://github.com/susususupersu/sub_study/pull/33
 - [x] 분야 결과의 행 방향 결합 및 중복 키 차단을 `tests/test_integration.py`와 대조
 - [x] DB 적재·조회는 로컬 DB 및 승인 게이트 설명만 추가, 실제 DB 접속/쓰기 미실시
 - [x] 문서 허브·코드 읽기 안내·Repository Map에 코드 예제 문서 링크 추가
-- [ ] 새 코드 예제 문서 추가 후 PR #33 최신 커밋의 GitHub Actions 재실행 완료 대기
+- [x] 새 코드 예제 문서 추가 후 PR #33 검수 완료: Initial validation Ubuntu/Windows success (https://github.com/susususupersu/sub_study/actions/runs/48245934541), PostgreSQL fixture validation success (https://github.com/susususupersu/sub_study/actions/runs/48245934490)
 - [ ] 팀원 동료 리뷰 및 사용자 최종 승인
 
 **검수 한계:** 코드 예제의 입력·출력 표는 저장소의 합성 fixture와 자동 테스트의 assertion을 근거로 한 기대 결과입니다. 이 작업 세션에서 실제 KOSIS 원자료, 공동 DB, 팀원 5인 PC를 실행한 결과가 아닙니다. `TEST_ONLY` 및 `synthetic` 표식은 유지합니다.
+
+- [x] 코드 예제 문서 포함 최신 PR 커밋 `202cf91b4d044189021132d13f342ffb2fde03a7` CI 재검수 완료: Ubuntu 28 tests passed + Notebook 8개 실행, Windows starter tests + Notebook 8개 실행, PostgreSQL fixture validation success.
+- [!] Windows Notebook 실행 로그에서 pyzmq/tornado Proactor 관련 RuntimeWarning 및 종료 시 Connection reset 메시지가 관찰되었으나, workflow job은 success로 종료됨. 현재 기능 실패는 확인되지 않았으며 추후 Windows 실행 안정성 관찰 대상으로 남김.
