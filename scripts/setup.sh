@@ -27,12 +27,29 @@ else
       exit 1
     fi
   else
-    for candidate in python3.12 python3.13; do
-      if command -v "$candidate" >/dev/null 2>&1 && is_supported_python "$candidate"; then
-        PYTHON_BIN="$candidate"
-        break
-      fi
-    done
+    UV_BIN=""
+    if command -v uv >/dev/null 2>&1; then
+      UV_BIN="$(command -v uv)"
+    elif [[ -x "$HOME/.local/bin/uv" ]]; then
+      UV_BIN="$HOME/.local/bin/uv"
+    fi
+    if [[ -n "$UV_BIN" ]]; then
+      for version in 3.12 3.13; do
+        candidate="$("$UV_BIN" python find "$version" 2>/dev/null || true)"
+        if [[ -n "$candidate" ]] && is_supported_python "$candidate"; then
+          PYTHON_BIN="$candidate"
+          break
+        fi
+      done
+    fi
+    if [[ -z "$PYTHON_BIN" ]]; then
+      for candidate in python3.12 python3.13; do
+        if command -v "$candidate" >/dev/null 2>&1 && is_supported_python "$candidate"; then
+          PYTHON_BIN="$candidate"
+          break
+        fi
+      done
+    fi
   fi
   if [[ -z "$PYTHON_BIN" ]]; then
     echo "Python 3.12 or 3.13 is required; no automatic install or PATH change performed." >&2
