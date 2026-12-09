@@ -11,6 +11,28 @@ if exist ".venv" goto :invalid_venv
 if defined PYTHON_EXE goto :create_venv
 
 rem Prefer Python 3.12, then 3.13; never install or change PATH automatically.
+rem Detect uv-managed interpreters without downloading or installing anything.
+if exist "%USERPROFILE%\.local\bin\uv.exe" (
+  for /f "delims=" %%P in ('"%USERPROFILE%\.local\bin\uv.exe" python find 3.12 2^>nul') do call :choose "%%P"
+)
+if not defined PYTHON_EXE (
+  if exist "%USERPROFILE%\.local\bin\uv.exe" (
+    for /f "delims=" %%P in ('"%USERPROFILE%\.local\bin\uv.exe" python find 3.13 2^>nul') do call :choose "%%P"
+  )
+)
+if not defined PYTHON_EXE (
+  where uv.exe >nul 2>&1
+  if not errorlevel 1 (
+    for /f "delims=" %%P in ('uv python find 3.12 2^>nul') do call :choose "%%P"
+  )
+)
+if not defined PYTHON_EXE (
+  where uv.exe >nul 2>&1
+  if not errorlevel 1 (
+    for /f "delims=" %%P in ('uv python find 3.13 2^>nul') do call :choose "%%P"
+  )
+)
+if defined PYTHON_EXE goto :create_venv
 where py.exe >nul 2>&1
 if not errorlevel 1 (
   for /f "delims=" %%P in ('py -3.12 -c "import sys; print(sys.executable)" 2^>nul') do call :choose "%%P"
