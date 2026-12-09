@@ -37,3 +37,17 @@
 - [ ] 전수 목록 변경 자동검수 및 팀원 교차 검토
 
 - [ ] Organization Projects 실제 생성/연결/17개 업무/필드·뷰/자동 추가 검수: 별도 승인된 조직 Projects 인증 또는 브라우저 조작 필요. 수동 초기화 프로그램 및 무변경 계획 테스트 추가.
+
+
+## 2026-12-09 Organization Project UI 읽기 전용 확인
+- [x] 조직 Project #1 화면 접근 및 프로젝트명 확인: https://github.com/orgs/susususupersu/projects/1/views/1
+- [x] 전체 업무 / 진행 보드 / 4주 로드맵 / 검수·승인 / 장애 업무 — 5개 View 이름 확인
+- [x] 전체 업무 표에서 Issue #5~#21 및 #23, 총 18개 확인 (Backlog 8 / In Progress 7 / Done 3)
+- [x] Title, Assignees, Status, Linked PRs, Sub-issues progress, Review owner, Blocker, Evidence, Start date, Due date, Effort, Priority, Area 필드 표시 확인
+- [x] Workflows 4 enabled 표시 확인
+- [ ] 각 Workflow의 실제 규칙·트리거·실행 이력 및 신규 Issue 자동 추가 테스트
+- [ ] 5개 View별 레이아웃·필터·그룹 설정 상세 확인
+- [ ] 5인 조직 역할 및 Repository Write/Admin 권한 분리 검수
+- [ ] Discussions 카테고리 및 팀원 접근 검수
+
+**검수 한계:** GitHub Projects 화면을 읽기 전용으로 확인. API/GraphQL 설정 조회, UI 변경, 권한 변경, Workflow 실행, 새 Issue 생성은 하지 않았다. 4개 Workflow는 개수만 확인했고 동작을 검증하지 않았다.
