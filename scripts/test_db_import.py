@@ -9,6 +9,7 @@ from src.common.local_import import read_candidate, import_local
 from src.common.paths import ROOT
 
 if __name__ == "__main__":
+    # CI용 합성 DB에서 신규 적재, 재실행 중복 방지, 충돌 시 롤백을 확인합니다.
     base = ROOT / "data/interim/synthetic_db_ci"
     frame = read_candidate(base.with_suffix(".csv"), base.with_suffix(".json"))
     source = {"table_id": "TEST_ONLY", "table_name": "Synthetic fixture", "source_url": "https://example.invalid"}
@@ -16,6 +17,7 @@ if __name__ == "__main__":
     try:
         assert import_local(db, frame, source, approved=True) == 4
         assert import_local(db, frame, source, approved=True) == 0
+        # 원본 테스트 fixture를 건드리지 않고 사본의 값 하나만 바꿔 충돌 상황을 만듭니다.
         changed = frame.copy()
         changed.loc[0,"value"] = Decimal("999")
         try:
