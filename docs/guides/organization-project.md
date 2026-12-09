@@ -30,10 +30,17 @@ https://docs.github.com/en/issues/planning-and-tracking-with-projects/creating-p
 - 표시된 기본/사용자 정의 필드: Title, Assignees, Status, Linked pull requests, Sub-issues progress, Review owner, Blocker, Evidence, Start date, Due date, Effort, Priority, Area.
 - 화면 상단에 `Workflows (4 enabled)` 표시.
 
+**추가 실증 근거 — QA Issue #23**
+- [QA Issue #23](https://github.com/susususupersu/sub_study/issues/23)에서 신규 Issue가 수동 추가 없이 Project #1에 들어오는 동작 확인.
+- 신규 Issue의 초기 Status가 Backlog로 설정되는 동작 확인.
+- 테스트 Issue의 Status를 Done으로 바꾼 뒤 GitHub API에서 `state=closed`, `state_reason=completed` 확인.
+- 기존 실제 업무 #5~#21의 Status, Priority, Area가 유지됨을 확인.
+- 위 결과는 동작 실증이며 Workflow 4개의 개별 이름·트리거·필터·실행 이력 전체를 직접 조회한 것은 아니다.
+
 **아직 확인되지 않은 항목**
-- 4개 Workflow의 이름·트리거·필터·실행 이력 및 저장소 Issue 자동 추가 조건
+- 4개 Workflow의 이름·트리거·필터·실행 이력 및 저장소 Issue 자동 추가의 정확한 query 조건
 - 각 View의 실제 레이아웃/필터/그룹 설정 (이름만 확인)
 - 조직 5인 권한의 현재 구성과 팀별 Write/Admin 분리
 - Discussions 카테고리 구성 및 팀원 실제 접근
 
-따라서 Project 생성, 5개 View, 표시 필드, 4개 Workflow 활성 표시는 확인된 것으로 갱신하지만, 자동 추가·권한·Discussion·각 View 설정 검수는 미완료로 유지한다. 이번 확인 중 프로젝트 데이터나 권한은 변경하지 않았다.
+따라서 신규 Issue 자동 추가·Backlog 초기 상태·Done 시 자동 종료 동작은 QA #23 근거로 확인 처리한다. Workflow 내부 규칙, 권한·Discussion·각 View 설정 검수는 미완료로 유지한다. 이번 UI 읽기 확인 중 프로젝트 데이터나 권한은 변경하지 않았다.
