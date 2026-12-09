@@ -71,19 +71,34 @@ def test_catalog_loader_rejects_duplicate_ids(tmp_path):
         load_catalog(path)
 
 
-def test_summary_counts_only_reviewed_merge_pairs():
+def test_summary_counts_only_fully_reviewed_pairs_of_approved_tables():
     catalog = pd.DataFrame(
         [
-            {"domain": "structure", "status": "approved_for_analysis"},
-            {"domain": "finance", "status": "listed_metadata_pending"},
-            {"domain": "", "status": "listed_metadata_pending"},
+            {"dataset_id": "115:A", "domain": "structure", "status": "approved_for_analysis"},
+            {"dataset_id": "115:B", "domain": "finance", "status": "approved_for_analysis"},
+            {"dataset_id": "115:C", "domain": "", "status": "listed_metadata_pending"},
         ]
     )
+    review = {
+        "left_table": "115:A",
+        "right_table": "115:B",
+        "keys": "year,industry",
+        "population_match": "matched",
+        "grain_match": "matched",
+        "classification_match": "matched",
+        "unit_review": "matched",
+        "denominator_review": "matched",
+        "cardinality": "1:1",
+        "status": "approved",
+        "reviewer": "peer-reviewer",
+        "reason": "Comparable after review",
+    }
     merge_registry = pd.DataFrame(
         [
-            {"status": "approved", "reviewer": "peer-reviewer"},
-            {"status": "approved", "reviewer": ""},
-            {"status": "pending", "reviewer": "peer-reviewer"},
+            review,
+            {**review, "right_table": "115:C"},
+            {**review, "reviewer": ""},
+            {**review, "status": "pending"},
         ]
     )
 
@@ -92,11 +107,11 @@ def test_summary_counts_only_reviewed_merge_pairs():
     assert summary["total_tables"] == 3
     assert summary["assigned_tables"] == 2
     assert summary["unassigned_tables"] == 1
-    assert summary["approved_tables"] == 1
-    assert summary["merge_registry_rows"] == 3
+    assert summary["approved_tables"] == 2
+    assert summary["merge_registry_rows"] == 4
     assert summary["approved_merges"] == 1
     assert summary["domains"][0]["등록 통계표"] == 1
-    assert summary["domains"][1]["분석 승인"] == 0
+    assert summary["domains"][1]["분석 승인"] == 1
 
 
 def test_field_pages_start():
