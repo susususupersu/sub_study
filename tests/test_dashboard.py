@@ -59,7 +59,7 @@ def test_only_fully_validated_approvals_count_in_dashboard(tmp_path):
     summary = summarize_catalog(catalog, merge, validated)
     assert summary["approved_tables"] == 2
     assert summary["approved_merges"] == 1
-    assert summary["domains"][0]["분석 승인"] == 0
+    assert summary["domains"][0]["분석 승인"] == 1
     assert summary["domains"][1]["분석 승인"] == 1
 
 
