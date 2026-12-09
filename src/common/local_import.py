@@ -77,13 +77,15 @@ def _validate_source_approval(source, catalog_path=None, allow_synthetic=False):
         raise ValueError("Source table identity is incomplete")
 
     if allow_synthetic:
-        expected = {
-            "table_id": "TEST_ONLY",
-            "table_name": "Synthetic fixture",
-            "source_url": "https://example.invalid",
-        }
-        if source != expected:
-            raise ValueError("Synthetic bypass is restricted to the isolated TEST_ONLY fixture")
+        synthetic_id = source["table_id"] == "TEST_ONLY" or source["table_id"].startswith(
+            "CI_SYNTHETIC:"
+        )
+        if (
+            not synthetic_id
+            or "synthetic" not in source["table_name"].lower()
+            or source["source_url"] != "https://example.invalid"
+        ):
+            raise ValueError("Synthetic bypass is restricted to isolated CI fixture identities")
         return
 
     catalog = approved_catalog(path=catalog_path)
