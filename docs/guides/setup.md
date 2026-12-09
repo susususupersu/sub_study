@@ -14,9 +14,9 @@
 
 ## Windows Python 인식 문제 및 복구
 
-설치되어 있는 Python과 터미널 PATH는 서로 다를 수 있다. Microsoft Store 실행 별칭이 실제 인터프리터로 인식될 수 있으므로 단순히 `python` 명령이 존재한다고 설치 성공으로 판단하지 않는다.
+설치되어 있는 Python과 터미널 PATH는 서로 다를 수 있다. uv가 관리하는 Python은 PATH에 등록되지 않을 수 있고, Microsoft Store 실행 별칭이 실제 인터프리터로 인식될 수도 있으므로 단순히 `python` 명령이 존재한다고 설치 성공으로 판단하지 않는다.
 
-`setup.bat`은 유효한 프로젝트 `.venv`를 재사용하고, 새 환경은 Python 3.12를 우선 탐색한 뒤 3.13을 대체 후보로 확인한다. Python Launcher, 일반 설치 경로, PATH 순으로 탐색하며 WindowsApps 별칭은 제외한다. VS Code의 Python: Select Interpreter에서 실제 실행 파일 경로를 확인한 뒤 아래처럼 직접 지정할 수 있다.
+`setup.bat`은 유효한 프로젝트 `.venv`를 재사용하고, 새 환경은 uv 관리 인터프리터(설치된 경우), Python Launcher, 일반 설치 경로, PATH 순으로 Python 3.12를 우선 탐색한 뒤 3.13을 대체 후보로 확인한다. `uv python find`는 이미 설치된 인터프리터 경로만 조회하며 Python을 다운로드하거나 설치하지 않는다. WindowsApps 별칭은 제외한다. VS Code의 Python: Select Interpreter에서 실제 실행 파일 경로를 확인한 뒤 아래처럼 직접 지정할 수 있다.
 
 ```bat
 scripts\setup.bat "C:\path\to\python.exe"
