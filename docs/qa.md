@@ -51,3 +51,6 @@
 - [ ] Discussions 카테고리 및 팀원 접근 검수
 
 **검수 한계:** GitHub Projects 화면을 읽기 전용으로 확인. API/GraphQL 설정 조회, UI 변경, 권한 변경, Workflow 실행, 새 Issue 생성은 하지 않았다. 4개 Workflow는 개수만 확인했고 동작을 검증하지 않았다.
+
+- [x] Project 신규 Issue 자동 추가·Backlog 초기 상태·Done 시 자동 종료 동작: QA Issue #23에서 실증 및 기존 #5~#21의 Status/Priority/Area 보존 확인 (https://github.com/susususupersu/sub_study/issues/23)
+- [ ] Workflow 4개의 개별 이름·트리거·필터·실행 이력 직접 조회
