@@ -48,3 +48,25 @@
 ## 기준 범위
 
 기준 커밋의 Git tree는 파일 192개, 디렉터리 82개(총 tree 항목 274개)입니다. 새 파일 추가·삭제·이동이 병합되면 Repository Map의 경로와 파일 수를 다시 대조해야 합니다. PR 브랜치의 문서는 main 병합 전까지 참고용 제안이며, 저장소의 공식 운영 규칙을 자동 변경하지 않습니다.
+
+## 기존 13페이지 Repository 구조 안내서와의 대응
+
+2026-12-08 제작본 「sub_study Repository 구조 안내서」(13페이지, 당시 파일 192개)를 기준으로 구성과 설명 깊이를 이어받았습니다. 당시 PDF 원본 바이너리는 이번 작업 세션의 파일 검색에서 다시 열리지 않았으므로, 이전 작업 기록에 남은 13개 장의 목차를 기준으로 내용 대응을 확인했습니다.
+
+| 기존 PDF의 13개 장 | 이번 문서에서 이어받은 위치 |
+|---|---|
+| 1. 데이터 흐름·분야 배분 | [Data Architecture](data-architecture.md), [Analysis Guide](analysis-guide.md) |
+| 2. 데이터 저장·설정 | [Repository Map](repository-map.md), [Data Architecture](data-architecture.md) |
+| 3. PostgreSQL·SQL | [Development Guide](development-guide.md), [Data Architecture](data-architecture.md) |
+| 4. Python | [Development Guide](development-guide.md) |
+| 5. Notebook·Dashboard | [Development Guide](development-guide.md), [Analysis Guide](analysis-guide.md) |
+| 6. Scripts | [Repository Map](repository-map.md), [Development Guide](development-guide.md) |
+| 7. Tests | [Development Guide](development-guide.md), [Workflow Guide](workflow-guide.md) |
+| 8. 명세·가이드 | 이 문서 허브 및 기존 `docs/specification/`, `docs/guides/` |
+| 9. 변경·문서 템플릿 | [Workflow Guide](workflow-guide.md), 기존 `docs/templates/` |
+| 10. GitHub·개발환경 | [Development Guide](development-guide.md), [Workflow Guide](workflow-guide.md) |
+| 11. 16개 AI 스킬 | [Repository Map](repository-map.md), 기존 [AI 스킬 색인](../ai/skill-index.md) |
+| 12. Outputs·Portfolio·루트 파일 | [Repository Map](repository-map.md), [Output Guide](output-guide.md) |
+| 13. 팀 업무 순서 | [Workflow Guide](workflow-guide.md) |
+
+이번 문서 허브는 PDF 목차를 단순 복사한 것이 아니라, 실제 현재 저장소 파일·코드·테스트에 맞춰 파일 경로와 현재 구현/미완료 범위를 함께 설명합니다. 이후 파일 변경은 Git PR로 문서와 코드를 함께 갱신하는 것을 원칙으로 합니다.
