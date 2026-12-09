@@ -12,21 +12,23 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
+        python-version: ["3.12", "3.13"]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
       - name: Install project environment (Windows)
         if: runner.os == 'Windows'
         shell: cmd
-        run: call scripts\setup.bat
+        run: |
+          for /f "delims=" %%P in ('python -c "import sys; print(sys.executable)"') do call scripts\setup.bat "%%P"
       - name: Install project environment (Linux)
         if: runner.os == 'Linux'
         shell: bash
-        run: bash scripts/setup.sh
+        run: bash scripts/setup.sh "$(python -c 'import sys; print(sys.executable)')"
       - name: Reject invalid explicit interpreter without modifying existing venv
         if: runner.os == 'Windows'
         shell: pwsh
@@ -35,7 +37,7 @@ jobs:
           cmd /d /c 'call scripts\setup.bat "Z:\nonexistent-sub-study\python.exe"'
           if ($LASTEXITCODE -eq 0) { throw "Invalid interpreter accepted" }
           if ((Get-FileHash .venv\pyvenv.cfg).Hash -ne $before) { throw "Existing venv changed" }
-          & .venv\Scripts\python.exe -c "import sys; assert sys.version_info[:2] == (3,12)"
-          if ($LASTEXITCODE -ne 0) { throw "Existing venv damaged" }
+          $actual = & .venv\Scripts\python.exe -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')"
+          if ($actual -ne "${{ matrix.python-version }}") { throw "Existing venv changed or wrong Python version: $actual" }
       - name: Validate isolated environment and notebooks
         run: python scripts/ci_validate.py
