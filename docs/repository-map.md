@@ -307,3 +307,133 @@ sub_study/
 - 이 문서는 파일의 역할을 설명하며, 개별 파일의 모든 매개변수·함수 동작을 대체하지 않습니다.
 - 폴더에 README만 있고 데이터 파일이 없으면 저장 위치의 규칙만 정의된 상태입니다.
 - Git tree는 문서 기준 커밋의 스냅샷입니다. 이후 main에 변경이 병합되면 이 문서의 기준 커밋·파일 수·경로를 갱신해야 합니다.
+
+
+## 16. 전체 파일 경로 인덱스 보완
+
+아래 항목도 기준 Git tree에 실제 존재하는 개별 파일입니다. 위의 분류 설명과 함께 사용합니다.
+
+### VS Code 설정
+
+| 경로 | 역할 |
+|---|---|
+| `.vscode/extensions.json` | 팀 공통 권장 VS Code 확장 목록 |
+| `.vscode/settings.json` | 저장소에 적용할 VS Code 작업공간 설정 |
+
+### 대시보드 개별 파일
+
+| 경로 | 역할 |
+|---|---|
+| `dashboard/app.py` | Streamlit 단일 앱 진입점 |
+| `dashboard/assets/README.md` | 정적 자산(이미지·아이콘 등) 저장 규칙 |
+| `dashboard/components/README.md` | 공통 UI·데이터 접근 컴포넌트 안내 |
+| `dashboard/components/__init__.py` | components Python 패키지 표시 |
+| `dashboard/components/common.py` | 분야 공통 화면·합성 실습·검수된 로컬 조회 |
+| `dashboard/pages/1_structure.py` | 기업 구조 분야 페이지 |
+| `dashboard/pages/2_finance.py` | 경영·재무 분야 페이지 |
+| `dashboard/pages/3_employment.py` | 고용·인재 분야 페이지 |
+| `dashboard/pages/4_innovation.py` | 투자·혁신 분야 페이지 |
+| `dashboard/pages/5_market.py` | 시장·성장전략 분야 페이지 |
+
+### 의사결정 기록 개별 파일
+
+| 경로 | 기록 내용 |
+|---|---|
+| `docs/decisions/2026-12-08.md` | 12월 8일 초기 구축 방향 및 통합 결정 |
+| `docs/decisions/2026-12-08-ci-fix.md` | CI 오류 수정 이력 |
+| `docs/decisions/2026-12-08-data-import.md` | 후보 데이터 로컬 적재 관련 결정 |
+| `docs/decisions/2026-12-08-followup.md` | 후속 작업·잔여 검수 정리 |
+| `docs/decisions/2026-12-08-full-inventory.md` | KOSIS 전체 통계표 목록 확보 결정 |
+| `docs/decisions/2026-12-08-restore.md` | 저장소 복원·스냅샷 관련 결정 |
+| `docs/decisions/2026-12-08-starter-gate.md` | 초기 배포 승인·검수 게이트 |
+| `docs/decisions/2026-12-08-training.md` | 팀원 교육·실습 관련 결정 |
+| `docs/decisions/2026-12-08-web-inventory.md` | KOSIS 공개 웹 화면 조사 결정 |
+| `docs/decisions/2026-12-08-wide-preview.md` | 연도 가로형 데이터 미리보기 결정 |
+| `docs/decisions/2026-12-08-windows-discovery.md` | Windows Python 경로 탐색·복구 결정 |
+
+### 기존 가이드 파일별 바로가기
+
+| 경로 | 역할 |
+|---|---|
+| `docs/guides/ai.md` | AI 사용·출처·검수 가이드 |
+| `docs/guides/cloud-db-comparison.md` | 공동 DB 후보·비용·운영 비교 |
+| `docs/guides/data-processing.md` | 합성 CSV 변환과 검수된 로컬 DB 적재 실습 |
+| `docs/guides/data-rights.md` | KOSIS 통계 이용조건·공개 기준 |
+| `docs/guides/data-start-gate.md` | 실제 데이터 착수 전 통과 조건 |
+| `docs/guides/database.md` | PostgreSQL 로컬 설치·접속·백업 |
+| `docs/guides/first-meeting.md` | 킥오프 진행·의사결정 안내 |
+| `docs/guides/git-lab.md` | Git 명령 실습 |
+| `docs/guides/git.md` | 실제 공동작업 Git 절차 |
+| `docs/guides/github-admin.md` | GitHub 저장소·조직 관리자 UI 체크리스트 |
+| `docs/guides/kosis-catalog.md` | KOSIS 공식 통계표 목록 수집·대조 |
+| `docs/guides/kosis-web-inventory.md` | 화면 조사 목록과 분류별 확인 상태 |
+| `docs/guides/organization-project.md` | Projects 구성 및 인증·권한 검수 |
+| `docs/guides/restore.md` | Starter ZIP·manifest를 이용한 복원 |
+| `docs/guides/setup.md` | OS별 Python·VS Code·Jupyter 환경 설정 |
+| `docs/guides/sql-lab.md` | PostgreSQL SQL 실습 |
+
+### 실행 스크립트 개별 파일
+
+| 경로 | 역할 |
+|---|---|
+| `scripts/README.md` | 스크립트의 초기 구현 범위 및 제한 |
+| `scripts/bootstrap_org_project.py` | Organization Project 구성 계획 및 승인된 초기화 |
+| `scripts/bootstrap_tracking.py` | Issue·Label·Milestone 추적 구성 |
+| `scripts/check_environment.py` | Python 버전 및 의존 라이브러리 확인 |
+| `scripts/ci_validate.py` | CI용 기본 검증 실행 |
+| `scripts/collect_catalog.py` | 지정한 KOSIS 분류 ID의 목록 후보 수집 |
+| `scripts/discover_kosis_scope.py` | KOSIS 분류 경로·ID 탐색 |
+| `scripts/import_candidate.py` | 검수 후보의 로컬 전용 적재 진입점 |
+| `scripts/load_database.py` | 로컬 개발 DB 합성 fixture 적재 |
+| `scripts/prepare_data.py` | CSV 명시적 mapping 변환·증빙 생성 |
+| `scripts/run_all.py` | 전체 테스트와 Notebook 스타터 smoke test |
+| `scripts/run_dashboard.bat` | Windows 로컬 대시보드 실행 |
+| `scripts/run_dashboard.sh` | macOS/Linux 로컬 대시보드 실행 |
+| `scripts/setup.bat` | Windows Python/venv 설치 절차 |
+| `scripts/setup.sh` | macOS/Linux Python/venv 설치 절차 |
+| `scripts/test_db_import.py` | CI DB 후보 적재·중복·충돌 테스트 |
+| `scripts/test_db_preview.py` | CI DB 조회·계열 선택·결측 표시 테스트 |
+| `scripts/verify_snapshot.py` | 스냅샷 manifest·해시 무결성 확인 |
+
+### Python 패키지 표시 파일
+
+| 경로 | 역할 |
+|---|---|
+| `src/__init__.py` | 최상위 src 패키지 |
+| `src/collection/__init__.py` | collection 패키지 |
+| `src/common/__init__.py` | common 패키지 |
+| `src/integration/__init__.py` | integration 패키지 |
+| `src/preprocessing/__init__.py` | preprocessing 패키지 |
+| `src/visualization/__init__.py` | visualization 패키지 |
+
+### 테스트 파일별 바로가기
+
+| 경로 | 검증 책임 |
+|---|---|
+| `tests/test_catalog.py` | 카탈로그 메타데이터·상태 검증 |
+| `tests/test_dashboard.py` | 통합 홈·분야 페이지 UI 동작 |
+| `tests/test_full_web_inventory.py` | 전체 웹 목록의 범위·행수·고유 ID |
+| `tests/test_integration.py` | 관측 결과 통합 및 키 검증 |
+| `tests/test_inventory.py` | KOSIS 분류 트리·목록 순회 |
+| `tests/test_local_import.py` | 로컬 후보 적재·보호 조건 |
+| `tests/test_notebook_templates.py` | Notebook 파일·셀 구조 검사 |
+| `tests/test_org_project_plan.py` | 조직 Project 초기화 계획의 무변경 검사 |
+| `tests/test_reviewed_query.py` | 승인 catalog 및 읽기 전용 쿼리 |
+| `tests/test_skill_contract.py` | 16개 프로젝트 스킬 문서 계약 검사 |
+| `tests/test_standardize.py` | flat CSV 표준화·값·결측 |
+| `tests/test_validation.py` | 해시·중복 키·병합 유효성 |
+| `tests/test_web_inventory.py` | 웹 분류별 목록·증빙 검사 |
+| `tests/test_wide.py` | 복수 헤더·연도 가로형 변환 |
+
+### 하위 Python 패키지의 init 파일
+
+| 경로 | 역할 |
+|---|---|
+| `src/analysis/__init__.py` | analysis 패키지 진입점 |
+| `src/collection/__init__.py` | collection 패키지 진입점 |
+| `src/common/__init__.py` | common 패키지 진입점 |
+| `src/integration/__init__.py` | integration 패키지 진입점 |
+| `src/preprocessing/__init__.py` | preprocessing 패키지 진입점 |
+| `src/visualization/__init__.py` | visualization 패키지 진입점 |
+
+> 참고: 위 파일 경로 설명은 저장소에서 확인한 실제 파일명과 코드 역할에 기반합니다. 일부 파일은 README/설정/패키지 표식으로 구성되어 있고 자체 실행 기능이 없습니다. 상세 함수·인자·부작용은 해당 파일 원문과 테스트를 기준으로 판단합니다.
