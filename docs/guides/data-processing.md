@@ -13,6 +13,14 @@ python -m pytest
 분야별 표준 관측값은 combine_observations로 세로 결합할 수 있으나 서로 다른 모집단/분류/분모를 동일 지표로 합산하지 않는다. 교차 분석은 merge_registry 및 checked_merge로 별도 검수.
 대시보드: streamlit run dashboard/app.py. 기본은 미연결 표시, 선택 시 합성 데이터로 필터/그래프/빈 화면 확인. 실제 지표는 검수된 결과가 확보되면 별도 연결.
 
+## 전체 카탈로그 읽기 전용 검수
+저장소 루트에서 다음 명령을 실행한다.
+```bash
+python scripts/audit_catalog.py
+python scripts/audit_catalog.py --strict
+```
+첫 명령은 필수 메타데이터 공란, 분야/이용조건 상태, canonical ID, KOSIS 원문 URL, 연도 범위 및 분석 승인 가능 건수를 JSON으로 출력한다. `--strict`는 중복 ID·원문 식별 불일치·잘못된 연도·승인 상태 오류가 있을 때 종료 코드 1을 반환한다. 이 도구는 catalog를 수정하지 않으며, 미검수 항목을 자동 승인하거나 자동 배정하지 않는다.
+
 ## 검수 후보의 로컬 PostgreSQL 적재
 ```bash
 python scripts/import_candidate.py --csv data/interim/<candidate>.csv --evidence data/interim/<candidate>.json --table-id <기관코드:통계표ID> --table-name "<catalog의 정확한 표명>" --source-url "<catalog의 공식 URL>" --reviewed-local-only
