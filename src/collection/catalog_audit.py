@@ -88,6 +88,8 @@ def audit_catalog(path=None):
         missing = [field for field in METADATA_FIELDS if not row[field]]
         if missing:
             issues.append("missing:" + ",".join(missing))
+        if not row["status"]:
+            issues.append("missing:status")
         if row["dataset_id"] != f'{row["org_id"]}:{row["table_id"]}':
             canonical_mismatch_ids.append(dataset_id)
             issues.append("canonical_id_mismatch")
