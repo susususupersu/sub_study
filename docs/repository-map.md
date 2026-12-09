@@ -437,3 +437,16 @@ sub_study/
 | `src/visualization/__init__.py` | visualization 패키지 진입점 |
 
 > 참고: 위 파일 경로 설명은 저장소에서 확인한 실제 파일명과 코드 역할에 기반합니다. 일부 파일은 README/설정/패키지 표식으로 구성되어 있고 자체 실행 기능이 없습니다. 상세 함수·인자·부작용은 해당 파일 원문과 테스트를 기준으로 판단합니다.
+
+### Notebook 개별 파일 경로
+
+| 경로 | 역할 |
+|---|---|
+| `notebooks/00_environment.ipynb` | 공통 개발환경 확인 Notebook |
+| `notebooks/00_synthetic_practice.ipynb` | 합성 fixture 기반 전처리·분석 실습 |
+| `notebooks/01_structure/analysis.ipynb` | 기업 구조 분야 분석 Notebook |
+| `notebooks/02_finance/analysis.ipynb` | 경영·재무 분야 분석 Notebook |
+| `notebooks/03_employment/analysis.ipynb` | 고용·인재 분야 분석 Notebook |
+| `notebooks/04_innovation/analysis.ipynb` | 투자·혁신 분야 분석 Notebook |
+| `notebooks/05_market/analysis.ipynb` | 시장·성장전략 분야 분석 Notebook |
+| `notebooks/99_integration/integration.ipynb` | 분야별 검수 결과 종합 Notebook |
