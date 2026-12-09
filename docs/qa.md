@@ -65,3 +65,16 @@
 - [ ] Project UI에서 실제 변경 작업이 가능한 정상 세션 확보.
 
 **안전조치:** 이번 회차는 읽기 전용 관찰만 수행. Project 복사·템플릿 생성·필드/뷰/Workflow 변경은 하지 않음. UI 세션 상태가 복구되기 전 설정 검수를 완료 처리하지 않음.
+
+
+## 2026-12-09 08:35 KST Project UI 재확인
+- [x] 전체 업무 화면의 페이지 제목 및 5개 View 탭 이름 확인.
+- [x] 현재 표시 행 #5~#21 및 #23 총 18개 확인. #22는 미표시이며 삭제/종료 여부는 추론하지 않음.
+- [x] 13개 컬럼 헤더 확인: Title, Assignees, Status, Linked pull requests, Sub-issues progress, Review owner, Blocker, Evidence, Start date, Due date, Effort, Priority, Area.
+- [x] Workflows 링크에 4 enabled 표시 확인.
+- [!] breadcrumb의 `@yunsuseol's untitled project`와 페이지 제목의 프로젝트명이 달라 메타데이터 일관성 추가 확인 필요.
+- [!] Make a copy / Copy as template 모달의 Owner 로딩 실패, 세션 경고, 새 항목 입력부 액션 오류가 계속 노출됨.
+- [ ] 각 View 상세 필터·그룹·정렬 및 Project Workflow 4개 규칙/실행기록 열람.
+- [ ] 정상 UI 세션에서 Project 상세 설정 검수.
+
+**범위:** 읽기 전용 관찰만 수행. 생성·복사·수정·삭제·권한 변경·Workflow 실행 없음. 기존 문서의 “UI 접근 불가”는 “표면 정보는 읽히나 상세 설정 검수는 차단”으로 정밀화함.
