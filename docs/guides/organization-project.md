@@ -17,3 +17,23 @@ https://docs.github.com/en/issues/planning-and-tracking-with-projects/creating-p
 
 ## 실제 값 재조회 검수
 별도 인증수단이 승인되어 제공된 환경에서 `python scripts/bootstrap_org_project.py --check`를 실행하면 대상 프로젝트를 조회만 하며, 기존 업무의 상태를 바꾸지 않는다. 기본 필드, 사용자 정의 필드 종류/옵션, 보기 레이아웃/필터, 저장소 연결, Issue 17개 존재 여부와 상태·분야·우선순위 값을 실제 응답으로 검증한다. 새로 등록한 업무는 초기 값 일치도 확인한다. 기존 업무의 유효한 진행 상태는 보존한다. 누락·오류가 있으면 완료로 처리하지 않는다. 현재 인증 기반 실증은 미실시. 공식 규격: https://docs.github.com/en/graphql/reference/projects .
+
+
+## 2026-12-09 실제 UI 읽기 전용 확인
+브라우저에 열린 조직 Project #1의 `전체 업무` 화면을 읽기 전용으로 확인했다. 이번 확인은 UI에 표시된 항목을 기록한 것이며, GraphQL/API 설정값을 조회하거나 변경한 것은 아니다.
+
+**확인된 화면 구성**
+- Project: [중견기업 종합 분석 프로젝트](https://github.com/orgs/susususupersu/projects/1/views/1)
+- View 이름 5개: `전체 업무`, `진행 보드`, `4주 로드맵`, `검수·승인`, `장애 업무`
+- 현재 전체 업무 표에 Issue 18개 표시: #5~#21 및 #23. 기존 17개에서 #23이 추가되어 있음.
+- 현재 표에 표시된 상태: Backlog 8, In Progress 7, Done 3. 이 수치는 현재 화면의 18개 항목 표시 기준이며, 다른 View의 필터 결과나 미연결 Issue 전체 수를 뜻하지 않는다.
+- 표시된 기본/사용자 정의 필드: Title, Assignees, Status, Linked pull requests, Sub-issues progress, Review owner, Blocker, Evidence, Start date, Due date, Effort, Priority, Area.
+- 화면 상단에 `Workflows (4 enabled)` 표시.
+
+**아직 확인되지 않은 항목**
+- 4개 Workflow의 이름·트리거·필터·실행 이력 및 저장소 Issue 자동 추가 조건
+- 각 View의 실제 레이아웃/필터/그룹 설정 (이름만 확인)
+- 조직 5인 권한의 현재 구성과 팀별 Write/Admin 분리
+- Discussions 카테고리 구성 및 팀원 실제 접근
+
+따라서 Project 생성, 5개 View, 표시 필드, 4개 Workflow 활성 표시는 확인된 것으로 갱신하지만, 자동 추가·권한·Discussion·각 View 설정 검수는 미완료로 유지한다. 이번 확인 중 프로젝트 데이터나 권한은 변경하지 않았다.
