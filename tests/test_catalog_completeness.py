@@ -1,5 +1,6 @@
 from scripts.audit_catalog_completeness import (
     REVIEW_FIELDS,
+    read_catalog,
     render_report,
     summarize_catalog,
 )
@@ -67,3 +68,18 @@ def test_report_states_scope_limit_and_does_not_claim_source_validation():
     assert "# Catalog metadata completeness" in report
     assert "No catalog records are modified." in report
     assert "does not verify" in report
+
+
+def test_current_137_row_catalog_reports_unresolved_metadata_explicitly():
+    rows = read_catalog()
+    result = summarize_catalog(rows)
+
+    assert result["row_count"] == 137
+    assert result["unique_table_ids"] == 137
+    assert result["blank_table_ids"] == 0
+    assert result["duplicate_table_ids"] == []
+    for field in ("domain", "owner", "population", "dimensions", "unit",
+                  "downloaded_at", "usage_rights", "merge_group"):
+        assert result["coverage"][field]["unresolved"] == 137
+    assert result["coverage"]["survey_type"]["unresolved"] == 135
+    assert result["statuses"] == {"listed_metadata_pending": 137}
