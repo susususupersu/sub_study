@@ -6,9 +6,13 @@ is_supported_python() {
   "$1" -c "import sys; raise SystemExit(sys.version_info[:2] not in ((3, 12), (3, 13)))" >/dev/null 2>&1
 }
 
+is_valid_venv() {
+  "$1" -c "import sys; raise SystemExit(not (sys.version_info[:2] in ((3, 12), (3, 13)) and sys.prefix != sys.base_prefix))" >/dev/null 2>&1
+}
+
 if [[ -x ".venv/bin/python" ]]; then
-  if ! is_supported_python ".venv/bin/python"; then
-    echo "Existing .venv is not Python 3.12/3.13. It has NOT been deleted or modified." >&2
+  if ! is_valid_venv ".venv/bin/python"; then
+    echo "Existing .venv is incomplete or not Python 3.12/3.13. It has NOT been deleted or modified." >&2
     echo "Preserve or rename it manually before rebuilding. See docs/guides/setup.md." >&2
     exit 1
   fi
