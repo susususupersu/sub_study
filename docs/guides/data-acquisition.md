@@ -12,7 +12,12 @@
 ## 최신성 검수 필드
 
 - `transmission_date`: 기존 KOSIS 상세정보에서 수집한 자료 전송일. 최신 수록기간 확인일과 동일한 의미가 아니다.
-- `currentness_review_status`: `pending`, `verified`, `update_required`, `unavailable`, `discontinued` 중 하나.
+- `currentness_review_status`: 다음 상태 중 하나.
+  - `pending`: 아직 최신성 검수를 하지 않음.
+  - `verified`: 공식 KOSIS의 최신 수록기간을 확인했고 현재 프로젝트 범위에 추가 갱신이 필요하지 않음.
+  - `update_required`: 새 수록기간 또는 표 구조 변경이 확인되어 원본 재수집이나 분석 범위 재검토가 필요함.
+  - `unavailable`: 확인 시점에 공식 자료를 열람할 수 없어 최신성을 판정하지 못함.
+  - `discontinued`: 작성기관 또는 공식 KOSIS가 해당 통계표의 작성·제공 중단을 확인함.
 - `latest_period_verified`: 최신성 검수 시 공식 KOSIS 화면에서 실제 확인한 최신 수록기간.
 - `currentness_checked_at`: 사람이 최신성을 확인한 날짜(YYYY-MM-DD).
 - `currentness_reviewer`: 검수 담당자 또는 팀원 슬롯.
