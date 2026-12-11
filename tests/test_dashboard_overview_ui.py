@@ -17,6 +17,12 @@ def test_overview_search_and_status():
     assert any(str(len(catalog)) in str(metric.value) for metric in app.metric)
     assert any("KOSIS 137개 통계표 데이터 셋업" in item.value for item in app.subheader)
     assert any("수집 대상 후보" in str(metric.label) for metric in app.metric)
+    currentness_caption = next(
+        (item.value for item in app.caption if "최신성 검수 상태" in item.value),
+        "",
+    )
+    assert "대기 137" in currentness_caption
+    assert "확인 0" in currentness_caption
 
     if not catalog.empty:
         sample_id = str(catalog.iloc[0]["table_id"])
