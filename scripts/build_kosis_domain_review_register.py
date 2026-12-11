@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -162,9 +163,15 @@ def build_review_register(
         "detail_rows": len(detail_rows),
         "review_register_rows": len(register),
         "unique_table_ids": len({row["table_id"] for row in register}),
-        "review_decision_counts": {"pending": len(register)},
-        "unit_verification_pending": len(register),
-        "population_verification_pending": len(register),
+        "review_decision_counts": dict(
+            Counter(row["review_decision"] for row in register)
+        ),
+        "unit_verification_pending": sum(
+            row["unit_verification_status"] == "pending" for row in register
+        ),
+        "population_verification_pending": sum(
+            row["population_verification_status"] == "pending" for row in register
+        ),
         "rights_verification_pending": sum(
             row["rights_verification_status"] == "pending" for row in register
         ),
