@@ -39,7 +39,7 @@ run_all.py --mode starter는 pytest와 유지관리 대상 Starter Notebook 14�
 - 실제 KOSIS 관측값 수집·파일 적재·분석은 수행하지 않았다.
 - 브라우저 수동 검수는 7개 페이지의 초기 로딩·콘텐츠 확인이다. 실제 승인 CSV가 연결된 이후의 분석 결과·필터·대규모 데이터 성능 검수는 미실시다.
 - 137개 표의 domain/owner는 아직 카탈로그에서 승인되지 않았다. 별도 domain_assignment_candidates.csv는 검토 후보이며 Dashboard의 승인 자료로 사용하지 않는다.
-- GitHub Actions run 48807333012 (기능 구현 commit f930b8f)과 최신 문서 커밋 5d30fbc의 run 48807625384는 모두 Windows/Linux × Python 3.12/3.13 4개 job 전체 성공했다.
+- GitHub Actions run 48807333012 (기능 구현 commit f930b8f), run 48807625384 (분류 후보/검수 기록 commit 5d30fbc), 최신 문서 commit f4b577a의 run 48809664346은 모두 Windows/Linux × Python 3.12/3.13 4개 job 전체 성공했다.
 
 ## 복원
 

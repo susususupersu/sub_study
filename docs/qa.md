@@ -234,3 +234,15 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - [x] README 실행 명령을 실제 CLI 옵션에 맞춰 명시하고 scripts/README.md의 오래된 local DB fixture 설명을 CSV/Python 실행 안내로 교체. setup/dashboard 가이드의 최신 검증 상태 및 catalog 미승인 상태 설명 갱신.
 - [!] 실제 승인 CSV가 연결된 이후의 수치·필터·대용량 데이터 사용성 검수는 미실시. 실제 팀원 6대 PC 교차 검수도 미실시.
 - [x] 최신 GitHub Actions run 48807625384 (commit 5d30fbc): Ubuntu/Windows × Python 3.12/3.13 4/4 success.
+
+
+## 2026-12-11 GitHub 승인 20개 객체·PR 최종 재확인
+- [x] 승인 Issue 14개(#7, #8, #9, #11~#20, #45) 모두 OPEN. 제목·labels·milestone 연결은 v3.2 승인 목록과 일치.
+- [x] #13 Area=management, #45 Area=finance. Issue #20은 기존 M7 Milestone #9 연결 유지.
+- [x] 승인 Milestone #3~#8 모두 OPEN, 제목·설명·연결 Issue 수가 승인 명세와 일치. Due date 미설정, 현재 closed 0건.
+- [x] 미선택 Milestone #2/#9 및 Issues #10/#21/#23, Organization Project #1은 변경하지 않음.
+- [x] main SHA ba98a69bc79611e8fbd142f435e3e34b1fe22ad3 불변.
+- [x] PR #44 OPEN / Draft / not merged. Head f4b577ae02ea645cf53856a6a80f02e84452b74c, 269 files, +7,606 / -2,792.
+- [x] PR reviews 0, inline review comments 0, conversation comments 0. 실제 팀원 동료 리뷰는 아직 대기.
+- [x] 최신 GitHub Actions run 48809664346: Windows/Linux × Python 3.12/3.13 4/4 success.
+- [x] 현재 작업 Clone 및 Python 3.13 검증 Clone 모두 최신 f4b577a, worktree clean.
