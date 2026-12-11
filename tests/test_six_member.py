@@ -103,3 +103,13 @@ def test_proposed_issue_milestones_are_logical_keys_not_github_ids():
         assert issue["milestone_title"] == expected[issue["milestone_key"]]
         assert issue["creation_status"] == "proposal_only"
         assert "milestone" not in issue
+
+
+def test_tracking_milestones_reflect_six_member_csv_scope():
+    from scripts.bootstrap_tracking import MILESTONES
+
+    assert MILESTONES[1] == ("M1. 공통 실행환경", "6인 Python·VS Code·Git 실행환경")
+    assert MILESTONES[4] == ("M4. 직무별 분석", "6개 회사 직무별 독립 분석 및 동료 리뷰")
+    assert MILESTONES[5] == ("M5. 종합 분석", "6개 직무 간 교차 분석")
+    assert all("PostgreSQL" not in description and "SQL" not in description
+               for _, description in MILESTONES)

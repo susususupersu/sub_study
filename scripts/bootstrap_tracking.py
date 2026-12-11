@@ -18,7 +18,7 @@ REPO = "susususupersu/sub_study"
 BASE = "https://api.github.com/repos/" + REPO
 MILESTONES = [
     ("M0. 프로젝트 초기 구축", "기획 및 팀 구성"),
-    ("M1. 공통 실행환경", "6인 Python 환경 실행"),
+    ("M1. 공통 실행환경", "6인 Python·VS Code·Git 실행환경"),
     ("M2. 데이터 수집", "전체 통계표 목록 및 담당자"),
     ("M3. 데이터 표준화", "전처리·CSV 승인·품질검수"),
     ("M4. 직무별 분석", "6개 회사 직무별 독립 분석 및 동료 리뷰"),
@@ -45,13 +45,21 @@ LABELS = {
     "blocked": "b60205",
 }
 
+
 def main():
     configure_console_encoding()
     import argparse
-    parser=argparse.ArgumentParser(description="Read-only tracking plan")
+    parser = argparse.ArgumentParser(description="Read-only tracking plan")
     parser.add_argument("--dry-run", action="store_true")
     parser.parse_args()
-    print(json.dumps({"milestones": MILESTONES,"issues": ISSUES,"labels": LABELS, "team": team_plan(), "proposed_issues": proposed_issues()},ensure_ascii=False,indent=2))
+    print(json.dumps({
+        "milestones": MILESTONES,
+        "issues": ISSUES,
+        "labels": LABELS,
+        "team": team_plan(),
+        "proposed_issues": proposed_issues(),
+    }, ensure_ascii=False, indent=2))
 
-if __name__=="__main__":
+
+if __name__ == "__main__":
     main()
