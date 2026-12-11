@@ -28,6 +28,13 @@ def print_status(as_json=False):
     print(f"표준화 후보 CSV: {report['candidate_csvs_present']}")
     print(f"후보 CSV+증거 해시 일치: {report['valid_candidate_pairs']}")
     print(f"분석 승인 및 manifest 등록: {report['approved_datasets']}")
+    currentness = report["currentness_review_counts"]
+    print(
+        "최신성 검수: "
+        f"대기 {currentness['pending']} / 확인 {currentness['verified']} / "
+        f"갱신 필요 {currentness['update_required']} / 확인 불가 {currentness['unavailable']} / "
+        f"중단 {currentness['discontinued']}"
+    )
     print("\n직무별 현황 (분류는 잠정 후보)")
     for item in report["areas"]:
         print(
