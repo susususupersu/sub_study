@@ -78,7 +78,7 @@ YYYYMMDD는 실행일에 맞춰 새 경로로 바꾼다. 기존 폴더가 있으
 - 6개 독립 Git 작업공간과 로컬 Git identity.
 - branch 생성, 동시 push, fetch, merge, 충돌 해결.
 - 로컬 main 보호 hook 및 non-fast-forward 거부.
-- Python 3.12/3.13 버전별 공통 가상환경 2개, 각 Clone의 Jupyter 커널 경로, 프로젝트 전체 CI.
+- Python 3.12/3.13 버전별 공통 가상환경 2개, 6개 Clone의 15개 Python starter 스크립트 및 프로젝트 전체 CI. Jupyter 커널·Notebook 실행은 검수하지 않는다.
 - CSV/Python 처리 테스트와 Dashboard AppTest.
 
 다음은 이 방식으로 검증할 수 없다.
