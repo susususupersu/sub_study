@@ -69,6 +69,13 @@ def fixtures():
             "source_url": url,
             "metadata_observed_date": "2026-12-09",
             "metadata_verification_scope": "표시 메타데이터만 확인",
+            "transmission_date": "2026-01-01",
+            "currentness_review_status": "pending",
+            "latest_period_verified": "",
+            "currentness_checked_at": "",
+            "currentness_reviewer": "",
+            "currentness_evidence_url": "",
+            "currentness_review_notes": "",
             "unit_verification_status": "pending",
             "population_verification_status": "pending",
             "rights_verification_status": "pending",
@@ -127,6 +134,9 @@ def test_build_register_joins_three_sources_and_keeps_assignment_provisional(tmp
     assert all(row["acquisition_status"] == "not_received" for row in rows)
     assert all(row["assignment_status"] == "pending_team_review" for row in rows)
     assert all(row["rights_review_status"] == "pending" for row in rows)
+    assert all(row["transmission_date"] == "2026-01-01" for row in rows)
+    assert all(row["currentness_review_status"] == "pending" for row in rows)
+    assert all(row["latest_period_verified"] == "" for row in rows)
     assert all(row["catalog_status_snapshot"] == "listed_metadata_pending" for row in rows)
 
 
@@ -215,6 +225,7 @@ def test_status_and_inspect_are_read_only_and_detect_local_raw_file(tmp_path):
     assert report["raw_files_received"] == 1
     assert report["mapping_templates_created"] == 0
     assert report["approved_datasets"] == 0
+    assert report["currentness_review_counts"]["pending"] == 2
     assert preview["columns"] == ["산업", "연도", "항목", "값"]
     assert preview["sample_rows"][0] == ["제조업", "2023", "기업 수", "120"]
     assert preview["mapping_inferred"] is False
@@ -254,6 +265,16 @@ def test_refresh_persists_file_hashes_and_preserves_manual_review_fields(tmp_pat
     rows = list(csv.DictReader(register_path.open(encoding="utf-8-sig", newline="")))
     rows[0]["review_notes"] = "사람이 작성한 검토 메모"
     rows[0]["rights_review_status"] = "pending_manual_review"
+    rows[0].update({
+        "currentness_review_status": "verified",
+        "latest_period_verified": "2025",
+        "currentness_checked_at": "2026-12-12",
+        "currentness_reviewer": "member_01",
+        "currentness_evidence_url": (
+            "https://kosis.kr/statHtml/statHtml.do?orgId=115&tblId=T_STRUCTURE"
+        ),
+        "currentness_review_notes": "공식 통계표 화면에서 최신 수록기간 확인",
+    })
     write_csv(register_path, rows)
 
     raw = tmp_path / rows[0]["raw_relative_path"]
@@ -290,6 +311,11 @@ def test_refresh_persists_file_hashes_and_preserves_manual_review_fields(tmp_pat
     assert first["candidate_sha256"] == hashlib.sha256(candidate.read_bytes()).hexdigest()
     assert first["review_notes"] == "사람이 작성한 검토 메모"
     assert first["rights_review_status"] == "pending_manual_review"
+    assert first["currentness_review_status"] == "verified"
+    assert first["latest_period_verified"] == "2025"
+    assert first["currentness_checked_at"] == "2026-12-12"
+    assert first["currentness_reviewer"] == "member_01"
+    assert first["currentness_review_notes"] == "공식 통계표 화면에서 최신 수록기간 확인"
 
     first_hash = first["raw_sha256"]
     raw.write_bytes(b"changed source")
@@ -299,3 +325,45 @@ def test_refresh_persists_file_hashes_and_preserves_manual_review_fields(tmp_pat
     assert updated["raw_sha256_current"] != first_hash
     assert updated["acquisition_status"] == "changed_after_receipt"
     assert updated["candidate_status"] == "invalid_or_incomplete"
+
+
+def test_build_register_rejects_non_kosis_currentness_evidence(tmp_path):
+    candidates, reviews, catalog = fixtures()
+    c = tmp_path / "candidates.csv"
+    r = tmp_path / "review.csv"
+    k = tmp_path / "catalog.csv"
+    write_csv(c, candidates)
+    reviews[0].update({
+        "currentness_review_status": "verified",
+        "latest_period_verified": "2025",
+        "currentness_checked_at": "2026-12-12",
+        "currentness_reviewer": "member_01",
+        "currentness_evidence_url": "https://example.com/not-kosis",
+    })
+    write_csv(r, reviews)
+    write_csv(k, catalog)
+
+    with pytest.raises(ValueError, match="official HTTPS KOSIS URL"):
+        build_acquisition_register(
+            c, r, k, tmp_path / "register.csv",
+            team_path=ROOT / "config/team.json", expected_count=2,
+        )
+
+
+def test_refresh_rejects_incomplete_currentness_review_without_overwriting(tmp_path):
+    prepare_project(tmp_path)
+    register_path = tmp_path / "data/metadata/kosis_acquisition_register.csv"
+    build_acquisition_register(
+        tmp_path / "data/metadata/domain_assignment_candidates.csv",
+        tmp_path / "data/metadata/kosis_domain_review_register.csv",
+        tmp_path / "data/metadata/catalog.csv", register_path,
+        team_path=tmp_path / "config/team.json", expected_count=2,
+    )
+    rows = list(csv.DictReader(register_path.open(encoding="utf-8-sig", newline="")))
+    rows[0]["currentness_review_status"] = "verified"
+    write_csv(register_path, rows)
+    before = register_path.read_bytes()
+
+    with pytest.raises(ValueError, match="currentness review requires"):
+        refresh_acquisition_register(tmp_path)
+    assert register_path.read_bytes() == before
