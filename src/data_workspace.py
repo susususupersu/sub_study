@@ -12,6 +12,7 @@ import os
 import re
 import tempfile
 from collections import Counter, defaultdict
+from datetime import date
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -26,7 +27,9 @@ REGISTER_FIELDS = [
     "assignment_confidence", "assignment_status", "period_displayed",
     "publisher_displayed", "survey_type_displayed", "dimensions_displayed",
     "metrics_displayed", "note_count", "note_summary", "source_url",
-    "metadata_observed_date", "metadata_verification_scope",
+    "metadata_observed_date", "metadata_verification_scope", "transmission_date",
+    "currentness_review_status", "latest_period_verified", "currentness_checked_at",
+    "currentness_reviewer", "currentness_evidence_url", "currentness_review_notes",
     "catalog_domain_snapshot", "catalog_status_snapshot",
     "acquisition_status", "raw_relative_path", "raw_sha256",
     "raw_sha256_current", "raw_encoding", "raw_layout", "mapping_status", "mapping_relative_path",
@@ -91,6 +94,49 @@ def _safe_path(root: Path, relative: str) -> Path:
     if not resolved.is_relative_to(resolved_root):
         raise ValueError(f"Workspace path escapes project root: {relative}")
     return resolved
+
+
+CURRENTNESS_REVIEW_FIELDS = (
+    "currentness_review_status", "latest_period_verified", "currentness_checked_at",
+    "currentness_reviewer", "currentness_evidence_url", "currentness_review_notes",
+)
+CURRENTNESS_REVIEW_STATUSES = (
+    "pending", "verified", "update_required", "unavailable", "discontinued"
+)
+
+
+def _validate_currentness_review(row: dict[str, str], label: str) -> str:
+    status = (row.get("currentness_review_status") or "pending").strip()
+    if status not in CURRENTNESS_REVIEW_STATUSES:
+        raise ValueError(f"{label}: invalid currentness_review_status: {status}")
+    if status == "pending":
+        return status
+
+    checked_at = (row.get("currentness_checked_at") or "").strip()
+    reviewer = (row.get("currentness_reviewer") or "").strip()
+    evidence_url = (row.get("currentness_evidence_url") or "").strip()
+    missing = [name for name, value in (
+        ("currentness_checked_at", checked_at),
+        ("currentness_reviewer", reviewer),
+        ("currentness_evidence_url", evidence_url),
+    ) if not value]
+    if missing:
+        raise ValueError(f"{label}: currentness review requires {', '.join(missing)}")
+    try:
+        date.fromisoformat(checked_at)
+    except ValueError:
+        raise ValueError(f"{label}: currentness_checked_at must use YYYY-MM-DD") from None
+
+    parsed = urlparse(evidence_url)
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme != "https" or not (host == "kosis.kr" or host.endswith(".kosis.kr")):
+        raise ValueError(f"{label}: currentness_evidence_url must be an official HTTPS KOSIS URL")
+    if (
+        status in {"verified", "update_required"}
+        and not (row.get("latest_period_verified") or "").strip()
+    ):
+        raise ValueError(f"{label}: {status} requires latest_period_verified")
+    return status
 
 
 def build_acquisition_register(
@@ -165,6 +211,11 @@ def build_acquisition_register(
         if review.get("proposed_member_slot") != member["id"]:
             raise ValueError(f"Review member slot does not match config/team.json: {dataset_id}")
 
+        currentness = {field: (review.get(field) or "") for field in CURRENTNESS_REVIEW_FIELDS}
+        if not currentness["currentness_review_status"]:
+            currentness["currentness_review_status"] = "pending"
+        _validate_currentness_review(currentness, f"KOSIS review {dataset_id}")
+
         folder = folders[area]
         records.append({
             "dataset_id": dataset_id,
@@ -188,6 +239,8 @@ def build_acquisition_register(
             "source_url": candidate["source_url"],
             "metadata_observed_date": review.get("metadata_observed_date", ""),
             "metadata_verification_scope": review.get("metadata_verification_scope", ""),
+            "transmission_date": review.get("transmission_date", ""),
+            **currentness,
             "catalog_domain_snapshot": catalog_row.get("domain", ""),
             "catalog_status_snapshot": catalog_row.get("status", ""),
             "acquisition_status": "not_received",
@@ -421,6 +474,11 @@ def refresh_acquisition_register(root: str | Path = ROOT) -> dict:
     counts = Counter()
 
     for row in rows:
+        for field in CURRENTNESS_REVIEW_FIELDS:
+            row.setdefault(field, "")
+        if not row.get("currentness_review_status"):
+            row["currentness_review_status"] = "pending"
+        _validate_currentness_review(row, f"Acquisition register {row.get('dataset_id', '')}")
         raw_path = _safe_path(project, row["raw_relative_path"])
         mapping_path = _safe_path(project, row["mapping_relative_path"])
         candidate_path = _safe_path(project, row["candidate_relative_path"])
@@ -518,6 +576,10 @@ def workspace_status(root: str | Path = ROOT) -> dict:
     project = Path(root).resolve()
     register_path = project / "data/metadata/kosis_acquisition_register.csv"
     rows = read_csv_rows(register_path)
+    currentness_counts = Counter(
+        _validate_currentness_review(row, f"Acquisition register {row.get('dataset_id', '')}")
+        for row in rows
+    )
     catalog = _unique_index(read_csv_rows(project / "data/metadata/catalog.csv"), "dataset_id", "Catalog")
     from src.repository import approved_catalog
 
@@ -610,6 +672,9 @@ def workspace_status(root: str | Path = ROOT) -> dict:
         "candidate_csvs_present": sum(item["candidate_csv_exists"] for item in enriched),
         "valid_candidate_pairs": sum(item["candidate_pair_valid"] for item in enriched),
         "approved_datasets": sum(item["approved_for_analysis"] for item in enriched),
+        "currentness_review_counts": {
+            status: currentness_counts.get(status, 0) for status in CURRENTNESS_REVIEW_STATUSES
+        },
         "actual_observations_created_by_setup": 0,
         "areas": area_summary,
         "records": enriched,
