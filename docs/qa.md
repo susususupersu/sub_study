@@ -1,5 +1,5 @@
 # 팀 검수 대장
-- [ ] 단일 Windows PC에서 6개 격리 Clone·Git identity·branch·local origin·Python 3.12/3.13 독립 venv·커널·Notebook·Dashboard·merge/충돌 검수 (실제 6대 PC와 구분)
+- [x] 단일 Windows PC에서 6개 격리 Clone·Git identity·branch·local origin·Python 3.12/3.13 가상환경·15개 Python starter·Dashboard·merge/충돌 검수 완료 (실제 6대 PC와 구분)
 - [!] 실제 6대 PC·OS 계정 권한·6개 실제 GitHub 계정·네트워크 환경·사람의 동료 리뷰는 단일 PC로 검증할 수 없어 미실시
 - [ ] 실제 조직 Projects / 권한 / Issue / PR / CI 실습
 - [ ] 137 후보 원문 정의·권리·모집단·단위 및 원본 해시 확인 (실제 수집·적재·분석은 팀원 수행)
