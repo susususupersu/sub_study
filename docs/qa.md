@@ -182,8 +182,20 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - [x] Python 3.12/3.13 버전별 공통 .venv 2개를 만들고 각 3개 Clone에 Windows Junction 연결, 6개 Clone의 전체 CI 실행 기능 구현.
 - [x] 동시 로컬 push, main 직접 push 차단 hook, non-fast-forward 거부, 작성자와 다른 자동 diff 검수자, 2개 branch의 병합 충돌 해결 시나리오 포함.
 - [x] 테스트 전용 산출물은 저장소 밖 별도 출력 폴더에 보존하며 기존 Clone·원본·팀원 이력은 변경하지 않음.
-- [x] 하네스 단위 테스트 9 passed, 최신 소스 전체 CI 79 passed, Starter Notebook 14/14 PASS, Ruff·compileall·환경검사 통과.
+- [x] 하네스 단위 테스트 9 passed, 6인 시뮬레이션 기준 커밋 CI 79 passed, Starter Notebook 14/14 PASS, Ruff·compileall·환경검사 통과.
 - [x] Windows cmd.exe 인수 인용 오류를 재현하고 PowerShell 배치파일 호출 방식으로 수정, 공백·작은따옴표 경로 테스트 추가.
 - [x] 실제 Windows Junction 생성·대상 경로 연결·Python 3.12.16 실행을 member_03 임시 Clone에서 확인.
-- [ ] 최신 커밋 기준 6개 격리 Clone 생성·Python 3.12/3.13 환경 설치·6회 전체 CI·동시 push·main 보호·충돌/통합 시나리오 실제 실행.
-- [!] 한 PC/한 Windows 계정 기반 검증은 실제 6대 PC, 계정별 권한, 네트워크 부하, 실제 GitHub 권한, 사람의 동료 리뷰를 대체하지 않음.
+- [x] 최신 커밋 35369eca 기준 6개 격리 Clone 생성, 6개 로컬 branch 동시 push 6/6, 자동 diff 검사 6/6, main 직접 push 차단 및 main SHA 불변, 병합 충돌 해결, force push 거부, worktree clean 6/6.
+- [x] Python 3.12.16 3개 Clone 및 3.13.8 3개 Clone 환경 연결. 6개 Clone 모두 전체 CI 79 passed, Starter Notebook 14/14 PASS; 총 84회 Notebook 실행 성공.
+- [x] 실증 보고서와 원시 결과 저장: C:\Users\EZ\sub_study_single_pc_validation_20261211_v2\report.md / report.json 및 logs\.
+- [!] 실제 6대 PC·Windows 계정별 권한·네트워크 부하·실제 GitHub 계정/PR 권한·사람의 동료 리뷰는 미검증. GitHub 쓰기 0건, 실제 KOSIS 관측값 0건.
+
+## 2026-12-11 CSV/Python 백업·복원 구현 및 실증
+- [x] scripts/backup_restore_csv.py와 src/backup_restore.py 구현: 기본은 metadata/reference/manifest 승인 processed CSV+JSON만 포함하며 original raw와 .work/candidates는 제외.
+- [x] manifest/catalog 상태·재배포 권리·source_url·SHA256·증거 JSON의 dataset_id/status/output_sha256/행 수 일치 검증.
+- [x] 백업 파일 SHA256·크기·CSV 인코딩/행 수/열 구조 검증, UTF-8-SIG/CP949 지원. 원본 data/original CSV는 재인코딩하지 않고 바이트 해시·크기만 검증.
+- [x] --include-raw 및 --include-candidates 명시 옵션, 비밀정보 파일 차단, ZIP 경로 traversal/중복/심볼릭 링크 차단, 복원 목적지 덮어쓰기 방지.
+- [x] 단위 테스트 14 passed: 승인/권리/해시/행·스키마/경로/비밀정보/복원·원본 보존 및 raw/candidate 선택 포함.
+- [x] 현재 저장소 실제 백업·검증·복원 E2E: 25개 파일, 승인 processed CSV 0건, raw/candidate 미포함. catalog 137행·manifest 0행, 핵심 metadata 해시 4/4 일치, 원본 저장소 변경 없음.
+- [!] 백업 ZIP은 암호화되지 않음. 원본 또는 비공개 후보를 포함한 ZIP은 로컬 전용으로 보호하고 공개 Git/외부 공개 금지.
+- [x] 백업·복원 추가 후 최신 소스 전체 CI 93 passed, Starter Notebook 14/14 PASS, Python 3.12.16 환경·Ruff·compileall 통과.
