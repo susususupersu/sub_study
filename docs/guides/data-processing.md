@@ -9,7 +9,7 @@ python -m pytest
 생성물 data/interim/synthetic_demo_v1.csv 및 JSON 증빙은 Git 제외. 원본 및 기존 결과를 덮어쓰지 않는다. 재실행은 새 output-name.
 실제 적용 전 mapping은 통계표 원문·주석·분류 버전·단위·집계 수준에 근거해서 작성, 동료 검수. 0은 수치, '-' 등은 원문에 근거한 결측 사유로 명시. 모르는 기호는 실패하도록 구현. value는 Decimal 처리. 원본 해시와 매핑 해시를 기록.
 분야별 표준 관측값은 combine_observations로 세로 결합할 수 있으나 서로 다른 모집단/분류/분모를 동일 지표로 합산하지 않는다. 교차 분석은 merge_registry 및 checked_merge로 별도 검수.
-대시보드: streamlit run dashboard/app.py. 기본은 미연결 표시, 선택 시 합성 데이터로 필터/그래프/빈 화면 확인. 실제 지표는 검수된 결과가 확보되면 별도 연결.
+대시보드: 저장소 루트에서 `streamlit run dashboard/app.py` 실행. `dashboard/app.py`는 KOSIS 통계표 목록·분야 배정·분석 승인·병합 검수 현황을 보여주는 통합 홈이며, `dashboard/pages/1_structure.py`~`5_market.py`는 분야별 독립 분석 페이지다. 분야별 페이지에서 합성 데이터 UI 실습 및 검수된 로컬 PostgreSQL 조회를 선택할 수 있다. 합성 데이터는 화면 기능 실습용이며 실제 통계로 해석하지 않는다. 통합 홈은 실제 통계표가 `approved_for_analysis`로 검수되기 전까지 분석 KPI를 표시하지 않는다.
 
 ## 검수 후보의 로컬 PostgreSQL 적재
 `scripts/import_candidate.py --csv <후보.csv> --evidence <후보.json> --table-id <표_ID> --table-name <표명> --source-url <공식_URL> --reviewed-local-only`
