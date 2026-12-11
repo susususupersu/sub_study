@@ -293,3 +293,12 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - 4d92792 remote CI 48845572087: all four Windows/Linux x 3.12/3.13 jobs passed.
 - New tests/test_e2e_pipeline.py verifies semicolon CSV, real prepare_data entry point, provenance, pending rights and catalog blocking, manifest gate, EDA mean, dashboard approved lookup and year filter, tamper rejection, source hash unchanged. All inputs isolated in pytest temporary directories; no live metadata or values created.
 - Windows Python 3.12.16 and 3.13.8: 110 pytest each; Ruff pass. Actual KOSIS data still pending.
+
+## 2026-12-12 KOSIS 최신 수록기간 추적 및 승인 게이트
+- `kosis_domain_review_register.csv`와 `kosis_acquisition_register.csv`에 최신성 검수 필드 6개를 추가했다. 두 대장 모두 137행·고유 ID 137개이며 기존 필드 값은 보존했다.
+- 기존 상세 메타데이터의 `transmission_date`는 137/137건 연결했다. 이는 최신 수록기간 검수일과 다른 의미다.
+- `currentness_review_status`는 137건 모두 `pending`, `latest_period_verified` 기입은 0건이다. 최신 수록기간을 실제로 확인하거나 임의 입력하지 않았다.
+- 비대기 상태는 ISO 날짜·검수자·대상 통계표의 orgId/table_id가 일치하는 공식 HTTPS KOSIS URL을 요구한다. `verified`/`update_required`는 확인된 최신 수록기간도 필수다.
+- 대장 재생성 시 기존 수동 검수·권리·분류 기록을 보존하고, ID 누락·중복 또는 대장 간 ID 불일치는 차단한다.
+- GitHub Actions run `48860855628` (commit `711bb72`): Windows/Linux × Python 3.12/3.13 4/4 성공, 각 환경 pytest 116 passed, 15 Python starter 실행, Ruff·compileall·pip check 통과.
+- 실제 KOSIS 원본 수집·다운로드·관측값 생성·승인 및 실제 팀원 PC/사람의 검수는 수행하지 않았다. Issue #9는 원문 메타데이터·권리·분류·최신성의 사람 검수가 남아 있어 OPEN 유지한다.
