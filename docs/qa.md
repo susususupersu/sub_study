@@ -222,3 +222,15 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - [!] 137개 원문 상세 정의·모집단·단위·권리의 최종 검수, 경계 분류의 팀 합의, 실제 GitHub 계정 배정은 미완료. Issue #9 OPEN 유지.
 - [x] 분류 후보 CSV 포함 실제 백업·검증·복원 E2E: 26개 파일, raw/candidate 원본 제외, 분류 후보 137행 복원, catalog/manifest/dictionary/merge_registry/domain_assignment_candidates SHA256 5/5 일치, 원본 저장소 변경 없음.
 - [x] 동일 최신 코드 커밋 f930b8f Python 3.13.8 clean Clone + 공통 가상환경 Junction 전체 CI: pytest 99 passed, Starter Notebook 14/14 PASS, 종료 코드 0. Proactor/ZMQ RuntimeWarning 1건은 통과 결과와 별도 기록.
+
+
+## 2026-12-11 Dashboard 브라우저·문서 링크 검수
+- [x] 로컬 Streamlit 서버 127.0.0.1:8502 기동, health endpoint HTTP 200 / ok 확인 후 종료. 테스트 서버 잔존 프로세스·포트 없음.
+- [x] 실제 연결 브라우저에서 통합 Dashboard 1개와 직무별 6개 페이지를 각각 열어 7/7 페이지 로딩 확인. 화면 제목·직무명·초기 상태·데이터 승인 게이트를 확인했고 페이지 예외/Traceback은 표시되지 않음.
+- [x] 통합 Dashboard는 전체 후보 137개, 분석영역 배정 0/137, 승인 표 0개, 병합 승인 0개를 표시. 이는 catalog.domain/owner 미승인 상태와 일치하며 실제 KPI/관측값은 표시하지 않음.
+- [x] 6개 직무 페이지는 실제 KOSIS 자료 미연결 상태를 표시하고 승인 CSV 조회 체크박스만 제공. 승인 데이터가 없을 때 수치가 생성되지 않는 것을 확인.
+- [x] Dashboard AppTest 3 passed. 전체 7페이지 초기 실행 및 미승인 데이터 차단, 검색·빈 결과 상태를 자동 검증.
+- [x] README/CONTRIBUTING/AGENTS/docs/scripts Markdown 33개 파일의 내부 링크 점검: 깨진 상대 링크 0건.
+- [x] README 실행 명령을 실제 CLI 옵션에 맞춰 명시하고 scripts/README.md의 오래된 local DB fixture 설명을 CSV/Python 실행 안내로 교체. setup/dashboard 가이드의 최신 검증 상태 및 catalog 미승인 상태 설명 갱신.
+- [!] 실제 승인 CSV가 연결된 이후의 수치·필터·대용량 데이터 사용성 검수는 미실시. 실제 팀원 6대 PC 교차 검수도 미실시.
+- [x] 최신 GitHub Actions run 48807625384 (commit 5d30fbc): Ubuntu/Windows × Python 3.12/3.13 4/4 success.

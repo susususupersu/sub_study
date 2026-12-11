@@ -31,7 +31,7 @@
 - 데이터 저장·처리·공유는 CSV와 Python 기반으로 한다. SQL 언어·쿼리, PostgreSQL 및 관계형 DB 운영은 현행 프로젝트에서 전면 제외한다.
 
 ## 5. 구현 규칙
-- src/config.py: 경로/설정; team.py: 직무·팀 계약; collection.py: 수집 및 목록 검수; data.py: 정제·표준화·병합; repository.py: 승인·저장·조회; visualization.py: 시각화.
+- src/config.py: 경로/설정; team.py: 직무·팀 계약; collection.py: 수집 및 목록 검수; data.py: 정제·표준화·병합; repository.py: 승인·저장·조회; visualization.py: 시각화; domain_assignment.py: 137개 표의 6개 직무 분류 후보 생성; backup_restore.py: CSV/Python 자료의 로컬 백업·검증·복원.
 - 원본 덮어쓰기 금지, copy() 활용, 경로는 프로젝트 기준 상대 경로. 비밀정보를 로그에 기록하지 않는다.
 - Notebook은 목적, 질문, 출처, 환경, 데이터 확인, 전처리, EDA, 적합한 분석, 해석, 한계, 결과 저장, 검수 순서를 유지한다.
 - Dashboard는 통합 1개와 회사 직무별 6개를 분리한다. 권리 또는 검수 실패 시 조회 거부; 수치와 단위를 표시한다. 승인 데이터가 없으면 실제 수치를 표시하지 않는다.

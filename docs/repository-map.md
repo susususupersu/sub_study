@@ -23,7 +23,7 @@
 | `data/reference/` | mapping YAML 및 출처·분류 참조 |
 | `data/processed/` | 검수·승인된 표준 CSV만 저장. 실제 자료는 팀원이 적재 |
 | `.work/candidates/` | Git 추적하지 않는 비공개 후보 CSV/JSON |
-| `src/` | 공통 Python 코드: 설정, 팀 계약, 수집, 표준화, 승인/조회, 시각화 |
+| `src/` | 공통 Python 코드: 설정, 팀 계약, 수집, 표준화, 승인/조회, 시각화, 6개 직무 분류 후보, CSV 백업·복원 |
 | `scripts/` | 환경 설치, 실행, 데이터 후보 생성, 검수, 로컬 Tracking 계획 |
 | `tests/` | 스키마·권리·해시·병합·Dashboard·환경·팀 계약 회귀 테스트. 테스트 입력은 코드 내부 또는 임시 디렉터리에서 생성 |
 
