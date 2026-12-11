@@ -425,3 +425,28 @@ def test_build_register_rejects_currentness_evidence_for_another_table(tmp_path)
             c, r, k, tmp_path / "register.csv",
             team_path=ROOT / "config/team.json", expected_count=2,
         )
+
+
+def test_build_register_rejects_non_iso_currentness_check_date(tmp_path):
+    candidates, reviews, catalog = fixtures()
+    c = tmp_path / "candidates.csv"
+    r = tmp_path / "review.csv"
+    k = tmp_path / "catalog.csv"
+    write_csv(c, candidates)
+    reviews[0].update({
+        "currentness_review_status": "verified",
+        "latest_period_verified": "2025",
+        "currentness_checked_at": "20261212",
+        "currentness_reviewer": "member_01",
+        "currentness_evidence_url": (
+            "https://kosis.kr/statHtml/statHtml.do?orgId=115&tblId=T_STRUCTURE"
+        ),
+    })
+    write_csv(r, reviews)
+    write_csv(k, catalog)
+
+    with pytest.raises(ValueError, match="YYYY-MM-DD"):
+        build_acquisition_register(
+            c, r, k, tmp_path / "register.csv",
+            team_path=ROOT / "config/team.json", expected_count=2,
+        )
