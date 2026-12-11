@@ -258,3 +258,4 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - [x] 상세 메타데이터 검토 기준에 맞춰 confidence 경계 규칙 보정: 투자현황 7개 및 기업의 사회적 책임 5개를 medium_low로 조정. 최종 분포 medium 103 / medium_low 34. 6개 직무별 후보 수 18/19/19/41/27/13은 유지.
 - [x] 재생성 후 분류 후보·상세 메타데이터 대장·백업 회귀 테스트 24 passed. Windows Python 3.12.16 전체 CI 103 passed, Starter Notebook 14/14 PASS, Ruff·compileall 통과.
 - [x] 전체 CI 중 Windows Proactor/ZMQ RuntimeWarning이 표시됐으나 Notebook 14/14와 CI 종료 코드 0에 영향 없음. 최신 커밋 6901d06을 Python 3.13.8 clean Clone에서 재검증: pytest 103 passed, Starter Notebook 14/14 PASS, Ruff·compileall 통과, worktree clean.
+- [x] 최신 분류 신뢰도 보정 및 검토 대장 기준 백업·검증·복원 E2E 재실행: 27개 파일, 승인 processed CSV 0건, raw/private candidate 제외, 6개 핵심 metadata/candidate 파일 SHA256 6/6 일치, 원본 저장소 변경 없음.
