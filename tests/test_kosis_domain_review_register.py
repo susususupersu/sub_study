@@ -161,7 +161,12 @@ def test_register_overwrite_preserves_manual_review_fields(tmp_path):
     })
     write_csv(out, rows)
 
-    build_review_register(c, b, r, out, expected_count=2, overwrite=True)
+    result = build_review_register(c, b, r, out, expected_count=2, overwrite=True)
+    assert result["review_decision_counts"] == {"approved": 1, "pending": 1}
+    assert result["unit_verification_pending"] == 1
+    assert result["population_verification_pending"] == 1
+    assert result["rights_verification_pending"] == 1
+    assert result["currentness_review_pending"] == 1
     with out.open(encoding="utf-8-sig", newline="") as handle:
         refreshed = list(csv.DictReader(handle))
     first = next(row for row in refreshed if row["table_id"] == "T1")
