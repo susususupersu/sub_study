@@ -4,6 +4,8 @@ from scripts.bootstrap_org_project import STATUS, SEEDS, FIELDS, VIEWS, plan, is
 def test_plan_only_scoped_existing_issues():
     assert set(SEEDS)==set(range(5,22))
     assert len(STATUS)==6 and len(FIELDS)==8 and len(VIEWS)==5
+    assert FIELDS["Review owner"] == ("TEXT", [])
+    assert "Reviewer" not in FIELDS
     assert plan()["repository"]=="susususupersu/sub_study"
     with pytest.raises(ValueError):
         GitHub(None)

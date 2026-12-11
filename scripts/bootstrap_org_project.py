@@ -13,7 +13,7 @@ TITLE = "중견기업 종합 분석 프로젝트"
 STATUS = ["Backlog", "Ready", "In Progress", "Review", "Approval", "Done"]
 AREA = ["common", "structure", "finance", "employment", "innovation", "market", "integration"]
 FIELDS = {
-    "Reviewer": ("TEXT", []),
+    "Review owner": ("TEXT", []),
     "Priority": ("SINGLE_SELECT", ["High", "Normal", "Low"]),
     "Area": ("SINGLE_SELECT", AREA),
     "Start date": ("DATE", []),
