@@ -5,6 +5,12 @@ from src.collection.kosis import fetch_json
 LIST_URL = "https://kosis.kr/openapi/statisticsList.do"
 
 def list_children(parent_id):
+    """지정한 KOSIS 분류 ID의 하위 목록을 조회합니다.
+
+    Args: parent_id — KOSIS에서 확인한 분류 목록 ID.
+    Returns: 분류/통계표 행의 딕셔너리 목록.
+    Raises: 응답 형식이 예상과 다르거나 API 오류가 있으면 ValueError.
+    """
     rows = fetch_json(LIST_URL, {
         "method": "getList", "vwCd": "MT_ZTITLE",
         "parentListId": parent_id, "jsonVD": "Y",
@@ -16,9 +22,16 @@ def list_children(parent_id):
     return rows
 
 def inventory(root_id, fetch=list_children, max_nodes=500):
+    """분류 트리를 순회해 통계표 ID를 중복 없이 목록화합니다.
+
+    max_nodes는 잘못된 분류 경로의 무한 순회를 막는 안전 상한입니다.
+    결과 상태는 '목록만 확인'이므로 메타데이터 승인과는 별개입니다.
+    """
     if not root_id or not root_id.strip():
         raise ValueError("Verified subtree ID required")
+    # seen은 이미 방문한 분류, tables는 (기관 ID, 표 ID)별 중복 제거 사전입니다.
     seen, tables = set(), {}
+    # 너비 우선 탐색: 확인할 분류 ID를 대기열에 넣고 하나씩 방문합니다.
     queue = [root_id]
     while queue:
         node = queue.pop(0)
@@ -37,6 +50,7 @@ def inventory(root_id, fetch=list_children, max_nodes=500):
                     raise ValueError("Missing table name")
                 if key in tables and tables[key]["table_name"] != name:
                     raise ValueError("Conflicting names for table ID")
+                # 표 ID가 확인되면 공식 URL과 '메타데이터 미검수' 상태로만 기록합니다.
                 tables[key] = {
                     "dataset_id": f"{key[0]}:{key[1]}",
                     "org_id": key[0], "table_id": key[1], "table_name": name,
@@ -59,6 +73,10 @@ def _normalized(name):
     return "".join(str(name).split())
 
 def discover_scope(fetch=list_children, root="A", path=TARGET_PATH):
+    """승인된 분류 경로를 정확히 따라가 최종 하위 목록 ID를 찾습니다.
+
+    같은 이름의 후보가 0개 또는 2개 이상이면 임의 선택하지 않고 중단합니다.
+    """
     """Follow the exact approved topic path, never select ambiguous matches."""
     node = root
     evidence = []

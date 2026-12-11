@@ -11,6 +11,9 @@
 - [#17 통합](https://github.com/susususupersu/sub_study/issues/17) / [#18 대시보드](https://github.com/susususupersu/sub_study/issues/18) / [#19 보고서](https://github.com/susususupersu/sub_study/issues/19) / [#20 최종 검수](https://github.com/susususupersu/sub_study/issues/20)
 첫날: Clone, 설치 및 환경 검사, Git 실습, KOSIS 공식 목록화 시작. 팀원별 실측 환경을 기록하고 분야별 분석 계약을 확정하기 전 실제 데이터의 병합 금지.
 
+## 코드 읽기·실습 자료
+처음 코드를 읽는 팀원은 [문서 허브](README.md) → [코드 읽기 안내](code-reading-guide.md) → [함수별 입력·출력 예제](code-examples.md) 순서로 확인합니다. 예제는 합성 fixture 기반이며 실제 KOSIS 통계가 아닙니다.
+
 ## 첫날 실행 확인 (실제 데이터 불필요)
 - Windows: 저장소 루트에서 scripts\setup.bat, 이후 .venv\Scripts\python.exe scripts\run_all.py --mode starter.
 - macOS/Linux: bash scripts/setup.sh, 이후 .venv/bin/python scripts/run_all.py --mode starter.

@@ -49,6 +49,7 @@ priority:fieldValueByName(name:"Priority"){... on ProjectV2ItemFieldSingleSelect
 """
 
 def plan():
+    """API 변경 없이 생성 예정인 Project 구성안을 출력합니다."""
     return {"organization": ORG, "repository": f"{ORG}/{REPO}", "title": TITLE,
             "statuses": STATUS, "custom_fields": FIELDS, "views": VIEWS,
             "initial_issue_statuses": SEEDS,
@@ -71,6 +72,7 @@ def index_unique(items, key):
     return result
 
 def issue_defaults(issue):
+    """승인된 초기 Issue의 라벨을 읽어 Project 필드 기본값을 계산합니다."""
     n = issue["number"]
     if n not in SEEDS:
         raise ValueError("Issue is outside the approved initial scope")
@@ -127,6 +129,11 @@ class GitHub:
         return self.gql(query,{"input":data})[operation]
 
 def apply(api, resume_number=None, check_only=False):
+    """조직 Project를 범위 제한해 구성하거나 읽기 전용으로 검증합니다.
+
+    --check는 변경하지 않습니다. --apply는 GitHub 조직 자원을 변경하므로
+    명시적 승인·토큰·권한이 확인된 경우에만 실행해야 합니다.
+    """
     q = """query {organization(login:"susususupersu"){id login projectsV2(first:100){pageInfo{hasNextPage} nodes{id number title closed}}}
     repository(owner:"susususupersu",name:"sub_study"){id nameWithOwner issues(first:100,states:[OPEN,CLOSED]){pageInfo{hasNextPage} nodes{id number state labels(first:100){pageInfo{hasNextPage} nodes{name}}}}}}"""
     state=api.gql(q)
@@ -157,6 +164,7 @@ def apply(api, resume_number=None, check_only=False):
         if len(matching)!=1 or matching[0]["number"]!=resume_number or matching[0]["closed"]:
             raise ValueError("Resume project is not the unique open approved project")
         number=resume_number
+    # 매 변경 이후 Project ID/권한/상태를 다시 조회해 다른 대상을 수정하지 않도록 합니다.
     def inspect():
         p=api.gql("query($n:Int!){organization(login:\""+ORG+"\"){projectV2(number:$n){"+PROJECT_SELECT+"}}}",{"n":number})["organization"]["projectV2"]
         if not p or p["title"]!=TITLE or p["closed"] or (not check_only and not p["viewerCanUpdate"]):
@@ -234,6 +242,7 @@ def apply(api, resume_number=None, check_only=False):
         raise ValueError("Project exists but final configuration verification is incomplete")
 
 def verify_project(p, repo, issues, defaults, newly_added=()):
+    """Project 필드·뷰·연결된 Issue 값이 기대한 구성과 일치하는지 검사합니다."""
     """Check actual returned values; existing team assignments are never overwritten."""
     problems = []
     fields = index_unique(nodes(p["fields"]), "name")

@@ -31,6 +31,9 @@
 
 [전체 명세](docs/specification/project.md) · [운영 보드 및 마일스톤 계획](docs/guides/github-admin.md) · [업무 대장](docs/workplan.md) · [DB 안내](docs/guides/database.md) · [최종 검수표](docs/qa.md)
 
+## 개발·분석 참고자료
+[문서 허브 — 저장소 구조·데이터 흐름·개발·분석·결과물·워크플로](docs/README.md)
+
 ## 폴더
 - data/: 원본/메타데이터/생성 데이터
 - database/: PostgreSQL 스키마·마이그레이션·SQL

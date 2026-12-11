@@ -8,6 +8,11 @@ KEY = ["table_id", "year", "population_code", "classification_version", "grain",
 FIELDS = KEY + ["value", "missing_reason"]
 
 def standardize(frame, mapping, constants, missing_codes):
+    """원본 열을 명시적 매핑에 따라 표준 관측 스키마로 변환합니다.
+
+    mapping은 원본 열 이름, constants는 표 전체에 적용할 확인된 메타정보,
+    missing_codes는 원본 결측 기호와 사유의 대응표입니다.
+    """
     if set(mapping) & set(constants):
         raise ValueError("A field cannot be mapped and constant")
     if set(mapping) | set(constants) != set(KEY + ["value"]):
@@ -34,6 +39,7 @@ def standardize(frame, mapping, constants, missing_codes):
     out["year"] = out["year"].astype(int)
     if not out["year"].between(2015, 2100).all():
         raise ValueError("Year outside configured project scope")
+    # 숫자 변환은 쉼표가 포함된 정수/소수만 허용합니다. 임의 문자를 추측 변환하지 않습니다.
     def parse(raw):
         if pd.isna(raw):
             raw = ""
@@ -55,12 +61,14 @@ def standardize(frame, mapping, constants, missing_codes):
     return out[FIELDS].reset_index(drop=True)
 
 def validate_observations(frame):
+    """필수 열·관측 키 유일성·숫자값·결측 사유의 일관성을 검사합니다."""
     if set(FIELDS) - set(frame.columns):
         raise ValueError("Required fields absent")
     if frame.empty or frame[KEY].isna().any().any() or frame.duplicated(KEY).any():
         raise ValueError("Empty data, null key or duplicate observation")
     if frame[KEY].astype("string").apply(lambda x: x.str.strip().eq("")).any().any():
         raise ValueError("Blank observation key")
+    # 값이 비어 있으면 결측 사유가 반드시 있어야 하며, 숫자값과 결측 사유는 공존할 수 없습니다.
     missing = frame["value"].isna()
     reason = frame["missing_reason"].astype("string").fillna("").str.strip().ne("")
     if not missing.eq(reason).all():

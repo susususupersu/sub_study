@@ -12,6 +12,7 @@ from src.common.reviewed_query import query_table, select_series, series_keys
 from src.common.paths import ROOT
 
 if __name__ == "__main__":
+    # GitHub Actions에서만 실행하는 합성 데이터 end-to-end 미리보기 검사입니다.
     if os.getenv("GITHUB_ACTIONS") != "true":
         raise SystemExit("CI fixture only")
     base = ROOT / "data/interim/synthetic_wide_db_ci"
@@ -25,6 +26,7 @@ if __name__ == "__main__":
     db = engine()
     try:
         assert import_local(db, data, source, approved=True) == 4
+        # synthetic ID를 테스트용 승인 목록에 넣어 조회 게이트를 검증합니다.
         actual = query_table(db, approved, source["table_id"])
         assert len(actual) == 4
         keys = series_keys(actual)

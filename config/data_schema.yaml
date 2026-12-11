@@ -1,4 +1,7 @@
+ # 프로젝트 공통 관측 스키마의 잠정 정의입니다. 실제 표의 단위/모집단은 별도 검수합니다.
 status: provisional
+ # 관측값 1행을 구분하는 차원과 값·결측 사유입니다.
 required: [table_id, year, population_code, classification_version, grain, dimension_key, metric_code, unit, value, missing_reason]
+ # merge_registry에서 승인된 조인만 허용합니다.
 join_policy: approved_registry_only
 
