@@ -22,15 +22,12 @@ def test_six_member_contract():
     assert set(SEEDS)==set(range(5,22))
     assert set(ISSUES)==set(range(5,21))
 
-def test_independent_notebooks_and_kernel():
-    import json
-    for member in team_plan()['members']:
-        p=ROOT/member['workspace']/'practice.ipynb'
-        assert p.is_file()
-    from scripts.run_all import starter_notebooks
-    for p in starter_notebooks():
-        b=json.loads(p.read_text(encoding='utf-8'))
-        assert b['metadata']['kernelspec']['name']=='sub_study'
+def test_independent_python_workspaces():
+    from scripts.run_all import starter_scripts
+    for member in team_plan()["members"]:
+        assert (ROOT / member["workspace"] / "practice.py").is_file()
+    assert all(p.suffix == ".py" for p in starter_scripts())
+
 
 def test_dashboard_member_display():
     pytest.importorskip("streamlit")
@@ -50,7 +47,7 @@ def test_six_independent_domains_and_empty_storage():
     assert set(expected)==DOMAIN_CODES
     for i,area in enumerate(expected,1):
         folder=f'{i:02}_{area}'
-        assert (ROOT/'notebooks'/folder/'analysis.ipynb').is_file()
+        assert (ROOT/'analysis'/folder/'analysis.py').is_file()
         assert (ROOT/'outputs'/folder/'tables'/'README.md').is_file()
         assert (ROOT/'data/original'/folder/'README.md').is_file()
         assert (ROOT/'data/processed'/folder/'README.md').is_file()

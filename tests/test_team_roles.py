@@ -29,7 +29,7 @@ def test_member_workspace_branch_prefix_and_dashboard_paths_are_consistent():
         assert member["branch_prefix"] == expected_prefix
         workspace = ROOT / member["workspace"]
         assert (workspace / "README.md").is_file()
-        assert (workspace / "practice.ipynb").is_file()
+        assert (workspace / "practice.py").is_file()
         page = ROOT / "dashboard" / member["dashboard_page"]
         assert page.is_file()
         assert member["job_function"] in page.read_text(encoding="utf-8")

@@ -280,3 +280,9 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - First raw SHA256 remains in raw_sha256; raw_sha256_current records latest observed digest. Changed raw files invalidate candidate pairing. Candidate evidence must match source/mapping paths and hashes, output hash, row count and pending status. Flat CSV uses the same explicit header/delimiter reader as annual-wide CSV.
 - Windows Python 3.12.16 and 3.13.8: 111 pytest each; Ruff pass; 15 notebooks each (14 starter plus intake notebook). 3.13 compileall pass in isolated snapshot using existing environment.
 - Local CSV backup/create/verify/restore: 36 files, raw and private candidates excluded. No actual KOSIS observations or approvals created. Actual team PCs/accounts/human reviews remain pending.
+
+## 2026-12-12 Python-only 전환 기준
+- 이전 f4372d3 기준 단일 PC 6인 전체 CI 6/6, 자동 diff 6/6, 충돌 해결·force push 차단·6인 병합 성공; 기존 Notebook 검수는 역사적 결과이다.
+- 신규 명세: 15개 .py 실행, Jupyter 및 AI 필수 의존성 없음. 기존 파일/권한/서비스 및 Git 이력 유지.
+
+- Windows 3.12.16 full CI: 109 pytest, 15 Python starters, Ruff, compileall, pip check, isolated CSV candidate tests passed. Existing environment was reused; fresh install awaits remote matrix.

@@ -42,9 +42,8 @@ if not defined PYTHON_EXE goto :missing_python
 .venv\Scripts\python.exe -c "import sys; raise SystemExit(not (sys.version_info[:2] in ((3,12),(3,13)) and sys.prefix != sys.base_prefix))" || goto :invalid_venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt || goto :fail
 .venv\Scripts\python.exe -m pip check || goto :fail
-.venv\Scripts\python.exe -m ipykernel install --sys-prefix --name sub_study --display-name "sub_study (.venv)" || goto :fail
 .venv\Scripts\python.exe scripts\check_environment.py || goto :fail
-echo Setup complete. Select sub_study (.venv) or .venv in VS Code.
+echo Setup complete. Select the .venv Python interpreter in VS Code.
 exit /b 0
 
 :choose

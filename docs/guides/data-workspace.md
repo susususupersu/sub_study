@@ -59,7 +59,7 @@ data/
   candidates/                 # 비공개 표준화 CSV + JSON 증거
 notebooks/
   00_data_setup.ipynb
-  01_structure/analysis.ipynb ... 06_finance/analysis.ipynb
+  01_structure/analysis.py ... 06_finance/analysis.py
 ```
 
 - data/original은 로컬 전용이며 Git에 커밋하지 않는다. 원본 파일을 수정하지 않고 새 버전으로 보존한다.
@@ -138,20 +138,24 @@ python scripts/prepare_data.py --input data/original/01_structure/DT_실제_TABL
 - 단위·모집단·조사방법·분류·수록기간·이용권리 확인 전 catalog 승인 금지
 - 후보 검수 전 data/processed로 이동 금지
 - 승인 후에도 manifest의 dataset_id, 상대 경로, source_url, SHA256, release_version 등록 필요
-- Notebook 및 Dashboard는 기존 approved_catalog/query_table 검증을 통과한 자료만 조회
+- Python 스크립트 및 Dashboard는 기존 approved_catalog/query_table 검증을 통과한 자료만 조회
 - merge_registry에서 모집단·집계 수준·분류·단위·분모·카디널리티를 승인하기 전 분야 간 병합 금지
 
 ## 9. 단일 PC 6개 직무 작업 방식
 
-- 6개 직무는 각자 폴더와 Notebook을 분리한다.
+- 6개 직무는 각자 폴더와 Python 스크립트을 분리한다.
 - 실제 GitHub 계정과 담당자 배정은 팀 회의에서 결정한다.
 - 이 PC에서는 각 직무의 원본·매핑·후보 경로를 분리해 순차적으로 처리할 수 있다.
 - 개인별 독립 PC, 권한, 동료 PR 리뷰, 교차 실행은 아직 검수하지 않았으며 팀 작업 시 별도로 진행한다.
 
 ## 10. 현행 기술·보안 제한
 
-- CSV/Python, VS Code/Jupyter, Streamlit/Plotly 사용
+- CSV/Python, VS Code/Python, Streamlit/Plotly 사용
 - SQL, PostgreSQL, 관계형 DB 운영·접속·적재·백업은 제외
 - API key는 .env 로컬 파일에만 저장하며 Git에 커밋하지 않는다. 현재 .env와 KOSIS_API_KEY는 설정되지 않았고, 이 작업은 API 호출·다운로드를 하지 않았다.
 - 원본·권리 미확정 데이터는 외부 공개하거나 Git에 올리지 않는다.
 - 실제 통계값이 없으면 수치·그래프·KPI를 생성하지 않는다.
+
+
+## 2026-12-12 최종 실행환경 변경
+공통 개발환경은 VS Code + Python 3.12/3.13 + Git + CSV + Streamlit이다. Jupyter, Notebook 실행, 커널 및 Ollama/로컬 AI는 공통·개인 작업공간의 필수 구성에서 제외한다. 기존 notebooks/는 역사적 원본으로 보존하며 실행하지 않는다. 신규 작업은 analysis/ 아래 .py 파일로 진행한다. 모든 작업은 AI 없이 실행 가능해야 한다. 무료 AI는 선택 사항이고, 관리자 개인 로컬 AI는 별도 프로젝트로만 사용한다. 외부 AI에 미승인 원본·비밀을 보내지 않는다.

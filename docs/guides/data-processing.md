@@ -31,4 +31,8 @@ merge_registry.csv는 좌·우 dataset_id, 세미콜론 구분 키, 모집단/�
 
 ## 데이터 경로
 
-data/original/01_structure~06_finance는 직무별 원본 작업 위치다. catalog의 137개 후보는 관측값이 아닌 통계표 목록이다. manifest, dictionary, merge_registry는 빈 계약으로 시작하며 팀원이 실자료 검수 후 채운다. 테스트 값은 테스트 코드·임시 디렉터리에서만 생성하고 추적 CSV/Notebook/Dashboard에는 남기지 않는다.
+data/original/01_structure~06_finance는 직무별 원본 작업 위치다. catalog의 137개 후보는 관측값이 아닌 통계표 목록이다. manifest, dictionary, merge_registry는 빈 계약으로 시작하며 팀원이 실자료 검수 후 채운다. 테스트 값은 테스트 코드·임시 디렉터리에서만 생성하고 추적 CSV/Python 스크립트/Dashboard에는 남기지 않는다.
+
+
+## 2026-12-12 최종 실행환경 변경
+공통 개발환경은 VS Code + Python 3.12/3.13 + Git + CSV + Streamlit이다. Jupyter, Notebook 실행, 커널 및 Ollama/로컬 AI는 공통·개인 작업공간의 필수 구성에서 제외한다. 기존 notebooks/는 역사적 원본으로 보존하며 실행하지 않는다. 신규 작업은 analysis/ 아래 .py 파일로 진행한다. 모든 작업은 AI 없이 실행 가능해야 한다. 무료 AI는 선택 사항이고, 관리자 개인 로컬 AI는 별도 프로젝트로만 사용한다. 외부 AI에 미승인 원본·비밀을 보내지 않는다.

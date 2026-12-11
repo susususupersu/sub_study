@@ -3,7 +3,7 @@
     {
       "id": "member_01",
       "branch_prefix": "work/member-01",
-      "workspace": "notebooks/members/member_01",
+      "workspace": "analysis/members/member_01",
       "proposed_area": "structure",
       "domain_label": "기업구조",
       "job_function": "경영기획",
@@ -15,7 +15,7 @@
     {
       "id": "member_02",
       "branch_prefix": "work/member-02",
-      "workspace": "notebooks/members/member_02",
+      "workspace": "analysis/members/member_02",
       "proposed_area": "management",
       "domain_label": "경영",
       "job_function": "경영관리",
@@ -27,7 +27,7 @@
     {
       "id": "member_03",
       "branch_prefix": "work/member-03",
-      "workspace": "notebooks/members/member_03",
+      "workspace": "analysis/members/member_03",
       "proposed_area": "employment",
       "domain_label": "고용·인재",
       "job_function": "인사",
@@ -39,7 +39,7 @@
     {
       "id": "member_04",
       "branch_prefix": "work/member-04",
-      "workspace": "notebooks/members/member_04",
+      "workspace": "analysis/members/member_04",
       "proposed_area": "innovation",
       "domain_label": "투자·혁신",
       "job_function": "전략기획",
@@ -51,7 +51,7 @@
     {
       "id": "member_05",
       "branch_prefix": "work/member-05",
-      "workspace": "notebooks/members/member_05",
+      "workspace": "analysis/members/member_05",
       "proposed_area": "market",
       "domain_label": "시장·성장",
       "job_function": "마케팅",
@@ -63,7 +63,7 @@
     {
       "id": "member_06",
       "branch_prefix": "work/member-06",
-      "workspace": "notebooks/members/member_06",
+      "workspace": "analysis/members/member_06",
       "proposed_area": "finance",
       "domain_label": "재무·회계",
       "job_function": "재무·회계·총무",

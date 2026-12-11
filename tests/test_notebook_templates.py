@@ -1,11 +1,9 @@
-import nbformat
-from scripts.run_all import starter_notebooks
+import ast
+from scripts.run_all import starter_scripts
 
-def test_notebook_templates():
-    paths = starter_notebooks()
-    assert len(paths) == 14
+def test_python_templates():
+    paths = starter_scripts()
+    assert len(paths) == 15
     for path in paths:
-        book = nbformat.read(path, as_version=4)
-        nbformat.validate(book)
-        assert book.cells
-        assert all(not c.get("outputs", []) for c in book.cells if c.cell_type == "code")
+        assert path.suffix == ".py"
+        ast.parse(path.read_text(encoding="utf-8"))

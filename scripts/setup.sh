@@ -68,5 +68,4 @@ fi
 
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m pip check
-.venv/bin/python -m ipykernel install --sys-prefix --name sub_study --display-name "sub_study (.venv)"
 .venv/bin/python scripts/check_environment.py

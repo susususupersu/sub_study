@@ -5,21 +5,21 @@
 - 기본 Python: 3.12. 추가 지원: 3.13. 저장소 기본값은 .python-version의 3.12이다.
 - Windows: scripts/setup.bat
 - Linux/macOS: bash scripts/setup.sh
-- 설치 스크립트는 저장소 안의 .venv에 requirements.txt를 설치하고 pip check 및 Jupyter kernel sub_study를 등록한다.
+- 설치 스크립트는 저장소 안의 .venv에 requirements.txt를 설치하고 pip check를 실행한다.
 - Python 설치·전역 PATH 변경·기존 .venv 삭제를 자동 수행하지 않는다. 기존 .venv가 잘못되었으면 오류를 표시하고 그대로 보존한다.
-- VS Code에서는 저장소 .venv 인터프리터와 sub_study (.venv) Notebook 커널을 선택한다.
+- VS Code에서는 저장소 .venv Python 인터프리터만 선택한다.
 
 ## 권장 검수 순서
 
 저장소 루트의 활성 가상환경에서:
 
     python scripts/check_environment.py
-    python -m ruff check src scripts dashboard tests
+    python -m ruff check src scripts dashboard analysis tests
     python -m pytest -q
     python scripts/run_all.py --mode starter
     python -m streamlit run dashboard/app.py
 
-run_all.py --mode starter는 pytest와 유지관리 대상 Starter Notebook 14개를 실행한다. 실제 KOSIS 통계의 정의·모집단 적합성이나 팀원의 실제 분석 결과를 검증하는 도구가 아니다.
+run_all.py --mode starter는 유지관리 대상 Starter Python 스크립트 15개를 실행한다. pytest는 별도 실행한다. 실제 KOSIS 통계의 정의·모집단 적합성이나 팀원의 실제 분석 결과를 검증하는 도구가 아니다.
 
 ## 2026-12-11 현재 로컬 검증 증거
 
@@ -43,4 +43,8 @@ run_all.py --mode starter는 pytest와 유지관리 대상 Starter Notebook 14�
 
 ## 복원
 
-검수된 snapshot ZIP은 새 디렉터리에 복원한다. 기존 저장소·원본·개인 작업·가상환경을 덮어쓰지 않는다. 복원 후 setup, check_environment, pytest, Starter Notebook을 재실행하고 snapshot manifest의 SHA256을 비교한다.
+검수된 snapshot ZIP은 새 디렉터리에 복원한다. 기존 저장소·원본·개인 작업·가상환경을 덮어쓰지 않는다. 복원 후 setup, check_environment, pytest, Starter Python 스크립트을 재실행하고 snapshot manifest의 SHA256을 비교한다.
+
+
+## 2026-12-12 최종 실행환경 변경
+공통 개발환경은 VS Code + Python 3.12/3.13 + Git + CSV + Streamlit이다. Jupyter, Notebook 실행, 커널 및 Ollama/로컬 AI는 공통·개인 작업공간의 필수 구성에서 제외한다. 기존 notebooks/는 역사적 원본으로 보존하며 실행하지 않는다. 신규 작업은 analysis/ 아래 .py 파일로 진행한다. 모든 작업은 AI 없이 실행 가능해야 한다. 무료 AI는 선택 사항이고, 관리자 개인 로컬 AI는 별도 프로젝트로만 사용한다. 외부 AI에 미승인 원본·비밀을 보내지 않는다.

@@ -6,10 +6,10 @@
 
 | 스크립트 | 용도 |
 |---|---|
-| setup.bat / setup.sh | Python 3.12/3.13 가상환경 구성, requirements 설치, Jupyter kernel 등록, 환경 확인 |
-| check_environment.py | Python 버전, 필수 패키지, 프로젝트 Jupyter kernel 및 한글 폰트 확인 |
-| run_all.py --mode starter | pytest와 유지관리 대상 Starter Notebook 14개 실행. 실제 데이터 분석을 검증하지 않음 |
-| ci_validate.py | 환경·정적 검사·pytest·Starter Notebook 통합 검수 |
+| setup.bat / setup.sh | Python 3.12/3.13 가상환경 구성, requirements 설치, 환경 확인 |
+| check_environment.py | Python 버전, 필수 패키지, 한글 폰트 확인 |
+| run_all.py --mode starter | 유지관리 대상 Starter Python 스크립트 15개 실행. 실제 데이터 분석을 검증하지 않음 |
+| ci_validate.py | 환경·정적 검사·pytest·Starter Python 스크립트 통합 검수 |
 | run_dashboard.bat / run_dashboard.sh | 로컬 Streamlit 통합 Dashboard 실행 |
 | verify_snapshot.py | 소스 snapshot 아카이브·복원·설치·검수 확인 |
 
@@ -41,3 +41,7 @@ bootstrap_org_project.py 및 bootstrap_tracking.py는 GitHub Project/Tracking �
 - 실제 KOSIS 원본 수집·파일 적재·분석은 팀원이 수행한다.
 - 실제 관측값이 없으면 분석 결과나 Dashboard KPI를 생성하지 않는다.
 - 모든 후보는 사람이 검토하고 원문 정의·모집단·단위·권리 확인 후 승인해야 한다.
+
+
+## 2026-12-12 최종 실행환경 변경
+공통 개발환경은 VS Code + Python 3.12/3.13 + Git + CSV + Streamlit이다. Jupyter, Notebook 실행, 커널 및 Ollama/로컬 AI는 공통·개인 작업공간의 필수 구성에서 제외한다. 기존 notebooks/는 역사적 원본으로 보존하며 실행하지 않는다. 신규 작업은 analysis/ 아래 .py 파일로 진행한다. 모든 작업은 AI 없이 실행 가능해야 한다. 무료 AI는 선택 사항이고, 관리자 개인 로컬 AI는 별도 프로젝트로만 사용한다. 외부 AI에 미승인 원본·비밀을 보내지 않는다.

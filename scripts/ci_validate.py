@@ -73,12 +73,11 @@ def main():
         raise SystemExit("Project virtual environment missing; run setup first.")
     run("-c", "import sys; assert sys.prefix != sys.base_prefix")
     run("-m", "pip", "check")
-    run("-m", "ipykernel", "install", "--sys-prefix", "--name", "sub_study", "--display-name", "sub_study (.venv)")
     run("scripts/check_environment.py")
-    run("-m", "ruff", "check", "src", "scripts", "dashboard", "tests")
+    run("-m", "ruff", "check", "src", "scripts", "dashboard", "analysis", "tests")
     run("-m", "pytest", "-q")
     run("scripts/run_all.py", "--mode", "starter")
-    run("-m", "compileall", "-q", "src", "scripts", "dashboard")
+    run("-m", "compileall", "-q", "src", "scripts", "dashboard", "analysis")
 
     work_root = ROOT / ".work"
     work_root.mkdir(parents=True, exist_ok=True)

@@ -6,10 +6,6 @@ scipy
 statsmodels
 plotly
 streamlit
-ipykernel
-nbconvert
-nbclient
-nbformat
 pytest
 ruff
 PyYAML

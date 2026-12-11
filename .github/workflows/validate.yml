@@ -39,5 +39,5 @@ jobs:
           if ((Get-FileHash .venv\pyvenv.cfg).Hash -ne $before) { throw "Existing venv changed" }
           $actual = & .venv\Scripts\python.exe -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')"
           if ($actual -ne "${{ matrix.python-version }}") { throw "Existing venv changed or wrong Python version: $actual" }
-      - name: Validate isolated environment and notebooks
+      - name: Validate isolated environment and Python scripts
         run: python scripts/ci_validate.py

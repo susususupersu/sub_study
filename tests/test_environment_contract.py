@@ -20,5 +20,5 @@ def test_python_support_and_ci_test_step_are_explicit():
     assert '.reconfigure(encoding="utf-8")' in tracking
     assert '.reconfigure(encoding="utf-8")' in project_bootstrap
     assert "(3, 12), (3, 13)" in linux_setup
-    assert 'run("-m", "ruff", "check", "src", "scripts", "dashboard", "tests")' in ci
+    assert 'run("-m", "ruff", "check", "src", "scripts", "dashboard", "analysis", "tests")' in ci
     assert 'run("-m", "pytest", "-q")' in ci

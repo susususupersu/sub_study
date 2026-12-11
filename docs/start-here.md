@@ -2,7 +2,7 @@
 
 1. GitHub Desktop에서 저장소를 Clone하고 VS Code로 루트를 연다. 아직 PR #44가 Draft 상태라면 검수용 작업 브랜치에서 확인하고, main 병합 전에는 main을 기준으로 새 작업을 시작하지 않는다.
 2. Windows는 `scripts/setup.bat`, Linux는 `bash scripts/setup.sh`를 실행한다. Python 3.12를 기본으로 하고 3.13도 지원한다.
-3. `scripts/check_environment.py`, `python -m pytest -q`, `notebooks/00_environment.ipynb` 순서로 환경을 확인한다.
+3. `scripts/check_environment.py`, `python -m pytest -q`, `analysis/00_environment.py` 순서로 환경을 확인한다.
 4. GitHub 업무는 다음 순서와 역할을 기준으로 확인한다.
    - #6 프로젝트 초기 설정, #7 6인 Python·VS Code·Git 환경
    - #8 CSV/Python 공동 파일 환경·백업·복원, #9 KOSIS 137개 후보 목록·메타데이터·6개 직무 분류
@@ -11,7 +11,7 @@
    - #15 전략기획/투자·혁신, #16 마케팅/시장·성장, #45 재무·회계·총무/재무·회계
    - #17 6개 직무 결과 통합, #18 통합 1+직무별 6 Dashboard, #19 통합 보고서·6인 발표, #20 최종 검수·포트폴리오
 5. [데이터 착수](guides/data-acquisition.md), [권리 검수](guides/data-rights.md), [전처리](guides/data-processing.md)를 읽는다. 실제 원본 수집·파일 적재·분석은 담당 팀원이 직접 수행한다.
-6. 본인 `config/team.json` 작업 경로와 Issue별 단기 브랜치에서 작업한다. 원본을 수정하지 않고 승인 CSV만 Notebook·Dashboard에서 조회한다.
+6. 본인 `config/team.json` 작업 경로와 Issue별 단기 브랜치에서 작업한다. 원본을 수정하지 않고 승인 CSV만 Python 스크립트·Dashboard에서 조회한다.
 7. [6인 운영설명서](guides/six-member-operation.md), [Git 협업](guides/git-workflow.md), [AI 운영 규칙](../AGENTS.md)을 따른다.
 
 ## 공통 범위 제외
@@ -21,3 +21,7 @@ SQL 언어·쿼리, PostgreSQL 및 관계형 DB 운영은 현행 프로젝트에
 ## 현재 승인 경계
 
 Issue #7, #8, #9, #11~#20 및 신규 #45, Milestone #3~#8은 2026-12-11 승인 범위에 따라 정비했다. Organization Project #1, 계정·권한, main 병합, Release 및 외부 공개는 별도 승인 대상이다.
+
+
+## 2026-12-12 최종 실행환경 변경
+공통 개발환경은 VS Code + Python 3.12/3.13 + Git + CSV + Streamlit이다. Jupyter, Notebook 실행, 커널 및 Ollama/로컬 AI는 공통·개인 작업공간의 필수 구성에서 제외한다. 기존 notebooks/는 역사적 원본으로 보존하며 실행하지 않는다. 신규 작업은 analysis/ 아래 .py 파일로 진행한다. 모든 작업은 AI 없이 실행 가능해야 한다. 무료 AI는 선택 사항이고, 관리자 개인 로컬 AI는 별도 프로젝트로만 사용한다. 외부 AI에 미승인 원본·비밀을 보내지 않는다.

@@ -2,8 +2,12 @@
 - 6인, 4주 유연 일정, 공개 저장소, KOSIS 중견기업 기본통계(2015년 이후) 후보 137개.
 - 직무 구조: 경영기획 / 경영관리 / 인사 / 전략기획 / 마케팅 / 재무·회계·총무. 내부 분석영역 코드는 structure / management / employment / innovation / market / finance로 유지.
 - 실제 데이터 수집·적재·분석은 팀원이 수행한다. AI는 데이터 처리 규격·공동개발 인프라·검수 도구를 준비하며 실제 통계 결과를 만들지 않는다.
-- Git 기반 CSV와 Python, Python 3.12 기본·3.13 지원, VS Code/Jupyter/GitHub Desktop, Streamlit/Plotly. SQL 언어·쿼리·학습, PostgreSQL 및 관계형 DB 운영·접속·적재·백업은 전면 제외하고 초기 ML도 제외한다.
+- Git 기반 CSV와 Python, Python 3.12 기본·3.13 지원, VS Code/Python/GitHub Desktop, Streamlit/Plotly. SQL 언어·쿼리·학습, PostgreSQL 및 관계형 DB 운영·접속·적재·백업은 전면 제외하고 초기 ML도 제외한다.
 - 사용자 승인 범위: 로컬 개편·검수 및 통합 작업 브랜치 수정·커밋·push·PR. main 병합, 기존 이력 삭제, 계정/권한, 비용, Release는 별도 절차 및 승인.
 - 모든 6명: 개인 분석 질문, 공통 재사용 모듈 1개 이상, 독립 작업 경로, 동료 리뷰, 교차 실행, 개인 기여 증거.
 - 원본/권리/해시/통계 정의 검수 후 승인 CSV 조회 및 승인된 병합만 허용.
 - 최종 완료: 6인 환경 실측, 팀원이 수행한 실제 분석, 6개 직무+통합 Dashboard, 보고·발표, 테스트·백업 및 Release 승인.
+
+
+## 2026-12-12 최종 실행환경 변경
+공통 개발환경은 VS Code + Python 3.12/3.13 + Git + CSV + Streamlit이다. Jupyter, Notebook 실행, 커널 및 Ollama/로컬 AI는 공통·개인 작업공간의 필수 구성에서 제외한다. 기존 notebooks/는 역사적 원본으로 보존하며 실행하지 않는다. 신규 작업은 analysis/ 아래 .py 파일로 진행한다. 모든 작업은 AI 없이 실행 가능해야 한다. 무료 AI는 선택 사항이고, 관리자 개인 로컬 AI는 별도 프로젝트로만 사용한다. 외부 AI에 미승인 원본·비밀을 보내지 않는다.

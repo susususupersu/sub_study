@@ -6,7 +6,7 @@ import importlib
 SUPPORTED_PYTHON = {(3, 12), (3, 13)}
 REQUIRED_MODULES = (
     "pandas", "numpy", "scipy", "matplotlib", "streamlit", "plotly",
-    "ipykernel", "nbformat", "nbclient", "yaml",
+    "yaml",
 )
 
 
@@ -19,9 +19,6 @@ def find_missing_modules(importer=importlib.import_module):
             missing.append(module)
     return missing
 
-
-def validate_project_kernel(kernel_names):
-    return "sub_study" in set(kernel_names)
 
 
 def main():
@@ -36,13 +33,6 @@ def main():
             ". Run scripts/setup.bat (Windows) or bash scripts/setup.sh (Linux/macOS)."
         )
     from src.visualization import configure
-    from jupyter_client.kernelspec import KernelSpecManager
-    available_kernels = KernelSpecManager().find_kernel_specs()
-    if not validate_project_kernel(available_kernels):
-        raise SystemExit(
-            "Project Jupyter kernel 'sub_study' is not registered. "
-            "Run the project setup script again inside the repository."
-        )
     print("Python:", sys.version.split()[0], "font:", configure() or "NOT VERIFIED")
     print("Import check passed. Real data and actual team PCs are separate tests.")
 
