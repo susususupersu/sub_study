@@ -16,3 +16,12 @@
 - 기존 데이터·폴더·Issue 라벨·API 호환을 위해 `proposed_area` 내부 코드는 유지한다. 직무명 변경이 내부 코드 변경을 뜻하지 않는다.
 - 실제 GitHub 계정과 담당자는 미배정 상태로 둔다. 이름이나 계정을 추정하지 않는다.
 - 통합·품질·자동화·공통 모듈은 6명 공동 책임이며, 개인별 직무가 다른 팀원의 업무를 배제하지 않는다.
+
+
+## 2026-12-11 6개 직무별 137개 통계표 분류 후보
+- 기존 공개 웹 목록 137개 ID·11개 하위 분류를 변경하지 않고 별도 data/metadata/domain_assignment_candidates.csv 137행 생성.
+- 재생성 도구: src/domain_assignment.py, scripts/build_domain_candidates.py. catalog와 inventory의 ID·표명·URL 대조, 공식 KOSIS URL, 분류별 행 수, 6개 직무 연결을 검증한다.
+- 후보 분포: 경영기획 18 / 경영관리 19 / 인사 19 / 전략기획 41 / 마케팅 27 / 재무·회계·총무 13.
+- 경계 규칙: 투자현황 7개는 직무 04 투자·혁신으로, 수·위탁 거래 7개는 경영관리, 결제조건 2개는 재무·회계로, CSR 5개는 경영관리로 후보 배정. 기타 12개는 가업승계·중소기업 회귀 5개를 경영기획, ESG·지원정책·경영 애로 7개를 경영관리로 분류.
+- 모든 후보 review_status=candidate_requires_review. catalog.domain/owner, 기존 inventory, 권리·승인 상태는 변경하지 않음.
+- 상세 규칙과 미완료 검수는 docs/guides/kosis-domain-classification.md 참고. 실제 정의·모집단·단위·권리 및 경계 분류의 최종 팀 검토가 남아 있어 Issue #9는 OPEN 유지.

@@ -208,3 +208,16 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - [!] 4주 로드맵은 날짜/Iteration 값이 없어 비어 있음. M1~M6 due date 없음·0% 진행.
 - [!] Issue #13 Area=finance(기대 management), Issue #45 Priority/Area 미입력. 사용자 승인 전까지 수정하지 않음.
 - [x] 브라우저 Make a copy 로딩 오류 관찰. 복사/생성/수정 실행 없음.
+
+
+## 2026-12-11 137개 KOSIS 통계표의 6개 직무 분류 후보 생성
+- [x] 기존 kosis_web_inventory_full.csv의 137개 dataset_id 및 11개 하위 분류를 유지한 채 domain_assignment_candidates.csv 137행 생성.
+- [x] 기존 catalog와 inventory의 137개 ID 집합, org_id, table_id, table_name, source_url 대조 통과. 원본 inventory와 catalog 바이트 해시 전후 동일.
+- [x] 6개 직무 후보 집계: 경영기획 18 / 경영관리 19 / 인사 19 / 전략기획 41 / 마케팅 27 / 재무·회계·총무 13.
+- [x] 분류 생성기: src/domain_assignment.py 및 scripts/build_domain_candidates.py. 미분류 카테고리·기타 표명·중복 ID·비정상 KOSIS URL·catalog 불일치는 실패 처리.
+- [x] 모든 행 review_status=candidate_requires_review. catalog.domain/owner, status, usage_rights는 변경하지 않음. 실제 계정·담당자 확정 없음.
+- [x] 단위·경계 규칙 테스트 및 기존 inventory/catalog/backup 회귀 테스트: 11 passed.
+- [x] Windows Python 3.12.16 전체 CI: Ruff 통과, pytest 99 passed, Starter Notebook 14/14 PASS, 종료 코드 0.
+- [!] Python Proactor/ZMQ RuntimeWarning 1건이 Notebook 실행 중 출력되었으나 14개 Notebook PASS 및 전체 CI 종료 코드 0.
+- [!] 137개 원문 상세 정의·모집단·단위·권리의 최종 검수, 경계 분류의 팀 합의, 실제 GitHub 계정 배정은 미완료. Issue #9 OPEN 유지.
+- [x] 분류 후보 CSV 포함 실제 백업·검증·복원 E2E: 26개 파일, raw/candidate 원본 제외, 분류 후보 137행 복원, catalog/manifest/dictionary/merge_registry/domain_assignment_candidates SHA256 5/5 일치, 원본 저장소 변경 없음.

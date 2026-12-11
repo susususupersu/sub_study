@@ -73,6 +73,10 @@ def make_repo(tmp_path: Path) -> tuple[Path, bytes]:
         ]],
     )
     write_csv(metadata / "dictionary.csv", ["table_id", "source_column", "standard_column"], [])
+    (metadata / "domain_assignment_candidates.csv").write_text(
+        "dataset_id,proposed_area,review_status\n115:DT_TEST,finance,candidate_requires_review\n",
+        encoding="utf-8",
+    )
 
     (original / "README.md").write_text("# Raw\n", encoding="utf-8")
     (original / "raw.csv").write_bytes("비공개,원본\n값,1\n".encode("cp949"))
@@ -100,6 +104,7 @@ def test_default_backup_contains_metadata_and_only_manifest_approved_processed_d
         names = set(bundle.namelist())
         assert "data/metadata/catalog.csv" in names
         assert "data/metadata/manifest.csv" in names
+        assert "data/metadata/domain_assignment_candidates.csv" in names
         assert "data/processed/approved.csv" in names
         assert "data/processed/approved.json" in names
         assert "data/reference/map.yaml" in names
