@@ -182,6 +182,7 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - [x] Python 3.12/3.13 각 3개 프로필, 6개 독립 .venv와 sub_study 커널 설치, 각 Clone의 전체 CI 실행 기능 구현.
 - [x] 동시 로컬 push, main 직접 push 차단 hook, non-fast-forward 거부, 작성자와 다른 자동 diff 검수자, 2개 branch의 병합 충돌 해결 시나리오 포함.
 - [x] 테스트 전용 산출물은 저장소 밖 별도 출력 폴더에 보존하며 기존 Clone·원본·팀원 이력은 변경하지 않음.
-- [x] 하네스 단위 테스트 6 passed, 전체 CI 76 passed, Starter Notebook 14/14 PASS, Ruff·compileall·환경검사 통과.
+- [x] 하네스 단위 테스트 8 passed, 전체 CI 76 passed, Starter Notebook 14/14 PASS, Ruff·compileall·환경검사 통과.
+- [x] Windows cmd.exe 인수 인용 오류를 재현하고 PowerShell의 배치파일 호출 방식으로 수정, 공백·작은따옴표 경로 테스트 추가.
 - [ ] 6개 격리 Clone 생성·각 Python 가상환경 설치·6회 전체 CI·동시 push·main 보호·충돌/통합 시나리오 실제 실행.
 - [!] 한 PC/한 Windows 계정 기반 검증은 실제 6대 PC, 계정별 권한, 네트워크 부하, 실제 GitHub 권한, 사람의 동료 리뷰를 대체하지 않음.

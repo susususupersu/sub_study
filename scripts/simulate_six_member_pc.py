@@ -22,6 +22,14 @@ def simulated_identity(member: dict) -> tuple[str, str]:
     return f"Simulation {member['id']}", f"{member['id']}@single-pc.invalid"
 
 
+def powershell_batch_command(script: str | Path, interpreter: str | Path) -> str:
+    """Invoke a batch file through PowerShell without cmd.exe quote escaping bugs."""
+    def quote(value: str | Path) -> str:
+        return "'" + str(value).replace("'", "''") + "'"
+
+    return f"& {quote(script)} {quote(interpreter)}; exit $LASTEXITCODE"
+
+
 def reviewer_assignments(members: list[dict]) -> list[dict]:
     if len(members) != 6:
         raise ValueError("Exactly six members are required")
@@ -407,9 +415,17 @@ def main() -> int:
             expected = info["python_expected"]
             interpreter = py312 if expected == "3.12" else py313
             setup_log = out / "logs" / f"{info['member_id']}_setup.log"
-            command = f'call "{workspace / "scripts" / "setup.bat"}" "{interpreter}"'
+            setup_script = workspace / "scripts" / "setup.bat"
+            command = powershell_batch_command(setup_script, interpreter)
             setup = log_run(
-                ["cmd.exe", "/d", "/c", command],
+                [
+                    "powershell.exe",
+                    "-NoLogo",
+                    "-NoProfile",
+                    "-NonInteractive",
+                    "-Command",
+                    command,
+                ],
                 workspace,
                 setup_log,
                 timeout=1800,

@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 
 from scripts.simulate_six_member_pc import (
+    powershell_batch_command,
     reviewer_assignments,
     simulated_identity,
     simulation_branch_name,
@@ -67,3 +68,22 @@ def test_output_directory_must_not_overwrite_existing_data(tmp_path):
         validate_output_path(existing)
     new_path = validate_output_path(tmp_path / "new-output")
     assert new_path == (tmp_path / "new-output").resolve()
+
+
+def test_batch_setup_command_quotes_windows_paths_safely():
+    command = powershell_batch_command(
+        r"C:\Program Files\sub_study\scripts\setup.bat",
+        r"C:\Users\Test User\Python313\python.exe",
+    )
+    assert command == (
+        "& 'C:\\Program Files\\sub_study\\scripts\\setup.bat' "
+        "'C:\\Users\\Test User\\Python313\\python.exe'; exit $LASTEXITCODE"
+    )
+
+
+def test_batch_setup_command_escapes_single_quotes():
+    command = powershell_batch_command(
+        r"C:\Users\O'Brien\setup.bat",
+        r"C:\Users\O'Brien\python.exe",
+    )
+    assert "O''Brien" in command
