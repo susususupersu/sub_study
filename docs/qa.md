@@ -257,4 +257,4 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - [!] 기존 상세정보는 2026-12-09 관찰 자료. 원문 최신성·정의·모집단·단위·개정이력·권리 및 6개 직무 분류는 팀 검토 전. Issue #9 OPEN 유지.
 - [x] 상세 메타데이터 검토 기준에 맞춰 confidence 경계 규칙 보정: 투자현황 7개 및 기업의 사회적 책임 5개를 medium_low로 조정. 최종 분포 medium 103 / medium_low 34. 6개 직무별 후보 수 18/19/19/41/27/13은 유지.
 - [x] 재생성 후 분류 후보·상세 메타데이터 대장·백업 회귀 테스트 24 passed. Windows Python 3.12.16 전체 CI 103 passed, Starter Notebook 14/14 PASS, Ruff·compileall 통과.
-- [!] 전체 CI 중 Windows Proactor/ZMQ RuntimeWarning이 표시됐으나 Notebook 14/14와 CI 종료 코드 0에 영향 없음. Python 3.13.8에서 최신 수정 코드 교차 검증은 원격 Push 후 재실행 예정.
+- [x] 전체 CI 중 Windows Proactor/ZMQ RuntimeWarning이 표시됐으나 Notebook 14/14와 CI 종료 코드 0에 영향 없음. 최신 커밋 6901d06을 Python 3.13.8 clean Clone에서 재검증: pytest 103 passed, Starter Notebook 14/14 PASS, Ruff·compileall 통과, worktree clean.
