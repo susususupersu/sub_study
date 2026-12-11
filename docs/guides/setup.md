@@ -14,10 +14,11 @@
 ## Python 지원 근거 및 제한
 
 - 기존 원격 PR #28의 2026-12-09 CI에서 Windows/Linux × Python 3.12/3.13 네 조합이 성공했다.
-- 현재 6인 통합 브랜치의 최신 commit `69974fb` GitHub Actions에서도 Windows/Linux × Python 3.12/3.13 네 조합이 4/4 성공했다.
-- 현재 연결된 Windows PC에서는 Python 3.12.16으로 Ruff, compileall, pytest 68건, 환경 검사, starter Notebook 14개 실행을 검증했다.
-- 동일 PC의 Streamlit AppTest에서 통합 Dashboard와 직무별 6개 화면의 초기 로드 및 미승인 데이터 게이트 상호작용을 검증했다. 실제 Streamlit 서버 health `ok`, HTTP `200`도 확인했다.
-- 이 PC에서는 Python 3.13 실행파일을 확인하지 못했으므로, Python 3.13은 원격 CI 결과로만 검증되었다. 실제 브라우저 육안 검수와 나머지 팀원 PC 5대의 교차 실행은 별도 확인이 필요하다.
+- 최신 6인 통합 브랜치 commit `0bddeb333df370864d5f04be206d1914503b2d8b`의 [GitHub Actions run 48750527688](https://github.com/susususupersu/sub_study/actions/runs/48750527688)에서 Windows/Linux × Python 3.12/3.13 네 조합이 모두 성공했다(4/4).
+- 최신 [소스 Snapshot run 48754381043](https://github.com/susususupersu/sub_study/actions/runs/48754381043)에서 소스 아카이브, 별도 경로 복원, 설치·테스트, Artifact 업로드가 모두 성공했다.
+- Windows Python 3.12.16에서 `scripts/ci_validate.py` 종료 코드 0을 확인했다. pytest 70 passed, Starter Notebook 14/14, Ruff, compileall, pip check, 환경 검사 및 임시 flat/wide 후보 생성·정리 검수가 통과했다.
+- 동일 Windows 환경에서 Streamlit 서버 health endpoint HTTP `200` / `ok`를 확인한 뒤 테스트 서버를 종료했다. Dashboard 자동 테스트는 pytest 검수에 포함된다.
+- 현재 Windows PC의 Python 3.13 별도 로컬 실행은 확인하지 않았다. Python 3.13은 위 원격 CI에서 검증되었다. 실제 브라우저에서 7개 화면을 육안 검수하는 작업과 나머지 팀원 PC 5대의 clean checkout·교차 실행은 별도 확인이 필요하다.
 
 ## 복원
 
