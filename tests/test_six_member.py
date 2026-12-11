@@ -88,3 +88,18 @@ def test_approved_catalog_uses_fixture_not_real_data_state(tmp_path):
     approved = approved_catalog(path=path, domain="management")
     assert approved["dataset_id"].tolist() == ["ORG01:TBL001"]
     assert approved_catalog(path=path, domain="finance").empty
+
+
+def test_proposed_issue_milestones_are_logical_keys_not_github_ids():
+    expected = {
+        "M1": "M1. 공통 실행환경",
+        "M4": "M4. 직무별 분석",
+        "M7": "M7. 최종 검수",
+    }
+    candidates = proposed_issues()
+    assert len(candidates) == 24
+    for issue in candidates:
+        assert issue["milestone_key"] in expected
+        assert issue["milestone_title"] == expected[issue["milestone_key"]]
+        assert issue["creation_status"] == "proposal_only"
+        assert "milestone" not in issue
