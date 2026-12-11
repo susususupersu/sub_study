@@ -1,8 +1,23 @@
 # 첫날 시작
-1. GitHub Desktop에서 Clone, VS Code로 루트 열기. [설치](guides/setup.md).
-2. Python 3.12 기본 또는 3.13 지원 .venv 선택, 환경 검사 및 pytest, 00_environment Notebook 실행.
-3. [협업 규칙](guides/git-workflow.md), [AI 지침](../AGENTS.md), [스킬 선택](../ai/skill-index.md) 읽기.
-4. Issue #6~#7 공통 환경, #9~#11 데이터 목록/수집/처리 인프라, #12~#16 직무별 분석 업무, #17~#20 통합/산출물/검수. #12 경영기획, #13 경영관리, #14 인사, #15 전략기획, #16 마케팅으로 정비한다. 재무·회계·총무 전용 Issue는 별도 생성이 필요하다. #8 PostgreSQL은 과거 기록으로 보존하고 현재 운영에서는 제외한다.
-5. [데이터 착수](guides/data-acquisition.md), [권리 검수](guides/data-rights.md), [전처리](guides/data-processing.md).
-6. 직무별 Notebook 및 Dashboard 실행, 검수된 데이터만 사용한다.
-현재 6인 clean-start PR을 검수 중이다. PR 병합 후 main을 Clone하고, 실제 KOSIS 데이터 및 6인 환경 검수는 팀원이 수행한다.
+
+1. GitHub Desktop에서 저장소를 Clone하고 VS Code로 루트를 연다. 아직 PR #44가 Draft 상태라면 검수용 작업 브랜치에서 확인하고, main 병합 전에는 main을 기준으로 새 작업을 시작하지 않는다.
+2. Windows는 `scripts/setup.bat`, Linux는 `bash scripts/setup.sh`를 실행한다. Python 3.12를 기본으로 하고 3.13도 지원한다.
+3. `scripts/check_environment.py`, `python -m pytest -q`, `notebooks/00_environment.ipynb` 순서로 환경을 확인한다.
+4. GitHub 업무는 다음 순서와 역할을 기준으로 확인한다.
+   - #6 프로젝트 초기 설정, #7 6인 Python·VS Code·Git 환경
+   - #8 CSV/Python 공동 파일 환경·백업·복원, #9 KOSIS 137개 후보 목록·메타데이터·6개 직무 분류
+   - #10 팀원 직접 원본 수집·KOSIS API 실증, #11 CSV 규격·Python 처리·품질검수 인프라
+   - #12 경영기획/기업구조, #13 경영관리/경영, #14 인사/고용·인재
+   - #15 전략기획/투자·혁신, #16 마케팅/시장·성장, #45 재무·회계·총무/재무·회계
+   - #17 6개 직무 결과 통합, #18 통합 1+직무별 6 Dashboard, #19 통합 보고서·6인 발표, #20 최종 검수·포트폴리오
+5. [데이터 착수](guides/data-acquisition.md), [권리 검수](guides/data-rights.md), [전처리](guides/data-processing.md)를 읽는다. 실제 원본 수집·파일 적재·분석은 담당 팀원이 직접 수행한다.
+6. 본인 `config/team.json` 작업 경로와 Issue별 단기 브랜치에서 작업한다. 원본을 수정하지 않고 승인 CSV만 Notebook·Dashboard에서 조회한다.
+7. [6인 운영설명서](guides/six-member-operation.md), [Git 협업](guides/git-workflow.md), [AI 운영 규칙](../AGENTS.md)을 따른다.
+
+## 공통 범위 제외
+
+SQL 언어·쿼리, PostgreSQL 및 관계형 DB 운영은 현행 프로젝트에서 전면 제외한다. 데이터 저장·처리·공유·검수는 Git 기반 CSV와 Python으로 수행한다. 기존 DB 실증 기록은 역사적 증거로만 보존한다. 실제 관측 데이터가 없으면 분석 수치나 Dashboard 값을 만들어내지 않는다.
+
+## 현재 승인 경계
+
+Issue #7, #8, #9, #11~#20 및 신규 #45, Milestone #3~#8은 2026-12-11 승인 범위에 따라 정비했다. Organization Project #1, 계정·권한, main 병합, Release 및 외부 공개는 별도 승인 대상이다.

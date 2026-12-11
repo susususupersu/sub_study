@@ -139,3 +139,22 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - [x] 계획 산출물: 팀원 6명, 회사 직무 6개, 제안 Issue 24개, 실제 GitHub 계정 배정 0명.
 - [x] 수정 후 Ruff 전체 검사 통과, pytest 68 passed.
 - [ ] UTF-8 CLI 보완 커밋 Push 후 GitHub Actions 4-way matrix 재실행 결과 확인.
+
+## 2026-12-11 SQL/PostgreSQL 전면 제외 및 GitHub 20개 항목 반영
+
+- [x] 사용자 최종 선택 ②를 현행 운영 범위에 반영: SQL 언어·쿼리·학습, PostgreSQL 및 관계형 DB 운영·접속·적재·백업 체계를 전면 제외하고 Git 기반 CSV/Python으로 전환.
+- [x] 기존 Issue #7, #8, #9, #11~#20을 6인 역할 및 CSV/Python 운영 기준으로 정비하고, 신규 Issue #45(직무 6 재무·회계·총무)를 생성: 총 14개 Issue 객체.
+- [x] Issue #13의 Area Label을 `area: finance`에서 `area: management`로 정정. #45에는 `area: finance`를 적용.
+- [x] Issue #8은 과거 PostgreSQL 실증 기록을 보존하면서 현재 목표를 CSV/Python 파일 환경·백업·복원 검수로 전환하고 OPEN 상태를 유지.
+- [x] Milestone #3~#8의 설명 6개를 6인·CSV/Python 기준으로 갱신하고 Milestone #6 제목을 `M4. 직무별 분석`으로 수정: 총 6개 Milestone 객체.
+- [x] 승인된 GitHub 항목 총 20개(14 Issues + 6 Milestones) 원격 반영 확인. 기존 번호·상태·댓글·Milestone 연결은 보존.
+- [x] 미선택 Issue #10, #21, #23 및 Organization Project #1, 기존 팀원 브랜치·PR·Release, 계정·권한은 변경하지 않음.
+- [x] 활성 저장소 트리에서 SQL/PostgreSQL 실행·학습·적재 코드, SQL 스킬, DB 적재 스크립트 및 SQL 파일 제거 상태 확인. 활성 의존성·실행 코드에서 psycopg, SQLAlchemy, PostgreSQL 접속 문자열, sqlite3, .sql 파일 참조 0건. 정책 문서의 '전면 제외' 명시 및 역사 기록은 유지.
+- [x] `AGENTS.md`, `README.md`, `docs/specification/project.md`의 제외 범위를 SQL 언어·쿼리·학습 및 PostgreSQL/관계형 DB 운영까지 명확히 확대. `docs/start-here.md`는 #45 포함 6개 직무 Issue 안내로 수정하고, 6인 운영설명서의 Project dry-run과 원격 Issue 정비 범위를 구분.
+- [x] Windows Python 3.12.16에서 `scripts/ci_validate.py` 종료 코드 0: pip check, environment, Ruff, pytest, starter Notebook runner, compileall, 임시 flat/wide 후보 생성 및 개별 산출물 정리 통과.
+- [x] 전체 pytest: **70 passed**. Starter Notebook **14/14 PASS**. Dashboard 테스트는 pytest에 포함되어 통과.
+- [x] 임시 후보 생성 후 후보 CSV/JSON을 정리했으며, 실제 KOSIS 자료 수집·적재·분석은 수행하지 않음.
+- [x] GitHub Actions run 48744619709: commit 01ebf82 기준 Windows/Linux × Python 3.12/3.13 4개 job success. 문서 보완 후 새 커밋의 Actions 결과는 별도 확인.
+- [!] Notebook 실행 중 Windows Proactor/ZMQ RuntimeWarning 1건이 출력되었으나 14개 Notebook은 모두 PASS하고 전체 CI 종료 코드는 0.
+- [ ] 실제 브라우저 UI/HTTP 재확인, 실제 팀원 6대 clean checkout 및 교차 실행.
+- [ ] Draft PR #44 동료 리뷰 및 최종 사용자 승인. main 병합·AI 작업 브랜치 정리는 별도 승인 전 미실시.

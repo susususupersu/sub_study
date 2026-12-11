@@ -1,6 +1,6 @@
 # sub_study — 공동개발 환경
 6인 / 4주 / KOSIS 중견기업 통계 후보 137개. 실제 데이터 미검수.
-원본 및 권리 검수 후 Git 기반 CSV 사용. PostgreSQL 운영 제외.
+원본 및 권리 검수 후 Git 기반 CSV/Python 사용. SQL 언어·쿼리·학습과 PostgreSQL/관계형 DB 운영은 전면 제외.
 ## 실행
 Windows: scripts/setup.bat; Linux: bash scripts/setup.sh
 가상환경에서 python -m pytest, python scripts/run_all.py, streamlit run dashboard/app.py

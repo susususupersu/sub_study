@@ -1,7 +1,7 @@
 # sub_study AI 공동개발 운영 규칙
 
 ## 1. 목적과 적용 범위
-6명이 4주간 KOSIS 중견기업 기본통계(2015년 이후)를 조사하고, 팀원이 확보·검수한 데이터만 Python으로 분석하여 회사 직무별 Notebook, 통합 Dashboard, 보고서, 발표 및 포트폴리오를 완성한다. 초기 ML 및 SQL/PostgreSQL 운영은 제외한다. 이 파일은 저장소 전체에 적용한다.
+6명이 4주간 KOSIS 중견기업 기본통계(2015년 이후)를 조사하고, 팀원이 확보·검수한 데이터만 Python으로 분석하여 회사 직무별 Notebook, 통합 Dashboard, 보고서, 발표 및 포트폴리오를 완성한다. 초기 ML은 제외한다. SQL 언어·쿼리·학습과 PostgreSQL 및 관계형 DB 운영·접속·적재·백업은 전면 제외한다. 이 파일은 저장소 전체에 적용한다.
 
 ## 2. 작업 시작
 1. README.md, docs/specification/project.md, docs/specification/data.md, docs/workplan.md, 해당 Issue와 최신 결정 기록을 확인한다.

@@ -30,7 +30,7 @@ KOSIS 원문 → catalog 메타데이터·권리 검수 → `.work/candidates` �
 Issue → `branch_prefix/Issue번호-주제` 단기 branch → 작업 → 로컬 테스트 → PR → 다른 팀원 리뷰 → CI → 승인 후 병합. 현재 승인된 clean-start 작업은 별도 작업 브랜치에서만 반영한다. main 직접 push와 이력 재작성은 금지한다. 팀원 ID 및 Review owner는 실제 담당자와 다른 사람으로 기록한다. AI는 `ai/skill-index.md`의 15개 스킬 중 필요한 것만 읽고 결과·오류·사람 검수 증빙을 남긴다.
 
 ## Projects
-`python scripts/bootstrap_tracking.py --dry-run` 및 `python scripts/bootstrap_org_project.py`로 계획만 확인한다. 6인 × 4종 신규 업무 제안은 번호가 없으며 기존 Issue는 자동 수정하지 않는다. Project #1은 5개 View·8개 사용자 정의 필드·6개 Status가 화면 증거로 확인되었으나, 개별 Workflow·View 필터·권한은 별도 검수가 남아 있다.
+`python scripts/bootstrap_tracking.py --dry-run` 및 `python scripts/bootstrap_org_project.py`는 로컬 계획만 확인하며, 이 스크립트 실행만으로 원격 Issue나 Project가 자동 변경되지는 않는다. 6인 × 4종 개인별 업무 제안 24개는 중복 여부를 검토할 초안이며, 별도 승인 전에는 신규 Issue로 생성하지 않는다. 2026-12-11 승인 범위에서 기존 Issue #7, #8, #9, #11~#20과 신규 #45는 별도 정비되었다. Organization Project #1의 View·Field·Workflow·카드는 이번 승인 범위에 포함되지 않아 변경하지 않았다. 2026-12-09 UI에서 5개 View·8개 사용자 정의 필드·6개 Status가 관측되었으나, 개별 Workflow·View 필터·권한은 최신 재검수가 남아 있다.
 
 ## 오류 대응
 설치 실패는 기존 `.venv`를 삭제하지 말고 로그와 Python 경로를 확인한다. Notebook 충돌은 담당자와 셀 단위로 비교 후 재실행한다. 데이터 권리·해시·병합 승인 충돌은 조회를 중지하고 증거를 검수한다. 직접 main push 및 force push 금지.
