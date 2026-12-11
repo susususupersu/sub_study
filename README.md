@@ -14,7 +14,7 @@ src 공통 데이터·승인·분류·백업 모듈, notebooks 6개 회사 직�
 승인된 데이터만 공개. 후보 CSV 및 JSON 생성 후 사람이 검수하고 manifest를 등록한다.
 작업 브랜치의 변경·push·PR은 승인 범위 내에서만 진행한다. main 병합, Project/권한 변경, Release는 별도 승인 대상이며 기존 PR/브랜치를 보존한다.
 
-[6인 운영설명서](docs/guides/six-member-operation.md) · [CSV 백업·복원](docs/guides/backup-restore.md) · [KOSIS 137개 직무 분류 후보](docs/guides/kosis-domain-classification.md) · [Project 운영 현황](docs/guides/project-board.md) · [직무 매핑](docs/specification/domain-proposal.md) · [저장소 구조](docs/repository-map.md) · [코드 읽기](docs/code-reading-guide.md) · [검수 대장](docs/qa.md)
+[6인 운영설명서](docs/guides/six-member-operation.md) · [CSV 백업·복원](docs/guides/backup-restore.md) · [KOSIS 137개 직무 분류 후보](docs/guides/kosis-domain-classification.md) · [Project 운영 현황](docs/guides/project-board.md) · [KOSIS 137개 직무 분류 검토 대장](docs/guides/kosis-domain-review-register.md) · [직무 매핑](docs/specification/domain-proposal.md) · [저장소 구조](docs/repository-map.md) · [코드 읽기](docs/code-reading-guide.md) · [검수 대장](docs/qa.md)
 
 ## 테스트·데이터 정리 원칙
 실제 통계값은 아직 적재되지 않았습니다. 합성 데모 Notebook과 Dashboard 샘플은 제거했습니다. 자동화 테스트의 최소 입력은 코드 내부 또는 `.work` 임시 폴더에서만 생성하고 실행 후 정리합니다. KOSIS 137개 목록은 관측값이 아닌 메타데이터 후보이며 모두 검수 대기입니다.

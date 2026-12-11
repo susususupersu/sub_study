@@ -38,15 +38,15 @@ def test_category_and_cross_cutting_assignment_rules():
     )[0] == "structure"
     assert classify_inventory_row(
         row("투자현황", "R&D 투자실적")
-    )[0] == "innovation"
+    ) == ("innovation", "investment_as_strategic_planning", "medium_low")
+    assert classify_inventory_row(
+        row("기업의 사회적 책임", "사회적 책임 경영 인지 및 도입")
+    ) == ("management", "corporate_responsibility_management", "medium_low")
     assert classify_inventory_row(
         row("수·위탁 거래 및 동반 성장", "위탁기업(모기업) 결제기간 및 결제수단별 비중")
     )[0] == "finance"
     assert classify_inventory_row(
         row("수·위탁 거래 및 동반 성장", "위탁기업과의 불공정 거래 경험")
-    )[0] == "management"
-    assert classify_inventory_row(
-        row("기업의 사회적 책임", "사회적 책임 경영 인지 및 도입")
     )[0] == "management"
     assert classify_inventory_row(
         row("중견기업 진입 및 성장", "인수합병(M&A) 경험")

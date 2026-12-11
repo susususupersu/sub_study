@@ -7,7 +7,9 @@
 - 원본 목록: data/metadata/kosis_web_inventory_full.csv
 - 기존 카탈로그: data/metadata/catalog.csv
 - 신규 후보 파일: data/metadata/domain_assignment_candidates.csv
+- 원문 메타데이터 검토 대장: data/metadata/kosis_domain_review_register.csv
 - 재생성 코드: src/domain_assignment.py / scripts/build_domain_candidates.py
+- 메타데이터 결합 코드: scripts/build_kosis_domain_review_register.py
 
 후보 파일은 실제 통계 관측값이 아니다. 개별 표의 상세 정의·모집단·단위·주석·이용권리 최종 확인 및 팀 검토 전이므로 모든 행의 review_status는 candidate_requires_review다.
 
@@ -49,7 +51,7 @@
 4. **기업의 사회적 책임 5개 → management**: ESG·사회공헌을 기업 운영·경영관리 활동으로 분류한다.
 5. **기타 12개**: 가업승계와 중소기업 회귀 검토는 기업의 소유·규모·지위 구조에, ESG·지원정책·경영 애로사항은 경영환경·관리 활동에 배정한다.
 
-경계가 있는 규칙은 confidence=medium_low로 표시했다. 나머지 하위 분류 중심 규칙은 medium이다. 이는 통계표의 공식 적합성 판정이 아니라 6개 직무별 검토 후보의 신뢰도 표시다.
+경계가 있는 규칙은 confidence=medium_low로 표시했다(중견기업 기본현황의 재무성과 1, 투자현황 7, 수·위탁 거래 9, 기업의 사회적 책임 5, 기타 12개 = 34개). 나머지 103개는 medium이다. 이는 통계표의 공식 적합성 판정이 아니라 6개 직무별 검토 후보의 신뢰도 표시다.
 
 ## 원본 보존 및 승인 경계
 
@@ -86,3 +88,8 @@
 - 원문과 수록기간·시계열 단절의 최신성 재확인
 
 이 항목들이 끝나기 전에는 후보를 승인된 카탈로그나 실제 데이터 분석 입력으로 사용하지 않는다.
+
+
+## 상세 메타데이터 결합 대장
+
+137개 분류 후보를 11개 및 126개 KOSIS 상세 메타데이터 증거와 table_id로 결합한 검토 대장은 [kosis-domain-review-register.md](kosis-domain-review-register.md)를 따른다. 대장은 표명·원문 URL 일치를 검사하고 단위·모집단·이용권리·직무 분류의 검토 칸을 pending으로 둔다. 검토 완료 전 catalog 승인 상태를 변경하지 않는다.

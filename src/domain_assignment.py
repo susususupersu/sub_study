@@ -49,10 +49,10 @@ CATEGORY_RULES = {
     "인재확보": ("employment", "talent_and_employment", "medium"),
     "기술혁신": ("innovation", "technology_innovation_rd_ip", "medium"),
     "신사업 추진": ("innovation", "new_business_planning", "medium"),
-    "투자현황": ("innovation", "investment_as_strategic_planning", "medium"),
+    "투자현황": ("innovation", "investment_as_strategic_planning", "medium_low"),
     "금융 및 자금조달": ("finance", "financing_and_funding", "medium"),
     "국제화 추진": ("market", "international_market_expansion", "medium"),
-    "기업의 사회적 책임": ("management", "corporate_responsibility_management", "medium"),
+    "기업의 사회적 책임": ("management", "corporate_responsibility_management", "medium_low"),
     "중견기업 진입 및 성장": ("structure", "ma_and_corporate_structure", "medium"),
 }
 

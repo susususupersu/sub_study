@@ -246,3 +246,15 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - [x] PR reviews 0, inline review comments 0, conversation comments 0. 실제 팀원 동료 리뷰는 아직 대기.
 - [x] 최신 GitHub Actions run 48809664346: Windows/Linux × Python 3.12/3.13 4/4 success.
 - [x] 현재 작업 Clone 및 Python 3.13 검증 Clone 모두 최신 f4b577a, worktree clean.
+
+
+## 2026-12-12 KOSIS 137개 상세 메타데이터 결합 검토 대장 구축
+- [x] 기존 상세정보 파일 11행 + 126행과 직무 분류 후보 137행을 table_id 기준으로 결합하는 scripts/build_kosis_domain_review_register.py 추가.
+- [x] 후보·상세정보 ID 집합 137/137 일치, 고유 table_id 137, table_name/source_url 137/137 일치 확인. 원본 inventory/catalog/detail evidence는 읽기 전용으로 처리.
+- [x] kosis_domain_review_register.csv 137행 생성. 직무 후보·상세 메타데이터·조사유형·수록기간·차원/항목·주석 플래그·검토자/판정 입력란 포함.
+- [x] 단위·모집단·이용권리·직무 분류 승인 칸은 137건 모두 pending. 11행 상세 파일에서 수집하지 않은 주석 플래그는 not_recorded로 구분하여 '미표시'로 오인하지 않게 함.
+- [x] 검토 대장 생성기 테스트 4 passed, Ruff·py_compile 통과.
+- [!] 기존 상세정보는 2026-12-09 관찰 자료. 원문 최신성·정의·모집단·단위·개정이력·권리 및 6개 직무 분류는 팀 검토 전. Issue #9 OPEN 유지.
+- [x] 상세 메타데이터 검토 기준에 맞춰 confidence 경계 규칙 보정: 투자현황 7개 및 기업의 사회적 책임 5개를 medium_low로 조정. 최종 분포 medium 103 / medium_low 34. 6개 직무별 후보 수 18/19/19/41/27/13은 유지.
+- [x] 재생성 후 분류 후보·상세 메타데이터 대장·백업 회귀 테스트 24 passed. Windows Python 3.12.16 전체 CI 103 passed, Starter Notebook 14/14 PASS, Ruff·compileall 통과.
+- [!] 전체 CI 중 Windows Proactor/ZMQ RuntimeWarning이 표시됐으나 Notebook 14/14와 CI 종료 코드 0에 영향 없음. Python 3.13.8에서 최신 수정 코드 교차 검증은 원격 Push 후 재실행 예정.
