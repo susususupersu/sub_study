@@ -13,12 +13,11 @@ Project #1: https://github.com/orgs/susususupersu/projects/1
 ## 남은 검수
 - View별 필터·그룹·정렬 설정 상세, Workflow 4개의 이름·트리거·필터·실행 이력.
 - 실제 팀원 6명 권한과 Repository Write/Admin 분리.
-- Area option에 `management`가 존재하는지 확인. 원격 Issue #13의 현재 label은 finance이므로 동기화 전 수정안 검토가 필요.
+- Area option에 management가 존재하는지 확인. 원격 Issue #13의 현재 label은 finance이므로 동기화 전 수정안 검토가 필요.
 - Project option·View 필터·Workflow 상세는 최신 UI를 다시 읽기 전용 확인한 뒤 정합성 수정안을 적용한다. 구성원 권한 변경은 실제 6명 계정과 역할이 확인되기 전까지 금지한다.
 
 ## 로컬 계획
-`python scripts/bootstrap_org_project.py`는 계획 출력, `python scripts/bootstrap_tracking.py --dry-run`은 Milestone/Label/6인 신규 Issue 후보를 출력한다. 기존 원격 상태와 예상 Area가 불일치하면 동기화 전에 중단하도록 검증한다. QA Issue #23은 닫힌 검수 이력으로 유지하고 Project 카드만 필요 시 제거한다.
-
+python scripts/bootstrap_org_project.py는 계획 출력, python scripts/bootstrap_tracking.py --dry-run은 Milestone/Label/6인 신규 Issue 후보를 출력한다. 기존 원격 상태와 예상 Area가 불일치하면 동기화 전에 중단하도록 검증한다. QA Issue #23은 닫힌 검수 이력으로 유지하고 Project 카드만 필요 시 제거한다.
 
 ## 6인 전환 점검 (2026-12-11, 읽기 전용)
 
@@ -41,7 +40,7 @@ Project #1: https://github.com/orgs/susususupersu/projects/1
 
 ### Milestone 및 Project 처리 원칙
 - 현재 GitHub Milestone 번호는 M0=#2, M1=#3, M2=#4, M3=#5, M4=#6, M5=#7, M6=#8, M7=#9다. 숫자는 저장소의 실제 번호이며 M1/M4 같은 논리 키와 혼동하지 않는다.
-- M1 설명은 6인 Python·VS Code·Git 실행환경으로, M4는 6개 직무별 분석·동료 리뷰로, M5는 6개 직무 간 교차 분석으로 정합성을 맞추는 안을 검토한다.
+- M1 설명은 6인 Python·VS Code·Git 실행환경, M3 설명은 공통 CSV 규격·품질검수, M4 설명은 6개 직무별 분석·동료 리뷰, M5 설명은 6개 직무 간 교차 분석으로 정합성을 맞추는 안을 검토한다.
 - Project #1의 기존 View·필드·Workflow 및 항목 이력은 보존한다. Area 옵션 management 존재 여부와 #13 카드의 실제 Area 값은 권한이 있는 읽기 전용 재조회 후 판단한다.
 - 현행 연결 인증으로 Organization Project 세부정보를 읽을 수 없어 최신 View·Workflow·필드 값을 재검증하지 못했다. Project 권한이 확보되기 전까지 Project 변경을 시도하지 않는다.
 - 이 절의 Issue·Milestone·Project 변경은 제안 및 검수 결과이며, 원격 반영은 별도 승인 전까지 수행하지 않는다.
