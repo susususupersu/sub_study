@@ -16,7 +16,7 @@
 ## 첫 실행
 1. clean-start PR이 main에 반영된 뒤 GitHub Desktop에서 저장소 Clone한다. PR 검토 중에는 전용 작업 브랜치에서만 검수한다.
 2. VS Code로 루트를 열고 Windows는 `scripts/setup.bat`, Linux는 `bash scripts/setup.sh` 실행. Python 3.12를 기본으로 하고 3.13도 지원한다.
-3. `.venv` 인터프리터 및 `sub_study (.venv)` Jupyter 커널 선택. `scripts/check_environment.py`와 `python -m pytest` 실행.
+3. `.venv` Python 인터프리터 선택. `scripts/check_environment.py`와 `python -m pytest` 실행.
 4. `analysis/00_environment.py`로 환경만 확인한 뒤 본인 `analysis/members/member_XX`와 담당 직무 Python 스크립트에서 작업한다. 공통 실습 데이터는 저장소에 두지 않는다.
 5. `config/team.json`의 개인 `branch_prefix`를 기준으로 `work/member-XX/Issue번호-주제` 단기 브랜치를 만든다. 직무별 Python 스크립트은 Issue별 단일 작성자만 수정하고, 공통 `src` 변경은 별도 Issue/PR로 분리한다.
 6. `scripts/run_dashboard.bat` 또는 `bash scripts/run_dashboard.sh` 실행. 통합 첫 화면과 6개 직무 페이지를 확인한다. 승인 데이터가 없으면 실제 수치가 표시되지 않는 것이 정상이다.

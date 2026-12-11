@@ -8,4 +8,4 @@
 | 데이터 분류 경로 | 15분 | 전수 목록 담당과 교차검수 담당 선정 |
 | 후속 업무 | 5분 | Issue 할당, 다음 회의 및 장애 정리 |
 설치가 길어지면 Issue #7로 분리. 실제 분야 분담은 전체 표 조사 후 결정. 개인 PC 변경, 계정/라이선스 동의는 별도 확인.
-개인 환경 증빙 양식: OS/버전, Python 버전, GitHub Desktop 및 VS Code 설치 여부, Jupyter 커널, pytest 결과, 장애 및 재현 단계.
+개인 환경 증빙 양식: OS/버전, Python 버전, GitHub Desktop 및 VS Code 설치 여부, Python 실행 확인, pytest 결과, 장애 및 재현 단계.

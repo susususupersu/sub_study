@@ -57,8 +57,8 @@ data/
   processed/                 # 승인된 표준 CSV만
 .work/
   candidates/                 # 비공개 표준화 CSV + JSON 증거
-notebooks/
-  00_data_setup.ipynb
+analysis/
+  00_data_setup.py
   01_structure/analysis.py ... 06_finance/analysis.py
 ```
 

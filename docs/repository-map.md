@@ -32,14 +32,14 @@
 
 | 경로 | 역할 |
 |---|---|
-| `analysis/00_environment.py` | 환경/커널 확인 |
+| `analysis/00_environment.py` | Python 환경 확인 |
 | `analysis/01_structure` | 경영기획 담당 분석 Python 스크립트 |
 | `analysis/02_management` | 경영관리 담당 분석 Python 스크립트 |
 | `analysis/03_employment` | 인사 담당 분석 Python 스크립트 |
 | `analysis/04_innovation` | 전략기획 담당 분석 Python 스크립트 |
 | `analysis/05_market` | 마케팅 담당 분석 Python 스크립트 |
 | `analysis/06_finance` | 재무·회계·총무 담당 분석 Python 스크립트 |
-| `notebooks/99_integration` | 검수된 결과만 연결하는 통합 Python 스크립트 |
+| `analysis/99_integration` | 검수된 결과만 연결하는 통합 Python 스크립트 |
 | `analysis/members/member_01`~`member_06` | 개인별 실습·개인 모듈 작업 공간 |
 | `dashboard/app.py` | 통합 현황 및 데이터 준비 상태 |
 | `dashboard/pages/` | 직무별 독립 화면 6개 |
