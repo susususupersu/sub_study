@@ -39,3 +39,10 @@ Issue → `branch_prefix/Issue번호-주제` 단기 branch → 작업 → 로컬
 6인 실제 PC 기록, 구성원별 교차 실행·분석 질문·모듈·PR·리뷰·기여 증빙, 팀원이 수행한 실제 데이터 수집·적재·분석, 통합 Dashboard, 보고·발표, 최종 Release 승인.
 
 팀 회의에서 계정 배정이 끝나면 config/team.json의 6개 assignee를 실제 GitHub 계정으로 입력하고 assignment_status를 confirmed로 변경한다. 실제 배정 전에는 null을 유지한다. 자동 검수는 확정된 계정도 허용한다.
+
+
+## 단일 PC 사전 검증과 실제 팀 운영의 구분
+- 실제 팀 운영은 각 팀원이 자신의 PC와 GitHub 계정으로 수행한다.
+- 팀원 PC를 사용할 수 없는 경우에만 scripts/simulate_six_member_pc.py로 단일 Windows PC 안에서 6개 독립 Clone·가상 Git identity·Python 가상환경·로컬 push/merge를 재현한다.
+- 이 시뮬레이션은 실제 사용자 계정 권한, 다른 PC의 환경 차이, 네트워크 부하, 실제 사람의 동료 리뷰를 검증하지 않는다.
+- 실행·결과·제한사항은 docs/guides/single-pc-six-member-validation.md를 따른다.

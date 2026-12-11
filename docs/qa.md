@@ -1,5 +1,6 @@
 # 팀 검수 대장
-- [ ] 6인 실제 PC clean checkout, Python 3.12/3.13, 커널, 한글폰트, 설치, 동료 교차 실행
+- [ ] 단일 Windows PC에서 6개 격리 Clone·Git identity·branch·local origin·Python 3.12/3.13 독립 venv·커널·Notebook·Dashboard·merge/충돌 검수 (실제 6대 PC와 구분)
+- [!] 실제 6대 PC·OS 계정 권한·6개 실제 GitHub 계정·네트워크 환경·사람의 동료 리뷰는 단일 PC로 검증할 수 없어 미실시
 - [ ] 실제 조직 Projects / 권한 / Issue / PR / CI 실습
 - [ ] 137 후보 원문 정의·권리·모집단·단위 및 원본 해시 확인 (실제 수집·적재·분석은 팀원 수행)
 - [ ] 실제 승인 CSV / 병합 적합성 / 직무별 분석과 종합 분석
@@ -174,3 +175,13 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - [ ] 실제 KOSIS 원문 선택·권리 검수·CSV 적재·분석은 팀원 수행 후 지원.
 - [ ] PR #44 동료 리뷰, 사용자 최종 승인. main 병합 및 기존 브랜치 정리는 별도 승인 전까지 금지.
 
+
+## 2026-12-11 단일 Windows PC 6인 검증 체계 구축
+- [x] 팀원 PC 6대 교차 검수 대신 단일 Windows PC에서 6개 독립 Clone·로컬 Git identity·branch·local bare origin을 재현하는 실행 스크립트 추가: scripts/simulate_six_member_pc.py.
+- [x] 가상 구성원별 테스트 branch와 Git identity는 로컬 시뮬레이션 전용이며 .invalid 이메일을 사용. GitHub에는 테스트 branch/PR/Issue를 생성하지 않도록 설계.
+- [x] Python 3.12/3.13 각 3개 프로필, 6개 독립 .venv와 sub_study 커널 설치, 각 Clone의 전체 CI 실행 기능 구현.
+- [x] 동시 로컬 push, main 직접 push 차단 hook, non-fast-forward 거부, 작성자와 다른 자동 diff 검수자, 2개 branch의 병합 충돌 해결 시나리오 포함.
+- [x] 테스트 전용 산출물은 저장소 밖 별도 출력 폴더에 보존하며 기존 Clone·원본·팀원 이력은 변경하지 않음.
+- [x] 하네스 단위 테스트 6 passed, 전체 CI 76 passed, Starter Notebook 14/14 PASS, Ruff·compileall·환경검사 통과.
+- [ ] 6개 격리 Clone 생성·각 Python 가상환경 설치·6회 전체 CI·동시 push·main 보호·충돌/통합 시나리오 실제 실행.
+- [!] 한 PC/한 Windows 계정 기반 검증은 실제 6대 PC, 계정별 권한, 네트워크 부하, 실제 GitHub 권한, 사람의 동료 리뷰를 대체하지 않음.
