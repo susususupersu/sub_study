@@ -39,3 +39,7 @@
 - 14개 starter Notebook JSON 검증 및 개별 실행 통과. 통합 `run_all.py` 프로세스의 정상 종료는 격리 런타임의 커널 정리 문제로 별도 미확인.
 - Dashboard 실제 UI, Windows v3.4 설치, 실제 6인 PC 실행은 미완료.
 - `data/original/` 및 `data/processed/`에는 안내 README만 포함한다. 137개 catalog 및 KOSIS 목록은 관측값이 아닌 메타데이터 후보다.
+
+## 2026-12-12 후속 결정 — Python-only 실행환경으로 대체
+
+이 문서의 2026-12-11 검수 기준 중 Notebook 14개 실행 항목은 당시 환경의 역사적 검수 기준이다. 2026-12-12 사용자 결정에 따라 현재 공통·개인 실행환경에서는 Jupyter, Notebook 실행, 커널 및 Ollama/로컬 AI를 제외한다. 기존 `notebooks/` 파일은 역사적 원본으로 보존하되 실행하지 않는다. 현재 실행·회귀 검수는 `analysis/` 아래 Python 스크립트 15개와 Python 3.12/3.13 기반 CI를 기준으로 한다. 기존 검수 기록과 Git 이력은 삭제하거나 재작성하지 않는다.
