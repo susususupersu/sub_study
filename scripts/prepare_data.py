@@ -4,7 +4,6 @@ import json
 import sys
 from pathlib import Path
 
-import pandas as pd
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -57,8 +56,8 @@ def main():
     mapping_hash = sha256_file(mapping_path)
     layout = config.get("layout", "flat")
     if layout == "flat":
-        frame = pd.read_csv(
-            source, encoding=config["encoding"], dtype="string", keep_default_na=False
+        frame = read_source(
+            source, config["encoding"], config.get("header_rows", 1), config.get("delimiter", ",")
         )
     elif layout == "annual_wide":
         frame = read_source(

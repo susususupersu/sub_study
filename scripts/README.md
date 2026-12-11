@@ -17,8 +17,14 @@
 
 | 스크립트 | 용도 및 제한 |
 |---|---|
+| setup_data_workspace.py init | 6개 직무별 원본/매핑 폴더 및 137개 통계표 수집 대장 생성. 기존 파일 덮어쓰기 금지 |
+| setup_data_workspace.py status | 로컬 원본·매핑·후보 CSV+JSON 해시 상태를 읽기 전용으로 집계 |
+| setup_data_workspace.py refresh | 원본·매핑·후보 파일 상태 및 SHA256을 수집 대장에 기록. 수동 검토 필드는 보존 |
+| setup_data_workspace.py mapping-template | 선택한 통계표의 YAML 매핑 초안 생성. 원문 확인 전에는 실행 불가 |
+| setup_data_workspace.py inspect | 원본 CSV 헤더·샘플 미리보기. 원본 수정 및 의미 자동 추정 없음 |
 | discover_kosis_scope.py / collect_catalog.py | KOSIS 표 목록·메타데이터 후보 탐색. 실제 관측값 수집·승인을 의미하지 않음 |
 | build_domain_candidates.py | 공개 웹 목록 137개를 6개 직무 분류 후보로 연결. catalog와 원본 목록은 수정하지 않음 |
+| build_kosis_domain_review_register.py | 기존 137개 상세 메타데이터를 직무 분류 후보와 결합한 검토 대장 생성 |
 | prepare_data.py | 팀원이 확보한 원본 CSV와 mapping YAML로 비공개 CSV/JSON 후보 생성 |
 | import_candidate.py | 명시적 승인 조건을 확인한 후보의 로컬 게시 절차 |
 | audit_catalog_completeness.py | 카탈로그 필수 메타데이터 및 승인 준비 상태 점검 |

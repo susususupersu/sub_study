@@ -260,3 +260,23 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - [x] 전체 CI 중 Windows Proactor/ZMQ RuntimeWarning이 표시됐으나 Notebook 14/14와 CI 종료 코드 0에 영향 없음. 최신 커밋 6901d06을 Python 3.13.8 clean Clone에서 재검증: pytest 103 passed, Starter Notebook 14/14 PASS, Ruff·compileall 통과, worktree clean.
 - [x] 최신 분류 신뢰도 보정 및 검토 대장 기준 백업·검증·복원 E2E 재실행: 27개 파일, 승인 processed CSV 0건, raw/private candidate 제외, 6개 핵심 metadata/candidate 파일 SHA256 6/6 일치, 원본 저장소 변경 없음.
 - [x] GitHub Actions run 48815518909 (commit b9f1d9b): Ubuntu/Windows × Python 3.12/3.13 4/4 success.
+
+
+## 2026-12-12 단일 PC 6개 직무 데이터 셋업 구축
+- [x] 기존 catalog·분류 후보·상세 메타데이터 대장을 ID/표명/원문 URL로 결합해 kosis_acquisition_register.csv 137행 생성. 기존 catalog/inventory/domain candidates/detail review 파일 변경 0건.
+- [x] 6개 직무별 원본 경로와 매핑 참조 폴더, 공통 mapping.template.yaml, 통계표별 매핑 생성 CLI, 원본 CSV read-only inspect CLI 구성.
+- [x] setup_data_workspace.py init idempotence 확인(재실행 시 기존 register 보존), refresh 137행 반영. 현재 원본 0, 매핑 0, 후보 0, 승인 및 manifest 검증 0.
+- [x] refresh는 원본/매핑/후보 상태와 SHA256만 갱신하며 사람 검토 필드 보존. 테스트로 수동 review_notes/rights_review_status 보존 확인.
+- [x] 단일 PC 6개 직무 data setup Notebook 신규 작성 및 실제 4개 코드 셀 실행. 저장 Notebook은 미실행 상태 그대로 보존.
+- [x] 통합 Streamlit 메인 화면에 137개 통계표 수집·매핑 작업대 추가. 직무/통계표 검색, 원문 링크, 원본/매핑 경로 및 명령 안내 확인. 실제 localhost HTTP 200, AppTest 통과.
+- [x] Python 3.12.16: 전체 pytest 111 passed, Starter Notebook 14/14 PASS, Ruff·compileall·pip check 통과. KOSIS 데이터 셋업 관련 Notebook 별도 실행 PASS.
+- [x] 실제 KOSIS 관측값 다운로드/생성 0건, .env/API key 미설정. AGENTS.md와 Issue #9/#11의 현행 범위에 따라 실제 수집·적재·통계분석은 팀원 수행으로 유지.
+- [!] 실제 원본 CSV 확보 후 표별 매핑 완성, 정의·모집단·단위·권리 검수 및 실제 EDA는 미수행. 실제 6인 PC/계정/동료 리뷰도 추후 팀 작업 단계에서 수행.
+- 적용 프로젝트 스킬: source-research, data-engineering, python-development, dashboard-development, project-qa (저장소 내 SKILL.md 원문 확인 후 적용).
+
+## 2026-12-12 resume verification
+- Existing worktree at 1c5fc78 preserved; pre-change 245-file hash-verified snapshot and verified Git bundle stored locally.
+- Intake register: 137 unique tables, 6 role counts 18/19/19/41/27/13; raw/mapping/candidate/approved data each 0.
+- First raw SHA256 remains in raw_sha256; raw_sha256_current records latest observed digest. Changed raw files invalidate candidate pairing. Candidate evidence must match source/mapping paths and hashes, output hash, row count and pending status. Flat CSV uses the same explicit header/delimiter reader as annual-wide CSV.
+- Windows Python 3.12.16 and 3.13.8: 111 pytest each; Ruff pass; 15 notebooks each (14 starter plus intake notebook). 3.13 compileall pass in isolated snapshot using existing environment.
+- Local CSV backup/create/verify/restore: 36 files, raw and private candidates excluded. No actual KOSIS observations or approvals created. Actual team PCs/accounts/human reviews remain pending.

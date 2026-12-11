@@ -15,6 +15,8 @@ def test_overview_search_and_status():
     app = AppTest.from_file(str(ROOT / "dashboard/app.py")).run(timeout=20)
     assert not app.exception
     assert any(str(len(catalog)) in str(metric.value) for metric in app.metric)
+    assert any("KOSIS 137개 통계표 데이터 셋업" in item.value for item in app.subheader)
+    assert any("수집 대상 후보" in str(metric.label) for metric in app.metric)
 
     if not catalog.empty:
         sample_id = str(catalog.iloc[0]["table_id"])

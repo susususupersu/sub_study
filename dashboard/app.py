@@ -5,6 +5,7 @@ import streamlit as st
 from dashboard.components.common import domain_page
 from dashboard.components.overview import DOMAIN_PAGES, load_catalog, load_merge_registry, summarize_catalog
 from src.repository import approved_catalog
+from src.data_workspace import workspace_status
 
 st.set_page_config(page_title="중견기업 종합 분석 대시보드", page_icon="📊", layout="wide")
 st.title("대한민국 중견기업 종합 분석 대시보드")
@@ -27,6 +28,88 @@ metric_columns[0].metric("전체 통계표 목록", f"{summary['total_tables']:,
 metric_columns[1].metric("분석영역 배정", f"{summary['assigned_tables']:,} / {summary['total_tables']:,}")
 metric_columns[2].metric("검증된 분석 승인 통계표", f"{summary['approved_tables']:,}개")
 metric_columns[3].metric("병합 승인 조합", f"{summary['approved_merges']:,}개")
+
+st.subheader("KOSIS 137개 통계표 데이터 셋업")
+try:
+    intake = workspace_status()
+except (OSError, ValueError, KeyError) as exc:
+    st.warning(f"데이터 셋업 대장을 읽지 못했습니다: {exc}")
+else:
+    intake_columns = st.columns(4)
+    intake_columns[0].metric("수집 대상 후보", f"{intake['total_candidates']:,}개")
+    intake_columns[1].metric("원본 CSV 확보", f"{intake['raw_files_received']:,}개")
+    intake_columns[2].metric("매핑 YAML 생성", f"{intake['mapping_templates_created']:,}개")
+    intake_columns[3].metric("검증된 후보 쌍", f"{intake['valid_candidate_pairs']:,}개")
+    st.caption(
+        "직무 분류는 잠정 후보입니다. 실제 KOSIS 값은 아직 수집되지 않았으며, "
+        "미승인 자료는 분석 KPI에 포함하지 않습니다."
+    )
+    with st.expander("137개 통계표 수집·매핑 작업대", expanded=False):
+        area_options = ["전체"] + [item["proposed_area"] for item in intake["areas"]]
+        selected_area = st.selectbox("잠정 직무 분류", area_options, key="intake_area")
+        search_text = st.text_input("통계표명 또는 table_id 검색", key="intake_search")
+        filtered_records = intake["records"]
+        if selected_area != "전체":
+            filtered_records = [
+                row for row in filtered_records if row["proposed_area"] == selected_area
+            ]
+        if search_text.strip():
+            query = search_text.strip().casefold()
+            filtered_records = [
+                row for row in filtered_records
+                if query in row["table_id"].casefold()
+                or query in row["table_name"].casefold()
+            ]
+        display_rows = [
+            {
+                "담당 직무(잠정)": row["proposed_job_function"],
+                "table_id": row["table_id"],
+                "통계표명": row["table_name"],
+                "표시 수록기간": row["period_displayed"],
+                "원본 CSV": "확보" if row["raw_file_exists"] else "대기",
+                "매핑 YAML": "생성" if row["mapping_exists"] else "대기",
+                "후보 CSV+증거": "검증" if row["candidate_pair_valid"] else "대기",
+                "분석 승인": "승인" if row["approved_for_analysis"] else "대기",
+                "KOSIS 원문": row["source_url"],
+            }
+            for row in filtered_records
+        ]
+        st.caption(f"검색 결과 {len(display_rows):,}개 / 전체 {intake['total_candidates']:,}개")
+        if display_rows:
+            st.dataframe(
+                pd.DataFrame(display_rows),
+                hide_index=True,
+                use_container_width=True,
+                height=360,
+                column_config={
+                    "KOSIS 원문": st.column_config.LinkColumn("KOSIS 원문", display_text="열기")
+                },
+            )
+            selected_dataset = st.selectbox(
+                "작업할 통계표 선택",
+                [row["dataset_id"] for row in filtered_records],
+                format_func=lambda dataset_id: next(
+                    f"{row['table_name']} ({dataset_id})"
+                    for row in filtered_records if row["dataset_id"] == dataset_id
+                ),
+                key="intake_dataset",
+            )
+            selected_record = next(
+                row for row in filtered_records if row["dataset_id"] == selected_dataset
+            )
+            st.write("원본 CSV 경로", selected_record["raw_relative_path"])
+            st.write("매핑 YAML 경로", selected_record["mapping_relative_path"])
+            st.link_button("KOSIS 원문 통계표 열기", selected_record["source_url"])
+            st.code(
+                f"python scripts/setup_data_workspace.py mapping-template --dataset-id {selected_dataset}\n"
+                f"python scripts/setup_data_workspace.py inspect --dataset-id {selected_dataset}\n"
+                f"python scripts/prepare_data.py --input {selected_record['raw_relative_path']} "
+                f"--mapping {selected_record['mapping_relative_path']} "
+                f"--output-name {selected_record['table_id']}_v001.csv",
+                language="powershell",
+            )
+        else:
+            st.info("조건에 맞는 통계표가 없습니다.")
 
 if summary["unassigned_tables"]:
     st.warning(f"현재 {summary['unassigned_tables']:,}개 통계표가 분석영역에 배정되지 않았습니다. 직무 담당자와 분석영역은 팀 합의 후 catalog.csv에 반영해야 합니다.")
