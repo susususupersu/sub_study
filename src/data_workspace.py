@@ -131,6 +131,13 @@ def _validate_currentness_review(row: dict[str, str], label: str) -> str:
     host = (parsed.hostname or "").lower()
     if parsed.scheme != "https" or not (host == "kosis.kr" or host.endswith(".kosis.kr")):
         raise ValueError(f"{label}: currentness_evidence_url must be an official HTTPS KOSIS URL")
+    table_query = parse_qs(parsed.query)
+    if (
+        parsed.path != "/statHtml/statHtml.do"
+        or table_query.get("orgId") != [row.get("org_id", "")]
+        or table_query.get("tblId") != [row.get("table_id", "")]
+    ):
+        raise ValueError(f"{label}: currentness_evidence_url must identify this KOSIS table")
     if (
         status in {"verified", "update_required"}
         and not (row.get("latest_period_verified") or "").strip()
@@ -214,7 +221,7 @@ def build_acquisition_register(
         currentness = {field: (review.get(field) or "") for field in CURRENTNESS_REVIEW_FIELDS}
         if not currentness["currentness_review_status"]:
             currentness["currentness_review_status"] = "pending"
-        _validate_currentness_review(currentness, f"KOSIS review {dataset_id}")
+        _validate_currentness_review(review, f"KOSIS review {dataset_id}")
 
         folder = folders[area]
         records.append({
