@@ -37,3 +37,44 @@
 - [ ] 전수 목록 변경 자동검수 및 팀원 교차 검토
 
 - [ ] Organization Projects 실제 생성/연결/17개 업무/필드·뷰/자동 추가 검수: 별도 승인된 조직 Projects 인증 또는 브라우저 조작 필요. 수동 초기화 프로그램 및 무변경 계획 테스트 추가.
+
+
+## 2026-12-09 Organization Project UI 읽기 전용 확인
+- [x] 조직 Project #1 화면 접근 및 프로젝트명 확인: https://github.com/orgs/susususupersu/projects/1/views/1
+- [x] 전체 업무 / 진행 보드 / 4주 로드맵 / 검수·승인 / 장애 업무 — 5개 View 이름 확인
+- [x] 전체 업무 표에서 Issue #5~#21 및 #23, 총 18개 확인 (Backlog 8 / In Progress 7 / Done 3)
+- [x] Title, Assignees, Status, Linked PRs, Sub-issues progress, Review owner, Blocker, Evidence, Start date, Due date, Effort, Priority, Area 필드 표시 확인
+- [x] Workflows 4 enabled 표시 확인
+- [ ] 각 Workflow의 실제 규칙·트리거·실행 이력 및 신규 Issue 자동 추가 테스트
+- [ ] 5개 View별 레이아웃·필터·그룹 설정 상세 확인
+- [ ] 5인 조직 역할 및 Repository Write/Admin 권한 분리 검수
+- [ ] Discussions 카테고리 및 팀원 접근 검수
+
+**검수 한계:** GitHub Projects 화면을 읽기 전용으로 확인. API/GraphQL 설정 조회, UI 변경, 권한 변경, Workflow 실행, 새 Issue 생성은 하지 않았다. 4개 Workflow는 개수만 확인했고 동작을 검증하지 않았다.
+
+- [x] Project 신규 Issue 자동 추가·Backlog 초기 상태·Done 시 자동 종료 동작: QA Issue #23에서 실증 및 기존 #5~#21의 Status/Priority/Area 보존 확인 (https://github.com/susususupersu/sub_study/issues/23)
+- [ ] Workflow 4개의 개별 이름·트리거·필터·실행 이력 직접 조회
+
+
+## 2026-12-09 재확인 — UI 세션 장애 및 미검증 범위
+- [x] 전체 업무 화면 재확인: #5~#21 및 #23 총 18개, Backlog 8 / In Progress 7 / Done 3.
+- [x] 5개 View 탭명과 13개 필드 헤더 재확인.
+- [!] 현재 화면에서 Make a copy / Copy as template 모달이 열린 상태이며 Owner 로딩 실패, `You can’t perform that action at this time`, 다른 탭에서 로그인 상태 변경 알림이 표시됨.
+- [ ] 세션 새로고침/재인증 후 각 View의 필터·그룹·정렬 확인.
+- [ ] Project Workflow 4개의 개별 규칙과 실행 이력 확인.
+- [ ] Project UI에서 실제 변경 작업이 가능한 정상 세션 확보.
+
+**안전조치:** 이번 회차는 읽기 전용 관찰만 수행. Project 복사·템플릿 생성·필드/뷰/Workflow 변경은 하지 않음. UI 세션 상태가 복구되기 전 설정 검수를 완료 처리하지 않음.
+
+
+## 2026-12-09 08:35 KST Project UI 재확인
+- [x] 전체 업무 화면의 페이지 제목 및 5개 View 탭 이름 확인.
+- [x] 현재 표시 행 #5~#21 및 #23 총 18개 확인. #22는 미표시이며 삭제/종료 여부는 추론하지 않음.
+- [x] 13개 컬럼 헤더 확인: Title, Assignees, Status, Linked pull requests, Sub-issues progress, Review owner, Blocker, Evidence, Start date, Due date, Effort, Priority, Area.
+- [x] Workflows 링크에 4 enabled 표시 확인.
+- [!] breadcrumb의 `@yunsuseol's untitled project`와 페이지 제목의 프로젝트명이 달라 메타데이터 일관성 추가 확인 필요.
+- [!] Make a copy / Copy as template 모달의 Owner 로딩 실패, 세션 경고, 새 항목 입력부 액션 오류가 계속 노출됨.
+- [ ] 각 View 상세 필터·그룹·정렬 및 Project Workflow 4개 규칙/실행기록 열람.
+- [ ] 정상 UI 세션에서 Project 상세 설정 검수.
+
+**범위:** 읽기 전용 관찰만 수행. 생성·복사·수정·삭제·권한 변경·Workflow 실행 없음. 기존 문서의 “UI 접근 불가”는 “표면 정보는 읽히나 상세 설정 검수는 차단”으로 정밀화함.
