@@ -288,3 +288,8 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - Windows 3.12.16 full CI: 109 pytest, 15 Python starters, Ruff, compileall, pip check, isolated CSV candidate tests passed. Existing environment was reused; fresh install awaits remote matrix.
 
 - Python-only 20d9bc5: remote CI 48843260921 4/4 successful; single-PC six-clone full CI 6/6 (109 pytest and 15 Python starters each), clean 6/6, local push and automated review 6/6, direct main push denied, merge/conflict/force push rejection passed. Existing simulation venvs reused; fresh installation verified in remote CI. No actual team PCs or human reviews. Report SHA256 EAB71F27348A3C0B0FE6D6268886393C4076F88476D3A7A6A2DD8CAC667CCE63.
+
+## Isolated CSV-to-dashboard E2E (Python-only)
+- 4d92792 remote CI 48845572087: all four Windows/Linux x 3.12/3.13 jobs passed.
+- New tests/test_e2e_pipeline.py verifies semicolon CSV, real prepare_data entry point, provenance, pending rights and catalog blocking, manifest gate, EDA mean, dashboard approved lookup and year filter, tamper rejection, source hash unchanged. All inputs isolated in pytest temporary directories; no live metadata or values created.
+- Windows Python 3.12.16 and 3.13.8: 110 pytest each; Ruff pass. Actual KOSIS data still pending.
