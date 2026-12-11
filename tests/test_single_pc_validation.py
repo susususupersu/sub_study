@@ -4,6 +4,7 @@ import pytest
 
 from scripts.simulate_six_member_pc import (
     powershell_batch_command,
+    powershell_junction_command,
     reviewer_assignments,
     simulated_identity,
     simulation_branch_name,
@@ -87,3 +88,13 @@ def test_batch_setup_command_escapes_single_quotes():
         r"C:\Users\O'Brien\python.exe",
     )
     assert "O''Brien" in command
+
+
+def test_shared_environment_junction_command_quotes_paths():
+    command = powershell_junction_command(
+        r"C:\Users\Test User\member_02\.venv",
+        r"C:\Users\Test User\shared envs\python313",
+    )
+    assert "-ItemType Junction" in command
+    assert "'C:\\Users\\Test User\\member_02\\.venv'" in command
+    assert "'C:\\Users\\Test User\\shared envs\\python313'" in command

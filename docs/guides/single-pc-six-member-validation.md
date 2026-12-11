@@ -2,7 +2,7 @@
 
 ## 목적과 적용 범위
 
-실제 팀원 PC 6대를 동시에 사용할 수 없는 경우, Windows PC 1대 안에 6개의 독립 Clone과 6개의 독립 Python 가상환경을 만들어 공동개발 흐름을 사전 검증한다.
+실제 팀원 PC 6대를 동시에 사용할 수 없는 경우, Windows PC 1대 안에 6개의 독립 Clone과 Python 3.12/3.13 버전별 공통 가상환경 2개를 만들어 공동개발 흐름을 사전 검증한다.
 
 이 검증은 6인 운영 구조의 코드·Git·Python·CSV 처리 절차를 재현하는 대체 검수다. 실제 6대 PC 검수와 동일하다고 간주하지 않는다.
 
@@ -13,7 +13,7 @@
 - Git 사용자: Clone마다 별도 로컬 user.name / user.email. 이메일 도메인은 예약된 .invalid를 사용하며 실제 GitHub 계정이 아니다.
 - Git 원격: 임시 로컬 bare repository. GitHub에서는 현재 main 및 작업 브랜치를 읽기만 하며, GitHub branch / Issue / PR / Project를 생성·수정하지 않는다.
 - 브랜치: config/team.json의 각 branch_prefix를 사용하되 테스트용 99901~99906 식별자를 사용한다.
-- Python: member_01/03/05는 Python 3.12, member_02/04/06은 Python 3.13. 각 Clone에 독립 .venv와 sub_study Jupyter 커널을 설치한다.
+- Python: member_01/03/05는 Python 3.12, member_02/04/06은 Python 3.13. 버전별 가상환경 1개씩만 설치하고, 같은 버전의 3개 Clone은 Windows 디렉터리 Junction으로 공통 환경에 연결한다.
 - 데이터: 모든 테스트 기여물은 임시 Clone 내부 single_pc_validation/ 아래에만 생성한다. 실제 KOSIS 관측값은 0건이다.
 
 ## 검증 항목
@@ -26,7 +26,7 @@
 6. 작성자와 다른 가상 사용자가 변경 파일과 git diff --check를 확인하는 자동 리뷰 흐름.
 7. 두 구성원의 동일 파일 수정으로 병합 충돌을 재현하고 해결.
 8. non-fast-forward force push 거부 확인.
-9. 각 Clone에서 scripts/setup.bat 실행, Python 3.12/3.13 환경 설치, scripts/ci_validate.py 전체 실행.
+9. Python 버전별 대표 Clone에서 scripts/setup.bat을 1회씩 실행하고 나머지 4개 Clone은 공통 환경에 Junction 연결, 6개 Clone에서 scripts/ci_validate.py 전체 실행.
 10. 6개 Clone의 Git worktree clean 상태 확인 및 로그·JSON·Markdown 보고서 저장.
 
 ## 실행 전 조건
@@ -35,7 +35,7 @@
 - 작업 Clone은 clean 상태여야 한다. 미커밋 변경을 자동 stash/삭제하지 않는다.
 - Git, uv, Python 3.12, Python 3.13이 설치되어 있어야 한다.
 - 출력 경로는 저장소 밖이어야 하며, 이전 검증 결과를 덮어쓰지 않도록 존재하지 않는 새 폴더를 지정한다.
-- 6개 가상환경과 Clone을 위한 수 GB의 여유 디스크 공간이 필요하다.
+- Python 버전별 2개 가상환경과 6개 Clone을 위한 수 GB의 여유 디스크 공간이 필요하다.
 
 ## 실행 방법 (PowerShell)
 
@@ -50,9 +50,12 @@
 
     .\.venv\Scripts\python.exe scripts\simulate_six_member_pc.py --output-dir "$env:USERPROFILE\sub_study_single_pc_validation_YYYYMMDD" --python312 "$PY312" --python313 "$PY313"
 
-실제 검증을 수행하려면 --execute를 추가한다.
+기존에 준비한 Python 3.12 환경을 재사용하고, Python 3.13 환경은 대표 Clone에 한 번 설치하려면 다음과 같이 실행한다.
 
-    .\.venv\Scripts\python.exe scripts\simulate_six_member_pc.py --output-dir "$env:USERPROFILE\sub_study_single_pc_validation_YYYYMMDD" --python312 "$PY312" --python313 "$PY313" --execute
+    $SHARED312 = "$env:USERPROFILE\sub_study_single_pc_validation_20261211\members\member_01\.venv"
+    .\.venv\Scripts\python.exe scripts\simulate_six_member_pc.py --output-dir "$env:USERPROFILE\sub_study_single_pc_validation_YYYYMMDD" --python312 "$PY312" --python313 "$PY313" --shared-python312-env "$SHARED312" --execute
+
+기존 공통 가상환경을 제공하지 않으면 --shared-python312-env 인수를 생략한다. 이 경우 각 Python 버전별 대표 Clone에서 setup.bat을 한 번씩 실행한다.
 
 YYYYMMDD는 실행일에 맞춰 새 경로로 바꾼다. 기존 폴더가 있으면 스크립트는 덮어쓰지 않고 중단한다.
 
@@ -61,7 +64,7 @@ YYYYMMDD는 실행일에 맞춰 새 경로로 바꾼다. 기존 폴더가 있으
 지정한 출력 폴더 아래에 다음 자료가 생성된다.
 
 - local-origin.git/: 테스트 전용 로컬 bare origin 및 보호 hook.
-- members/member_01~member_06/: 각 구성원의 독립 Clone, branch, .venv, Jupyter kernel.
+- members/member_01~member_06/: 각 구성원의 독립 Clone과 branch. .venv는 Python 3.12/3.13 공통 환경에 대한 디렉터리 Junction.
 - integration/: 6개 브랜치를 통합한 테스트용 Clone.
 - logs/: 구성원별 setup 및 전체 CI 로그.
 - report.json, report.md: 검증 결과와 제한사항.
@@ -75,7 +78,7 @@ YYYYMMDD는 실행일에 맞춰 새 경로로 바꾼다. 기존 폴더가 있으
 - 6개 독립 Git 작업공간과 로컬 Git identity.
 - branch 생성, 동시 push, fetch, merge, 충돌 해결.
 - 로컬 main 보호 hook 및 non-fast-forward 거부.
-- 6개 독립 Python 가상환경, Jupyter 커널, 프로젝트 전체 CI.
+- Python 3.12/3.13 버전별 공통 가상환경 2개, 각 Clone의 Jupyter 커널 경로, 프로젝트 전체 CI.
 - CSV/Python 처리 테스트와 Dashboard AppTest.
 
 다음은 이 방식으로 검증할 수 없다.
