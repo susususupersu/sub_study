@@ -30,7 +30,7 @@ Project #1: https://github.com/orgs/susususupersu/projects/1
 - Project option의 `management` 존재 여부, #13 카드의 Area 값, View별 필터·그룹·정렬, Workflow별 트리거·조건·실행 이력은 읽기 전용 재확인이 필요하다.
 
 ## 남은 검수
-- 팀원 6명 실제 PC에서 Clone·설치·Notebook·PR 절차 교차 실행.
+- 팀원 6명 실제 PC에서 Clone·Python 환경 설치·Python 스크립트 실행·PR 절차 교차 실행.
 - Draft PR #44 동료 리뷰 및 CI 재확인. main 병합은 별도 승인 전까지 하지 않는다.
 - 계정 초대·담당자 배정·권한 변경·Release·외부 공개는 별도 승인 대상.
 
