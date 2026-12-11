@@ -154,7 +154,7 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - [x] Windows Python 3.12.16에서 `scripts/ci_validate.py` 종료 코드 0: pip check, environment, Ruff, pytest, starter Notebook runner, compileall, 임시 flat/wide 후보 생성 및 개별 산출물 정리 통과.
 - [x] 전체 pytest: **70 passed**. Starter Notebook **14/14 PASS**. Dashboard 테스트는 pytest에 포함되어 통과.
 - [x] 임시 후보 생성 후 후보 CSV/JSON을 정리했으며, 실제 KOSIS 자료 수집·적재·분석은 수행하지 않음.
-- [x] GitHub Actions run 48744619709: commit 01ebf82 기준 Windows/Linux × Python 3.12/3.13 4개 job success. 문서 보완 후 새 커밋의 Actions 결과는 별도 확인.
+- [x] GitHub Actions run 48744619709(01ebf82) 및 최신 run 48748792226(2a73a06) 성공. 최신 커밋은 Windows/Linux × Python 3.12/3.13 4개 job 모두 success.
 - [!] Notebook 실행 중 Windows Proactor/ZMQ RuntimeWarning 1건이 출력되었으나 14개 Notebook은 모두 PASS하고 전체 CI 종료 코드는 0.
 - [ ] 실제 브라우저 UI/HTTP 재확인, 실제 팀원 6대 clean checkout 및 교차 실행.
 - [ ] Draft PR #44 동료 리뷰 및 최종 사용자 승인. main 병합·AI 작업 브랜치 정리는 별도 승인 전 미실시.
