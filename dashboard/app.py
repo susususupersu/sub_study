@@ -40,6 +40,13 @@ else:
     intake_columns[1].metric("원본 CSV 확보", f"{intake['raw_files_received']:,}개")
     intake_columns[2].metric("매핑 YAML 생성", f"{intake['mapping_templates_created']:,}개")
     intake_columns[3].metric("검증된 후보 쌍", f"{intake['valid_candidate_pairs']:,}개")
+    currentness = intake["currentness_review_counts"]
+    st.caption(
+        "최신성 검수 상태 — "
+        f"대기 {currentness['pending']:,} / 확인 {currentness['verified']:,} / "
+        f"갱신 필요 {currentness['update_required']:,} / "
+        f"확인 불가 {currentness['unavailable']:,} / 중단 {currentness['discontinued']:,}"
+    )
     st.caption(
         "직무 분류는 잠정 후보입니다. 실제 KOSIS 값은 아직 수집되지 않았으며, "
         "미승인 자료는 분석 KPI에 포함하지 않습니다."
@@ -60,12 +67,24 @@ else:
                 if query in row["table_id"].casefold()
                 or query in row["table_name"].casefold()
             ]
+        currentness_labels = {
+            "pending": "대기",
+            "verified": "확인",
+            "update_required": "갱신 필요",
+            "unavailable": "확인 불가",
+            "discontinued": "작성 중단",
+        }
         display_rows = [
             {
                 "담당 직무(잠정)": row["proposed_job_function"],
                 "table_id": row["table_id"],
                 "통계표명": row["table_name"],
-                "표시 수록기간": row["period_displayed"],
+                "표시 수록기간(기존 메타데이터)": row["period_displayed"],
+                "자료 전송일": row.get("transmission_date") or "미기록",
+                "최신성 검수": currentness_labels.get(row.get("currentness_review_status", "pending"), "오류"),
+                "확인 최신 수록기간": row.get("latest_period_verified") or "미확인",
+                "최신성 확인일": row.get("currentness_checked_at") or "미확인",
+                "최신성 근거": row.get("currentness_evidence_url") or "",
                 "원본 CSV": "확보" if row["raw_file_exists"] else "대기",
                 "매핑 YAML": "생성" if row["mapping_exists"] else "대기",
                 "후보 CSV+증거": "검증" if row["candidate_pair_valid"] else "대기",
@@ -82,7 +101,8 @@ else:
                 use_container_width=True,
                 height=360,
                 column_config={
-                    "KOSIS 원문": st.column_config.LinkColumn("KOSIS 원문", display_text="열기")
+                    "KOSIS 원문": st.column_config.LinkColumn("KOSIS 원문", display_text="열기"),
+                    "최신성 근거": st.column_config.LinkColumn("최신성 근거", display_text="열기"),
                 },
             )
             selected_dataset = st.selectbox(
