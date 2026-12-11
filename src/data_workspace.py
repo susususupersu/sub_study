@@ -122,6 +122,8 @@ def _validate_currentness_review(row: dict[str, str], label: str) -> str:
     ) if not value]
     if missing:
         raise ValueError(f"{label}: currentness review requires {', '.join(missing)}")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", checked_at):
+        raise ValueError(f"{label}: currentness_checked_at must use YYYY-MM-DD")
     try:
         date.fromisoformat(checked_at)
     except ValueError:
