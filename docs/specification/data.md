@@ -8,3 +8,9 @@
 6. 분야별 결과는 outputs/tables/<domain>/에 CSV, figures/<domain>/에 PNG; 분석 질문/단위/출처/해석/한계를 노트북에 기록. 통합은 검수된 테이블을 읽는다.
 7. 실제 통계표 조사 후 data schema 및 분야별 키 계약을 PR로 확정. 초기 합성 fixture를 실제 수치로 발표하지 않는다.
 
+## 실제 분석 승인 및 적재 게이트
+- canonical dataset ID는 `org_id:table_id`이며 표준 관측값의 `table_id` 필드에도 canonical ID를 저장한다.
+- `status=approved_for_analysis` 외에도 `usage_rights`가 `analysis_allowed` 또는 `redistribution_allowed`여야 한다. 이는 프로젝트 내부 상태 코드이며 KOSIS의 공식 라이선스 분류가 아니다.
+- 표명, KOSIS 공식 URL의 orgId/tblId, 모집단, 조사 방식, 수록기간, 차원 정의, 단위가 모두 검수되어야 한다.
+- 후보 CSV의 output SHA256뿐 아니라 원본 파일과 매핑 파일의 SHA256 및 프로젝트 상대 경로를 검증한다. 원본·매핑·후보는 기존 파일을 덮어쓰지 않고 버전별로 보존한다.
+- 적재 CLI의 확인 플래그는 사람의 확인 의사표시일 뿐 catalog 검수를 대체하지 않는다. 실제 catalog 승인과 이용조건 검수 전에는 로컬 DB 적재도 차단한다.

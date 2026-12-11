@@ -8,9 +8,21 @@ from src.common.local_import import read_candidate, import_local
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    for flag in ("csv", "evidence", "table-id", "table-name", "source-url"):
-        p.add_argument("--" + flag, required=True)
-    p.add_argument("--reviewed-local-only", action="store_true", required=True)
+    p.add_argument("--csv", required=True, help="Standardized candidate CSV")
+    p.add_argument("--evidence", required=True, help="Candidate provenance JSON")
+    p.add_argument(
+        "--table-id",
+        required=True,
+        help="Canonical dataset ID in org_id:table_id format",
+    )
+    p.add_argument("--table-name", required=True, help="Exact approved catalog table name")
+    p.add_argument("--source-url", required=True, help="Exact approved KOSIS table URL")
+    p.add_argument(
+        "--reviewed-local-only",
+        action="store_true",
+        required=True,
+        help="Confirm that a human has reviewed this candidate; catalog approval is also enforced",
+    )
     a = p.parse_args()
     frame = read_candidate(a.csv, a.evidence)
     db = engine()

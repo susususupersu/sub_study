@@ -18,6 +18,7 @@ if __name__ == "__main__":
     run("scripts/check_environment.py")
     run("scripts/run_all.py", "--mode", "starter")
     run("-m", "compileall", "-q", "src", "scripts", "dashboard")
+    run("scripts/audit_catalog.py", "--strict")
     run("scripts/prepare_data.py", "--input", "tests/fixtures/synthetic_flat.csv", "--mapping",
         "tests/fixtures/synthetic_mapping.yaml", "--output-name", "synthetic_ci.csv")
     run("scripts/prepare_data.py", "--input", "tests/fixtures/synthetic_wide.csv", "--mapping",
