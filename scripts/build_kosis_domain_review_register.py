@@ -16,7 +16,9 @@ OUTPUT_FIELDS = [
     "weight_note_flag", "multiple_response_note_flag",
     "target_population_note_flag", "note_count", "note_summary",
     "source_url", "metadata_endpoint", "metadata_observed_date",
-    "metadata_verification_scope", "unit_verification_status",
+    "metadata_verification_scope", "currentness_review_status", "latest_period_verified",
+    "currentness_checked_at", "currentness_reviewer", "currentness_evidence_url",
+    "currentness_review_notes", "unit_verification_status",
     "population_verification_status", "rights_verification_status",
     "reviewer", "reviewed_at", "review_decision", "review_notes",
 ]
@@ -52,6 +54,28 @@ def build_review_register(
         raise ValueError("Candidate file contains duplicate or blank table_id values")
 
     detail_rows = basic + remaining
+    previous_review_state = {}
+    if output.exists() and overwrite:
+        previous_rows = read_csv(output)
+        preserve_fields = (
+            "classification_review_status", "unit_verification_status",
+            "population_verification_status", "rights_verification_status",
+            "reviewer", "reviewed_at", "review_decision", "review_notes",
+            "currentness_review_status", "latest_period_verified",
+            "currentness_checked_at", "currentness_reviewer",
+            "currentness_evidence_url", "currentness_review_notes",
+        )
+        for previous in previous_rows:
+            previous_id = (previous.get("table_id") or "").strip()
+            if not previous_id or previous_id in previous_review_state:
+                raise ValueError("Existing review register contains duplicate or blank table_id")
+            previous_review_state[previous_id] = {
+                field: previous.get(field, "") for field in preserve_fields
+            }
+        if set(previous_review_state) != set(candidate_by_id):
+            raise ValueError(
+                "Existing review register IDs differ; refusing to drop manual review records"
+            )
     detail_by_id = {row["table_id"].strip(): row for row in detail_rows}
     if len(detail_by_id) != len(detail_rows):
         raise ValueError("KOSIS detail evidence contains duplicate or blank table_id values")
@@ -80,6 +104,7 @@ def build_review_register(
 
         is_basic = "metrics_displayed" in detail
         metrics = detail.get("metrics_displayed") if is_basic else detail.get("metrics_preview")
+        previous = previous_review_state.get(table_id, {})
         register.append({
             "dataset_id": candidate["dataset_id"],
             "org_id": candidate["org_id"],
@@ -91,7 +116,9 @@ def build_review_register(
             "proposed_member_slot": candidate["proposed_member_slot"],
             "assignment_rule": candidate["assignment_rule"],
             "confidence": candidate["confidence"],
-            "classification_review_status": "pending_team_review",
+            "classification_review_status": (
+                previous.get("classification_review_status") or "pending_team_review"
+            ),
             "publisher": detail.get("publisher", ""),
             "period_displayed": detail.get("period_displayed", ""),
             "transmission_date": detail.get("transmission_date", ""),
@@ -107,13 +134,21 @@ def build_review_register(
             "metadata_endpoint": endpoint,
             "metadata_observed_date": detail.get("observed_date", ""),
             "metadata_verification_scope": detail.get("verification_scope", ""),
-            "unit_verification_status": "pending",
-            "population_verification_status": "pending",
-            "rights_verification_status": "pending",
-            "reviewer": "",
-            "reviewed_at": "",
-            "review_decision": "pending",
-            "review_notes": "",
+            "currentness_review_status": previous.get("currentness_review_status") or "pending",
+            "latest_period_verified": previous.get("latest_period_verified", ""),
+            "currentness_checked_at": previous.get("currentness_checked_at", ""),
+            "currentness_reviewer": previous.get("currentness_reviewer", ""),
+            "currentness_evidence_url": previous.get("currentness_evidence_url", ""),
+            "currentness_review_notes": previous.get("currentness_review_notes", ""),
+            "unit_verification_status": previous.get("unit_verification_status") or "pending",
+            "population_verification_status": (
+                previous.get("population_verification_status") or "pending"
+            ),
+            "rights_verification_status": previous.get("rights_verification_status") or "pending",
+            "reviewer": previous.get("reviewer", ""),
+            "reviewed_at": previous.get("reviewed_at", ""),
+            "review_decision": previous.get("review_decision") or "pending",
+            "review_notes": previous.get("review_notes", ""),
         })
 
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -130,7 +165,12 @@ def build_review_register(
         "review_decision_counts": {"pending": len(register)},
         "unit_verification_pending": len(register),
         "population_verification_pending": len(register),
-        "rights_verification_pending": len(register),
+        "rights_verification_pending": sum(
+            row["rights_verification_status"] == "pending" for row in register
+        ),
+        "currentness_review_pending": sum(
+            row["currentness_review_status"] == "pending" for row in register
+        ),
         "catalog_modified": False,
         "inventory_modified": False,
         "output_path": str(output),
