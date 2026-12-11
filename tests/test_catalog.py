@@ -1,5 +1,5 @@
 import csv
-from src.common.paths import ROOT
+from src.config import ROOT
 
 def test_catalog_header():
     with (ROOT / "data/metadata/catalog.csv").open(encoding="utf-8") as file:

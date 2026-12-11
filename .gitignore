@@ -11,17 +11,24 @@ __pycache__/
 *.dump
 *.backup
 *.log
-data/raw/*
-!data/raw/README.md
-data/interim/*
-!data/interim/README.md
+.work/
+data/original/*
+!data/original/README.md
 data/processed/*
 !data/processed/README.md
-outputs/tables/*
-outputs/figures/*
-outputs/statistics/*
-outputs/reports/*
-!outputs/*/README.md
+outputs/*/*/*
+!outputs/*/*/README.md
 .DS_Store
 Thumbs.db
 
+
+# Approved CSV and evidence only, after review
+!data/processed/*.csv
+!data/processed/*.json
+
+!data/original/*/
+data/original/*/*
+!data/original/*/README.md
+!data/processed/*/
+data/processed/*/*
+!data/processed/*/README.md

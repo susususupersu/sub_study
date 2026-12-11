@@ -1,5 +1,5 @@
 import csv
-from src.common.paths import ROOT
+from src.config import ROOT
 
 def test_partial_web_inventory():
     base = ROOT / "data/metadata"

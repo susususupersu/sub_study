@@ -1,0 +1,41 @@
+# 6인 공동개발 운영설명서
+
+## 회사 직무 기반 팀 구조
+
+| 팀원 | 담당 직무 | 분석 범위 | 내부 코드 |
+|---|---|---|---|
+| 01 | 경영기획 | 기업구조·기업 현황·규모·유형 | `structure` |
+| 02 | 경영관리 | 경영활동·운영 현황·경영성과 | `management` |
+| 03 | 인사 | 고용·인력·인재·조직 구성 | `employment` |
+| 04 | 전략기획 | 투자·혁신·연구개발·신사업 | `innovation` |
+| 05 | 마케팅 | 시장·성장·시장 진출·경쟁력 | `market` |
+| 06 | 재무·회계·총무 | 재무구조·회계·자금·일반관리 | `finance` |
+
+`config/team.json`이 직무명·분석범위·내부 코드·Notebook 경로의 단일 기준이다. 실제 계정은 팀이 배정한다.
+
+## 첫 실행
+1. clean-start PR이 main에 반영된 뒤 GitHub Desktop에서 저장소 Clone한다. PR 검토 중에는 전용 작업 브랜치에서만 검수한다.
+2. VS Code로 루트를 열고 Windows는 `scripts/setup.bat`, Linux는 `bash scripts/setup.sh` 실행. Python 3.12를 기본으로 하고 3.13도 지원한다.
+3. `.venv` 인터프리터 및 `sub_study (.venv)` Jupyter 커널 선택. `scripts/check_environment.py`와 `python -m pytest` 실행.
+4. `notebooks/00_environment.ipynb`로 환경만 확인한 뒤 본인 `notebooks/members/member_XX`와 담당 직무 Notebook에서 작업한다. 공통 실습 데이터는 저장소에 두지 않는다.
+5. `config/team.json`의 개인 `branch_prefix`를 기준으로 `work/member-XX/Issue번호-주제` 단기 브랜치를 만든다. 직무별 Notebook은 Issue별 단일 작성자만 수정하고, 공통 `src` 변경은 별도 Issue/PR로 분리한다.
+6. `scripts/run_dashboard.bat` 또는 `bash scripts/run_dashboard.sh` 실행. 통합 첫 화면과 6개 직무 페이지를 확인한다. 승인 데이터가 없으면 실제 수치가 표시되지 않는 것이 정상이다.
+
+## 데이터 흐름
+KOSIS 원문 → catalog 메타데이터·권리 검수 → `.work/candidates` → 표준화·해시·동료 검수 → 승인 CSV → Notebook 및 Dashboard. 원본은 불변이며 비공개 자료는 공개 Git에 올리지 않는다. 병합은 `merge_registry.csv`의 일치하는 승인 행이 있을 때만 수행한다.
+
+관측값의 `table_id`는 KOSIS 원래 통계표 ID이며, 관리대장의 `dataset_id`는 `org_id:table_id` 형식의 표준 식별자다. 두 ID를 혼용하지 않는다.
+
+## Git/AI
+Issue → `branch_prefix/Issue번호-주제` 단기 branch → 작업 → 로컬 테스트 → PR → 다른 팀원 리뷰 → CI → 승인 후 병합. 현재 승인된 clean-start 작업은 별도 작업 브랜치에서만 반영한다. main 직접 push와 이력 재작성은 금지한다. 팀원 ID 및 Review owner는 실제 담당자와 다른 사람으로 기록한다. AI는 `ai/skill-index.md`의 15개 스킬 중 필요한 것만 읽고 결과·오류·사람 검수 증빙을 남긴다.
+
+## Projects
+`python scripts/bootstrap_tracking.py --dry-run` 및 `python scripts/bootstrap_org_project.py`로 계획만 확인한다. 6인 × 4종 신규 업무 제안은 번호가 없으며 기존 Issue는 자동 수정하지 않는다. Project #1은 5개 View·8개 사용자 정의 필드·6개 Status가 화면 증거로 확인되었으나, 개별 Workflow·View 필터·권한은 별도 검수가 남아 있다.
+
+## 오류 대응
+설치 실패는 기존 `.venv`를 삭제하지 말고 로그와 Python 경로를 확인한다. Notebook 충돌은 담당자와 셀 단위로 비교 후 재실행한다. 데이터 권리·해시·병합 승인 충돌은 조회를 중지하고 증거를 검수한다. 직접 main push 및 force push 금지.
+
+## 완료 기준
+6인 실제 PC 기록, 구성원별 교차 실행·분석 질문·모듈·PR·리뷰·기여 증빙, 팀원이 수행한 실제 데이터 수집·적재·분석, 통합 Dashboard, 보고·발표, 최종 Release 승인.
+
+팀 회의에서 계정 배정이 끝나면 config/team.json의 6개 assignee를 실제 GitHub 계정으로 입력하고 assignment_status를 confirmed로 변경한다. 실제 배정 전에는 null을 유지한다. 자동 검수는 확정된 계정도 허용한다.

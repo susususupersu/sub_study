@@ -1,0 +1,59 @@
+# sub_study 저장소 구조 안내 (6인 팀 소스)
+
+이 문서는 `SOURCE_TEAM.zip`의 실제 디렉터리를 기준으로 한다. 폴더명은 기계적으로 참조되는 내부 코드이며, 사용자 화면의 직무명은 `config/team.json`에서 관리한다.
+
+## 루트 및 공통 설정
+
+| 경로 | 역할 |
+|---|---|
+| `AGENTS.md` | 저장소 전체 AI·협업·데이터·승인 규칙 |
+| `README.md` | 팀원이 처음 보는 프로젝트 소개 및 실행 링크 |
+| `CONTRIBUTING.md` | Issue→Branch→PR→Review→CI 절차 |
+| `config/` | 프로젝트·팀·데이터 스키마·시각화 설정 |
+| `.python-version`, `requirements.txt`, `pyproject.toml` | 기본 Python, 의존성, 테스트/정적 설정 |
+| `.github/` | Issue/PR 양식, 15개 프로젝트 스킬, CI 및 수동 계획 Workflow |
+| `ai/` | AI 프롬프트·사례·검수 체크리스트·스킬 색인 |
+
+## 데이터 및 코드
+
+| 경로 | 역할 |
+|---|---|
+| `data/original/01_structure`~`06_finance` | 팀원이 확보한 원본 CSV를 보존하는 직무별 위치. 원본 수정 금지 |
+| `data/metadata/` | catalog, dictionary, manifest, merge_registry, KOSIS 후보 메타데이터 및 검수표 |
+| `data/reference/` | mapping YAML 및 출처·분류 참조 |
+| `data/processed/` | 검수·승인된 표준 CSV만 저장. 실제 자료는 팀원이 적재 |
+| `.work/candidates/` | Git 추적하지 않는 비공개 후보 CSV/JSON |
+| `src/` | 공통 Python 코드: 설정, 팀 계약, 수집, 표준화, 승인/조회, 시각화 |
+| `scripts/` | 환경 설치, 실행, 데이터 후보 생성, 검수, 로컬 Tracking 계획 |
+| `tests/` | 스키마·권리·해시·병합·Dashboard·환경·팀 계약 회귀 테스트. 테스트 입력은 코드 내부 또는 임시 디렉터리에서 생성 |
+
+## 분석 및 전달
+
+| 경로 | 역할 |
+|---|---|
+| `notebooks/00_environment.ipynb` | 환경/커널 확인 |
+| `notebooks/01_structure` | 경영기획 담당 분석 Notebook |
+| `notebooks/02_management` | 경영관리 담당 분석 Notebook |
+| `notebooks/03_employment` | 인사 담당 분석 Notebook |
+| `notebooks/04_innovation` | 전략기획 담당 분석 Notebook |
+| `notebooks/05_market` | 마케팅 담당 분석 Notebook |
+| `notebooks/06_finance` | 재무·회계·총무 담당 분석 Notebook |
+| `notebooks/99_integration` | 검수된 결과만 연결하는 통합 Notebook |
+| `notebooks/members/member_01`~`member_06` | 개인별 실습·개인 모듈 작업 공간 |
+| `dashboard/app.py` | 통합 현황 및 데이터 준비 상태 |
+| `dashboard/pages/` | 직무별 독립 화면 6개 |
+| `outputs/01_structure`~`06_finance`, `99_integration` | 검수된 표·그림·보고서 산출물 |
+| `portfolio/member_01`~`member_06` | 실제 개인 기여 증거·AI 활용·리뷰 기록 |
+| `portfolio/team/` | 팀 통합 성과·공개 가능한 증거 |
+
+## 실제 사용 순서
+
+1. 저장소 Clone 및 `scripts/setup` 실행.
+2. `notebooks/00_environment.ipynb`로 Python·패키지·폰트 환경만 확인한다.
+3. 개인 `notebooks/members/member_XX/`와 담당 직무 Notebook에서 작업.
+4. 원본과 mapping을 보존하며 `.work/candidates/`에 표준화 후보 생성.
+5. 사람 검수 후 catalog 승인, 해시/manifest 등록.
+6. 승인 데이터만 Notebook·Dashboard에서 조회.
+7. 결과는 `outputs/`에 저장하고 portfolio에 Issue/PR/테스트 증거 연결.
+
+`TEAM_CONTRIBUTIONS_ARCHIVE.zip`은 역사적 개인 연습 파일 보존용 별도 자료이며, 위 실행용 SOURCE_TEAM에 자동 복사하지 않는다.

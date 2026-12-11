@@ -1,9 +1,9 @@
 import nbformat
-from src.common.paths import ROOT
+from scripts.run_all import starter_notebooks
 
 def test_notebook_templates():
-    paths = [p for p in (ROOT / "notebooks").rglob("*.ipynb") if ".ipynb_checkpoints" not in p.parts]
-    assert len(paths) >= 8
+    paths = starter_notebooks()
+    assert len(paths) == 14
     for path in paths:
         book = nbformat.read(path, as_version=4)
         nbformat.validate(book)

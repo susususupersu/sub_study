@@ -1,39 +1,132 @@
-# 검수 대장 (2026-12-08)
-초기 구축본; 실제 통계 분석 결과 없음.
-- [x] 초기 main 반영 및 Issues #5~#20 등록
-- [x] 20종 신규 Labels, 8종 Milestones, 16건 Issue 연결: https://github.com/susususupersu/sub_study/actions/runs/48024466653
-- [x] Linux 초기 환경 및 KOSIS 목록 합성 테스트: https://github.com/susususupersu/sub_study/actions/runs/48024927132
-- [x] Linux 표준 전처리·관측값 통합·Streamlit 6개 페이지 합성 실증: https://github.com/susususupersu/sub_study/actions/runs/48026089743 (Linux job만 성공)
-- [x] 임시 PostgreSQL 16 중복 적재, 별도 DB 백업·복원 및 건수 검증: https://github.com/susususupersu/sub_study/actions/runs/48026089816
-- [x] Windows/Linux .venv 설치·pip check 및 재검수: https://github.com/susususupersu/sub_study/actions/runs/48026890569 ; Bug #21 종료
-- [x] 16종 스킬 구조 및 8개 초기 노트북 실행: https://github.com/susususupersu/sub_study/actions/runs/48026890569
-- [x] 후보 CSV의 로컬 PostgreSQL 적재·중복·충돌 롤백: https://github.com/susususupersu/sub_study/actions/runs/48027389699
-- [x] 연도 가로형/복합 헤더 합성 처리 및 로컬 통계 조회 UI: https://github.com/susususupersu/sub_study/actions/runs/48028047912
-- [ ] 5인 운영체제/Python/커널/한글폰트/설치 재현
-- [ ] 조직 Projects/Discussion/권한 설정 및 실제 PR 실습
-- [x] KOSIS 공개 웹 전수 목록 137개 및 공식 분류/표 ID 확보; 기존 81개 화면 대조 일치
-- [ ] 개별 통계표 이용조건·모집단·단위·정의 및 인증 API 대조
-- [ ] 실제 원본 해시, 스키마, 병합 적합성 및 API 실증
-- [ ] 5인 로컬 DB 실증, 공동 DB 선택/승인/접속/권한/복원
-- [ ] 5개 실제 분석, 교차 실행, 통계 판단 및 종합 분석
-- [ ] 16종 스킬 실제 AI 지원환경 적용 및 사람 검수
-- [ ] 5인 모듈/AI/리뷰/발표/기여
-- [ ] 실제 대시보드 6페이지, 최종 보고서, Release
+# 팀 검수 대장
+- [ ] 6인 실제 PC clean checkout, Python 3.12/3.13, 커널, 한글폰트, 설치, 동료 교차 실행
+- [ ] 실제 조직 Projects / 권한 / Issue / PR / CI 실습
+- [ ] 137 후보 원문 정의·권리·모집단·단위 및 원본 해시 확인 (실제 수집·적재·분석은 팀원 수행)
+- [ ] 실제 승인 CSV / 병합 적합성 / 직무별 분석과 종합 분석
+- [ ] 15종 AI 스킬 활용 증거 및 6인 모듈/리뷰/발표/개인 기여
+- [ ] 최종 Dashboard 통합 1+직무별 6페이지, 보고서, 발표, Release 승인
 
-- [x] 가로형 합성 CSV → 검수 후보 → 임시 PostgreSQL → 동일 계열 조회: https://github.com/susususupersu/sub_study/actions/runs/48028461706
-- [x] 소스 ZIP 및 별도 경로 복원: https://github.com/susususupersu/sub_study/actions/runs/48028461741 (169개 파일, 22개 테스트, 8개 노트북)
-- [x] 초기 v0.1.0 프리릴리스 및 ZIP/manifest 실제 등록: https://github.com/susususupersu/sub_study/releases/tag/v0.1.0
-- [x] KOSIS 화면 6개 열린 분류 81개 명칭/수록기간 관찰 (후속 전수 확보 완료)
-- [x] KOSIS 1차 목록 구조 및 수정 경로 합성 CI 재검수: https://github.com/susususupersu/sub_study/actions/runs/48029730539
-- [x] 동일 변경의 PostgreSQL 통합 재검수: https://github.com/susususupersu/sub_study/actions/runs/48029730429
-- [x] Windows Python 자동 탐색 개선 및 잘못된 경로 거부/기존 venv 보존: https://github.com/susususupersu/sub_study/actions/runs/48030712675
-- [x] 최신 PostgreSQL 통합 재검수: https://github.com/susususupersu/sub_study/actions/runs/48030712706
-- [x] 최신 소스 178개, 23개 테스트, 8개 초기 노트북 복원: https://github.com/susususupersu/sub_study/actions/runs/48030712716
-- [x] KOSIS 공식 국내 통계 일반 이용조건 확인 (개별 표 예외 검수 미완료)
-- [x] v0.1.1 개선 환경 Release 및 ZIP/manifest 실제 등록: https://github.com/susususupersu/sub_study/releases/tag/v0.1.1
-- [x] KOSIS 목록받기 > 기업경영 공식 UI 확인 (실제 목록 파일 확보 및 전수 검증은 미완료)
 
-- [x] 대표 2개 표 상세정보: 가중치 적용 표본조사 주석 확인 (실제 자료 및 단위 미확인)
-- [ ] 전수 목록 변경 자동검수 및 팀원 교차 검토
+## 2026-12-11 독립 재검수 및 실행환경 사전검사 개선
+- [x] v3.2 SOURCE_TEAM을 새 작업 디렉터리에 추출하고 파일 구조 재확인.
+- [x] `python -m pytest -q`: 55 passed / 3 skipped (변경 전 기준 재현).
+- [x] `SUB_STUDY_KERNEL=python3 python scripts/run_all.py --mode starter`: 55 passed / 3 skipped 및 Notebook 15/15 실행 성공. 이 검수 컨테이너에는 `sub_study` 커널이 없어 설치된 `python3`를 명시적으로 선택했다.
+- [x] `python -m compileall -q src scripts dashboard tests`: 통과.
+- [x] `bash -n scripts/setup.sh scripts/run_dashboard.sh`: 통과.
+- [!] `python scripts/check_environment.py`: Streamlit 미설치로 실패. 현재 검수 컨테이너에는 실제 Dashboard UI 실행 환경이 없다.
+- [x] Notebook runner에 커널 사전 확인 및 사용 가능한 커널·setup 안내 추가. 자동으로 다른 커널을 선택하지 않는다.
+- [x] 환경 검사기가 누락 패키지를 한 번에 안내하고 `sub_study` 커널 등록 여부를 확인하도록 개선.
+- [x] 팀 설정의 `branch`를 `branch_prefix`로 명확화. 개인 장기 브랜치가 아니라 Issue별 단기 브랜치 이름공간으로 정의.
+- [x] Git workflow 문서 중복/충돌을 단일 Issue→단기 branch→PR→동료 review→CI→승인 병합 절차로 통합.
+- [ ] Streamlit 설치 환경에서 7개 화면 AppTest 및 실제 UI 검수.
+- [ ] Python 3.12, Windows, 실제 팀원 6대 PC의 clean checkout 및 교차 실행.
+- [ ] 원격 Issue/Label/Project/PR 동기화는 사용자 승인 전 미실시.
 
-- [ ] Organization Projects 실제 생성/연결/17개 업무/필드·뷰/자동 추가 검수: 별도 승인된 조직 Projects 인증 또는 브라우저 조작 필요. 수동 초기화 프로그램 및 무변경 계획 테스트 추가.
+**검수 한계:** 이 실행은 Linux Python 3.13.5의 격리 작업 폴더에서 수행했다. 사용자 PC의 Python 3.13.8, Windows batch, 실제 조직 권한과 UI는 검증하지 않았다. Notebook 실행은 원본 `.ipynb`를 저장하지 않는 `NotebookClient` 경로로 수행했다.
+
+## 2026-12-11 후속 검수 — v3.3 로컬 운영 규칙 정비
+- [x] `python -m pytest -q`: **60 passed / 3 skipped**.
+- [x] `python -m compileall -q src scripts dashboard tests`: 통과.
+- [x] `bash -n scripts/setup.sh scripts/run_dashboard.sh`: 통과.
+- [x] Tracking dry-run: 6명 / 24개 로컬 Issue 후보 / `area: management` label 후보 확인.
+- [x] Organization Project dry-run: Area option에 `management` 포함, Issue #13 기대 영역이 `management`로 설정됨. 원격 Issue #13은 여전히 `finance`이므로 동기화 guard가 필요.
+- [x] Notebook runner 기본 커널 사전 검사: `sub_study` 미등록 시 설치 스크립트와 현재 커널 목록을 안내하고 중단.
+- [x] 환경 검사기: 누락된 필수 패키지를 일괄 안내하도록 개선. 현재 실행환경에서는 Streamlit 미설치가 명확히 표시됨.
+- [x] 6인 팀 설정의 `branch` 필드를 `branch_prefix`로 명확화. 장기 개인 브랜치가 아니라 Issue별 단기 브랜치 네임스페이스로 사용.
+- [x] Git 협업 문서의 중복·충돌 절차를 단일 워크플로로 정리.
+- [!] `SUB_STUDY_KERNEL=python3`로 Notebook 15개 모두 `PASS` 출력까지 확인했으나, ChatGPT 격리 런타임의 Jupyter kernel cleanup 과정에서 `InvalidStateError`가 발생해 runner 종료 코드를 안정적으로 확인하지 못함. 이는 Notebook 셀 실행 실패가 아니라 호스트 런타임 정리 문제로 분리 기록.
+- [ ] Streamlit 설치 환경에서 Dashboard AppTest 3개와 실제 UI 7개 화면 검수.
+- [ ] 프로젝트 `.venv`에서 setup → `sub_study` 커널 → run_all 정상 종료를 재현.
+- [ ] Python 3.12, Windows, 실제 팀원 6대 PC의 clean checkout 및 교차 실행.
+- [ ] 원격 Issue/Label/Project/PR 동기화는 사용자 승인 전 미실시.
+
+**검수 환경:** Linux Python 3.13.5, 격리 작업 폴더. 테스트 커널은 설치된 `python3`를 명시 지정했고, 호스트의 전역 `sitecustomize`가 Notebook kernel 시작에 개입하지 않도록 임시 검수 경로를 사용했다. 이 우회 설정은 저장소에 포함하지 않았다. 실제 사용자 PC·Windows·Python 3.12 검증을 대체하지 않는다.
+
+
+## 2026-12-11 clean-start v3.4 — 진행 중
+- [x] 공통 합성 실습 Notebook 및 Dashboard 데모 제거.
+- [x] 테스트 CSV/YAML Fixture를 저장소에서 제거하고 테스트 코드/임시 디렉터리에서 생성하도록 변경.
+- [x] CI candidate 생성 입력을 `.work` 임시 디렉터리로 이동하고 종료 시 삭제하도록 변경.
+- [x] Git 승인 경계 및 main 보호·기존 이력 보존 규칙 문서화.
+- [ ] 전체 pytest 및 notebook runner 재검수.
+- [ ] Windows Python 3.12/3.13 설치·Dashboard UI·실제 브라우저 검수.
+- [ ] GitHub PR CI 및 동료 리뷰.
+
+## 2026-12-11 원격 구축 재개
+- 신규 작업 브랜치 `setup/six-role-integration`; 정리 커밋 `f49e2af4fe623fea512cc1ff2fddab60dd152946`; Draft PR #44.
+- 기존 Git 연습 파일 6개와 포트폴리오 연습 문구를 원격 작업 브랜치에서만 정리했다. 전체 이전 이력은 검증된 Windows Git bundle에 보존. main 변경 없음.
+- 기존 정리 커밋에 대한 Windows/Ubuntu Actions 성공: https://github.com/susususupersu/sub_study/actions/runs/48702288415 . v3.4 자체 CI는 미실시.
+- v3.4 로컬 pytest 64 passed / 3 skipped; compileall, Bash syntax, Tracking/Project dry-run 통과.
+- 팀 계정 확정 상태 허용 및 중복 검사; 공통 starter 14개와 개인 초안 분리; 실제 데이터 입력 후에도 초기상태 고정 테스트가 오류를 일으키지 않도록 수정.
+- UI, 14개 Notebook runner 정상 종료, Windows 6인 PC 실제 검수는 미완료.
+- 실제 데이터 수집·적재·분석 없음. 실제 계정은 미배정 상태.
+
+
+## 2026-12-11 v3.4 독립 소스 검수 보완
+- [x] SOURCE_TEAM v3.4 ZIP SHA256 및 manifest 대조: 212개 파일, 중복 경로 0, CRC 오류 0.
+- [x] `python -m pytest -q`: 64 passed / 3 skipped. 3건 모두 Streamlit 미설치로 Dashboard UI tests가 skip된 것.
+- [x] `python -m compileall -q src scripts dashboard tests`: 통과.
+- [x] `bash -n scripts/setup.sh scripts/run_dashboard.sh`: 통과.
+- [x] Markdown 내부 상대 링크 누락 0건.
+- [x] 14개 starter Notebook 모두 nbformat 검증 통과, 저장된 실행 출력 0건.
+- [x] 14개 starter Notebook을 격리된 Python 3.13.5 `python3` kernel로 개별 실행: 14/14 PASS.
+- [!] `scripts/run_all.py` 통합 실행의 정상 종료코드는 확인하지 못함. `sub_study` kernel이 없는 검수 컨테이너에서 기본 실행은 예상대로 중단되었고, `SUB_STUDY_KERNEL=python3` 통합 실행은 호스트 kernel cleanup 제한으로 종료 상태 미확인. 개별 Notebook 실행 성공과 runner 종료 검수는 구분한다.
+- [!] Streamlit UI 7개 화면은 이 컨테이너에 Streamlit이 없어 미검증. 사용자 PC 기존 `.venv`에는 Streamlit이 설치된 것을 확인했으나, v3.4 소스가 아직 PC Clone에 반영되지 않아 v3.4 UI 통과로 처리하지 않는다.
+- [x] 6인 팀 설정: 6개 `job_function`, 6개 독립 workspace, 6개 Dashboard page, 실제 GitHub 계정은 미배정 상태 확인.
+- [x] 137개 통계표 목록 및 11+126개 메타데이터 검토 파일 존재 확인. `data/original/` 및 `data/processed/`에는 안내 README만 있으며 실제 관측값 CSV는 없음.
+- [x] 인증정보 패턴 검사에서 검출 0건.
+- [x] SQL/PostgreSQL 운영·학습·적재 코드와 SQL skill은 활성 SOURCE_TEAM에 포함되지 않음. 과거 CI/PR/Issue 이력은 Git history에 보존.
+- [x] 과거 결정 문서 및 Release 문서에 대한 역사 기록 색인 `docs/decisions/archive/README.md` 추가. 원문은 원본 커밋 permalink로 접근한다.
+
+**검수 환경 한계:** Linux Python 3.13.5 격리 컨테이너. 이 검수는 실제 Windows PC의 v3.4 설치·Dashboard 브라우저·6인 교차 실행을 대체하지 않는다.
+
+## 원격 GitHub 현황 (2026-12-11 재확인)
+- `main`: `ba98a69bc79611e8fbd142f435e3e34b1fe22ad3` 유지.
+- `setup/six-role-integration`: `f49e2af4fe623fea512cc1ff2fddab60dd152946`.
+- Draft PR #44 열림, 현재 원격 변경 파일은 정리 파일 7개뿐이며 v3.4 SOURCE_TEAM은 아직 반영되지 않음.
+- 정리 커밋의 Windows/Ubuntu CI success. v3.4 자체 CI는 아직 미실시.
+- 사용자 PC 기존 Clone의 `.venv`: Python 3.12.16, Streamlit/ipykernel/pytest 설치 확인. 기존 branch baseline `pytest`: 28 passed; `scripts/check_environment.py` 통과. 이 결과는 v3.4 소스 검수가 아니다.
+- GitHub Projects 읽기에는 사용자 인증 토큰의 `read:project` scope가 필요함. scope 변경 요청은 실행하지 않았으며 Project/Issue/Label/권한은 수정하지 않음.
+
+
+## 2026-12-11 SOURCE_TEAM v3.4.2 패키지 무결성 표기 보완
+- [x] v3.4의 과거 결정·Release 문서 제거로 인한 탐색성 저하를 보완하기 위해 `docs/decisions/archive/README.md` 추가.
+- [x] 원본 결정·배포·PostgreSQL CI 증거·과거 팀원 실습 파일을 삭제하거나 재작성하지 않고 원본 commit permalink로 탐색 가능하게 정리.
+- [x] 별도 `TEAM_CONTRIBUTIONS_ARCHIVE.zip`이 v3.4.2 SOURCE_TEAM에 포함되어 있지 않음을 문서에 명시. 팀원 기여 이력은 Git history와 검증된 Git bundle backup에서 보존.
+- [x] SOURCE_TEAM v3.4.2: 213개 파일. 개별 파일 SHA256은 배포 manifest로, 소스 ZIP SHA256은 외부 checksum sidecar로 검증한다. 소스 내부 문서에는 자기 자신의 아카이브 해시를 기록하지 않는다.
+- [x] stage script에 manifest 파일 수·경로·각 파일 SHA256 검증을 추가. 기본 dry-run, `--apply`도 파일 staging까지만 수행하며 commit/push하지 않는다.
+- [ ] 사용자 PC에서 v3.4.2 ZIP 다운로드 확인, dry-run 변경 목록 검토 및 staging.
+
+
+## 2026-12-11 Windows Python 3.12 v3.4.2 staging 검수
+- [x] 외부 배포 ZIP SHA256 54fd6c5c4ac6acd6d755a6ac6e0b3f0a5f802b7c3c630934abd664da0a4ed4ec 확인.
+- [x] 내부 SOURCE_TEAM ZIP SHA256 235af2f7d2335350c7f4536233eba7cce05095f092038d661085f3c0907f0433 및 manifest 213개 파일 해시 확인.
+- [x] 사용자 PC 전용 작업 브랜치에서 staging 적용: ADD 106 / REPLACE 96 / REMOVE 85. 커밋·Push는 검수 완료 전 보류.
+- [x] Windows Python 3.12.16에서 최초 pytest 65 passed / 3 failed. 실패 원인은 Path.read_text()의 Windows 기본 CP949와 UTF-8 한글 문서 충돌.
+- [x] tests/test_governance.py의 모든 문서 읽기를 UTF-8 명시 방식으로 수정.
+- [x] git diff --cached --check 통과. 신규 소스 3개 파일의 불필요한 EOF 빈 줄도 정리.
+- [x] 최종 python -m pytest -q: 68 passed.
+- [x] python -m compileall -q src scripts dashboard tests: 통과.
+- [x] python scripts/check_environment.py: Python 3.12.16 / Malgun Gothic / import 검사 통과.
+- [x] python scripts/run_all.py --mode starter: pytest 68 passed 및 starter Notebook 14/14 실행 PASS, 종료 코드 0.
+- [x] Streamlit AppTest에서 통합 화면과 6개 직무 페이지 총 7개 화면 검수 통과. 미승인 데이터가 실제 수치로 표시되지 않는 승인 게이트 확인.
+- [ ] 실제 브라우저/HTTP health 확인 및 Python 3.13.8 교차 실행.
+- [ ] GitHub Actions 전체 CI, 동료 리뷰, PR 승인.
+- [ ] Issue/Label/Organization Project의 6인 전환은 별도 원격 변경 승인 범위로 유지.
+- 실제 KOSIS 관측 데이터 수집·적재·분석은 수행하지 않음. 데이터 폴더에는 팀별 README만 유지.
+- 실제 GitHub 계정은 6명 모두 미배정이며 config/team.json의 assignee는 null 유지.
+
+Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도록 테스트 코드에서 저장소 문서를 UTF-8로 명시적으로 읽는다. 원본 문서 인코딩을 변환하지 않는다.
+
+
+## 2026-12-11 Windows 교차 환경 최종 회귀 검수 — v3.4.2 staged tree
+- [x] Python 3.12.16 전체 CI 진입점 scripts/ci_validate.py 종료 코드 0: pip check, environment, Ruff, pytest, Notebook runner, compileall, flat/wide 임시 후보 생성 및 개별 정리 모두 통과.
+- [x] Python 3.13.8 격리 venv 전체 CI 진입점 scripts/ci_validate.py 종료 코드 0: 동일 항목 모두 통과. 3.13 venv는 uv로 만든 임시 환경에 pip를 별도 추가해 실행했으며, 프로젝트 .venv는 변경하지 않았다.
+- [x] 두 버전 각각 Ruff 전 파일 검사 통과, pytest 68 passed, starter Notebook 14/14 실행 통과, Dashboard AppTest 7/7 통과.
+- [x] Streamlit 서버 실제 시작 후 http://127.0.0.1:8765/_stcore/health 응답 200 / ok 확인. 테스트 서버는 종료했다.
+- [x] Windows scripts/setup.bat에 uv-managed Python 3.12/3.13 자동 탐지 추가. py launcher가 없는 PC에서 uv python find 경로를 이용하는 scratch 환경 설치 smoke test 통과, 임시 폴더 삭제 확인.
+- [x] Ruff 검사에서 발견한 48개 스타일 경고를 수정하고 전 파일 Ruff check 통과. imports 정리, 중복 import 제거, 테스트 문서 UTF-8 명시, 불필요한 semicolon/unused 변수/lambda 등 수정.
+- [x] CI workflow가 Python 3.12/3.13 × Windows/Linux 4-way matrix에서 Ruff를 실행하도록 ci_validate.py에 Ruff gate 추가. 실제 GitHub Actions 원격 matrix 결과는 Push 후 확인한다.
+- [x] Git diff --cached --check 통과. 데이터 원본·처리 폴더는 팀별 README만 있으며 관측값 CSV는 없다. CI 합성 후보와 3.13 임시 환경은 별도 .work 아래에서 정리 예정이다.
+- [ ] 임시 .work/venv313 및 비어 있는 candidates 폴더 제거 후 최종 staged tree 확인.
+- [ ] 커밋·Push 후 GitHub Actions 4-way matrix 결과 확인.
