@@ -49,3 +49,27 @@ Project #1: https://github.com/orgs/susususupersu/projects/1
 - Project #1, View, Field, Workflow, 카드, 권한은 변경하지 않았다. Area 옵션에 `management`가 실제 포함되어 있는지는 이번 UI 읽기 전용 확인만으로 확정하지 않았다.
 - `.github/workflows/bootstrap-org-project.yml`은 workflow_dispatch 수동 실행이며 기본값은 dry-run. 실제 apply는 main에서 명시적으로 apply를 선택하고 별도 `SUB_STUDY_PROJECT_TOKEN`이 있어야 실행된다. 이번 작업에서는 workflow를 실행하지 않았고 Project #1에 대한 쓰기 작업도 하지 않았다.
 
+
+## 2026-12-11 최신 Project #1 읽기 전용 재검수
+확인 시점: 2026-12-11 13:17 UTC 전후. GitHub 브라우저 UI에서 Project #1을 열어 읽기 전용으로 확인했으며, Project 카드·필드·View·Workflow를 수정하지 않았다.
+
+### 현재 구조
+- 카드 19개: Issue #5~#21, #23, #45.
+- View 5개: 전체 업무, 진행 보드, 4주 로드맵, 검수·승인, 장애 업무.
+- 표시 필드 13개: Title, Assignees, Status, Linked pull requests, Sub-issues progress, Review owner, Blocker, Evidence, Start date, Due date, Effort, Priority, Area.
+- Workflow 화면 표시: 4 enabled. Sync with issue status는 Off. Auto-add sub-issues는 On, Item closed는 On이며 이슈 종료 시 Status=Done 설정을 확인했다. 나머지 Workflow의 개별 조건은 이번 세션에서 모두 재검증하지 못했다.
+
+### View 현황
+- 진행 보드: Backlog 9, Ready 0, In Progress 7, Review 0, Approval 0, Done 3.
+- 검수·승인 View 필터 status:Review,Approval 결과 0개.
+- 장애 업무 View 필터 label:blocked 결과 0개.
+- 4주 로드맵은 날짜 또는 Iteration 필드 값이 없어 "at least one date or iteration field" 안내가 표시된다. 테이블에는 Start date와 Due date 필드가 보이지만 현재 카드 일정은 채워져 있지 않다.
+
+### 미해결 데이터 정합성
+- Issue #13 — 직무 2 경영관리/경영 분석의 Project Area 값이 finance로 표시된다. 기대 영역은 management이나 자동 수정하지 않았다.
+- Issue #45 — 직무 6 재무·회계/총무 분석 카드의 Priority와 Area 값이 비어 있다. 자동 입력하지 않았다.
+- M1~M6은 모두 due date 없음, 각 milestone 0% / closed 0건. 기존 M7도 별도 Open milestone으로 존재하며 수정하지 않았다.
+- 브라우저에는 Make a copy 모달의 로딩 오류 및 "You can't perform that action at this time" 알림이 보였으나, 복사·생성·수정 작업은 실행하지 않았다.
+
+### 판단
+Project의 기본 카드·View·필드·Workflow 골격은 존재한다. 다만 4주 로드맵 일정, Issue #13 Area, Issue #45 Priority/Area는 미완성이다. Project #1은 사용자 승인 전까지 읽기 전용으로 유지한다.

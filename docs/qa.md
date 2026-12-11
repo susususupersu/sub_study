@@ -199,3 +199,12 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - [x] 현재 저장소 실제 백업·검증·복원 E2E: 25개 파일, 승인 processed CSV 0건, raw/candidate 미포함. catalog 137행·manifest 0행, 핵심 metadata 해시 4/4 일치, 원본 저장소 변경 없음.
 - [!] 백업 ZIP은 암호화되지 않음. 원본 또는 비공개 후보를 포함한 ZIP은 로컬 전용으로 보호하고 공개 Git/외부 공개 금지.
 - [x] 백업·복원 추가 후 최신 소스 전체 CI 93 passed, Starter Notebook 14/14 PASS, Python 3.12.16 환경·Ruff·compileall 통과.
+- [x] 최신 커밋 d45cef8 기준 Python 3.13.8 clean Clone + 공통 환경 Junction에서 전체 CI 93 passed, Starter Notebook 14/14 PASS, worktree clean.
+
+## 2026-12-11 GitHub Project #1 읽기 전용 재검수
+- [x] Project #1 카드 19개, View 5개, 필드 13개, Workflows 4 enabled 확인. Project 쓰기 작업 0건.
+- [x] 진행 보드 Backlog 9 / Ready 0 / In Progress 7 / Review 0 / Approval 0 / Done 3 확인.
+- [x] Sync with issue status Off, Auto-add sub-issues On, Item closed On 확인. 검수·승인 View 0건, blocked View 0건.
+- [!] 4주 로드맵은 날짜/Iteration 값이 없어 비어 있음. M1~M6 due date 없음·0% 진행.
+- [!] Issue #13 Area=finance(기대 management), Issue #45 Priority/Area 미입력. 사용자 승인 전까지 수정하지 않음.
+- [x] 브라우저 Make a copy 로딩 오류 관찰. 복사/생성/수정 실행 없음.
