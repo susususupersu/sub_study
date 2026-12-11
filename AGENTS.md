@@ -15,7 +15,8 @@
 - 직무명·분석범위·내부 코드·경로·branch_prefix의 단일 기준은 config/team.json이다.
 - 직무별 Notebook, Dashboard 페이지, outputs는 각 담당자가 관리한다. 공통 src 및 schema 변경은 별도 Issue와 동료 리뷰를 거친다.
 - 2026-12-11 사용자 승인은 새 작업 브랜치 생성, 해당 브랜치의 커밋·push·PR 작성, 확인된 임시 테스트 산출물의 활성 저장소 정리를 허용한다.
-- main 직접 push, force push, reset으로 이력 재작성, 기존 팀원·복구 브랜치 삭제, 기존 PR 병합·닫기, Issue/Label/Project/권한 변경, Release 및 외부 공개는 이 승인에 포함되지 않는다. 별도 절차와 검수가 필요하다.
+- 2026-12-11 별도 사용자 승인은 Issue #7, #8, #9, #11~#20의 본문·제목 정비, Issue #13 Area Label 정정, 신규 Issue #45 생성, Milestone #3~#8 설명 및 #6 제목 변경을 허용했다. Issue #10/#21/#23, Organization Project #1, main 병합, 계정·권한, 기존 PR·브랜치 삭제, Release 및 외부 공개는 이 승인에 포함되지 않는다.
+- main 직접 push, force push, reset으로 이력 재작성, 기존 팀원·복구 브랜치 삭제, 기존 PR 병합·닫기, Project/권한 변경, Release 및 외부 공개는 별도 절차와 승인이 필요하다.
 - 기존 커밋·PR·팀원 기여는 일반 커밋으로 보존한다. 파일 삭제는 새 커밋에 기록하며 과거 이력을 재작성하지 않는다.
 
 ## 4. 데이터 계약
@@ -26,7 +27,8 @@
 - 표준 관측값의 키와 결측 규칙은 src/data.py 계약을 따른다. 0과 결측을 구분하고 총계와 세부 항목을 중복 합산하지 않는다.
 - 병합 전 모집단, 조사방법, 연도, 분류 버전, 집계 수준, 단위, 분모 및 cardinality 검수. 미승인 병합 금지.
 - 합성과 실제 통계를 명확히 구분한다. 합성 값은 자동화 테스트 내부에서만 생성한다. 실제 통계와 혼동될 수 있는 합성 CSV, Notebook 실습, Dashboard 데모 데이터를 활성 데이터 경로에 두지 않는다.
-- 실제 KOSIS 원본 수집·적재·분석은 팀원이 수행한다. AI는 데이터 수집을 대신하지 않는다.
+- 실제 KOSIS 원본 수집·파일 적재·분석은 팀원이 수행한다. AI는 데이터 수집을 대신하지 않는다.
+- 데이터 저장·처리·공유는 CSV와 Python 기반으로 한다. SQL 언어·쿼리, PostgreSQL 및 관계형 DB 운영은 현행 프로젝트에서 전면 제외한다.
 
 ## 5. 구현 규칙
 - src/config.py: 경로/설정; team.py: 직무·팀 계약; collection.py: 수집 및 목록 검수; data.py: 정제·표준화·병합; repository.py: 승인·저장·조회; visualization.py: 시각화.

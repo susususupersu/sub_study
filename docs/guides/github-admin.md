@@ -10,20 +10,27 @@
 ## Labels 및 Milestones
 - Issue type: task/data/analysis/bug/review/research/docs/ai.
 - Area 내부 코드: common/structure/management/employment/innovation/market/finance/integration.
-- 원격 Label 조회(2026-12-11)에서는 `area: management`가 아직 없었다. clean-start PR 이후 Issue #13을 `management`로 정정할 때 Label 생성도 함께 반영한다. Project Area option은 별도 확인 후 수정한다.
-- Milestones: M0 기획, M1 환경, M2 데이터 목록/검수, M3 Python 표준화, M4 6개 직무별 분석, M5 통합, M6 결과물, M7 최종 검수. 날짜는 팀 합의 후 입력.
+- `area: management` Label을 2026-12-11 생성하고 Issue #13에 적용했다. 직무 02 경영관리의 올바른 분류다.
+- M0~M7 Milestone 번호는 기존 번호를 유지한다. M1~M6 설명은 CSV/Python 중심 6인 체계로 갱신했으며 M4 제목은 `M4. 직무별 분석`으로 변경했다.
+- SQL·PostgreSQL·관계형 DB 운영·학습·적재·접속·백업은 현행 프로젝트 범위에서 전면 제외한다. 파일 기반 CSV와 Python으로 운영한다.
 
 ## Organization Project #1
-
 - [중견기업 종합 분석 프로젝트](https://github.com/orgs/susususupersu/projects/1)
 - 2026-12-09 UI 읽기 전용 증거: 5개 View, 6개 Status, 8개 사용자 정의 필드, 표에 표시된 13개 컬럼, 18개 항목(#5~#21 및 #23), Workflows 4 enabled.
-- QA Issue #23은 2026-12-09 자동 추가·Backlog·완료 동작을 확인한 뒤 closed/completed 처리된 검수 기록이다. 실제 분석 업무가 아니며 이력은 보존한다. Project 카드가 남아 있다면 카드만 제거하고 Issue 이력은 유지한다.
+- QA Issue #23은 2026-12-09 자동 추가·Backlog·완료 동작을 확인한 뒤 closed/completed 처리된 검수 기록이다. 실제 분석 업무가 아니며 이력은 보존한다.
 - 미검증: 각 View의 실제 필터/그룹/정렬, 4개 Workflow의 개별 규칙·실행 이력, 조직 구성원별 권한, Discussions 접근. 화면에 표시된 4 enabled는 개별 규칙 검증을 뜻하지 않는다.
-- 기존 필드·옵션·상태·업무를 삭제하거나 덮어쓰지 않는다. Project 동기화는 별도 승인 후 읽기 전용 점검부터 한다.
+- 기존 필드·옵션·상태·업무는 변경하지 않았다. Project option 및 #13 카드의 Area 값은 별도 읽기 전용 확인이 필요하다. 이번 승인 범위에 Project 수정은 포함되지 않았다.
 
-## 원격 이슈 정합성
+## 2026-12-11 승인된 Issue·Milestone 정비 결과
+- 기존 Issue #7, #8, #9, #11~#20을 6인 회사 직무 및 CSV/Python 운영 기준으로 갱신했다. #10 및 #21, #23 등 미선택 Issue는 변경하지 않았다.
+- Issue #8은 과거 PostgreSQL 실증 이력을 보존하면서 현재 업무를 CSV/Python 공통 파일 환경·백업·복원 검수로 재정의했다. 닫거나 삭제하지 않았다.
+- Issue #13은 `area: finance`에서 `area: management`로 정정했다.
+- 신규 Issue #45 `직무 6 — 재무·회계·총무 / 재무·회계 분석`을 생성하고 `area: finance`, M4(#6)에 연결했다. 담당자는 미배정이다.
+- M1(#3), M2(#4), M3(#5), M4(#6), M5(#7), M6(#8)의 설명을 CSV/Python 및 6개 직무 기준으로 갱신했다. M4 제목은 직무별 분석으로 변경했다.
+- 기존 Issue 본문은 현행 기준을 위에 두고, 이전 본문 원문을 접힌 보존 섹션으로 유지했다. 댓글·상태·기존 Issue 번호·기존 Milestone 번호는 보존했다.
+- SQL·PostgreSQL 관련 기존 기록은 과거 이력 섹션에만 남아 있으며 현행 작업 요구사항에서는 제외한다.
 
-- 기존 Issue #12~#16은 6인 체제의 직무 01~05에 대응한다. #13은 현재 `area: finance`로 잘못 분류되어 있으며 `management`가 맞다. 직무 06 재무·회계·총무 전용 Issue는 새로 생성해야 한다.
-- #7, #12~#20의 본문·제목을 6인·회사 직무 기준으로 정비한다. #8 PostgreSQL은 역사적 제외 항목으로 보존하고, #10 실제 수집은 팀원 수행, #11은 Python/CSV 처리 인프라로 수정한다.
-- finance 전용 Issue는 신규 후보로 별도 제안하며, 번호·담당자는 원격 승인 후 정한다.
-- Issue/Label 변경은 clean-start PR과 별도로 정합성 계획을 적용한다. Project option·Workflow 및 구성원 권한은 읽기 전용 재검수 후 별도 작업으로 관리한다.
+## 남은 작업
+- Organization Project #1의 View·Field·Workflow 및 카드 Area 옵션을 읽기 전용으로 재확인한다. Project 권한이 확보되기 전까지 수정하지 않는다.
+- 팀원 6명 실제 계정과 참여 동의가 확인된 후 계정·담당자 배정을 별도 승인으로 진행한다.
+- Draft PR #44 동료 리뷰, 실제 팀원 PC 교차 테스트, main 병합은 별도 검수·승인 대상이다.

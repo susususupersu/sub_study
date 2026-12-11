@@ -10,37 +10,26 @@ Project #1: https://github.com/orgs/susususupersu/projects/1
 - Workflows 4 enabled 표시.
 - QA Issue #23에서 신규 Issue 자동 추가, 초기 Backlog, 테스트 Issue Done→closed/completed, 기존 #5~#21 값 보존을 실증.
 
+## 2026-12-11 GitHub Issue·Milestone 실제 반영
+- 승인 범위: Issue #7, #8, #9, #11~#20 본문·제목 정비, 신규 Issue #45 생성, Milestone #3~#8 설명 정비 및 #6 제목 변경.
+- #7: 6인 Python·VS Code·Git 개발환경.
+- #8: 기존 PostgreSQL 실증 이력은 보존하고 현재 업무를 CSV/Python 공통 데이터 파일 환경·백업·복원 검수로 재정의. Issue는 open 상태 유지.
+- #9: 기존 KOSIS 137개 통계표 후보 목록·메타데이터 및 6개 직무 분류.
+- #11: CSV 규격·Python 처리·품질검수 인프라. 실제 자료 수집·파일 적재·분석은 담당 팀원이 수행.
+- #12~#16: ① 경영기획/기업구조, ② 경영관리/경영, ③ 인사/고용·인재, ④ 전략기획/투자·혁신, ⑤ 마케팅/시장·성장.
+- #13의 Area Label을 finance에서 management로 정정하고 `area: management` Label을 생성.
+- #17: 6개 직무 결과 통합, #18: 통합 1+직무별 6 Dashboard, #19: 통합 보고서·6인 발표, #20: 6인 AI·자동화·포트폴리오 및 최종 검수.
+- 신규 #45: ⑥ 재무·회계·총무/재무·회계 분석. `area: finance`, M4(#6), 담당자 미배정.
+- M1(#3), M2(#4), M3(#5), M4(#6), M5(#7), M6(#8) 설명을 CSV/Python·6개 직무 기준으로 갱신. M4 제목은 `M4. 직무별 분석`.
+- 각 기존 Issue의 과거 본문 원문을 접힌 보존 섹션에 남겼다. 댓글·기존 번호·상태·Milestone 연결은 보존했다. #10, #21, #23 등 미선택 Issue는 변경하지 않았다.
+- SQL·PostgreSQL·관계형 DB는 현행 운영에서 전면 제외. 기존 기록은 역사적 증거로만 유지한다.
+
+## Project #1 변경 여부
+- 이번 승인 범위에 Organization Project #1의 View·Field·Workflow·카드 수정은 포함되지 않아 변경하지 않았다.
+- 2026-12-09 확인한 5개 View·6개 Status·8개 사용자 정의 필드·4개 enabled Workflow는 당시 관측 기록이며, 최신 설정 재검수는 미완료다.
+- Project option의 `management` 존재 여부, #13 카드의 Area 값, View별 필터·그룹·정렬, Workflow별 트리거·조건·실행 이력은 읽기 전용 재확인이 필요하다.
+
 ## 남은 검수
-- View별 필터·그룹·정렬 설정 상세, Workflow 4개의 이름·트리거·필터·실행 이력.
-- 실제 팀원 6명 권한과 Repository Write/Admin 분리.
-- Area option에 management가 존재하는지 확인. 원격 Issue #13의 현재 label은 finance이므로 동기화 전 수정안 검토가 필요.
-- Project option·View 필터·Workflow 상세는 최신 UI를 다시 읽기 전용 확인한 뒤 정합성 수정안을 적용한다. 구성원 권한 변경은 실제 6명 계정과 역할이 확인되기 전까지 금지한다.
-
-## 로컬 계획
-python scripts/bootstrap_org_project.py는 계획 출력, python scripts/bootstrap_tracking.py --dry-run은 Milestone/Label/6인 신규 Issue 후보를 출력한다. 기존 원격 상태와 예상 Area가 불일치하면 동기화 전에 중단하도록 검증한다. QA Issue #23은 닫힌 검수 이력으로 유지하고 Project 카드만 필요 시 제거한다.
-
-## 6인 전환 점검 (2026-12-11, 읽기 전용)
-
-### 확정된 직무·분석영역
-- 01 경영기획 / 기업구조 (structure)
-- 02 경영관리 / 경영 (management)
-- 03 인사 / 고용·인재 (employment)
-- 04 전략기획 / 투자·혁신 (innovation)
-- 05 마케팅 / 시장·성장 (market)
-- 06 재무·회계·총무 / 재무·회계 (finance)
-- 계정 배정은 팀 회의 전까지 하지 않는다.
-
-### 기존 GitHub 업무 데이터 불일치
-- Issue #13의 현재 라벨은 area: finance이나 승인된 역할과 로컬 기준은 area: management다. #13을 경영관리로 분류하고, 신규 여섯 번째 재무 분석 Issue에만 area: finance를 사용해야 한다.
-- Issue #7, #9, #12~#20에는 5인·5개 분야 또는 SQL/PostgreSQL·DB 중심의 과거 작업 문구가 남아 있다. 날짜가 있는 과거 검수 기록은 이력으로 보존하고, 현재 상단의 목표·체크리스트만 6인·CSV 기반으로 갱신한다.
-- Issue #8은 PostgreSQL 로컬 실증 업무다. 현행 프로젝트 명세에서 SQL/PostgreSQL 운영을 제외했으므로, 과거 실증 기록을 보존한 채 not planned로 종료하는 안을 검토한다.
-- Issue #11은 PostgreSQL 적재가 아니라 공통 CSV 규격·데이터 품질검수 업무로 전환하는 안을 검토한다.
-- 기존 Issue #12~#16은 5개 직무 분석 업무로 재사용하고, #13의 경영관리 분류를 바로잡는다. 여섯 번째 재무·회계 분석 Issue는 신규 1건으로 추가하는 안을 권고한다.
-- 기존 #7 공통 환경검수와 #20 최종 기여증빙에 개인별 체크리스트를 두면 된다. 현재 로컬 24개 Issue 후보는 기존 업무와 중복될 수 있으므로 일괄 생성하지 않는다.
-
-### Milestone 및 Project 처리 원칙
-- 현재 GitHub Milestone 번호는 M0=#2, M1=#3, M2=#4, M3=#5, M4=#6, M5=#7, M6=#8, M7=#9다. 숫자는 저장소의 실제 번호이며 M1/M4 같은 논리 키와 혼동하지 않는다.
-- M1 설명은 6인 Python·VS Code·Git 실행환경, M3 설명은 공통 CSV 규격·품질검수, M4 설명은 6개 직무별 분석·동료 리뷰, M5 설명은 6개 직무 간 교차 분석으로 정합성을 맞추는 안을 검토한다.
-- Project #1의 기존 View·필드·Workflow 및 항목 이력은 보존한다. Area 옵션 management 존재 여부와 #13 카드의 실제 Area 값은 권한이 있는 읽기 전용 재조회 후 판단한다.
-- 현행 연결 인증으로 Organization Project 세부정보를 읽을 수 없어 최신 View·Workflow·필드 값을 재검증하지 못했다. Project 권한이 확보되기 전까지 Project 변경을 시도하지 않는다.
-- 이 절의 Issue·Milestone·Project 변경은 제안 및 검수 결과이며, 원격 반영은 별도 승인 전까지 수행하지 않는다.
+- 팀원 6명 실제 PC에서 Clone·설치·Notebook·PR 절차 교차 실행.
+- Draft PR #44 동료 리뷰 및 CI 재확인. main 병합은 별도 승인 전까지 하지 않는다.
+- 계정 초대·담당자 배정·권한 변경·Release·외부 공개는 별도 승인 대상.

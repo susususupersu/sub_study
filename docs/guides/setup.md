@@ -9,7 +9,7 @@
 - 설치 스크립트는 프로젝트 `.venv`를 만들고 requirements를 설치한 뒤 `pip check`, `ipykernel` 등록, 환경 검사를 수행한다. 전역 Python·PATH는 변경하지 않는다.
 - VS Code에서 `.venv` 인터프리터와 `sub_study (.venv)` 커널을 선택한다. 설치 스크립트가 커널을 등록하지 못했다면 `run_all`은 사용 가능한 커널 목록과 재설치 방법을 안내하고 중단한다.
 - 검수 순서: `python scripts/check_environment.py` → `python -m ruff check src scripts dashboard tests` → `python -m pytest -q` → `python scripts/run_all.py --mode starter`.
-- SQL 서버는 필요하지 않다. `.env` 및 인증정보는 로컬에만 보관한다.
+- 파일 기반 CSV와 Python으로 데이터 처리·저장을 수행하며 별도 관계형 데이터베이스 서버는 설치·운영하지 않는다. `.env` 및 인증정보는 로컬에만 보관한다.
 
 ## Python 지원 근거 및 제한
 
