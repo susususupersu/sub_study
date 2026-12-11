@@ -78,6 +78,9 @@ def test_register_joins_both_evidence_sources_and_keeps_all_review_gates_pending
     assert all(row["unit_verification_status"] == "pending" for row in rows)
     assert all(row["population_verification_status"] == "pending" for row in rows)
     assert all(row["rights_verification_status"] == "pending" for row in rows)
+    assert all(row["transmission_date"] == "2026-01-01" for row in rows)
+    assert all(row["currentness_review_status"] == "pending" for row in rows)
+    assert all(row["latest_period_verified"] == "" for row in rows)
     assert all(row["review_decision"] == "pending" for row in rows)
     assert all(row["reviewer"] == "" for row in rows)
 
@@ -123,3 +126,56 @@ def test_register_refuses_to_overwrite_existing_file(tmp_path):
 
     with pytest.raises(FileExistsError, match="Refusing to overwrite"):
         build_review_register(c, b, r, out, expected_count=2)
+
+
+def test_register_overwrite_preserves_manual_review_fields(tmp_path):
+    candidates, basic, remaining = fixture_rows()
+    c = tmp_path / "candidates.csv"
+    b = tmp_path / "basic.csv"
+    r = tmp_path / "remaining.csv"
+    out = tmp_path / "register.csv"
+    write_csv(c, candidates)
+    write_csv(b, basic)
+    write_csv(r, remaining)
+
+    build_review_register(c, b, r, out, expected_count=2)
+    with out.open(encoding="utf-8-sig", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    rows[0].update({
+        "classification_review_status": "approved_by_team",
+        "unit_verification_status": "verified",
+        "population_verification_status": "verified",
+        "rights_verification_status": "approved",
+        "reviewer": "member_03",
+        "reviewed_at": "2026-12-12",
+        "review_decision": "approved",
+        "review_notes": "기존 수동 검토 기록 보존",
+        "currentness_review_status": "verified",
+        "latest_period_verified": "2025",
+        "currentness_checked_at": "2026-12-12",
+        "currentness_reviewer": "member_03",
+        "currentness_evidence_url": (
+            "https://kosis.kr/statHtml/statHtml.do?orgId=115&tblId=T1"
+        ),
+        "currentness_review_notes": "최신성 수동 검토 기록 보존",
+    })
+    write_csv(out, rows)
+
+    build_review_register(c, b, r, out, expected_count=2, overwrite=True)
+    with out.open(encoding="utf-8-sig", newline="") as handle:
+        refreshed = list(csv.DictReader(handle))
+    first = next(row for row in refreshed if row["table_id"] == "T1")
+    assert first["classification_review_status"] == "approved_by_team"
+    assert first["unit_verification_status"] == "verified"
+    assert first["population_verification_status"] == "verified"
+    assert first["rights_verification_status"] == "approved"
+    assert first["reviewer"] == "member_03"
+    assert first["reviewed_at"] == "2026-12-12"
+    assert first["review_decision"] == "approved"
+    assert first["review_notes"] == "기존 수동 검토 기록 보존"
+    assert first["currentness_review_status"] == "verified"
+    assert first["latest_period_verified"] == "2025"
+    assert first["currentness_checked_at"] == "2026-12-12"
+    assert first["currentness_reviewer"] == "member_03"
+    assert first["currentness_evidence_url"].startswith("https://kosis.kr/")
+    assert first["currentness_review_notes"] == "최신성 수동 검토 기록 보존"
