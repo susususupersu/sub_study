@@ -16,7 +16,7 @@
 - `latest_period_verified`: 최신성 검수 시 공식 KOSIS 화면에서 실제 확인한 최신 수록기간.
 - `currentness_checked_at`: 사람이 최신성을 확인한 날짜(YYYY-MM-DD).
 - `currentness_reviewer`: 검수 담당자 또는 팀원 슬롯.
-- `currentness_evidence_url`: 해당 검수를 뒷받침하는 공식 HTTPS KOSIS URL.
+- `currentness_evidence_url`: 검수 대상과 orgId/table_id가 일치하는 공식 HTTPS KOSIS 통계표 URL.
 - `currentness_review_notes`: 시계열 단절·갱신 지연·표 변경 등 보충 설명.
 
 검수 상태가 `pending`이 아니면 확인일·검수자·공식 근거 URL이 필수다. `verified` 및 `update_required`는 확인한 최신 수록기간도 필수다. Python 수집 대장 검수기가 이 조건을 검사한다. 검수 대장을 재생성할 때 기존 수동 검토 필드도 보존한다.
