@@ -1,5 +1,5 @@
 # 팀 검수 대장
-- [x] 단일 Windows PC에서 6개 격리 Clone·Git identity·branch·local origin·Python 3.12/3.13 가상환경·15개 Python starter·Dashboard·merge/충돌 검수 완료 (실제 6대 PC와 구분)
+- [ ] 최신 PR #44 HEAD에서 단일 Windows PC 6개 격리 Clone·Git identity·branch·local origin·Python 3.12/3.13 가상환경·15개 Python starter·Dashboard·merge/충돌 재검수 (이전 Python-only 20d9bc5 6/6 결과는 역사적 기준이며 최신 currentness 변경분 재검수 대기)
 - [!] 실제 6대 PC·OS 계정 권한·6개 실제 GitHub 계정·네트워크 환경·사람의 동료 리뷰는 단일 PC로 검증할 수 없어 미실시
 - [ ] 실제 조직 Projects / 권한 / Issue / PR / CI 실습
 - [ ] 137 후보 원문 정의·권리·모집단·단위 및 원본 해시 확인 (실제 수집·적재·분석은 팀원 수행)
@@ -302,3 +302,4 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - 대장 재생성 시 기존 수동 검수·권리·분류 기록을 보존하고, ID 누락·중복 또는 대장 간 ID 불일치는 차단한다.
 - GitHub Actions run `48860855628` (commit `711bb72`): Windows/Linux × Python 3.12/3.13 4/4 성공, 각 환경 pytest 116 passed, 15 Python starter 실행, Ruff·compileall·pip check 통과.
 - 실제 KOSIS 원본 수집·다운로드·관측값 생성·승인 및 실제 팀원 PC/사람의 검수는 수행하지 않았다. Issue #9는 원문 메타데이터·권리·분류·최신성의 사람 검수가 남아 있어 OPEN 유지한다.
+- 최신 PR #44 HEAD에 대한 단일 PC 6-Clone 재실행은 별도 대기 중이다. 이전 20d9bc5의 6/6 결과를 최신 currentness 변경분의 재검수로 간주하지 않는다.
