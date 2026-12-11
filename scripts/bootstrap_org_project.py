@@ -3,15 +3,24 @@ Never deletes projects, items, fields, or issues; never changes organization acc
 """
 import argparse
 import json
+import os
+import sys
+import urllib.error
+import urllib.request
+
+
+def configure_console_encoding():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+
+
 try:
     from scripts.team_plan import team_plan, proposed_issues
     from scripts.bootstrap_tracking import ISSUES
 except ModuleNotFoundError:
     from team_plan import team_plan, proposed_issues
     from bootstrap_tracking import ISSUES
-import os
-import urllib.request
-import urllib.error
 
 ORG = "susususupersu"
 REPO = "sub_study"
@@ -297,6 +306,7 @@ def verify_project(p, repo, issues, defaults, newly_added=()):
             "problems":problems,"manual_verification_remaining":plan()["manual"]}
 
 if __name__=="__main__":
+    configure_console_encoding()
     parser=argparse.ArgumentParser()
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument("--apply",action="store_true")

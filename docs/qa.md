@@ -130,3 +130,12 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - [x] Git diff --cached --check 통과. 데이터 원본·처리 폴더는 팀별 README만 있으며 관측값 CSV는 없다. CI 합성 후보와 3.13 임시 환경은 별도 .work 아래에서 정리 예정이다.
 - [ ] 임시 .work/venv313 및 비어 있는 candidates 폴더 제거 후 최종 staged tree 확인.
 - [ ] 커밋·Push 후 GitHub Actions 4-way matrix 결과 확인.
+
+
+## 2026-12-11 GitHub Actions 원격 4-way matrix 및 Windows 업무계획 CLI 검수
+- [x] Commit 0a19e7f에서 GitHub Actions run 48733579208 완료: ubuntu-latest / windows-latest × Python 3.12 / 3.13, 4개 job 모두 success.
+- [x] Windows에서 tracking dry-run 최초 실행 시 CP949가 직무 아이콘을 출력하지 못하는 오류 발견. bootstrap_tracking.py 및 bootstrap_org_project.py가 stdout/stderr를 UTF-8로 재설정하도록 수정.
+- [x] Windows 사용자 PC에서 bootstrap_tracking.py --dry-run 및 bootstrap_org_project.py plan-only 재실행 통과. 원격 Issue/Project 변경은 0건.
+- [x] 계획 산출물: 팀원 6명, 회사 직무 6개, 제안 Issue 24개, 실제 GitHub 계정 배정 0명.
+- [x] 수정 후 Ruff 전체 검사 통과, pytest 68 passed.
+- [ ] UTF-8 CLI 보완 커밋 Push 후 GitHub Actions 4-way matrix 재실행 결과 확인.

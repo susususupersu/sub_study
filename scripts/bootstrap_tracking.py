@@ -1,5 +1,14 @@
 """Idempotent repository-only setup; never deletes or changes existing definitions."""
 import json
+import sys
+
+
+def configure_console_encoding():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+
+
 try:
     from scripts.team_plan import team_plan, proposed_issues
 except ModuleNotFoundError:
@@ -37,6 +46,7 @@ LABELS = {
 }
 
 def main():
+    configure_console_encoding()
     import argparse
     parser=argparse.ArgumentParser(description="Read-only tracking plan")
     parser.add_argument("--dry-run", action="store_true")
