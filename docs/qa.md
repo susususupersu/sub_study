@@ -221,3 +221,4 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - [!] Python Proactor/ZMQ RuntimeWarning 1건이 Notebook 실행 중 출력되었으나 14개 Notebook PASS 및 전체 CI 종료 코드 0.
 - [!] 137개 원문 상세 정의·모집단·단위·권리의 최종 검수, 경계 분류의 팀 합의, 실제 GitHub 계정 배정은 미완료. Issue #9 OPEN 유지.
 - [x] 분류 후보 CSV 포함 실제 백업·검증·복원 E2E: 26개 파일, raw/candidate 원본 제외, 분류 후보 137행 복원, catalog/manifest/dictionary/merge_registry/domain_assignment_candidates SHA256 5/5 일치, 원본 저장소 변경 없음.
+- [x] 동일 최신 코드 커밋 f930b8f Python 3.13.8 clean Clone + 공통 가상환경 Junction 전체 CI: pytest 99 passed, Starter Notebook 14/14 PASS, 종료 코드 0. Proactor/ZMQ RuntimeWarning 1건은 통과 결과와 별도 기록.
