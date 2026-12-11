@@ -23,6 +23,7 @@
 | 원본 CSV 확보 | 0 |
 | 매핑 YAML | 0 |
 | 표준화 후보 CSV | 0 |
+| 최신성 검수 대기 | 137 |
 | 분석 승인 및 manifest 등록 | 0 |
 
 직무별 수량은 자동 분류 후보 건수다. 업무량 배분 또는 최종 분석 대상 승인으로 해석하지 않는다. 원문 상세 메타데이터의 관찰일은 2026-12-09이며, 현재 값·정의·모집단·단위·권리 확인을 대체하지 않는다.
@@ -88,6 +89,9 @@ init는 6개 직무 폴더와 수집 대장을 생성한다. 이미 존재하는
 4. 원문 다운로드 조건, 다운로드 시점, 인코딩, 헤더 행 수, 단위·분류·결측 표시를 별도로 기록한다.
 5. python scripts/setup_data_workspace.py refresh를 실행해 원본 수령 상태와 SHA256을 수집 대장에 기록한다.
 6. 표 ID, 수록기간, 모집단, 조사방식, 단위가 확인되지 않으면 매핑 및 분석을 보류한다.
+7. 최신성 검수는 과거 메타데이터 관찰일과 분리해 기록한다. `transmission_date`는 원문에 표시된 자료 전송일이며, 사람이 현재 KOSIS에서 확인한 최신 수록기간은 `latest_period_verified`에 별도로 기록한다.
+8. `currentness_review_status`는 pending / verified / update_required / unavailable / discontinued 중 하나로 관리한다. pending이 아닌 상태에는 검수일, 검수자, 공식 KOSIS 근거 URL을 기록하고 verified/update_required에는 최신 수록기간도 기록한다.
+9. `python scripts/setup_data_workspace.py status`에서 최신성 검수 상태별 건수를 확인한다. `refresh` 실행은 이 수동 검수 필드를 보존한다.
 
 공식 KOSIS: https://kosis.kr/
 CSV 다운로드 안내: https://sso.kosis.kr/civilComplaint/kosisGuideIndex.do?q_no=4
