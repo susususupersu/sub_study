@@ -90,7 +90,7 @@ init는 6개 직무 폴더와 수집 대장을 생성한다. 이미 존재하는
 5. python scripts/setup_data_workspace.py refresh를 실행해 원본 수령 상태와 SHA256을 수집 대장에 기록한다.
 6. 표 ID, 수록기간, 모집단, 조사방식, 단위가 확인되지 않으면 매핑 및 분석을 보류한다.
 7. 최신성 검수는 과거 메타데이터 관찰일과 분리해 기록한다. `transmission_date`는 원문에 표시된 자료 전송일이며, 사람이 현재 KOSIS에서 확인한 최신 수록기간은 `latest_period_verified`에 별도로 기록한다.
-8. `currentness_review_status`는 pending / verified / update_required / unavailable / discontinued 중 하나로 관리한다. pending이 아닌 상태에는 검수일, 검수자, 공식 KOSIS 근거 URL을 기록하고 verified/update_required에는 최신 수록기간도 기록한다.
+8. `currentness_review_status`는 pending / verified / update_required / unavailable / discontinued 중 하나로 관리한다. pending이 아닌 상태에는 검수일, 검수자, 대상 통계표의 orgId/table_id가 일치하는 공식 KOSIS URL을 기록하고 verified/update_required에는 최신 수록기간도 기록한다.
 9. `python scripts/setup_data_workspace.py status`에서 최신성 검수 상태별 건수를 확인한다. `refresh` 실행은 이 수동 검수 필드를 보존한다.
 
 공식 KOSIS: https://kosis.kr/
