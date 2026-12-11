@@ -159,3 +159,18 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - [!] Notebook 실행 중 Windows Proactor/ZMQ RuntimeWarning 1건이 출력되었으나 14개 Notebook은 모두 PASS하고 전체 CI 종료 코드는 0.
 - [ ] 실제 브라우저 UI/HTTP 재확인, 실제 팀원 6대 clean checkout 및 교차 실행.
 - [ ] Draft PR #44 동료 리뷰 및 최종 사용자 승인. main 병합·AI 작업 브랜치 정리는 별도 승인 전 미실시.
+
+## 2026-12-11 v3.2 후속 검수 — Windows clean checkout / Dashboard / 운영 증거
+- [x] 최신 작업 브랜치 `setup/six-role-integration`의 `daf8d70`를 기준으로 별도 clean checkout 2개를 구성. 기존 Clone은 변경하지 않았고 두 검증 worktree 모두 Git tracked 변경 0건.
+- [x] Windows Python 3.12.16: `scripts/setup.bat`가 py launcher 부재 환경에서 uv 관리 Python을 자동 탐색. 가상환경·pip check·환경 검사·Jupyter 커널 등록 통과. `scripts/ci_validate.py` 종료 코드 0.
+- [x] Windows Python 3.13.8: `scripts/setup.bat`에 설치된 인터프리터 전체 경로를 명시해 설치. 가상환경·pip check·환경 검사·Jupyter 커널 등록 통과. `scripts/ci_validate.py` 종료 코드 0.
+- [x] 두 Python 버전에서 pytest **70 passed**, Ruff, compileall, starter Notebook **14/14 PASS**, 임시 flat/wide 후보 생성 및 개별 정리 통과. `run_all.py --mode starter`의 사전 테스트도 70 passed.
+- [!] Windows Jupyter 실행 중 Proactor/ZMQ `add_reader` RuntimeWarning이 한 차례 표시되었으나 Notebook 14개 실행 및 전체 CI 종료 코드에는 영향이 없었다.
+- [x] Windows Python 3.12.16 / Streamlit 1.41.1 서버 실제 실행: health endpoint HTTP 200 / `ok`. 통합 화면과 직무별 6개 페이지를 실제 브라우저에서 각각 열어 페이지명·직무·데이터 준비 안내 확인.
+- [x] Dashboard 통합 화면은 후보 통계표 137개, 분석영역 배정 0개, 분석 승인 0개를 표시하고 실제 수치를 노출하지 않음. 6개 직무 화면은 실제 KOSIS 통계가 아직 연결되지 않았음을 표시. AppTest의 7개 페이지 실행 및 승인되지 않은 자료 차단 테스트도 전체 pytest에 포함되어 통과.
+- [x] 테스트용 Streamlit 서버는 종료. 기존에 실행 중이던 별도 서버는 변경하지 않음. 브라우저 검수는 페이지 DOM/텍스트와 상태 확인 기준이며 픽셀 단위 레이아웃·시각적 접근성 검수는 미완료.
+- [x] 활성 소스 스냅샷 214개 파일, `.sql` 파일 0개. 실행 코드·Notebook·설정에서 SQL/PostgreSQL/SQLite 런타임 의존성은 발견되지 않음(제외 정책을 확인하는 테스트 assertion 1건은 의도된 문자열 검사).
+- [ ] 나머지 팀원 PC 5대의 clean checkout 및 교차 실행.
+- [ ] 실제 KOSIS 원문 선택·권리 검수·CSV 적재·분석은 팀원 수행 후 지원.
+- [ ] PR #44 동료 리뷰, 사용자 최종 승인. main 병합 및 기존 브랜치 정리는 별도 승인 전까지 금지.
+

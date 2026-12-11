@@ -33,3 +33,19 @@ Project #1: https://github.com/orgs/susususupersu/projects/1
 - 팀원 6명 실제 PC에서 Clone·설치·Notebook·PR 절차 교차 실행.
 - Draft PR #44 동료 리뷰 및 CI 재확인. main 병합은 별도 승인 전까지 하지 않는다.
 - 계정 초대·담당자 배정·권한 변경·Release·외부 공개는 별도 승인 대상.
+
+## 2026-12-11 최신 Project #1 실사 — 읽기 전용
+- 확인 방식: 실제 Organization Project UI를 읽기 전용으로 열어 View, Field, 카드, Workflow 설정을 확인. Project 자체의 값은 수정하지 않았다.
+- View 5개: 전체 업무, 진행 보드, 4주 로드맵, 검수·승인, 장애 업무.
+- Status 6종: Backlog / Ready / In Progress / Review / Approval / Done.
+- 사용자 정의 필드 8종(Review owner, Priority, Area, Start date, Due date, Effort, Blocker, Evidence), 기본 필드 포함 화면 컬럼 13개.
+- 현재 카드 19개: Issue #5~#21, #23, #45. 진행 보드 분포: Backlog 9 / Ready 0 / In Progress 7 / Review 0 / Approval 0 / Done 3.
+- 활성 Workflow 4개: Auto-add to project, Auto-add sub-issues to project, Auto-close issue, Item added to project. `Sync with issue status`는 Off.
+- Auto-add to project는 열린 Issue(`is:issue is:open`)를 자동 추가하도록 설정. Item added to project는 새 항목 Status를 Backlog로 설정. 따라서 신규 Issue #45는 이 자동화에 의해 Project에 추가된 것으로 확인되며, Project를 직접 편집해 추가한 것은 아니다. 이 규칙이 유지되는 한 이후 열린 Issue도 자동 추가된다.
+- Project 카드 #13의 Area는 `finance`로 남아 있으나 현재 Issue #13 Label은 `area: management`다. Project 카드와 Issue Label이 불일치한다.
+- 신규 #45 카드는 자동 추가되어 Backlog 상태이나 Priority/Area 값이 비어 있는 것으로 표시된다. 자동 추가 Workflow는 Status만 설정하고 Issue Label의 Priority/Area를 Project 필드에 매핑하지 않는다.
+- 4주 로드맵은 일정 표시가 준비되지 않았다는 GitHub 안내(날짜 또는 iteration field 필요)를 표시한다. Start date/Due date 필드는 있으나 실제 카드 일정 또는 이 View의 날짜 설정은 확인되지 않았다.
+- 검수·승인 View는 일치 항목 0개, 장애 업무 View(`label:blocked`)도 일치 항목 0개.
+- Project #1, View, Field, Workflow, 카드, 권한은 변경하지 않았다. Area 옵션에 `management`가 실제 포함되어 있는지는 이번 UI 읽기 전용 확인만으로 확정하지 않았다.
+- `.github/workflows/bootstrap-org-project.yml`은 workflow_dispatch 수동 실행이며 기본값은 dry-run. 실제 apply는 main에서 명시적으로 apply를 선택하고 별도 `SUB_STUDY_PROJECT_TOKEN`이 있어야 실행된다. 이번 작업에서는 workflow를 실행하지 않았고 Project #1에 대한 쓰기 작업도 하지 않았다.
+
