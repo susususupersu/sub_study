@@ -6,7 +6,7 @@
 | [source-research](../.github/skills/02_data_engineering/source-research/SKILL.md) | KOSIS 원문·메타데이터 검증 | catalog/dictionary 후보와 출처 증빙 |
 | [data-engineering](../.github/skills/02_data_engineering/data-engineering/SKILL.md) | 데이터 수집·정제·표준화·병합 | 재현 가능한 변환 코드, 품질 검사, 병합 증빙 |
 | [python-development](../.github/skills/02_data_engineering/python-development/SKILL.md) | Python 개발 및 오류 해결 | 변경 코드·테스트·실행 결과·복구법 |
-| [eda-analysis](../.github/skills/03_data_analysis/eda-analysis/SKILL.md) | 데이터 탐색 및 분석질문 검증 | EDA 노트북·표·그래프·관찰 및 한계 |
+| [eda-analysis](../.github/skills/03_data_analysis/eda-analysis/SKILL.md) | 데이터 탐색 및 분석질문 검증 | EDA Python 스크립트·표·그래프·관찰 및 한계 |
 | [statistical-analysis](../.github/skills/03_data_analysis/statistical-analysis/SKILL.md) | 검정·상관·회귀의 적합성 평가 | 방법 선택 근거·코드·결과·한계 |
 | [data-visualization](../.github/skills/03_data_analysis/data-visualization/SKILL.md) | 그래프 및 시각화 검수 | 재현 코드·그래프·수치 대조 |
 | [dashboard-development](../.github/skills/04_delivery/dashboard-development/SKILL.md) | Streamlit·Plotly 분석 전달 | 페이지·공통 컴포넌트·실행 테스트 |
