@@ -303,3 +303,10 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - GitHub Actions run `48860855628` (commit `711bb72`): Windows/Linux × Python 3.12/3.13 4/4 성공, 각 환경 pytest 116 passed, 15 Python starter 실행, Ruff·compileall·pip check 통과.
 - 실제 KOSIS 원본 수집·다운로드·관측값 생성·승인 및 실제 팀원 PC/사람의 검수는 수행하지 않았다. Issue #9는 원문 메타데이터·권리·분류·최신성의 사람 검수가 남아 있어 OPEN 유지한다.
 - 최신 PR #44 HEAD에 대한 단일 PC 6-Clone 재실행은 별도 대기 중이다. 이전 20d9bc5의 6/6 결과를 최신 currentness 변경분의 재검수로 간주하지 않는다.
+
+## 2026-12-12 Dashboard 최신성 검수 표시 검수
+- 통합 Dashboard에 최신성 검수 상태별 건수와 통계표별 최신성 상태·확인 최신 수록기간·확인일·공식 근거 링크를 표시한다.
+- 기존 표시 수록기간(과거 메타데이터 스냅샷)과 최신성 검수로 확인한 최신 수록기간을 별도 열로 구분한다. 자료 전송일도 최신성 확인일과 구분한다.
+- `tests/test_dashboard_overview_ui.py`에서 137건 대기 / 0건 확인 상태의 집계 표시를 검증한다.
+- GitHub Actions run `48865994425`: Windows/Linux × Python 3.12/3.13 4/4 성공, pytest 116 passed, Python starter 15개 실행 통과.
+- 실제 최신 수록기간 확인은 수행하지 않았으며 137개 모두 pending, 실제 KOSIS 관측값 0건을 유지한다.
