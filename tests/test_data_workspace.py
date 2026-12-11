@@ -400,3 +400,28 @@ def test_build_register_propagates_verified_currentness_review(tmp_path):
     assert first["currentness_reviewer"] == "member_01"
     assert first["currentness_evidence_url"].startswith("https://kosis.kr/")
     assert first["currentness_review_notes"] == "최신 수록기간 확인 완료"
+
+
+def test_build_register_rejects_currentness_evidence_for_another_table(tmp_path):
+    candidates, reviews, catalog = fixtures()
+    c = tmp_path / "candidates.csv"
+    r = tmp_path / "review.csv"
+    k = tmp_path / "catalog.csv"
+    write_csv(c, candidates)
+    reviews[0].update({
+        "currentness_review_status": "verified",
+        "latest_period_verified": "2025",
+        "currentness_checked_at": "2026-12-12",
+        "currentness_reviewer": "member_01",
+        "currentness_evidence_url": (
+            "https://kosis.kr/statHtml/statHtml.do?orgId=115&tblId=T_OTHER"
+        ),
+    })
+    write_csv(r, reviews)
+    write_csv(k, catalog)
+
+    with pytest.raises(ValueError, match="must identify this KOSIS table"):
+        build_acquisition_register(
+            c, r, k, tmp_path / "register.csv",
+            team_path=ROOT / "config/team.json", expected_count=2,
+        )
