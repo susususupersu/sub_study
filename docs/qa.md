@@ -310,3 +310,12 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - `tests/test_dashboard_overview_ui.py`에서 137건 대기 / 0건 확인 상태의 집계 표시를 검증한다.
 - GitHub Actions run `48865994425`: Windows/Linux × Python 3.12/3.13 4/4 성공, pytest 116 passed, Python starter 15개 실행 통과.
 - 실제 최신 수록기간 확인은 수행하지 않았으며 137개 모두 pending, 실제 KOSIS 관측값 0건을 유지한다.
+## 2026-12-12 Windows CSV line-ending normalization and six-clone regression
+- Fresh Windows clone inspection found two register CSV Git blobs stored with CRLF while .gitattributes requires *.csv text eol=lf. The worktree bytes matched the original blob, but Git's clean filter reported both as modified. No global Git setting was changed.
+- Normalized only data/metadata/kosis_acquisition_register.csv and data/metadata/kosis_domain_review_register.csv to LF. Before/after CSV logical rows were identical; each remains 137 rows with 137 unique table_id values, currentness_review_status=pending 137/137, and latest_period_verified blank 137/137.
+- Commit 44012b3c87e6f96ac5ac13ba0336e77e3e3ecc7f contains exactly those two line-ending-only file changes. git diff --ignore-space-at-eol confirmed no logical data changes; both files now report i/lf w/lf attr/text eol=lf, and the worktree is clean.
+- Local Windows Python 3.12.16 regression after normalization: environment check passed, Ruff passed, pytest 116 passed, 15 Python starters passed.
+- GitHub Actions run 48930583482 for commit 44012b3c87e6f96ac5ac13ba0336e77e3e3ecc7f: Windows/Linux x Python 3.12/3.13, 4/4 success.
+- Latest-source single-PC six-clone simulation: source commit 44012b3c87e6f96ac5ac13ba0336e77e3e3ecc7f; 6 independent clones on one Windows PC; members 01/03/05 used Python 3.12.16 and members 02/04/06 used Python 3.13.8, with one shared environment per Python version and junctions for the remaining clones.
+- Each of 6 clones passed 116 pytest tests, 15 Python starters, Ruff, and pip check; all 6 worktrees clean. Concurrent local-origin pushes 6/6 and automated diff checks 6/6 passed. Direct main push and force push were rejected; six-member local merge and conflict resolution passed; main SHA remained ba98a69bc79611e8fbd142f435e3e34b1fe22ad3.
+- Simulation report: sub_study_six_clone_validation_44012b3_20261212/report.json, SHA256 c2c971f3a04acbc625895ce7a6362c271316bd8157db01f4a7642b50fe5fb846. GitHub writes 0, real KOSIS observations 0, human peer reviews 0. This is a single-PC simulation, not six physical PCs or human reviews.
