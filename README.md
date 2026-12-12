@@ -1,53 +1,27 @@
-# 대한민국 중견기업 종합 데이터 분석 | sub_study
+# sub_study — 공동개발 환경
+6인 / 4주 / KOSIS 중견기업 통계 후보 137개. 실제 데이터 미검수.
+원본 및 권리 검수 후 Git 기반 CSV/Python 사용. SQL 언어·쿼리·학습과 PostgreSQL/관계형 DB 운영은 전면 제외.
+## 실행
+Windows: scripts/setup.bat; Linux: bash scripts/setup.sh
+가상환경에서 python scripts/setup_data_workspace.py init 및 python scripts/setup_data_workspace.py status로 6개 직무 데이터 작업대를 준비·확인합니다.
+그 다음 python scripts/check_environment.py, python -m ruff check src scripts dashboard tests, python -m pytest -q, python scripts/run_all.py --mode starter를 실행합니다.
+Dashboard: python -m streamlit run dashboard/app.py
+## 6인 직무
+경영기획 · 경영관리 · 인사 · 전략기획 · 마케팅 · 재무·회계·총무. 상세 분석 범위와 내부 코드는 [직무 매핑](docs/specification/domain-proposal.md) 참조.
 
-5명이 4주 동안 KOSIS 중견기업기본통계(중견기업, 2015년 이후)를 분석하는 공동 프로젝트입니다.
+## 구조
+data/original 직무별 원본(로컬 전용), data/reference 직무별 YAML 매핑, data/processed 승인 데이터, data/metadata 관리대장 및 137개 수집 대장, .work/candidates 비공개 후보.
+src 공통 데이터·승인·분류·백업 모듈, analysis 6개 회사 직무별 분석, dashboard 통합 1+직무별 6페이지, outputs 직무별 산출물, portfolio 기여 기록.
+승인된 데이터만 공개. 후보 CSV 및 JSON 생성 후 사람이 검수하고 manifest를 등록한다.
+작업 브랜치의 변경·push·PR은 승인 범위 내에서만 진행한다. main 병합, Project/권한 변경, Release는 별도 승인 대상이며 기존 PR/브랜치를 보존한다.
 
-**현재 상태: 초기 환경 v0.1.1 프리릴리스 배포 완료.** [검수된 초기 환경](https://github.com/susususupersu/sub_study/releases/tag/v0.1.1) · [KOSIS 전수 목록 137개](data/metadata/kosis_web_inventory_full.csv) · [분야 배분 후보](docs/specification/domain-proposal.md). 개별 데이터 정의·원본 검수, 분야 확정, 팀원 환경 검사, 공동 DB 및 실제 분석은 진행 전입니다. 샘플은 합성 테스트 데이터이며 공식 통계가 아닙니다.
+[6인 운영설명서](docs/guides/six-member-operation.md) · [6개 직무 데이터 셋업](docs/guides/data-workspace.md) · [CSV 백업·복원](docs/guides/backup-restore.md) · [KOSIS 137개 직무 분류 후보](docs/guides/kosis-domain-classification.md) · [Project 운영 현황](docs/guides/project-board.md) · [KOSIS 137개 직무 분류 검토 대장](docs/guides/kosis-domain-review-register.md) · [직무 매핑](docs/specification/domain-proposal.md) · [저장소 구조](docs/repository-map.md) · [코드 읽기](docs/code-reading-guide.md) · [검수 대장](docs/qa.md)
 
-## 처음 참여하는 사람
-[AI 스킬 선택표](ai/skill-index.md) · [Git 실습](docs/guides/git-lab.md) · [SQL 실습](docs/guides/sql-lab.md) · [보고서 틀](docs/templates/report.md) · [발표 틀](docs/templates/presentation.md)
+## 테스트·데이터 정리 원칙
+실제 통계값은 아직 적재되지 않았습니다. 합성 데모 Python 스크립트과 Dashboard 샘플은 제거했습니다. 자동화 테스트의 최소 입력은 코드 내부 또는 `.work` 임시 폴더에서만 생성하고 실행 후 정리합니다. KOSIS 137개 목록은 관측값이 아닌 메타데이터 후보이며 모두 검수 대기입니다.
 
-[공통 전처리·대시보드 실습](docs/guides/data-processing.md) · [분야별 통합 계약](docs/specification/field-contract.md)
+[역사 기록 색인](docs/decisions/archive/README.md) · [Clean-start 결정 및 검수](docs/decisions/2026-12-11-clean-start-v3.4.md)
 
-[첫 회의 진행표](docs/guides/first-meeting.md) · [KOSIS 전수 목록 수집 가이드](docs/guides/kosis-catalog.md)
 
-[업무별 바로가기 및 첫날 순서](docs/start-here.md) · [공동 DB 후보 비교](docs/guides/cloud-db-comparison.md)
-
-1. [Issues](https://github.com/susususupersu/sub_study/issues)에서 업무를 확인합니다.
-2. GitHub Desktop에서 이 저장소를 Clone하고 VS Code로 엽니다.
-3. [환경 설치 가이드](docs/guides/setup.md)에 따라 Python, PostgreSQL, DBeaver를 준비합니다.
-4. Windows는 저장소 루트에서 `scripts\setup.bat` 실행, macOS/Linux는 `bash scripts/setup.sh` 실행. VS Code에서 .venv 커널 선택.
-5. `notebooks/00_environment.ipynb`를 Restart & Run All합니다.
-6. [데이터 규격](docs/specification/data.md), [Git 협업](docs/guides/git.md), [AI 활용](docs/guides/ai.md)을 읽습니다.
-7. Issue별 Branch에서 작업 → 로컬 검사 → Push → PR → 동료 리뷰 → 테스트 통과 후 병합.
-
-## 4주 진행 순서
-| 주 | 핵심 | 통과 조건 |
-|---|---|---|
-| 1 | 환경·전체 통계표 목록·분야 합의 | 5인 실행, 담당자 배정 |
-| 2 | 수집·전처리·PostgreSQL 적재 | 원본 해시, 데이터 정의, SQL 조회 |
-| 3 | 분야별 분석·공통 모듈·교차 검수 | 5개 분석 결과 재현 |
-| 4 | 종합 분석·대시보드·PDF·발표·포트폴리오 | 전체 재현, 최종 Release |
-
-[전체 명세](docs/specification/project.md) · [운영 보드 및 마일스톤 계획](docs/guides/github-admin.md) · [업무 대장](docs/workplan.md) · [DB 안내](docs/guides/database.md) · [최종 검수표](docs/qa.md)
-
-## 폴더
-- data/: 원본/메타데이터/생성 데이터
-- database/: PostgreSQL 스키마·마이그레이션·SQL
-- src/: 공통 및 분야별 Python 모듈
-- notebooks/: 독립 분석 5개 + 종합
-- dashboard/: Streamlit/Plotly 공통 틀
-- ai/ 및 .github/skills/: 팀 공통 AI 지침
-- portfolio/: 개인별 기여 증빙
-- scripts/ 및 tests/: 설치·실행·검수
-
-## 실행 (가상환경에서)
-```bash
-python scripts/check_environment.py
-python -m pytest
-python scripts/run_all.py
-streamlit run dashboard/app.py
-```
-run_all은 초기 테스트와 환경·합성 실습·분야별·종합 노트북 실행을 검사합니다. 실제 분석 완료를 의미하지 않습니다.
-공개 저장소: 비밀번호/API 키/개인정보/재배포 미확인 원본 업로드 금지. 코드 MIT 적용은 5인 동의 후; 데이터는 원출처 이용조건 별도.
-
+## 2026-12-12 최종 실행환경 변경
+공통 개발환경은 VS Code + Python 3.12/3.13 + Git + CSV + Streamlit이다. Jupyter, Notebook 실행, 커널 및 Ollama/로컬 AI는 공통·개인 작업공간의 필수 구성에서 제외한다. 기존 notebooks/는 역사적 원본으로 보존하며 실행하지 않는다. 신규 작업은 analysis/ 아래 .py 파일로 진행한다. 모든 작업은 AI 없이 실행 가능해야 한다. 무료 AI는 선택 사항이고, 관리자 개인 로컬 AI는 별도 프로젝트로만 사용한다. 외부 AI에 미승인 원본·비밀을 보내지 않는다.

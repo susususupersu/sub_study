@@ -1,33 +1,27 @@
-# 지금 바로 시작하기
-현재 초기 환경 구축본. 첫 번째 주에 아래 업무부터 진행한다. 팀원 배정은 킥오프 후.
-- [#5 킥오프](https://github.com/susususupersu/sub_study/issues/5)
-- [#6 GitHub 운영 설정](https://github.com/susususupersu/sub_study/issues/6)
-- [#7 환경 실증](https://github.com/susususupersu/sub_study/issues/7)
-- [#8 PostgreSQL](https://github.com/susususupersu/sub_study/issues/8)
-- [#9 KOSIS 전수 목록](https://github.com/susususupersu/sub_study/issues/9)
-- [#10 데이터 수집](https://github.com/susususupersu/sub_study/issues/10)
-- [#11 공통 전처리 및 DB](https://github.com/susususupersu/sub_study/issues/11)
-- [#12 구조](https://github.com/susususupersu/sub_study/issues/12) / [#13 경영](https://github.com/susususupersu/sub_study/issues/13) / [#14 고용](https://github.com/susususupersu/sub_study/issues/14) / [#15 혁신](https://github.com/susususupersu/sub_study/issues/15) / [#16 시장](https://github.com/susususupersu/sub_study/issues/16)
-- [#17 통합](https://github.com/susususupersu/sub_study/issues/17) / [#18 대시보드](https://github.com/susususupersu/sub_study/issues/18) / [#19 보고서](https://github.com/susususupersu/sub_study/issues/19) / [#20 최종 검수](https://github.com/susususupersu/sub_study/issues/20)
-첫날: Clone, 설치 및 환경 검사, Git 실습, KOSIS 공식 목록화 시작. 팀원별 실측 환경을 기록하고 분야별 분석 계약을 확정하기 전 실제 데이터의 병합 금지.
+# 첫날 시작
 
-## 첫날 실행 확인 (실제 데이터 불필요)
-- Windows: 저장소 루트에서 scripts\setup.bat, 이후 .venv\Scripts\python.exe scripts\run_all.py --mode starter.
-- macOS/Linux: bash scripts/setup.sh, 이후 .venv/bin/python scripts/run_all.py --mode starter.
-- 대시보드: scripts\run_dashboard.bat 또는 bash scripts/run_dashboard.sh. 합성 실습 체크박스로 필터/그래프 확인.
-- [복원 가이드](guides/restore.md). ZIP은 복원용, 정상 협업은 Clone.
-- 팀원별 환경 실측은 #7, 실제 표 목록은 #9, 공동 DB 승인은 #8에서 진행.
+1. GitHub Desktop에서 저장소를 Clone하고 VS Code로 루트를 연다. 아직 PR #44가 Draft 상태라면 검수용 작업 브랜치에서 확인하고, main 병합 전에는 main을 기준으로 새 작업을 시작하지 않는다.
+2. Windows는 `scripts/setup.bat`, Linux는 `bash scripts/setup.sh`를 실행한다. Python 3.12를 기본으로 하고 3.13도 지원한다.
+3. `scripts/check_environment.py`, `python -m pytest -q`, `analysis/00_environment.py` 순서로 환경을 확인한다.
+4. GitHub 업무는 다음 순서와 역할을 기준으로 확인한다.
+   - #6 프로젝트 초기 설정, #7 6인 Python·VS Code·Git 환경
+   - #8 CSV/Python 공동 파일 환경·백업·복원, #9 KOSIS 137개 후보 목록·메타데이터·6개 직무 분류
+   - #10 팀원 직접 원본 수집·KOSIS API 실증, #11 CSV 규격·Python 처리·품질검수 인프라
+   - #12 경영기획/기업구조, #13 경영관리/경영, #14 인사/고용·인재
+   - #15 전략기획/투자·혁신, #16 마케팅/시장·성장, #45 재무·회계·총무/재무·회계
+   - #17 6개 직무 결과 통합, #18 통합 1+직무별 6 Dashboard, #19 통합 보고서·6인 발표, #20 최종 검수·포트폴리오
+5. [데이터 착수](guides/data-acquisition.md), [권리 검수](guides/data-rights.md), [전처리](guides/data-processing.md)를 읽는다. 실제 원본 수집·파일 적재·분석은 담당 팀원이 직접 수행한다.
+6. 본인 `config/team.json` 작업 경로와 Issue별 단기 브랜치에서 작업한다. 원본을 수정하지 않고 승인 CSV만 Python 스크립트·Dashboard에서 조회한다.
+7. [6인 운영설명서](guides/six-member-operation.md), [Git 협업](guides/git-workflow.md), [AI 운영 규칙](../AGENTS.md)을 따른다.
 
-## 실제 데이터 착수 전
-[최신 초기 환경 배포](https://github.com/susususupersu/sub_study/releases) · [실제 데이터 착수 순서](guides/data-start-gate.md) · [KOSIS 통계 활용·공개 기준](guides/data-rights.md).
+## 공통 범위 제외
 
-## 팀원 업무 시작 순서 및 현재 진행 가능 범위
-| 시작 단계 | 지금 가능한 일 | 다음 단계 진입 조건 |
-|---|---|---|
-| 공통 환경 | Clone, 설치, 합성 실습, Git 연습 | 5인 실제 PC 증빙 (#7) |
-| 데이터 조사 | 81개 화면 목록 대조, 공식 목록받기 | 11개 분류 전수 목록, 공식 ID, 자료 정의 (#9) |
-| 데이터 수집 | 대표 통계표 조회 및 다운로드 준비 | 실제 파일/권리/원문 검수 (#10) |
-| 분야 분석 | 분석 틀 및 코드 실습 | 전체 목록 확인, 담당자 및 질문 합의 (#12~16) |
-| 통합 | 합성 전처리/SQL/대시보드 실습 | 검수된 실데이터·병합 계약 및 공동 DB 승인 (#8, #11) |
-| 업무 관리 | Issues, Milestones, Labels로 추적 | 조직 Projects 및 관리자 설정 확인 (#6) |
-조직 Project 설정을 완료하기 전에도 [열린 Issues](https://github.com/susususupersu/sub_study/issues)와 [Milestones](https://github.com/susususupersu/sub_study/milestones)로 업무 진행이 가능하다. 별도의 중복 업무 저장소나 외부 서비스는 개설하지 않는다. v0.1.1은 초기 환경 검수본이며 실제 분석 완료본이 아니다.
+SQL 언어·쿼리, PostgreSQL 및 관계형 DB 운영은 현행 프로젝트에서 전면 제외한다. 데이터 저장·처리·공유·검수는 Git 기반 CSV와 Python으로 수행한다. 기존 DB 실증 기록은 역사적 증거로만 보존한다. 실제 관측 데이터가 없으면 분석 수치나 Dashboard 값을 만들어내지 않는다.
+
+## 현재 승인 경계
+
+Issue #7, #8, #9, #11~#20 및 신규 #45, Milestone #3~#8은 2026-12-11 승인 범위에 따라 정비했다. Organization Project #1, 계정·권한, main 병합, Release 및 외부 공개는 별도 승인 대상이다.
+
+
+## 2026-12-12 최종 실행환경 변경
+공통 개발환경은 VS Code + Python 3.12/3.13 + Git + CSV + Streamlit이다. Jupyter, Notebook 실행, 커널 및 Ollama/로컬 AI는 공통·개인 작업공간의 필수 구성에서 제외한다. 기존 notebooks/는 역사적 원본으로 보존하며 실행하지 않는다. 신규 작업은 analysis/ 아래 .py 파일로 진행한다. 모든 작업은 AI 없이 실행 가능해야 한다. 무료 AI는 선택 사항이고, 관리자 개인 로컬 AI는 별도 프로젝트로만 사용한다. 외부 AI에 미승인 원본·비밀을 보내지 않는다.

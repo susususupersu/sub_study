@@ -24,7 +24,6 @@ jobs:
         working-directory: ${{ runner.temp }}/restored-project
         run: |
           bash scripts/setup.sh
-          .venv/bin/python -m ipykernel install --sys-prefix --name python3
           .venv/bin/python scripts/run_all.py --mode starter
       - name: Upload checked source snapshot
         uses: actions/upload-artifact@v4

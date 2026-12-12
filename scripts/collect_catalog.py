@@ -4,8 +4,8 @@ import csv
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src.collection.catalog import inventory
-from src.common.paths import ROOT
+from src.collection import inventory
+from src.config import ROOT
 
 def main():
     parser = argparse.ArgumentParser()
@@ -16,7 +16,7 @@ def main():
     template = ROOT / "data/metadata/catalog.csv"
     with template.open(encoding="utf-8") as f:
         fields = next(csv.reader(f))
-    output = ROOT / "data/interim/catalog_candidate.csv"
+    output = ROOT / ".work/candidates/catalog_candidate.csv"
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("x", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fields)

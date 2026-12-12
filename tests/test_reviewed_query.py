@@ -1,13 +1,12 @@
 import pandas as pd
 import pytest
-from sqlalchemy import create_engine
-from src.common.reviewed_query import approved_catalog, query_table, series_keys, select_series, SERIES
+from src.repository import approved_catalog, query_table, series_keys, select_series, SERIES
 
 def test_approval_and_series(tmp_path):
     p = tmp_path / "catalog.csv"
     row = {"dataset_id":"T:1","org_id":"T","table_id":"1","table_name":"Synthetic test",
-           "source_url":"https://kosis.kr/example","domain":"finance","status":"listed_metadata_pending",
-           "population":"test","unit":"count"}
+           "source_url":"https://kosis.kr/statHtml/statHtml.do?orgId=T&tblId=1","domain":"finance","status":"listed_metadata_pending",
+           "population":"test","unit":"count","survey_type":"test","start_year":"2020","end_year":"2024","dimensions":"industry","usage_rights":"redistribution_allowed"}
     pd.DataFrame([row]).to_csv(p,index=False)
     assert approved_catalog(p).empty
     row["status"]="approved_for_analysis"
@@ -15,10 +14,8 @@ def test_approval_and_series(tmp_path):
     approved=approved_catalog(p,"finance")
     assert len(approved)==1
     assert approved_catalog(p,"market").empty
-    with pytest.raises(ValueError,match="Only local"):
-        query_table(create_engine("postgresql+psycopg://test:dummy@example.invalid/mid_enterprise_dev"),approved,"T:1")
     with pytest.raises(ValueError,match="not in approved"):
-        query_table(create_engine("postgresql+psycopg://test:dummy@localhost/mid_enterprise_dev"),approved,"TEST_ONLY")
+        query_table(tmp_path,approved,"TEST_ONLY")
     key=["T:1","pop","v","industry","A","count","count"]
     frame=pd.DataFrame([key+[2023,10],key+[2024,11],key[:-1]+["won",2024,22]],columns=SERIES+["year","value"])
     assert len(series_keys(frame))==2

@@ -4,12 +4,8 @@ matplotlib
 seaborn
 scipy
 statsmodels
-SQLAlchemy
-psycopg[binary]
 plotly
 streamlit
-ipykernel
-nbconvert
 pytest
 ruff
 PyYAML

@@ -8,7 +8,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = {"README.md","AGENTS.md","requirements.txt","scripts/setup.bat","scripts/setup.sh",
-            "scripts/run_all.py","database/schema/001_init.sql","dashboard/app.py",
+            "scripts/run_all.py","src/repository.py","dashboard/app.py",
             "data/metadata/catalog.csv","docs/qa.md","docs/start-here.md"}
 
 def verify(archive):
@@ -25,9 +25,9 @@ def verify(archive):
                 raise ValueError("Local or secret-bearing path")
             if path.suffix in {".dump",".backup",".log"}:
                 raise ValueError("Local output in archive")
-            if name.startswith(("data/raw/","data/interim/","data/processed/","outputs/")) and path.name != "README.md":
+            if name.startswith(("data/original/",".work/","data/processed/","outputs/")) and path.name != "README.md":
                 raise ValueError("Unreviewed source or generated data in archive")
-        if len([p for p in names if p.startswith(".github/skills/") and p.endswith("/SKILL.md")]) != 16:
+        if len([p for p in names if p.startswith(".github/skills/") and p.endswith("/SKILL.md")]) != 15:
             raise ValueError("Skill count mismatch")
         return {"file_count":len(names), "sha256":hashlib.sha256(Path(archive).read_bytes()).hexdigest(),
                 "files":{name:hashlib.sha256(z.read(name)).hexdigest() for name in sorted(names)}}

@@ -1,0 +1,79 @@
+{
+  "members": [
+    {
+      "id": "member_01",
+      "branch_prefix": "work/member-01",
+      "workspace": "analysis/members/member_01",
+      "proposed_area": "structure",
+      "domain_label": "기업구조",
+      "job_function": "경영기획",
+      "scope": "기업 구조·기업 현황·규모·유형·산업별 기업 특성",
+      "dashboard_page": "pages/1_structure.py",
+      "icon": "🏢",
+      "assignee": null
+    },
+    {
+      "id": "member_02",
+      "branch_prefix": "work/member-02",
+      "workspace": "analysis/members/member_02",
+      "proposed_area": "management",
+      "domain_label": "경영",
+      "job_function": "경영관리",
+      "scope": "경영활동·운영 현황·경영성과·기업 경영환경",
+      "dashboard_page": "pages/2_management.py",
+      "icon": "📋",
+      "assignee": null
+    },
+    {
+      "id": "member_03",
+      "branch_prefix": "work/member-03",
+      "workspace": "analysis/members/member_03",
+      "proposed_area": "employment",
+      "domain_label": "고용·인재",
+      "job_function": "인사",
+      "scope": "고용·인력·인재·조직 구성·인력 특성",
+      "dashboard_page": "pages/3_employment.py",
+      "icon": "👥",
+      "assignee": null
+    },
+    {
+      "id": "member_04",
+      "branch_prefix": "work/member-04",
+      "workspace": "analysis/members/member_04",
+      "proposed_area": "innovation",
+      "domain_label": "투자·혁신",
+      "job_function": "전략기획",
+      "scope": "투자·기술혁신·연구개발·신사업·중장기 사업기획",
+      "dashboard_page": "pages/4_innovation.py",
+      "icon": "🔬",
+      "assignee": null
+    },
+    {
+      "id": "member_05",
+      "branch_prefix": "work/member-05",
+      "workspace": "analysis/members/member_05",
+      "proposed_area": "market",
+      "domain_label": "시장·성장",
+      "job_function": "마케팅",
+      "scope": "시장 구조·시장 진출·성장·시장 경쟁력·마케팅 활동",
+      "dashboard_page": "pages/5_market.py",
+      "icon": "🌐",
+      "assignee": null
+    },
+    {
+      "id": "member_06",
+      "branch_prefix": "work/member-06",
+      "workspace": "analysis/members/member_06",
+      "proposed_area": "finance",
+      "domain_label": "재무·회계",
+      "job_function": "재무·회계·총무",
+      "scope": "재무구조·매출·수익성·자산·부채·자금·일반관리",
+      "dashboard_page": "pages/6_finance.py",
+      "icon": "💹",
+      "assignee": null
+    }
+  ],
+  "assignment_status": "awaiting_member_accounts",
+  "assignment_note": "6개 담당 직무와 분석 범위 확정; 실제 GitHub 계정은 팀 회의에서 배정",
+  "required_module_contributions": 1
+}

@@ -4,16 +4,31 @@ Never deletes projects, items, fields, or issues; never changes organization acc
 import argparse
 import json
 import os
-import urllib.request
+import sys
 import urllib.error
+import urllib.request
+
+
+def configure_console_encoding():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+
+
+try:
+    from scripts.team_plan import team_plan, proposed_issues
+    from scripts.bootstrap_tracking import ISSUES
+except ModuleNotFoundError:
+    from team_plan import team_plan, proposed_issues
+    from bootstrap_tracking import ISSUES
 
 ORG = "susususupersu"
 REPO = "sub_study"
 TITLE = "중견기업 종합 분석 프로젝트"
 STATUS = ["Backlog", "Ready", "In Progress", "Review", "Approval", "Done"]
-AREA = ["common", "structure", "finance", "employment", "innovation", "market", "integration"]
+AREA = ["common", "structure", "management", "finance", "employment", "innovation", "market", "integration"]
 FIELDS = {
-    "Reviewer": ("TEXT", []),
+    "Review owner": ("TEXT", []),
     "Priority": ("SINGLE_SELECT", ["High", "Normal", "Low"]),
     "Area": ("SINGLE_SELECT", AREA),
     "Start date": ("DATE", []),
@@ -52,6 +67,8 @@ def plan():
     return {"organization": ORG, "repository": f"{ORG}/{REPO}", "title": TITLE,
             "statuses": STATUS, "custom_fields": FIELDS, "views": VIEWS,
             "initial_issue_statuses": SEEDS,
+            "expected_issue_areas": {n: ISSUES[n][2] for n in SEEDS if n in ISSUES},
+            "team": team_plan(), "proposed_issues": proposed_issues(),
             "manual": ["Confirm project visibility/team permissions",
                        "Configure roadmap dates, board grouping and native auto-add workflow",
                        "Review assigned owners, dates, blocker/evidence fields and existing items"]}
@@ -79,6 +96,12 @@ def issue_defaults(issue):
     priority = [x.split(": ",1)[1].capitalize() for x in labels if x.startswith("priority: ")]
     if len(area) != 1 or area[0] not in AREA or len(priority) != 1 or priority[0] not in FIELDS["Priority"][1]:
         raise ValueError(f"Issue #{n} requires unambiguous area/priority labels")
+    expected = ISSUES.get(n)
+    if expected is not None and area[0] != expected[2]:
+        raise ValueError(
+            f"Issue #{n} area label is {area[0]!r}; approved local mapping expects {expected[2]!r}. "
+            "Stop before Project synchronization and review the Issue label first."
+        )
     status = "Done" if issue["state"] == "CLOSED" else SEEDS[n]
     if issue["state"] != "CLOSED" and status == "Done":
         status = "Ready"
@@ -283,6 +306,7 @@ def verify_project(p, repo, issues, defaults, newly_added=()):
             "problems":problems,"manual_verification_remaining":plan()["manual"]}
 
 if __name__=="__main__":
+    configure_console_encoding()
     parser=argparse.ArgumentParser()
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument("--apply",action="store_true")

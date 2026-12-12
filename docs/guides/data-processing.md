@@ -1,22 +1,38 @@
-# 공통 전처리 실습 — 합성 fixture
-실제 KOSIS 자료는 아직 미확보. 다중 헤더/가로형/다중 분류는 각 표의 메타데이터 검수 후 별도 adapter로 변환한다. 아래 코드는 평탄한 CSV에 대한 공통 규격 실습이며 KOSIS 전체 표 자동 전처리가 아니다.
+# 데이터 처리 및 승인 흐름
 
-저장소 루트, .venv 환경:
-```bash
-python scripts/prepare_data.py --input tests/fixtures/synthetic_flat.csv --mapping tests/fixtures/synthetic_mapping.yaml --output-name synthetic_demo_v1.csv
-python -m pytest
+실제 KOSIS 원본 수집·파일 적재·분석은 담당 팀원이 수행한다. AI는 CSV/Python 처리 환경, 데이터 규격, 검수 도구를 준비하며 실제 통계값을 생성하지 않는다.
+
+## 단일 PC 데이터 셋업
+
+먼저 [6개 직무 데이터 셋업 가이드](data-workspace.md)를 확인한다.
+
+```powershell
+python scripts/setup_data_workspace.py init
+python scripts/setup_data_workspace.py status
 ```
-생성물 data/interim/synthetic_demo_v1.csv 및 JSON 증빙은 Git 제외. 원본 및 기존 결과를 덮어쓰지 않는다. 재실행은 새 output-name.
-실제 적용 전 mapping은 통계표 원문·주석·분류 버전·단위·집계 수준에 근거해서 작성, 동료 검수. 0은 수치, '-' 등은 원문에 근거한 결측 사유로 명시. 모르는 기호는 실패하도록 구현. value는 Decimal 처리. 원본 해시와 매핑 해시를 기록.
-분야별 표준 관측값은 combine_observations로 세로 결합할 수 있으나 서로 다른 모집단/분류/분모를 동일 지표로 합산하지 않는다. 교차 분석은 merge_registry 및 checked_merge로 별도 검수.
-대시보드: streamlit run dashboard/app.py. 기본은 미연결 표시, 선택 시 합성 데이터로 필터/그래프/빈 화면 확인. 실제 지표는 검수된 결과가 확보되면 별도 연결.
 
-## 검수 후보의 로컬 PostgreSQL 적재
-`scripts/import_candidate.py --csv <후보.csv> --evidence <후보.json> --table-id <표_ID> --table-name <표명> --source-url <공식_URL> --reviewed-local-only`
-가상환경에서 실행. 동료가 매핑, 모집단, 원본 해시, CSV와 수치, 단위 및 분류를 확인한 뒤에만 실행한다. SQL Schema를 로컬 DB에 먼저 설치. 실제 표 ID는 기관코드:통계표ID를 canonical ID로 사용(원본 표 ID와 기관코드는 catalog에 별도 보존). 동일 관측은 중복 적재하지 않고 값이 다르면 실패 및 트랜잭션 롤백한다. 변경된 통계 확정본은 별도 버전/마이그레이션 설계 후 적용한다. 공동 DB 접속이나 적재는 미구현·별도 승인.
+원본 CSV를 data/original/<직무폴더>/<table_id>/source.csv에 보관한다. 원본은 수정하지 않고 Git에 커밋하지 않는다. 통계표별 YAML 매핑은 공식 KOSIS 원문과 실제 헤더를 확인한 후 생성·완성한다.
 
-## 연도 가로형·복합 헤더 실습
-`python scripts/prepare_data.py --input tests/fixtures/synthetic_wide.csv --mapping tests/fixtures/synthetic_wide_mapping.yaml --output-name synthetic_wide_demo_v1.csv`
-헤더 행 수, 식별 컬럼, 각 연도 컬럼을 직접 명시한다. 공란/중복 헤더, 누락된 매핑, 열 수 불일치, 중복 연도는 실패 처리. 실제 KOSIS 복합 통계표의 병합셀·복수 지표·분류 조합은 원자료 확인 후 별도 어댑터를 추가한다.
-## 검수된 로컬 통계 조회
-원문·정의·이용조건·수치·매핑·적재를 확인한 후 catalog의 dataset_id(기관코드:표ID), domain, population, unit, 공식 URL을 기록하고 담당자와 동료가 PR에서 검수한다. 검수 후 status를 approved_for_analysis로 설정한다. 이는 팀 운영상 승인 기록이며 DB 자체 인증을 대체하지 않는다. Streamlit에서 검수된 로컬 PostgreSQL 통계표 조회 선택 → 표 → 동일 계열 → 연도 필터. DB는 로컬 개발용만, 조회 트랜잭션은 읽기 전용. 합성 데이터는 별도 UI. 실제 KOSIS 값과 비교하기 전 분석 완료로 처리하지 않는다.
+## 표준화 후보 생성
+
+```powershell
+python scripts/prepare_data.py --input data/original/01_structure/<table_id>/source.csv --mapping data/reference/01_structure/<table_id>.yaml --output-name <table_id>_v001.csv
+```
+
+- mapping에는 dataset_id: "115:DT_..."와 constants.table_id: "DT_..."를 각각 기록한다. dataset_id는 org_id:table_id, table_id는 KOSIS 원문 ID다.
+- .work/candidates/의 CSV와 JSON은 비공개 후보다. 기존 파일을 덮어쓰지 않고 버전 이름을 새로 사용한다.
+- 승인 catalog의 표 ID·출처 URL·조사기간·모집단·정의·단위 및 재배포 권리를 확인하고 원본/매핑/결과 SHA256을 검수한다.
+- 검수된 후보만 명시적 승인 플래그로 로컬 data/processed/에 게시한다. 게시 뒤 manifest에 dataset_id, 상대 경로, 출처 URL, SHA256을 별도로 등록해야 조회할 수 있다.
+- 실제 팀 운영에서는 각 후보를 다른 팀원이 검토하고 PR에 근거를 남긴다. 실제 데이터는 이 인수인계 작업에서 수집·적재하지 않는다.
+
+## 병합 승인
+
+merge_registry.csv는 좌·우 dataset_id, 세미콜론 구분 키, 모집단/집계 수준/분류/단위/분모 검토, cardinality, status=approved, reviewer, reason을 포함해야 한다. checked_merge()는 해당 행과 좌·우 ID·키가 정확히 일치해야 실행한다. 허용 cardinality는 one_to_one / one_to_many / many_to_one이며 many_to_many는 차단한다.
+
+## 데이터 경로
+
+data/original/01_structure~06_finance는 직무별 원본 작업 위치다. catalog의 137개 후보는 관측값이 아닌 통계표 목록이다. manifest, dictionary, merge_registry는 빈 계약으로 시작하며 팀원이 실자료 검수 후 채운다. 테스트 값은 테스트 코드·임시 디렉터리에서만 생성하고 추적 CSV/Python 스크립트/Dashboard에는 남기지 않는다.
+
+
+## 2026-12-12 최종 실행환경 변경
+공통 개발환경은 VS Code + Python 3.12/3.13 + Git + CSV + Streamlit이다. Jupyter, Notebook 실행, 커널 및 Ollama/로컬 AI는 공통·개인 작업공간의 필수 구성에서 제외한다. 기존 notebooks/는 역사적 원본으로 보존하며 실행하지 않는다. 신규 작업은 analysis/ 아래 .py 파일로 진행한다. 모든 작업은 AI 없이 실행 가능해야 한다. 무료 AI는 선택 사항이고, 관리자 개인 로컬 AI는 별도 프로젝트로만 사용한다. 외부 AI에 미승인 원본·비밀을 보내지 않는다.

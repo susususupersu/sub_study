@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
-from src.integration.results import combine_observations
-from src.preprocessing.standardize import FIELDS
+from src.data import combine_observations
+from src.data import FIELDS
 
 def record(table, year):
     return pd.DataFrame([[table, year, "synthetic", "test", "industry", "A",
