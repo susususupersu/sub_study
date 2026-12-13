@@ -1,5 +1,7 @@
 # 첫날 시작
 
+[팀원 통합 사용 설명서](team-manual.md) · [전체 파일 색인](repository-file-index.md)
+
 1. GitHub Desktop에서 저장소를 Clone하고 VS Code로 루트를 연다. 아직 PR #44가 Draft 상태라면 검수용 작업 브랜치에서 확인하고, main 병합 전에는 main을 기준으로 새 작업을 시작하지 않는다.
 2. Windows는 `scripts/setup.bat`, Linux는 `bash scripts/setup.sh`를 실행한다. Python 3.12를 기본으로 하고 3.13도 지원한다.
 3. `scripts/check_environment.py`, `python -m pytest -q`, `analysis/00_environment.py` 순서로 환경을 확인한다.

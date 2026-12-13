@@ -2,6 +2,7 @@
 6인 / 4주 / KOSIS 중견기업 통계 후보 137개. 실제 데이터 미검수.
 원본 및 권리 검수 후 Git 기반 CSV/Python 사용. SQL 언어·쿼리·학습과 PostgreSQL/관계형 DB 운영은 전면 제외.
 ## 시작하기
+**[팀원 통합 사용 설명서](docs/team-manual.md)** · [전체 파일 색인](docs/repository-file-index.md) · [관리자 정리 체크리스트](docs/guides/clean-start-checklist.md)
 [팀원 첫날 시작](docs/start-here.md) · [첫 회의 체크리스트](docs/guides/first-meeting.md) · [Git 협업 가이드](docs/guides/git-workflow.md)
 PR #44 병합 전에는 통합 작업 브랜치에서 검수만 진행합니다. 실제 분석 브랜치는 승인된 main을 기준으로 시작합니다.
 

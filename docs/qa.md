@@ -346,3 +346,9 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - Added pre-replacement byte comparison; an intervening write is detected and preserved in a regression test. This is an optimistic check, not an exclusive lock across processes or Git clones. Same-table editing remains single-owner and PR-reviewed.
 - Local Windows Python 3.12.16 and 3.13.8: 122 tests each passed, Ruff passed, unscoped CLI rejected. Dashboard local-file status label and field-contract output paths corrected. No real KOSIS data or tracked metadata changed.
 - Prior full six-clone simulation and full recovery package remain at their recorded commits. Revalidate the new code in CI; do not present the previous six-clone run or ZIP as the new commit's validation.
+
+## 2026-12-13 integrated team manual and clean-start cutover plan
+- b2eda7c GitHub Actions run 49090129816: Windows/Linux x Python 3.12/3.13 4/4 success.
+- Added team manual (13 sections, actual role and path contract, setup commands, CSV approval flow, shared functions, scripts, dashboard, Git, AI skills, verification, four-week guide), file index covering all 270 tracked paths after additions, and administrator cutover/cleanup checklist.
+- Verified 270 unique indexed paths against the tracked and new paths, all relative Markdown links resolve, local Python 3.12 pytest 122 passed, no tracked simulation files, .venv, .work, logs, ZIPs or bundles at the source baseline. Current changes are documentation only.
+- Cleanup boundaries: preserve existing teammate contributions and independent recovery history, no remote branch/PR deletion, permission, Project, or main modification. Historical notebooks remain non-active. Actual six-person access, review and final start are pending. Full six-clone simulation is still recorded at 4e756e4; recovery at b2eda7c.
