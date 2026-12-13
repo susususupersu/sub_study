@@ -6,6 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.collection import inventory
 from src.config import ROOT
+from src.data import require_lf_cells
 
 def main():
     parser = argparse.ArgumentParser()
@@ -18,8 +19,9 @@ def main():
         fields = next(csv.reader(f))
     output = ROOT / ".work/candidates/catalog_candidate.csv"
     output.parent.mkdir(parents=True, exist_ok=True)
+    require_lf_cells(rows)
     with output.open("x", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fields)
+        writer = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     print(f"{len(rows)} distinct table IDs listed; human metadata and completeness review required.")

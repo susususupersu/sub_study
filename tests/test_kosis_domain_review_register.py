@@ -68,6 +68,7 @@ def test_register_joins_both_evidence_sources_and_keeps_all_review_gates_pending
 
     with out.open(encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.DictReader(handle))
+    assert b"\r\n" not in out.read_bytes()
     assert result["review_register_rows"] == 2
     assert {row["table_id"] for row in rows} == {"T1", "T2"}
     assert rows[0]["metrics_displayed"] == "인력 수"

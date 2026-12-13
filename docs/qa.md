@@ -319,3 +319,13 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - Latest-source single-PC six-clone simulation: source commit 44012b3c87e6f96ac5ac13ba0336e77e3e3ecc7f; 6 independent clones on one Windows PC; members 01/03/05 used Python 3.12.16 and members 02/04/06 used Python 3.13.8, with one shared environment per Python version and junctions for the remaining clones.
 - Each of 6 clones passed 116 pytest tests, 15 Python starters, Ruff, and pip check; all 6 worktrees clean. Concurrent local-origin pushes 6/6 and automated diff checks 6/6 passed. Direct main push and force push were rejected; six-member local merge and conflict resolution passed; main SHA remained ba98a69bc79611e8fbd142f435e3e34b1fe22ad3.
 - Simulation report: sub_study_six_clone_validation_44012b3_20261212/report.json, SHA256 c2c971f3a04acbc625895ce7a6362c271316bd8157db01f4a7642b50fe5fb846. GitHub writes 0, real KOSIS observations 0, human peer reviews 0. This is a single-PC simulation, not six physical PCs or human reviews.
+
+## 2026-12-13 CSV output LF regression and onboarding
+- Reproduced six failures before correction: acquisition register create/refresh, review register create, domain assignment candidate, standardized CSV candidate, and stale Notebook count in the six-clone report.
+- Explicit LF output in all five generator modules (six write sites), without modifying tracked metadata or original input. Embedded CR in cell values is rejected before output is written; review notes are not silently rewritten.
+- Windows Python 3.12.16 and 3.13.8: 119 pytest tests passed each, 15 Python starters passed each. Ruff passed.
+- Isolated copies of the actual three 137-row registers were regenerated and compared: all logical rows/fields identical, LF output, Git raw/filtered blob hashes identical with core.autocrlf=true. Original tracked metadata SHA256 unchanged.
+- Catalog candidate test used a mocked inventory, not KOSIS API; no actual observations, rights approvals or classifications created. Candidate publication preserved exact CSV bytes in isolated E2E.
+- Corrected the six-clone report generator to count Python starter suites; historical reports preserved. Regression-tested report rendering, not a new full six-clone simulation.
+- Expanded docs/start-here.md with per-member setup/check commands, no-AI operation, evidence requirements and draft/merge boundary. Actual team PCs, human review and actual approved data remain pending.
+- Local source validation preceded commit; GitHub Actions results and PR head are tracked separately.

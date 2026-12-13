@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.config import ROOT
 from src.data import standardize
 from src.data import read_source, reshape_annual
-from src.data import sha256_file
+from src.data import require_lf_cells, sha256_file
 
 
 def _project_relative(path, label):
@@ -74,12 +74,13 @@ def main():
     )
     if sha256_file(source) != before or sha256_file(mapping_path) != mapping_hash:
         raise RuntimeError("Source or mapping changed during processing")
+    require_lf_cells(result.itertuples(index=False, name=None))
     output.parent.mkdir(parents=True, exist_ok=True)
     created = []
     try:
         with output.open("x", encoding="utf-8", newline="") as file:
             created.append(output)
-            result.to_csv(file, index=False)
+            result.to_csv(file, index=False, lineterminator="\n")
         evidence_data = {
             "dataset_id": dataset_id,
             "source_path": source_relative,

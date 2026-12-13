@@ -77,6 +77,14 @@ def validate_observations(frame):
             raise ValueError("Invalid numeric value") from None
 
 
+def require_lf_cells(rows):
+    """Reject embedded CR before LF CSV serialization; never change cell contents."""
+    for row in rows:
+        cells = row.values() if isinstance(row, dict) else row
+        if any(isinstance(value, str) and "\r" in value for value in cells):
+            raise ValueError("CSV cell contains CR; review and explicitly normalize the field to LF")
+
+
 def sha256_file(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 

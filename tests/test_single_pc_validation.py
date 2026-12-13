@@ -10,6 +10,7 @@ from scripts.simulate_six_member_pc import (
     simulation_branch_name,
     synthetic_member_payload,
     validate_output_path,
+    write_report,
 )
 from src.team import load_team_config
 
@@ -98,3 +99,16 @@ def test_shared_environment_junction_command_quotes_paths():
     assert "-ItemType Junction" in command
     assert "'C:\\Users\\Test User\\member_02\\.venv'" in command
     assert "'C:\\Users\\Test User\\shared envs\\python313'" in command
+
+
+def test_report_counts_python_starter_suites_not_notebooks(tmp_path):
+    report = {"members": [
+        {"member_id": "member_01", "job_function": "test",
+         "python_expected": "3.12", "full_ci": "passed"},
+        {"member_id": "member_02", "job_function": "test",
+         "python_expected": "3.13", "full_ci": "failed"},
+    ]}
+    write_report(tmp_path, report)
+    text = (tmp_path / "report.md").read_text(encoding="utf-8")
+    assert "Python starter suites: 1/6 passed" in text
+    assert "Notebook executions" not in text

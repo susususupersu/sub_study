@@ -6,6 +6,7 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+from src.data import require_lf_cells
 from src.team import load_team_config
 
 REQUIRED_SOURCE_FIELDS = {
@@ -223,8 +224,9 @@ def build_domain_candidates(
         raise ValueError("The 137-table candidate set does not cover all six domains")
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    require_lf_cells(candidates)
     with output_path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=OUTPUT_FIELDS)
+        writer = csv.DictWriter(handle, fieldnames=OUTPUT_FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(candidates)
 

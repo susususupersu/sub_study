@@ -86,6 +86,7 @@ def test_builder_preserves_all_137_ids_and_leaves_catalog_unchanged(tmp_path):
     with output.open(encoding="utf-8-sig", newline="") as handle:
         candidates = list(csv.DictReader(handle))
 
+    assert b"\r\n" not in output.read_bytes()
     assert result["source_rows"] == result["candidate_rows"] == 137
     assert result["domain_counts"] == {
         "structure": 18,
@@ -176,3 +177,21 @@ def test_builder_rejects_catalog_inventory_mismatch(tmp_path):
             tmp_path / "candidate.csv",
             catalog_path=catalog,
         )
+
+
+def test_catalog_candidate_uses_lf_without_live_api(tmp_path, monkeypatch):
+    import sys
+    from scripts import collect_catalog
+
+    metadata = tmp_path / "data/metadata"
+    metadata.mkdir(parents=True)
+    (metadata / "catalog.csv").write_bytes(b"dataset_id,table_name\n")
+    rows = [{"dataset_id": "TEST_ONLY", "table_name": "fixture, with comma"}]
+    monkeypatch.setattr(collect_catalog, "ROOT", tmp_path)
+    monkeypatch.setattr(collect_catalog, "inventory", lambda root: rows)
+    monkeypatch.setattr(sys, "argv", ["collect_catalog", "--root-id", "TEST_ONLY", "--confirm-scope"])
+    collect_catalog.main()
+    output = tmp_path / ".work/candidates/catalog_candidate.csv"
+    assert b"\r" not in output.read_bytes()
+    with output.open(encoding="utf-8-sig", newline="") as handle:
+        assert list(csv.DictReader(handle)) == rows

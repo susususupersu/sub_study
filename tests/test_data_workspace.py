@@ -125,6 +125,7 @@ def test_build_register_joins_three_sources_and_keeps_assignment_provisional(tmp
     )
 
     rows = list(csv.DictReader(out.open(encoding="utf-8-sig", newline="")))
+    assert b"\r\n" not in out.read_bytes()
     assert result["register_rows"] == 2
     assert result["unique_dataset_ids"] == 2
     assert result["actual_observations_created"] == 0
@@ -302,6 +303,7 @@ def test_refresh_persists_file_hashes_and_preserves_manual_review_fields(tmp_pat
     refreshed = list(csv.DictReader(register_path.open(encoding="utf-8-sig", newline="")))
     first = next(row for row in refreshed if row["dataset_id"] == "115:T_STRUCTURE")
 
+    assert b"\r\n" not in register_path.read_bytes()
     assert result["rows_refreshed"] == 2
     assert result["review_fields_preserved"] is True
     assert first["acquisition_status"] == "received"
@@ -450,3 +452,32 @@ def test_build_register_rejects_non_iso_currentness_check_date(tmp_path):
             c, r, k, tmp_path / "register.csv",
             team_path=ROOT / "config/team.json", expected_count=2,
         )
+
+
+def test_refresh_rejects_embedded_cr_without_overwriting_manual_notes(tmp_path):
+    prepare_project(tmp_path)
+    meta = tmp_path / "data/metadata"
+    register = meta / "kosis_acquisition_register.csv"
+    build_acquisition_register(
+        meta / "domain_assignment_candidates.csv",
+        meta / "kosis_domain_review_register.csv",
+        meta / "catalog.csv",
+        register,
+        team_path=tmp_path / "config/team.json",
+        expected_count=2,
+    )
+    with register.open(encoding="utf-8-sig", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    rows[0]["review_notes"] = "first\r\nsecond"
+    write_csv(register, rows)
+    original = register.read_bytes()
+    with pytest.raises(ValueError, match="CSV cell contains CR"):
+        refresh_acquisition_register(tmp_path)
+    assert register.read_bytes() == original
+    rows[0]["review_notes"] = "first\nsecond"
+    write_csv(register, rows)
+    refresh_acquisition_register(tmp_path)
+    with register.open(encoding="utf-8-sig", newline="") as handle:
+        refreshed = list(csv.DictReader(handle))
+    assert refreshed[0]["review_notes"] == "first\nsecond"
+    assert b"\r" not in register.read_bytes()

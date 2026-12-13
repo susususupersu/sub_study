@@ -35,6 +35,7 @@ def test_csv_to_dashboard_with_review_gate(tmp_path, monkeypatch):
     prepare_data.main()
     candidate = tmp_path / ".work/candidates/fixture.csv"
     evidence = candidate.with_suffix(".json")
+    assert b"\r\n" not in candidate.read_bytes()
     assert sha256_file(source) == original_hash
     row = dict(dataset_id=dataset, org_id="115", table_id="TEST_E2E_ONLY",
                table_name="Synthetic test fixture", domain="finance",
@@ -54,6 +55,7 @@ def test_csv_to_dashboard_with_review_gate(tmp_path, monkeypatch):
     row["usage_rights"] = "redistribution_allowed"
     catalog()
     dest = publish_candidate(tmp_path, candidate, evidence, dataset, True)
+    assert dest.read_bytes() == candidate.read_bytes()
     pd.DataFrame(columns=["dataset_id", "path", "source_url", "sha256"]).to_csv(
         meta / "manifest.csv", index=False)
     approved = approved_catalog(meta / "catalog.csv")

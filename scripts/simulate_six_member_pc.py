@@ -313,7 +313,7 @@ def write_report(out, report):
         "",
         f"- Isolated clones: {report.get('clone_count', 0)}",
         f"- Full CI: {sum(item.get('full_ci') == 'passed' for item in report.get('members', []))}/6 member clones passed",
-        f"- Notebook executions: {14 * sum(item.get('full_ci') == 'passed' for item in report.get('members', []))}/84",
+        f"- Python starter suites: {sum(item.get('full_ci') == 'passed' for item in report.get('members', []))}/6 passed (15 scripts per successful full CI)",
         f"- Python versions: {', '.join(sorted({item.get('python_actual', 'unknown') for item in report.get('members', [])}))}",
         f"- Concurrent local pushes: {report.get('concurrent_push', 'not run')}",
         f"- Automated peer diff checks: {report.get('local_reviews', 'not run')}",

@@ -4,10 +4,14 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import sys
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from src.data import require_lf_cells  # noqa: E402
+
 OUTPUT_FIELDS = [
     "dataset_id", "org_id", "table_id", "source_category", "table_name",
     "proposed_area", "proposed_job_function", "proposed_member_slot",
@@ -153,8 +157,9 @@ def build_review_register(
         })
 
     output.parent.mkdir(parents=True, exist_ok=True)
+    require_lf_cells(register)
     with output.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=OUTPUT_FIELDS)
+        writer = csv.DictWriter(handle, fieldnames=OUTPUT_FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(register)
 

@@ -19,6 +19,7 @@ from urllib.parse import parse_qs, urlparse
 import yaml
 
 from src.config import ROOT
+from src.data import require_lf_cells
 from src.team import load_team_config
 
 REGISTER_FIELDS = [
@@ -273,8 +274,9 @@ def build_acquisition_register(
         })
 
     output.parent.mkdir(parents=True, exist_ok=True)
+    require_lf_cells(records)
     with output.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=REGISTER_FIELDS)
+        writer = csv.DictWriter(handle, fieldnames=REGISTER_FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(records)
 
@@ -551,6 +553,7 @@ def refresh_acquisition_register(root: str | Path = ROOT) -> dict:
             row["candidate_status"] = "not_created"
             counts["candidate_not_created"] += 1
 
+    require_lf_cells(rows)
     temporary_path = None
     try:
         with tempfile.NamedTemporaryFile(
@@ -563,7 +566,7 @@ def refresh_acquisition_register(root: str | Path = ROOT) -> dict:
             delete=False,
         ) as handle:
             temporary_path = Path(handle.name)
-            writer = csv.DictWriter(handle, fieldnames=REGISTER_FIELDS)
+            writer = csv.DictWriter(handle, fieldnames=REGISTER_FIELDS, lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
         os.replace(temporary_path, register_path)

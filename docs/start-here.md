@@ -25,3 +25,24 @@ Issue #7, #8, #9, #11~#20 및 신규 #45, Milestone #3~#8은 2026-12-11 승인 �
 
 ## 2026-12-12 최종 실행환경 변경
 공통 개발환경은 VS Code + Python 3.12/3.13 + Git + CSV + Streamlit이다. Jupyter, Notebook 실행, 커널 및 Ollama/로컬 AI는 공통·개인 작업공간의 필수 구성에서 제외한다. 기존 notebooks/는 역사적 원본으로 보존하며 실행하지 않는다. 신규 작업은 analysis/ 아래 .py 파일로 진행한다. 모든 작업은 AI 없이 실행 가능해야 한다. 무료 AI는 선택 사항이고, 관리자 개인 로컬 AI는 별도 프로젝트로만 사용한다. 외부 AI에 미승인 원본·비밀을 보내지 않는다.
+
+## 실제 팀원 첫날 검수 체크리스트 (PR #44 병합 후)
+
+- GitHub Desktop에서 Clone 후 현재 브랜치가 main인지 확인하고 Fetch/Pull한다. PR이 Draft이면 검수용 브랜치에서 읽기·실행만 하고 실제 분석 브랜치는 만들지 않는다.
+- VS Code에서 저장소 루트를 열고 setup.bat(Windows) 또는 bash scripts/setup.sh(Linux/macOS)를 실행한다. 기존 환경 삭제나 전역 설정 변경은 하지 않는다.
+- Python 인터프리터를 .venv로 선택하고 아래 명령을 실행한다. PowerShell 활성화가 제한되면 정책을 바꾸지 말고 .venv의 Python을 직접 호출한다.
+
+Windows PowerShell:
+
+    .\.venv\Scripts\python.exe scripts/check_environment.py
+    .\.venv\Scripts\python.exe -m pytest -q
+    .\.venv\Scripts\python.exe scripts/run_all.py --mode starter
+    .\.venv\Scripts\python.exe scripts/setup_data_workspace.py status
+    .\.venv\Scripts\python.exe -m streamlit run dashboard/app.py
+
+Linux/macOS는 위 실행 파일 대신 .venv/bin/python을 사용한다.
+
+- 통합 및 6개 직무 페이지를 확인하고 Ctrl+C로 본인이 실행한 서버를 종료한다. 승인 데이터가 없으면 실제 KPI가 표시되지 않는 것이 정상이다.
+- GitHub Desktop의 Changes가 비어 있는지 확인한다. 의도하지 않은 변경을 커밋하지 않는다.
+- 팀 회의에서 본인 역할과 Issue, 다른 리뷰어를 확인한 후 단기 브랜치를 사용한다. 실제 검수 증빙은 본인 PC에서만 기록한다.
+- 제출할 증빙: member ID, OS/Python 버전, 검수 명령과 결과, Dashboard 확인, Git 변경 여부, 오류 및 해결 여부. API 키·개인정보·권리 미확정 원본은 첨부하지 않는다. 무료 AI는 선택이며 AI 없이도 모든 절차를 수행할 수 있다.
