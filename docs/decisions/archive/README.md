@@ -23,8 +23,8 @@
 
 ## 구형 운영·배포 문서
 - [구형 PostgreSQL 운영 가이드](https://github.com/susususupersu/sub_study/blob/ba98a69bc79611e8fbd142f435e3e34b1fe22ad3/docs/guides/database.md)
-- [구형 SQL 실습 가이드](https://github.com/susususupersu/sub_study/blob/ba98a69bc79611e8fbd142f435e3e34b1fe22/docs/guides/sql-lab.md)
-- [구형 복원 가이드](https://github.com/susususupersu/sub_study/blob/ba98a69bc79611e8fbd142f435e3e34b1fe22/docs/guides/restore.md)
+- [구형 SQL 실습 가이드](https://github.com/susususupersu/sub_study/blob/ba98a69bc79611e8fbd142f435e3e34b1fe22ad3/docs/guides/sql-lab.md)
+- [구형 복원 가이드](https://github.com/susususupersu/sub_study/blob/ba98a69bc79611e8fbd142f435e3e34b1fe22ad3/docs/guides/restore.md)
 - [Starter v0.1.0 배포 기록](https://github.com/susususupersu/sub_study/blob/ba98a69bc79611e8fbd142f435e3e34b1fe22ad3/docs/releases/v0.1.0.md)
 - [Starter v0.1.1 배포 기록](https://github.com/susususupersu/sub_study/blob/ba98a69bc79611e8fbd142f435e3e34b1fe22ad3/docs/releases/v0.1.1.md)
 - [PostgreSQL 16/18 CI 교차 복원 검수 커밋](https://github.com/susususupersu/sub_study/commit/682d34d85541f51b634ba5d2d705d7a664be0ee4)
@@ -75,3 +75,10 @@
 - #33: 현행 코드 읽기 가이드가 일부 초보자 설명을 대체한다. 전체 62개 변경의 의미 동등성 확정은 하지 않았으며 역사적 설명 원문 유지.
 - #37/#38: 기존 유연 일정 및 인수인계 문서에는 5인/Notebook/DB 기준이 혼재. 현재 6인 Python-only 계획과 충돌하는 부분은 역사 기록으로 보존하고 이전 PR을 통째로 병합하지 않는다.
 - 위 결과는 정리 판단을 위한 검토이며 기존 PR 종료·브랜치 삭제·이름 변경·병합 승인이 아니다. 실제 팀원 기여 및 사용자 승인 경계를 우선한다.
+
+## 2026-12-13 최종 설명 승계 및 정리 후보 재검수
+- PR #33의 62개 변경 목록과 이전 10개 docs 경로 및 재배치된 src 모듈을 다시 대조했다. 문서 허브·저장소 구조·데이터 계층·실행·분석·결과물·협업 설명은 현행 팀 설명서/색인/가이드가 담당한다. 구형 Flat/annual/merge/combine 예제는 [현행 코드 읽기 가이드](../../code-reading-guide.md)의 독립 실행 가능한 Python 예제로 보완했다. DB/Notebook은 제외 승인대로 재도입하지 않는다.
+- 과거 src/collection/{catalog,kosis}.py는 src/collection.py, src/preprocessing/{standardize,validation,wide}.py 및 src/integration/results.py는 src/data.py, src/common/{local_import,reviewed_query}.py는 src/repository.py, paths는 src/config.py, visualization/style은 현행 plotting 코드로 역할을 승계한다. DB 트랜잭션 자체는 CSV 승인·해시 검수로 대체됐으며 동등한 DB 기능으로 주장하지 않는다.
+- #33은 유효 문서·코드 역할의 승계 보완을 확인했으나 62개 변경 전체의 의미 동일성을 주장하지 않는다. [PR 원문](https://github.com/susususupersu/sub_study/pull/33)과 보존된 head 7c7b6f382017d2313bf5fe6459f02e610a42690a를 역사 근거로 유지한다.
+- 최신 edee7eb 원격 CI 4/4 성공, 16개 열린 PR의 head SHA 모두 검증된 bundle mirror에서 동일하게 복원 가능. 모든 PR의 author_association은 MEMBER이므로 단순히 AI 작업이라고 간주해 삭제하지 않는다. #29/#30은 stacked PR이므로 각각 #27/#24보다 먼저 정리 검토한다. 실제 종료 및 브랜치 삭제는 승인 전 수행하지 않는다.
+- Project 로드맵의 기존 열린 탭은 계정 세션 갱신 경고 및 날짜 필드 선택 미완료를 표시한다. 갱신하지 않은 탭이므로 최신 카드 값의 증거가 아니다. CLI read:project 권한 부족은 여전히 해결되지 않았다.
