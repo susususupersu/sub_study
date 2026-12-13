@@ -33,3 +33,45 @@
 - [ ] 사용자 최종 승인
 
 팀 운영 착수와 4주 후 분석 프로젝트 완성/Release는 별도 단계다.
+
+
+## 2026-12-13 실제 운영 전환 승인 명세 (제안)
+
+현재 기본 브랜치 main, 공개 저장소, 3개 병합 방식 허용, 병합 후 head 자동 삭제 활성, Discussions 활성, Wiki 비활성. Ruleset 29011117은 main 삭제·non-fast-forward만 강제한다. 상세 branch protection API는 403, 실제 계정 권한 조회는 제한되어 있다. 관리자 UI에서 최종 대조한다. PR #44 본문에는 자동 Issue 종료 키워드가 없다. 현재 실제 동료 리뷰는 미확보다.
+
+| 구분 | 추천 변경 및 실행 순서 | 승인 범위 |
+|---|---|---|
+| A | config/team.json의 6인 branch_prefix를 tasks/member-01~06으로 통일하고 문서·검수 계약·시뮬레이션을 함께 수정. 기존 work/member-03 및 recovery 참조 보존. 원격/로컬 이름 충돌 검수 | 이름공간 변경 |
+| B | main PR 필수, 승인 리뷰 1명 이상, 4개 validate 상태검사 필수, force push 및 삭제 차단 유지. 관리자 예외·실제 권한은 UI에서 확인하고 6인 계정 합의 후 별도 적용 | Ruleset 및 권한 명세; 계정/Owner 변경은 별도 |
+| C | 기존 #5는 닫힌 역사 기록으로 유지하고 #6, #10에 현행 6인 CSV/Python 기준과 유효 링크 반영. Project #1의 #13 management, #45 finance/Normal, 날짜·상태·검수자 필드와 자동화 규칙을 실제 화면 확인 후 정비. 시작일과 마감은 팀 합의, 가짜 계정/일정 금지 | #5/#6/#10 및 Project 변경 대상별 승인 |
+| D | 이전 PR의 유효 기능·원문·독립 이력 보존 확인 후 중복/구형 PR을 닫기 후보로 분리. PR #33의 전체 설명 승계 미확정; #22/#34는 Project, #32는 역사적 원문, #37/#38은 계획/인수인계 보존 검토 | 명시된 PR 종료 및 브랜치 삭제 각각 승인 |
+| E | notebooks/ 21개 역사 파일을 활성 트리에서 제외할지 결정. 필요 시 기존 Git 이력과 별도 검증된 bundle에서 복구 가능하게 하고 문서·테스트·색인 갱신 | 활성 트리 파일 제거 별도 승인 |
+| F | 최신 CI·원본/이력 backup·사람 리뷰·이름공간/권한 확인 후 #44 병합. 병합 방식은 이력 보존을 우선하는 merge commit 추천; 자동 head 삭제가 켜져 있으므로 직전 ref 백업 필수. main tree와 승인된 통합 tree 대조 후 fresh clone 검수 | Ready 및 main 병합 별도 승인 |
+| G | 승인된 임시 로컬 검수 Clone·로그·시뮬레이션만 경로/소유자/사용 중 여부/복원 증거 확인 후 정리. 공유 .venv junction 대상, 백업, 팀원 원본은 제외 | 경로별 삭제 별도 승인 |
+
+정리 대상 원격 브랜치 및 PR 대응 (조회 당시 22개 브랜치, 16개 Open PR):
+
+| 브랜치 | PR | 판단 |
+|---|---|---|
+| main | — | 필수 보존 |
+| recovery/member-02, recovery/member-03, recovery/member-04 | — | 독립 이력 보존 |
+| work/member-03 | — | 기존 팀원 이력 보존, 새 이름공간으로 충돌 회피 추천 |
+| setup/six-role-integration | #44 | 통합 후 자동 삭제 가능, 직전 백업 |
+| review/kosis-basic-metadata | #24 | 동일 blob 3/3, 정리 후보 |
+| test/postgresql-16-18 | #25 | 제외된 DB 환경, 정리 후보 |
+| feat/integrated-streamlit-overview | #26 | 현행 통합 Dashboard 대응, 검수 후 정리 후보 |
+| fix/review-gated-kosis-import | #27 | 현행 CSV 승인 게이트 대응, 검수 후 정리 후보 |
+| feat/python-313-support | #28 | 현행 Python 지원 대응, 검수 후 정리 후보 |
+| fix/dashboard-approval-gate-v2 | #29 | #27 기반, 승인 게이트 대응 |
+| test/kosis-metadata-evidence-reconciliation | #30 | #24 기반, 역사적 증거 검수 대응 |
+| feature/catalog-completeness-audit | #31 | 현행 audit 기능 대응 |
+| test/mixed-metric-standardization | #35 | 현행 혼합 단위 테스트 대응 |
+| fix/dashboard-approval-gate | — | #27과 동일 SHA 7db6e0623a3b189b7bb1d7cd9c64b9e4d4303ea7 |
+| fix/project-field-name-sync | #22 | Project 정비 후 판단 |
+| docs/project-board-ui-verification | #34 | Project 역사적 검수 보존 |
+| docs/kosis-2023-primary-source-evidence | #32 | 원문 근거 보존 |
+| docs/repository-handbook-v1 | #33 | 62개 변경의 설명 승계 최종 대조 미완료 |
+| docs/flexible-four-week-roadmap | #37 | 역사적 일정 보존 |
+| docs/handover-v1.2-continuity | #38 | 역사적 인수인계 보존 |
+
+위 대상의 이름과 PR 번호는 정리 후보이지 실행 승인이 아니다. 실제 변경 시 새로 읽은 ref SHA, PR 상태, 승인자, 보존 bundle의 refs 및 복원 검증을 대조한다. PR 종료와 브랜치 삭제는 각각 구분한다. 자동화 테스트·CI·검수 규칙을 흔적으로 간주하여 삭제하지 않는다. 공개 GitHub의 기존 커밋 기록을 지우기 위해 이력을 재작성하지 않는다.

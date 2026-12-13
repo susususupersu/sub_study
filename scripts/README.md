@@ -11,7 +11,7 @@
 | run_all.py --mode starter | 유지관리 대상 Starter Python 스크립트 15개 실행. 실제 데이터 분석을 검증하지 않음 |
 | ci_validate.py | 환경·정적 검사·pytest·Starter Python 스크립트 통합 검수 |
 | run_dashboard.bat / run_dashboard.sh | 로컬 Streamlit 통합 Dashboard 실행 |
-| verify_snapshot.py | 소스 snapshot 아카이브·복원·설치·검수 확인 |
+| verify_snapshot.py --output-dir PATH | HEAD raw Git blob ZIP + per-file SHA256; output outside repository; no overwrite |
 
 ## CSV/Python 데이터 작업
 

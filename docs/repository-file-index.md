@@ -328,7 +328,7 @@ Tracked file inventory: 270. Recheck git ls-files after subsequent changes.
 | `tests/test_environment_contract.py` | Regression: python support and ci test step are explicit |
 | `tests/test_execution_preflight.py` | Regression: environment checker reports missing modules; no ai or notebook dependency; +1 more |
 | `tests/test_full_web_inventory.py` | Regression: full web inventory matches prior and catalog |
-| `tests/test_governance.py` | Regression: agent policy and references; no synthetic demo in user facing paths; +2 more |
+| `tests/test_governance.py` | Regression: agent policy and references; no synthetic demo in user facing paths; +4 more |
 | `tests/test_integration.py` | Regression: separate tables and duplicate detection |
 | `tests/test_inventory.py` | Regression: recursive catalog deduplication; fail closed; +1 more |
 | `tests/test_kosis_domain_review_register.py` | Regression: register joins both evidence sources and keeps all review gates pending; register rejects candidate detail id mismatch; +3 more |
