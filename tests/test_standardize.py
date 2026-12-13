@@ -1,39 +1,53 @@
 from decimal import Decimal
 import pandas as pd
 import pytest
-import yaml
-from src.common.paths import ROOT
-from src.preprocessing.standardize import standardize, validate_observations
+from src.data import standardize, validate_observations
+
 
 def fixture():
-    base = ROOT / "tests/fixtures"
-    cfg = yaml.safe_load((base / "synthetic_mapping.yaml").read_text())
-    df = pd.read_csv(base / "synthetic_flat.csv", dtype="string", keep_default_na=False)
-    return df, cfg
+    frame = pd.DataFrame({
+        "year": ["2023", "2024", "2024", "2024"],
+        "industry": ["A", "A", "B", "C"],
+        "number": ["1,200", "0", "-", "12.5"],
+    }, dtype="string")
+    config = {
+        "mapping": {"year": "year", "dimension_key": "industry", "value": "number"},
+        "constants": {
+            "table_id": "TEST_ONLY", "population_code": "synthetic",
+            "classification_version": "test", "grain": "industry",
+            "metric_code": "synthetic_metric", "unit": "test_unit",
+        },
+        "missing_codes": {"-": "synthetic_not_available"},
+    }
+    return frame, config
 
-def convert(df, cfg):
-    return standardize(df, cfg["mapping"], cfg["constants"], cfg["missing_codes"])
+
+def convert(frame, config):
+    return standardize(frame, config["mapping"], config["constants"], config["missing_codes"])
+
 
 def test_zero_missing_decimal_and_original():
-    df, cfg = fixture()
-    original = df.copy(deep=True)
-    result = convert(df, cfg)
+    frame, config = fixture()
+    original = frame.copy(deep=True)
+    result = convert(frame, config)
     assert result["value"].tolist() == [Decimal("1200"), Decimal("0"), None, Decimal("12.5")]
     assert result["missing_reason"].iloc[2] == "synthetic_not_available"
-    pd.testing.assert_frame_equal(df, original)
+    pd.testing.assert_frame_equal(frame, original)
+
 
 @pytest.mark.parametrize("bad", ["", "NaN", "1,2", "2014x", "∞"])
 def test_unknown_token_rejected(bad):
-    df, cfg = fixture()
-    df.loc[0, "number"] = bad
+    frame, config = fixture()
+    frame.loc[0, "number"] = bad
     with pytest.raises(ValueError):
-        convert(df, cfg)
+        convert(frame, config)
+
 
 def test_duplicate_and_missing_reason():
-    df, cfg = fixture()
+    frame, config = fixture()
     with pytest.raises(ValueError):
-        convert(pd.concat([df, df.iloc[:1]], ignore_index=True), cfg)
-    out = convert(df, cfg)
+        convert(pd.concat([frame, frame.iloc[:1]], ignore_index=True), config)
+    out = convert(frame, config)
     out.loc[2, "missing_reason"] = None
     with pytest.raises(ValueError):
         validate_observations(out)

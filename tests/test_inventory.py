@@ -1,5 +1,5 @@
 import pytest
-from src.collection.catalog import inventory
+from src.collection import inventory
 
 def test_recursive_catalog_deduplication():
     table = {"ORG_ID": "TEST", "TBL_ID": "SYNTH", "TBL_NM": "Synthetic"}
@@ -22,7 +22,7 @@ def test_fail_closed():
             {"ORG_ID":"TEST", "TBL_ID":"SYNTH", "TBL_NM":"B"}])
 
 def test_exact_scope_and_ambiguity():
-    from src.collection.catalog import discover_scope
+    from src.collection import discover_scope
     rows = {
         "A": [{"LIST_ID":"a", "LIST_NM":"기업경영"}],
         "a": [{"LIST_ID":"b", "LIST_NM":"중견기업 기본통계"}],

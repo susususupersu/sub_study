@@ -4,6 +4,8 @@ from scripts.bootstrap_org_project import STATUS, SEEDS, FIELDS, VIEWS, plan, is
 def test_plan_only_scoped_existing_issues():
     assert set(SEEDS)==set(range(5,22))
     assert len(STATUS)==6 and len(FIELDS)==8 and len(VIEWS)==5
+    assert FIELDS["Review owner"] == ("TEXT", [])
+    assert "Reviewer" not in FIELDS
     assert plan()["repository"]=="susususupersu/sub_study"
     with pytest.raises(ValueError):
         GitHub(None)
@@ -36,7 +38,7 @@ def test_actual_values_and_preservation():
     p={"url":"https://example.invalid","number":1,"public":False,
        "repositories":conn([{"id":"r"}]),
        "fields":conn([field("Assignees","ASSIGNEES"),field("Milestone","MILESTONE"),field("Status","SINGLE_SELECT",STATUS)]+[field(n,k,o) for n,(k,o) in FIELDS.items()]),
-       "views":conn([{"name":n,"layout":l,"filter":f} for n,(l,f) in VIEWS.items()]),
+       "views":conn([{"name":n,"layout":layout,"filter":filter_value} for n,(layout,filter_value) in VIEWS.items()]),
        "items":conn([{"id":"p1","content":{"id":"i1"},"isArchived":False,
                       "status":{"name":"Review"},"area":{"name":"common"},"priority":{"name":"Normal"}}])}
     issues={5:{"id":"i1","state":"OPEN"}}
@@ -46,3 +48,9 @@ def test_actual_values_and_preservation():
     p["items"]["nodes"][0]["area"]=None
     assert "Issue #5: missing or invalid Area" in verify_project(p,{"id":"r"},issues,defaults)["problems"]
     assert p["items"]["nodes"][0]["status"]["name"]=="Review"
+
+
+def test_issue_13_finance_label_mismatch_stops_project_sync():
+    issue={"number":13,"state":"OPEN","labels":{"pageInfo":{"hasNextPage":False},"nodes":[{"name":"area: finance"},{"name":"priority: high"}]}}
+    with pytest.raises(ValueError, match="expects 'management'"):
+        issue_defaults(issue)

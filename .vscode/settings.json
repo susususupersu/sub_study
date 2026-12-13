@@ -1,6 +1,5 @@
 {
   "python.defaultInterpreterPath": "${workspaceFolder}/.venv",
   "files.encoding": "utf8",
-  "files.eol": "\n",
-  "jupyter.notebookFileRoot": "${workspaceFolder}"
+  "files.eol": "\n"
 }

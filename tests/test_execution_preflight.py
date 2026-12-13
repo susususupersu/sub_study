@@ -1,0 +1,27 @@
+from scripts.check_environment import find_missing_modules, REQUIRED_MODULES
+from scripts.run_all import starter_scripts
+from src.config import ROOT
+import shutil
+
+def test_environment_checker_reports_missing_modules():
+    def importer(name):
+        if name in {"streamlit", "plotly"}:
+            raise ModuleNotFoundError(name)
+        return object()
+    assert find_missing_modules(importer) == ["streamlit", "plotly"]
+
+def test_no_ai_or_notebook_dependency():
+    assert not {"ipykernel", "nbformat", "nbclient", "ollama", "openai"} & set(REQUIRED_MODULES)
+    requirements = (ROOT / "requirements.txt").read_text().lower()
+    assert not any(x in requirements for x in ("ipykernel", "nbformat", "nbclient", "nbconvert", "ollama", "openai"))
+
+def test_starter_suite_does_not_execute_personal_drafts(tmp_path):
+    shutil.copytree(ROOT / "config", tmp_path / "config")
+    for path in starter_scripts():
+        target = tmp_path / path.relative_to(ROOT)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(path.read_bytes())
+    draft = tmp_path / "analysis/members/member_01/unfinished.py"
+    draft.write_text("raise RuntimeError()", encoding="utf-8")
+    assert len(starter_scripts(tmp_path)) == 15
+    assert draft not in starter_scripts(tmp_path)

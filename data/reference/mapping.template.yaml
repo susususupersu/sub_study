@@ -1,0 +1,27 @@
+# KOSIS table-specific mapping template
+# Copy only after inspecting the downloaded source CSV.
+# Replace every __REPLACE_AFTER_SOURCE_INSPECTION__ value with a real source column.
+# Move verified constants from mapping to constants only when the table definition supports it.
+dataset_id: "__ORG_ID__:__TABLE_ID__"
+source_metadata:
+  table_id: "__TABLE_ID__"
+  table_name: "__VERIFY_FROM_KOSIS__"
+  source_url: "__VERIFY_FROM_KOSIS__"
+encoding: utf-8-sig
+layout: flat
+delimiter: ","
+header_rows: 1
+id_columns: []
+year_columns: {}
+mapping:
+  year: __REPLACE_AFTER_SOURCE_INSPECTION__
+  population_code: __REPLACE_AFTER_SOURCE_INSPECTION__
+  classification_version: __REPLACE_AFTER_SOURCE_INSPECTION__
+  grain: __REPLACE_AFTER_SOURCE_INSPECTION__
+  dimension_key: __REPLACE_AFTER_SOURCE_INSPECTION__
+  metric_code: __REPLACE_AFTER_SOURCE_INSPECTION__
+  unit: __REPLACE_AFTER_SOURCE_INSPECTION__
+  value: __REPLACE_AFTER_SOURCE_INSPECTION__
+constants:
+  table_id: "__TABLE_ID__"
+missing_codes: {}

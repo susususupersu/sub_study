@@ -1,17 +1,28 @@
 """Idempotent repository-only setup; never deletes or changes existing definitions."""
 import json
-import os
-from urllib.request import Request, urlopen
+import sys
+
+
+def configure_console_encoding():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
+
+
+try:
+    from scripts.team_plan import team_plan, proposed_issues
+except ModuleNotFoundError:
+    from team_plan import team_plan, proposed_issues
 
 REPO = "susususupersu/sub_study"
 BASE = "https://api.github.com/repos/" + REPO
 MILESTONES = [
     ("M0. 프로젝트 초기 구축", "기획 및 팀 구성"),
-    ("M1. 공통 실행환경", "5인 Python 및 DB 실행"),
+    ("M1. 공통 실행환경", "6인 Python·VS Code·Git 실행환경"),
     ("M2. 데이터 수집", "전체 통계표 목록 및 담당자"),
-    ("M3. 데이터 표준화", "전처리·DB 적재·품질검수"),
-    ("M4. 분야별 분석", "5인 분석 및 동료 리뷰"),
-    ("M5. 종합 분석", "분야 간 교차 분석"),
+    ("M3. 데이터 표준화", "전처리·CSV 승인·품질검수"),
+    ("M4. 직무별 분석", "6개 회사 직무별 독립 분석 및 동료 리뷰"),
+    ("M5. 종합 분석", "6개 직무 간 교차 분석"),
     ("M6. 최종 결과물", "대시보드·보고서·발표"),
     ("M7. 최종 검수", "재현성·포트폴리오·Release"),
 ]
@@ -21,64 +32,34 @@ ISSUES = {
     7: (1, "task", "common"), 8: (1, "research", "common"),
     9: (2, "data", "common"), 10: (2, "data", "common"),
     11: (3, "data", "common"), 12: (4, "analysis", "structure"),
-    13: (4, "analysis", "finance"), 14: (4, "analysis", "employment"),
+    13: (4, "analysis", "management"), 14: (4, "analysis", "employment"),
     15: (4, "analysis", "innovation"), 16: (4, "analysis", "market"),
     17: (5, "analysis", "integration"), 18: (6, "task", "integration"),
     19: (6, "docs", "integration"), 20: (7, "review", "common"),
 }
 LABELS = {
     **{"type: " + x: "1d76db" for x in ("task","data","analysis","bug","review","research","docs","ai")},
-    **{"area: " + x: "0e8a16" for x in ("common","structure","finance","employment","innovation","market","integration")},
+    **{"area: " + x: "0e8a16" for x in ("common","structure","management","finance","employment","innovation","market","integration")},
     "priority: critical": "b60205", "priority: high": "d93f0b",
     "priority: normal": "fbca04", "priority: low": "c5def5",
     "blocked": "b60205",
 }
 
-def api(path, method="GET", payload=None):
-    req = Request(BASE + path, method=method,
-        headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
-                 "Accept": "application/vnd.github+json",
-                 "Content-Type": "application/json",
-                 "X-GitHub-Api-Version": "2022-11-28"},
-        data=None if payload is None else json.dumps(payload).encode())
-    with urlopen(req, timeout=30) as response:
-        return json.load(response)
-
-def paginated(path):
-    page = 1
-    while True:
-        rows = api(path + ("&" if "?" in path else "?") + f"per_page=100&page={page}")
-        yield from rows
-        if len(rows) < 100:
-            break
-        page += 1
 
 def main():
-    if os.getenv("GITHUB_REPOSITORY") != REPO or os.getenv("GITHUB_REF") != "refs/heads/main":
-        raise SystemExit("Only approved repository main is allowed")
-    known = {x["name"] for x in paginated("/labels")}
-    for name, color in LABELS.items():
-        if name not in known:
-            api("/labels", "POST", {"name": name, "color": color})
-    known_ms = {x["title"]: x for x in paginated("/milestones?state=all")}
-    for title, desc in MILESTONES:
-        if title not in known_ms:
-            known_ms[title] = api("/milestones", "POST", {"title": title, "description": desc})
-    for number, (stage, kind, area) in ISSUES.items():
-        item = api(f"/issues/{number}")
-        if not item["title"].startswith(f"[M{stage}]") or "pull_request" in item:
-            raise RuntimeError(f"Unexpected issue #{number}; no overwrite")
-        if not item.get("milestone"):
-            api(f"/issues/{number}", "PATCH", {"milestone": known_ms[MILESTONES[stage][0]]["number"]})
-        current = {x["name"] for x in item["labels"]}
-        # Preserve existing classification and priority decisions.
-        desired = []
-        for prefix, name in [("type:", f"type: {kind}"), ("area:", f"area: {area}"), ("priority:", "priority: normal")]:
-            if not any(x.startswith(prefix) for x in current):
-                desired.append(name)
-        if desired:
-            api(f"/issues/{number}/labels", "POST", {"labels": desired})
-    print("Repository labels and milestones processed; existing definitions preserved.")
+    configure_console_encoding()
+    import argparse
+    parser = argparse.ArgumentParser(description="Read-only tracking plan")
+    parser.add_argument("--dry-run", action="store_true")
+    parser.parse_args()
+    print(json.dumps({
+        "milestones": MILESTONES,
+        "issues": ISSUES,
+        "labels": LABELS,
+        "team": team_plan(),
+        "proposed_issues": proposed_issues(),
+    }, ensure_ascii=False, indent=2))
+
 
 if __name__ == "__main__":
     main()
