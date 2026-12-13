@@ -4,7 +4,7 @@
 ## 시작하기
 **[팀원 통합 사용 설명서](docs/team-manual.md)** · [전체 파일 색인](docs/repository-file-index.md) · [관리자 정리 체크리스트](docs/guides/clean-start-checklist.md)
 [팀원 첫날 시작](docs/start-here.md) · [첫 회의 체크리스트](docs/guides/first-meeting.md) · [Git 협업 가이드](docs/guides/git-workflow.md)
-PR #44 병합 전에는 통합 작업 브랜치에서 검수만 진행합니다. 실제 분석 브랜치는 승인된 main을 기준으로 시작합니다.
+**2026-12-13 최초 통합 완료:** 이제 main을 Clone 또는 Fetch/Pull하여 시작합니다. 기존 개인 변경사항은 먼저 보존하세요. [최초 통합 검수 기록](https://github.com/susususupersu/sub_study/pull/44). 이후 모든 PR은 일반 동료 승인·CI 규칙을 따릅니다.
 
 ## 실행
 Windows: scripts/setup.bat; Linux: bash scripts/setup.sh

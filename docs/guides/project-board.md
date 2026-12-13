@@ -1,5 +1,7 @@
 # GitHub Projects 운영 및 검수 상태
 
+> **현행 기준(2026-12-13):** 최초 main 통합 96df3f6 완료. [PR #44 최종 결과](https://github.com/susususupersu/sub_study/pull/44) 및 [main CI](https://github.com/susususupersu/sub_study/actions/runs/49118176767) 참조. 아래 날짜별 과거 기록은 해당 시점의 사실이며 현재 상태와 다를 수 있다.
+
 Project #1: https://github.com/orgs/susususupersu/projects/1
 
 ## 실제 UI 확인 기록 (2026-12-09, 읽기 전용)
@@ -31,7 +33,7 @@ Project #1: https://github.com/orgs/susususupersu/projects/1
 
 ## 남은 검수
 - 팀원 6명 실제 PC에서 Clone·Python 환경 설치·Python 스크립트 실행·PR 절차 교차 실행.
-- Draft PR #44 동료 리뷰 및 CI 재확인. main 병합은 별도 승인 전까지 하지 않는다.
+- 최초 PR #44의 병합 및 main CI 검수는 완료했다. 이후 일반 PR은 동료 승인 1명 이상과 CI 4개를 요구한다.
 - 계정 초대·담당자 배정·권한 변경·Release·외부 공개는 별도 승인 대상.
 
 ## 2026-12-11 최신 Project #1 실사 — 읽기 전용
@@ -79,3 +81,24 @@ Project의 기본 카드·View·필드·Workflow 골격은 존재한다. 다만 
 - Project #1 재조회는 read:project 권한 부재로 실패했다. 12월 11일의 #13/#45 및 로드맵 기록은 마지막 확인값이며 최신 상태로 단정하지 않는다.
 - 별도 승인 제안: #13 Area=management, #45 Area=finance/Priority=Normal, 기존 상태·기여 보존. Start/Due의 날짜 필드 지정 및 필요한 카드만 팀 합의 일정 입력, QA #23은 실제 분석 성과에서 제외한다. 기존 카드·필드·자동화 삭제나 전역 상태 초기화는 금지.
 - 2026-12-14 시작 예정의 유연 4주 참고 범위(미확정): 12/14~20 환경·분담, 12/21~27 원문·정의·후보, 12/28~1/3 직무 분석, 1/4~10 통합·발표·포트폴리오. 실제 날짜를 새로 확정하거나 Project/Milestone에 기입한 것이 아니다.
+
+## 2026-12-13 최초 통합 완료 및 조회 복구 절차
+- main 96df3f684cfc476630310e74037f5dd9cce99c6d, [PR #44](https://github.com/susususupersu/sub_study/pull/44) 병합 완료. Project 카드 Status와 실제 GitHub 검수 결과는 동일한 상태로 간주하지 않는다.
+- 최소 읽기 권한 read:project (GitHub 공식 API 안내). 별도 승인 후 관리자 본인이 gh auth refresh --hostname github.com --scopes read:project로 인증을 갱신하고 브라우저에서 인증을 확인한다. 이후 GraphQL query로 Organization Project #1의 필드·옵션·카드만 조회한다. token 원문을 출력하거나 공유하지 않는다. 기존 로그인 세션을 재확인한다.
+- 공식 안내: https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-api-to-manage-projects ; https://cli.github.com/manual/gh_auth_refresh . 이 단계는 권한 조사이며 실제 인증 갱신, Project 수정 또는 일정 확정은 수행하지 않았다.
+
+## 2026-12-14 P1~P4 실제 정비 결과 — 현행 기준
+- 관리자 인증 read:project 및 project는 각각 사용자 승인과 본인 인증으로 갱신했다. 인증 권한 자체는 개별 변경 대상에 한정되지 않으므로 추가 변경은 별도 승인. 토큰 원문 기록 금지.
+- Project #1 실제 조회: 카드 19, 전체 필드 21(사용자 정의 8), View 5, Workflow 7(활성 4). Status는 Backlog 9/In Progress 7/Done 3, Ready/Review/Approval 0. 실제 팀원 분석 실적이 아니다.
+- P1 Area 기존 7개 옵션의 ID·이름·색·설명 및 카드 값 보존, management 추가(8개). #13 management, #45 finance/Normal.
+- P2 검수·승인 View는 Review owner, Evidence, Priority, Due date 추가(9개 표시). 장애 업무 View는 Blocker, Evidence, Review owner, Priority, Due date 추가(10개 표시). 기존 필터·그룹·정렬 유지.
+- P3 M4 Milestone #6 설명에서 Notebook만 제거. 번호·제목·기한·상태 및 연결 Issue 수 보존.
+- P4 승인된 16개 열린 카드 일정: #6~8 2026-12-14~20, #9~11 12-21~27, #12~16 및 #45 12-28~2027-01-03, #17~20 2027-01-04~10. Start date/Due date 32개 값 전수 확인. 종료 카드 #5/#21/#23 불변. Milestone due date는 변경 범위 밖으로 유지.
+- 변경 전후 카드/Issue 상태·담당자·기존 Workflow·Area 외 20개 필드·View의 다른 설정·main 96df3f6·Ruleset 29011117 일치 검증.
+- 미완료: [4주 로드맵](https://github.com/orgs/susususupersu/projects/1/views/3) Date fields에서 Start date=Start date, Target date=Due date 연결 및 저장 후 실제 화면 확인. 공개 GraphQL의 조회된 View configuration에는 표시 필드만 지원되어 날짜 연결을 API로 변경하지 않았다. [공식 설정 안내](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-roadmap-layout).
+- 실제 팀원 PC·계정 배정·동료 리뷰·관측 자료 수집은 별도. 기존 자동화의 개별 조건 및 실행 이력 전수 확인은 미실시. 날짜별 위 역사 기록은 당시 상태이며 이 현행 기준보다 우선하지 않는다.
+
+## 2026-12-14 로드맵 UI 최종 일정 검수 — 최신
+- 사용자 Date fields 설정 완료 후 연결된 실제 로드맵에서 16개 열린 업무의 날짜 범위 표시 확인: #6~8 12/14~20, #9~11 12/21~27, #12~16/#45 12/28~1/3, #17~20 1/4~10. 날짜 연결 안내 및 날짜 필드 미설정 표시 없음. 기존 API의 날짜 32개와 일치.
+- 단, 연결된 브라우저에는 계정/세션 갱신 경고 및 오류 알림이 남고 일정 막대의 접근성 상태 라벨은 일부 서버 값과 다름. 독립 CLI 재조회: Done 3, In Progress 7, Backlog 9로 기존 값과 일치. 상태를 임의 변경하지 않았으며 날짜 표시 검수 완료와 브라우저 상태 표시 검수 잔여를 구분한다.
+- 기존 날짜 연결 미완료 기록은 과거 이력. 현재는 날짜 표시 확인 완료, 세션 정상화 및 상태 표시 재확인만 남음. 실제 팀원 검수, 일반 PR 승인/병합, 사용자 최종 승인 별도.

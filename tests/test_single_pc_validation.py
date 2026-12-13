@@ -22,12 +22,12 @@ def test_simulation_branches_follow_six_member_prefixes():
         simulation_branch_name(member, index)
         for index, member in enumerate(members, start=1)
     ] == [
-        "tasks/member-01/99901-single-pc-validation",
-        "tasks/member-02/99902-single-pc-validation",
-        "tasks/member-03/99903-single-pc-validation",
-        "tasks/member-04/99904-single-pc-validation",
-        "tasks/member-05/99905-single-pc-validation",
-        "tasks/member-06/99906-single-pc-validation",
+        "work/member-01",
+        "work/member-02",
+        "work/member-03",
+        "work/member-04",
+        "work/member-05",
+        "work/member-06",
     ]
 
 

@@ -18,7 +18,7 @@
 2. VS Code로 루트를 열고 Windows는 `scripts/setup.bat`, Linux는 `bash scripts/setup.sh` 실행. Python 3.12를 기본으로 하고 3.13도 지원한다.
 3. `.venv` Python 인터프리터 선택. `scripts/check_environment.py`와 `python -m pytest` 실행.
 4. `analysis/00_environment.py`로 환경만 확인한 뒤 본인 `analysis/members/member_XX`와 담당 직무 Python 스크립트에서 작업한다. 공통 실습 데이터는 저장소에 두지 않는다.
-5. `config/team.json`의 개인 `branch_prefix`를 기준으로 `tasks/member-XX/Issue번호-주제` 단기 브랜치를 만든다. 직무별 Python 스크립트은 Issue별 단일 작성자만 수정하고, 공통 `src` 변경은 별도 Issue/PR로 분리한다.
+5. `config/team.json`의 개인 `branch_prefix` 값과 일치하는 고정 브랜치 `work/member-XX`를 checkout하고 최신 main을 병합한다. 브랜치를 새로 만들거나 하위 이름을 붙이지 않는다. 직무별 Python 스크립트은 Issue별 단일 작성자만 수정하고, 공통 `src` 변경은 별도 Issue/PR로 분리한다.
 6. `scripts/run_dashboard.bat` 또는 `bash scripts/run_dashboard.sh` 실행. 통합 첫 화면과 6개 직무 페이지를 확인한다. 승인 데이터가 없으면 실제 수치가 표시되지 않는 것이 정상이다.
 
 ## 데이터 흐름
@@ -27,7 +27,7 @@ KOSIS 원문 → catalog 메타데이터·권리 검수 → `.work/candidates` �
 관측값의 `table_id`는 KOSIS 원래 통계표 ID이며, 관리대장의 `dataset_id`는 `org_id:table_id` 형식의 표준 식별자다. 두 ID를 혼용하지 않는다. CSV/Python 자료 백업·복원은 docs/guides/backup-restore.md를 따른다.
 
 ## Git/AI
-Issue → `branch_prefix/Issue번호-주제` 단기 branch → 작업 → 로컬 테스트 → PR → 다른 팀원 리뷰 → CI → 승인 후 병합. 현재 승인된 clean-start 작업은 별도 작업 브랜치에서만 반영한다. main 직접 push와 이력 재작성은 금지한다. 팀원 ID 및 Review owner는 실제 담당자와 다른 사람으로 기록한다. AI는 `ai/skill-index.md`의 15개 스킬 중 필요한 것만 읽고 결과·오류·사람 검수 증빙을 남긴다.
+Issue → 본인 `work/member-XX` → 최신 main 반영 → 작업 → 로컬 테스트 → PR → 다른 팀원 리뷰 → CI → 승인 후 병합 → 고정 브랜치 유지 및 최신 main 반영. 현재 승인된 clean-start 작업은 별도 작업 브랜치에서만 반영한다. main 직접 push와 이력 재작성은 금지한다. 팀원 ID 및 Review owner는 실제 담당자와 다른 사람으로 기록한다. AI는 `ai/skill-index.md`의 15개 스킬 중 필요한 것만 읽고 결과·오류·사람 검수 증빙을 남긴다.
 
 ## Projects
 `python scripts/bootstrap_tracking.py --dry-run` 및 `python scripts/bootstrap_org_project.py`는 로컬 계획만 확인하며, 이 스크립트 실행만으로 원격 Issue나 Project가 자동 변경되지는 않는다. 6인 × 4종 개인별 업무 제안 24개는 중복 여부를 검토할 초안이며, 별도 승인 전에는 신규 Issue로 생성하지 않는다. 2026-12-11 승인 범위에서 기존 Issue #7, #8, #9, #11~#20과 신규 #45는 별도 정비되었다. Organization Project #1의 View·Field·Workflow·카드는 이번 승인 범위에 포함되지 않아 변경하지 않았다. 2026-12-09 UI에서 5개 View·8개 사용자 정의 필드·6개 Status가 관측되었으나, 개별 Workflow·View 필터·권한은 최신 재검수가 남아 있다.
