@@ -5,7 +5,7 @@
 | 단계 | 실행 대상 및 완료 기준 | 경계 |
 |---|---|---|
 | 1 | 통합 PR 최신 CI 및 소스·문서·복원 검수 | 기존 승인 범위 |
-| 2 | member-03 브랜치 충돌 해결 및 main 보호 규칙 확인 | 이름공간·권한 변경 별도 승인 |
+| 2 | 6인 tasks 이름공간 변경(A 승인) 및 main 보호 규칙 확인 | 권한·Ruleset 실제 변경 별도 승인 |
 | 3 | Project #13 Area, #45 Area/Priority, 4주 일정, 계정·리뷰어 | 별도 승인 |
 | 4 | 다른 팀원 실제 PR 리뷰, 사용자 최종 승인, main 병합 | 별도 승인 |
 | 5 | 병합된 main에서 새 Clone 설치·pytest·Starter·Dashboard | 병합 후 |
@@ -41,9 +41,9 @@
 
 | 구분 | 추천 변경 및 실행 순서 | 승인 범위 |
 |---|---|---|
-| A | config/team.json의 6인 branch_prefix를 tasks/member-01~06으로 통일하고 문서·검수 계약·시뮬레이션을 함께 수정. 기존 work/member-03 및 recovery 참조 보존. 원격/로컬 이름 충돌 검수 | 이름공간 변경 |
+| A | config/team.json의 6인 branch_prefix를 tasks/member-01~06으로 통일하고 문서·검수 계약·시뮬레이션을 함께 수정. 기존 work/member-03 및 recovery 참조 보존. 원격/로컬 이름 충돌 검수 | 2026-12-13 변경 승인 |
 | B | main PR 필수, 승인 리뷰 1명 이상, 4개 validate 상태검사 필수, force push 및 삭제 차단 유지. 관리자 예외·실제 권한은 UI에서 확인하고 6인 계정 합의 후 별도 적용 | Ruleset 및 권한 명세; 계정/Owner 변경은 별도 |
-| C | 기존 #5는 닫힌 역사 기록으로 유지하고 #6, #10에 현행 6인 CSV/Python 기준과 유효 링크 반영. Project #1의 #13 management, #45 finance/Normal, 날짜·상태·검수자 필드와 자동화 규칙을 실제 화면 확인 후 정비. 시작일과 마감은 팀 합의, 가짜 계정/일정 금지 | #5/#6/#10 및 Project 변경 대상별 승인 |
+| C | #6·#10 현행화 완료, 기존 #5는 닫힌 역사 기록으로 유지. Project #1의 #13 management, #45 finance/Normal, 날짜·상태·검수자 및 자동화는 실제 화면 재확인 후 정비. | Issue #6·#10 승인·반영; Project 실제 변경 별도 승인 |
 | D | 이전 PR의 유효 기능·원문·독립 이력 보존 확인 후 중복/구형 PR을 닫기 후보로 분리. PR #33의 전체 설명 승계 미확정; #22/#34는 Project, #32는 역사적 원문, #37/#38은 계획/인수인계 보존 검토 | 명시된 PR 종료 및 브랜치 삭제 각각 승인 |
 | E | notebooks/ 21개 역사 파일을 활성 트리에서 제외할지 결정. 필요 시 기존 Git 이력과 별도 검증된 bundle에서 복구 가능하게 하고 문서·테스트·색인 갱신 | 활성 트리 파일 제거 별도 승인 |
 | F | 최신 CI·원본/이력 backup·사람 리뷰·이름공간/권한 확인 후 #44 병합. 병합 방식은 이력 보존을 우선하는 merge commit 추천; 자동 head 삭제가 켜져 있으므로 직전 ref 백업 필수. main tree와 승인된 통합 tree 대조 후 fresh clone 검수 | Ready 및 main 병합 별도 승인 |
@@ -75,3 +75,13 @@
 | docs/handover-v1.2-continuity | #38 | 역사적 인수인계 보존 |
 
 위 대상의 이름과 PR 번호는 정리 후보이지 실행 승인이 아니다. 실제 변경 시 새로 읽은 ref SHA, PR 상태, 승인자, 보존 bundle의 refs 및 복원 검증을 대조한다. PR 종료와 브랜치 삭제는 각각 구분한다. 자동화 테스트·CI·검수 규칙을 흔적으로 간주하여 삭제하지 않는다. 공개 GitHub의 기존 커밋 기록을 지우기 위해 이력을 재작성하지 않는다.
+
+## 2026-12-13 승인 실행 및 잔여 실행 명세
+A~G 선택 승인. A 이름공간 변경과 C Issue #6/#10 제목·본문 현행화만 실제 변경 범위이며 그 외 권한·Project·기존 파일 제거·PR 종료·브랜치 삭제·main 병합·로컬 삭제는 별도 승인 대상.
+- A: 기존 work/member-03을 보존한 상태로 tasks/member-01~06 규격을 적용. 원격과 로컬에 tasks 상위 ref가 없음을 확인. 실제 작업 브랜치는 Issue 착수 후 팀원이 생성한다.
+- B: 실제 CLI effective main rules는 deletion/non_fast_forward만, classic protection 404. 조직 Owner 6명/저장소 Admin 6명 확인. [관리자 명세](github-admin.md)의 PR/리뷰/CI 정책은 별도 적용 승인 대상이다.
+- C: #6/#10 원격 제목·본문 수정과 이전 원문 보존 검증 완료. Project read:project 부족으로 최신 필드 조회 차단. [Project 검수 명세](project-board.md)에 후보 값과 유연 4주 날짜 제안 분리.
+- D: 원격 22개 head 모두 기존 bundle mirror에서 동일 SHA 복원 가능 확인. 먼저 기능 대응이 확인된 #24,#25,#26,#27,#28,#29,#30,#31,#35를 종료 검토 후보로 분리한다. #29는 #27, #30은 #24의 stacked PR이므로 자식 PR 먼저 검토해야 한다. 브랜치 삭제는 종료와 별도이며 #27과 같은 SHA의 fix/dashboard-approval-gate도 분리한다. #22,#34는 Project 근거, #32는 원문 기록, #33은 62개 변경(32 경로 없음, 30 경로 존재; 의미 동등성 미확정), #37,#38은 일정/인수인계 근거이므로 보존 대기. 기존 팀원 브랜치 4개와 main, 태그는 제외. 정확한 SHA는 이전 archive 기록과 recovery bundle에 보존. 종료 전 실제 사람의 기여 및 최신 PR 상태 확인.
+- E: notebooks/ 역사 파일 21개(15 ipynb, 6 README) 전수 원본 Git blob·bundle mirror·ZIP 바이트 일치 확인. 활성 트리 제외 승인 시 해당 21개만 추적 제거, 관련 색인·가이드·계약 갱신, 원본 commit 3b26b717a98a43ff42f6e64b0b2755975af18e20 및 bundle로 별도 복원. 이력 재작성 금지. 현재 파일 제거 0.
+- F: PR #44 최신 head 및 main, CI, 사람 리뷰·승인, 자동 head 삭제 설정, 모든 remote refs 및 복원 확인. merge commit 추천(이력 보존), 실제 병합 별도 승인. 병합 전 예상 merge tree와 승인된 소스 트리 비교, 이후 main fresh clone 및 7 Dashboard 화면 확인. 실제 팀원 PC·계정·리뷰는 로컬 모의검수로 대체하지 않는다.
+- G: Documents/GitHub 아래 sub_study_six_clone_validation_44012b3_20261212, sub_study_six_clone_validation_4e756e4_20261213, sub_study_six_clone_validation_ebb4fab_20261213 세 폴더의 보고서/해시/오류0 확인. 각각의 6개 .venv junction은 sub_study-v32-verify와 sub_study-v32-verify-py313의 공통 환경을 가리킨다. 정리 승인 시 보고서/CI 로그 별도 보존 확인, 사용 중 프로세스 확인, junction 링크만 제거하고 실제 공유 대상은 보존. 기존 backup/restore/source clone은 정리 후보에서 제외한다. 기타 구형 시뮬레이션과 확인되지 않은 폴더는 추가 조사 대상으로 유지. 삭제 0.

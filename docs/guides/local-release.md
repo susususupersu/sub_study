@@ -4,6 +4,6 @@
 최종: 6인 Windows/Linux 실측, 공식 자료 권리 및 실제 분석, 개인 기여, 발표/보고서, Release 별도 승인.
 
 ## Starter source snapshot
-- Run \`python scripts/verify_snapshot.py --output-dir <new-outside-repository-path>\` using a verified Git checkout.
+- Run `python scripts/verify_snapshot.py --output-dir <new-outside-repository-path>` using a verified Git checkout.
 - The ZIP contains exact committed Git blob bytes, not working-tree EOL conversions or uncommitted edits. The manifest records the commit, archive SHA256 and every file SHA256. Existing output is not overwritten.
 - Source-only snapshots reject tracked private data, generated data, secret paths and symlinks; approved project data and Git history are backed up separately. Automatic snapshot runs on main push; the artifact retention is 14 days, not permanent backup.

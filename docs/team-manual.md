@@ -182,7 +182,7 @@ flowchart LR
     G -->|보완| D
 ```
 
-GitHub Desktop Fetch/Pull 후 config/team.json의 branch_prefix를 확인한다. 현재 work/member-XX/Issue번호-주제 형식이며 member-03 원격 충돌은 관리자 별도 해결 전 생성하지 않는다. 한 Issue의 작성자는 한 명, 리뷰어는 다른 팀원이다. feat/fix/data/docs/test/chore 등의 Commit, Refs #번호 연결, 종료 승인 때만 Closes 사용. main 직접 push, force push, 타인 브랜치 삭제 금지. CI는 사람 리뷰를 대체하지 않는다. 실제 원격 보호와 운영 규칙의 강제 범위는 별도 확인한다.
+GitHub Desktop Fetch/Pull 후 config/team.json의 branch_prefix를 확인한다. 현재 tasks/member-XX/Issue번호-주제 형식이다(2026-12-13 승인 반영, 기존 work/member-03은 보존). 한 Issue의 작성자는 한 명, 리뷰어는 다른 팀원이다. feat/fix/data/docs/test/chore 등의 Commit, Refs #번호 연결, 종료 승인 때만 Closes 사용. main 직접 push, force push, 타인 브랜치 삭제 금지. CI는 사람 리뷰를 대체하지 않는다. 실제 원격 보호와 운영 규칙의 강제 범위는 별도 확인한다.
 
 Project #1의 5개 View는 업무·진행·로드맵·검수·장애 관리용이다. 현재 카드·일정·권한 정비는 승인 대기. [Git 협업](guides/git-workflow.md) · [관리자](guides/github-admin.md) · [Project](guides/project-board.md).
 

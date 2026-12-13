@@ -22,7 +22,7 @@ def load_team_config(path=None):
     if tuple(member.get("proposed_area") for member in members) != EXPECTED_DOMAIN_ORDER:
         raise ValueError("Six analysis-domain codes or their order changed")
     for member in members:
-        expected_prefix = f"work/member-{int(member['id'][-2:]):02}"
+        expected_prefix = f"tasks/member-{int(member['id'][-2:]):02}"
         if member.get("branch_prefix") != expected_prefix:
             raise ValueError(f"{member['id']} branch_prefix must be {expected_prefix}")
         missing = [field for field in REQUIRED_MEMBER_FIELDS if field not in member]

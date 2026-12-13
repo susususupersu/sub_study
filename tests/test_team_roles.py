@@ -25,7 +25,7 @@ def test_member_workspace_branch_prefix_and_dashboard_paths_are_consistent():
 
     team = load_team_config()
     for member in team["members"]:
-        expected_prefix = f"work/member-{int(member['id'][-2:]):02}"
+        expected_prefix = f"tasks/member-{int(member['id'][-2:]):02}"
         assert member["branch_prefix"] == expected_prefix
         workspace = ROOT / member["workspace"]
         assert (workspace / "README.md").is_file()

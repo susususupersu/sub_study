@@ -13,7 +13,7 @@
 
 ## 2. Issue별 단기 브랜치 생성
 - `config/team.json`의 담당자 `branch_prefix`를 확인한다.
-- 브랜치 이름은 `<branch_prefix>/<issue번호>-<짧은-주제>`로 만든다. 예: `work/member-02/123-management-analysis`.
+- 브랜치 이름은 `<branch_prefix>/<issue번호>-<짧은-주제>`로 만든다. 예: `tasks/member-02/123-management-analysis`.
 - 브랜치 생성 전 `git ls-remote --heads origin`과 로컬 브랜치 목록을 대조한다. 기존 `work/member-03`처럼 상위 이름의 브랜치가 존재하면 하위 이름을 만들 수 없다. 충돌 시 관리자에게 보고하고 별도 결정 전 이름 변경·삭제를 하지 않는다.
 - 같은 Issue를 여러 명이 동시에 수정하지 않는다. 협업이 필요하면 담당자와 파일 범위를 Issue에 명시한다.
 - 개인 실습은 `practice/member-XX/<주제>`를 사용하고, 실제 분석 브랜치와 구분한다.

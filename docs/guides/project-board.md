@@ -73,3 +73,9 @@ Project #1: https://github.com/orgs/susususupersu/projects/1
 
 ### 판단
 Project의 기본 카드·View·필드·Workflow 골격은 존재한다. 다만 4주 로드맵 일정, Issue #13 Area, Issue #45 Priority/Area는 미완성이다. Project #1은 사용자 승인 전까지 읽기 전용으로 유지한다.
+
+## 2026-12-13 C 승인 및 현행화
+- Issue #6 제목/본문: 6인 GitHub 운영환경·Projects·Milestones·Labels 정비. Issue #10 제목/본문: 6개 직무별 KOSIS 원본 수집·메타데이터·CSV 실증. 과거 본문 원문은 접힌 섹션에 보존했고 원격 GET으로 본문·상태·Label·Milestone·담당자 불변(제목·본문만 변경)을 확인했다.
+- Project #1 재조회는 read:project 권한 부재로 실패했다. 12월 11일의 #13/#45 및 로드맵 기록은 마지막 확인값이며 최신 상태로 단정하지 않는다.
+- 별도 승인 제안: #13 Area=management, #45 Area=finance/Priority=Normal, 기존 상태·기여 보존. Start/Due의 날짜 필드 지정 및 필요한 카드만 팀 합의 일정 입력, QA #23은 실제 분석 성과에서 제외한다. 기존 카드·필드·자동화 삭제나 전역 상태 초기화는 금지.
+- 2026-12-14 시작 예정의 유연 4주 참고 범위(미확정): 12/14~20 환경·분담, 12/21~27 원문·정의·후보, 12/28~1/3 직무 분석, 1/4~10 통합·발표·포트폴리오. 실제 날짜를 새로 확정하거나 Project/Milestone에 기입한 것이 아니다.
