@@ -69,7 +69,7 @@ def load_merge_registry(path=None):
 
 
 def summarize_catalog(catalog, merge_registry, approved_catalog_frame):
-    """Count only rows already validated by reviewed_query.approved_catalog()."""
+    """Count only rows already validated by src.repository.approved_catalog()."""
     if approved_catalog_frame is None:
         raise ValueError("Validated approved catalogue is required for dashboard KPIs")
 

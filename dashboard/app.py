@@ -48,7 +48,7 @@ else:
         f"확인 불가 {currentness['unavailable']:,} / 중단 {currentness['discontinued']:,}"
     )
     st.caption(
-        "직무 분류는 잠정 후보입니다. 실제 KOSIS 값은 아직 수집되지 않았으며, "
+        "직무 분류는 잠정 후보입니다. 원본·후보 확보 건수는 현재 PC 기준이며, "
         "미승인 자료는 분석 KPI에 포함하지 않습니다."
     )
     with st.expander("137개 통계표 수집·매핑 작업대", expanded=False):

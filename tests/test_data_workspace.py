@@ -299,7 +299,7 @@ def test_refresh_persists_file_hashes_and_preserves_manual_review_fields(tmp_pat
         "status": "candidate_requires_review",
     }), encoding="utf-8")
 
-    result = refresh_acquisition_register(tmp_path)
+    result = refresh_acquisition_register(tmp_path, all_local=True)
     refreshed = list(csv.DictReader(register_path.open(encoding="utf-8-sig", newline="")))
     first = next(row for row in refreshed if row["dataset_id"] == "115:T_STRUCTURE")
 
@@ -321,7 +321,7 @@ def test_refresh_persists_file_hashes_and_preserves_manual_review_fields(tmp_pat
 
     first_hash = first["raw_sha256"]
     raw.write_bytes(b"changed source")
-    refresh_acquisition_register(tmp_path)
+    refresh_acquisition_register(tmp_path, all_local=True)
     updated = list(csv.DictReader(register_path.open(encoding="utf-8-sig", newline="")))[0]
     assert updated["raw_sha256"] == first_hash
     assert updated["raw_sha256_current"] != first_hash
@@ -367,7 +367,7 @@ def test_refresh_rejects_incomplete_currentness_review_without_overwriting(tmp_p
     before = register_path.read_bytes()
 
     with pytest.raises(ValueError, match="currentness review requires"):
-        refresh_acquisition_register(tmp_path)
+        refresh_acquisition_register(tmp_path, all_local=True)
     assert register_path.read_bytes() == before
 
 
@@ -472,12 +472,103 @@ def test_refresh_rejects_embedded_cr_without_overwriting_manual_notes(tmp_path):
     write_csv(register, rows)
     original = register.read_bytes()
     with pytest.raises(ValueError, match="CSV cell contains CR"):
-        refresh_acquisition_register(tmp_path)
+        refresh_acquisition_register(tmp_path, all_local=True)
     assert register.read_bytes() == original
     rows[0]["review_notes"] = "first\nsecond"
     write_csv(register, rows)
-    refresh_acquisition_register(tmp_path)
+    refresh_acquisition_register(tmp_path, all_local=True)
     with register.open(encoding="utf-8-sig", newline="") as handle:
         refreshed = list(csv.DictReader(handle))
     assert refreshed[0]["review_notes"] == "first\nsecond"
     assert b"\r" not in register.read_bytes()
+
+
+def test_scoped_refresh_preserves_other_members_remote_only_records(tmp_path):
+    prepare_project(tmp_path)
+    meta = tmp_path / "data/metadata"
+    register = meta / "kosis_acquisition_register.csv"
+    build_acquisition_register(
+        meta / "domain_assignment_candidates.csv",
+        meta / "kosis_domain_review_register.csv",
+        meta / "catalog.csv",
+        register,
+        team_path=tmp_path / "config/team.json",
+        expected_count=2,
+    )
+    with register.open(encoding="utf-8-sig", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    rows[1].update({
+        "acquisition_status": "received",
+        "raw_sha256": "a" * 64,
+        "raw_sha256_current": "a" * 64,
+        "mapping_status": "created",
+        "candidate_status": "generated_valid",
+        "candidate_sha256": "b" * 64,
+        "review_notes": "other member evidence",
+    })
+    write_csv(register, rows)
+    raw = tmp_path / rows[0]["raw_relative_path"]
+    raw.parent.mkdir(parents=True, exist_ok=True)
+    raw.write_bytes(b"synthetic source")
+    report = refresh_acquisition_register(tmp_path, dataset_id=rows[0]["dataset_id"])
+    with register.open(encoding="utf-8-sig", newline="") as handle:
+        after = list(csv.DictReader(handle))
+    assert report["rows_refreshed"] == 1
+    assert report["rows_preserved"] == 1
+    assert after[0]["acquisition_status"] == "received"
+    assert after[0]["raw_sha256"] == hashlib.sha256(raw.read_bytes()).hexdigest()
+    assert after[1] == rows[1]
+
+
+def test_refresh_requires_explicit_scope_and_preserves_file_on_invalid_selection(tmp_path):
+    prepare_project(tmp_path)
+    meta = tmp_path / "data/metadata"
+    register = meta / "kosis_acquisition_register.csv"
+    build_acquisition_register(
+        meta / "domain_assignment_candidates.csv",
+        meta / "kosis_domain_review_register.csv",
+        meta / "catalog.csv",
+        register,
+        team_path=tmp_path / "config/team.json",
+        expected_count=2,
+    )
+    before = register.read_bytes()
+    with pytest.raises(ValueError, match="exactly one refresh scope"):
+        refresh_acquisition_register(tmp_path)
+    with pytest.raises(ValueError, match="exactly one refresh scope"):
+        refresh_acquisition_register(tmp_path, dataset_id="115:T_STRUCTURE", all_local=True)
+    with pytest.raises(ValueError, match="Unknown dataset_id"):
+        refresh_acquisition_register(tmp_path, dataset_id="UNKNOWN")
+    assert register.read_bytes() == before
+
+
+def test_refresh_detects_intervening_register_write(tmp_path, monkeypatch):
+    import src.data_workspace as workspace
+
+    prepare_project(tmp_path)
+    meta = tmp_path / "data/metadata"
+    register = meta / "kosis_acquisition_register.csv"
+    build_acquisition_register(
+        meta / "domain_assignment_candidates.csv",
+        meta / "kosis_domain_review_register.csv",
+        meta / "catalog.csv",
+        register,
+        team_path=tmp_path / "config/team.json",
+        expected_count=2,
+    )
+    validate = workspace.require_lf_cells
+    with register.open(encoding="utf-8-sig", newline="") as handle:
+        other = list(csv.DictReader(handle))
+    other[1]["review_notes"] = "intervening review"
+    observed = []
+
+    def simulate_other_writer(rows):
+        validate(rows)
+        write_csv(register, other)
+        observed.append(register.read_bytes())
+
+    monkeypatch.setattr(workspace, "require_lf_cells", simulate_other_writer)
+    with pytest.raises(RuntimeError, match="changed during refresh"):
+        refresh_acquisition_register(tmp_path, dataset_id=other[0]["dataset_id"])
+    assert register.read_bytes() == observed[0]
+    assert not list(meta.glob(".kosis_acquisition_register_*.tmp"))

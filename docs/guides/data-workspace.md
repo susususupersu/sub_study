@@ -75,11 +75,11 @@ analysis/
 ```powershell
 python scripts/setup_data_workspace.py init
 python scripts/setup_data_workspace.py status
-python scripts/setup_data_workspace.py refresh
+python scripts/setup_data_workspace.py refresh --dataset-id 115:DT_실제_TABLE_ID
 python scripts/check_environment.py
 ```
 
-init는 6개 직무 폴더와 수집 대장을 생성한다. 이미 존재하는 수집 대장과 파일은 덮어쓰지 않는다. 다시 실행해도 기존 데이터·매핑·대장을 수정하지 않는다. refresh는 원본·매핑·후보 파일의 존재와 SHA256 상태만 대장에 반영하고, 사람이 작성한 검토 필드는 보존한다.
+init는 6개 직무 폴더와 수집 대장을 생성한다. 이미 존재하는 수집 대장과 파일은 덮어쓰지 않는다. 다시 실행해도 기존 데이터·매핑·대장을 수정하지 않는다. refresh는 `--dataset-id`로 선택한 본인 담당 표의 원본·매핑·후보 파일의 존재와 SHA256 상태만 대장에 반영하고, 다른 표의 행 및 사람이 작성한 검토 필드를 보존한다. `--all-local`은 전체 자료를 한 PC에서 관리하는 검수 환경에서만 명시적으로 사용한다. 다른 팀원 PC에만 있는 원본·후보의 부재를 분실로 판단하지 않는다. 동일 표는 담당자 한 명만 갱신하고, 최신 PR을 반영한 뒤 행별 변경을 검토한다. 로컬 상태 조회는 해당 PC의 파일 존재 여부이며 팀 전체 수집 실적이 아니다.
 
 ## 5. 통계표 원본 준비
 
@@ -87,7 +87,7 @@ init는 6개 직무 폴더와 수집 대장을 생성한다. 이미 존재하는
 2. 공식 KOSIS 통계표 화면에서 대상 표·연도·분류·항목·다운로드 조건을 확인한다.
 3. CSV를 해당 표의 raw_relative_path에 source.csv 이름으로 저장한다. 파일을 열어 다시 저장하거나 편집하지 않는다.
 4. 원문 다운로드 조건, 다운로드 시점, 인코딩, 헤더 행 수, 단위·분류·결측 표시를 별도로 기록한다.
-5. python scripts/setup_data_workspace.py refresh를 실행해 원본 수령 상태와 SHA256을 수집 대장에 기록한다.
+5. `python scripts/setup_data_workspace.py refresh --dataset-id 115:DT_실제_TABLE_ID`에서 본인 담당 표의 실제 ID를 지정해 원본 수령 상태와 SHA256을 기록한다.
 6. 표 ID, 수록기간, 모집단, 조사방식, 단위가 확인되지 않으면 매핑 및 분석을 보류한다.
 7. 최신성 검수는 과거 메타데이터 관찰일과 분리해 기록한다. `transmission_date`는 원문에 표시된 자료 전송일이며, 사람이 현재 KOSIS에서 확인한 최신 수록기간은 `latest_period_verified`에 별도로 기록한다.
 8. `currentness_review_status`는 pending / verified / update_required / unavailable / discontinued 중 하나로 관리한다. pending이 아닌 상태에는 검수일, 검수자, 대상 통계표의 orgId/table_id가 일치하는 공식 KOSIS URL을 기록하고 verified/update_required에는 최신 수록기간도 기록한다.

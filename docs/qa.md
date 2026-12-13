@@ -337,3 +337,12 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - New actual-remote blocker: work/member-03 conflicts with the corresponding slash-separated task branch namespace. Existing branches and unrelated histories preserved. Remote Ruleset only establishes deletion/non-fast-forward protection; branch protection details inaccessible (403). Do not infer that remote direct pushes or missing reviews are blocked.
 - Existing 15 open PRs reconciled by changed path and blob equality; archived references in docs/decisions/archive/README.md. #24 has 3/3 identical files; other PRs require semantic review. No existing PR closed/merged or branch deleted.
 - Operating docs align the first-day starting point, team meeting, optional free AI, output path, issue closure boundary and namespace collision checks with the existing approved scope. No new runtime feature or actual data added.
+
+## 2026-12-13 restored-source execution and per-dataset refresh regression
+- GitHub Actions run 49084369293 for 1f85212: Windows/Linux x Python 3.12/3.13 all 4 passed.
+- Existing 1f85212 recovery checkout and raw Git blob ZIP extraction both executed with the existing Python 3.12.16 environment: each 119 pytest and 15 Python starters passed. Clean restored Git checkout verified. No fresh environment installation or actual team-PC execution claimed.
+- Reproduced cross-PC register corruption using an isolated two-row fixture: global refresh changed another member's recorded received/generated_valid to missing_after_receipt/missing_after_generation because files were absent locally.
+- Added required explicit scope to refresh API and CLI: dataset_id/--dataset-id for one locally managed table, all_local/--all-local only for an explicitly complete single-PC workspace. Untouched rows retain all logical field values. Missing or invalid scope is rejected before writing.
+- Added pre-replacement byte comparison; an intervening write is detected and preserved in a regression test. This is an optimistic check, not an exclusive lock across processes or Git clones. Same-table editing remains single-owner and PR-reviewed.
+- Local Windows Python 3.12.16 and 3.13.8: 122 tests each passed, Ruff passed, unscoped CLI rejected. Dashboard local-file status label and field-contract output paths corrected. No real KOSIS data or tracked metadata changed.
+- Prior full six-clone simulation and full recovery package remain at their recorded commits. Revalidate the new code in CI; do not present the previous six-clone run or ZIP as the new commit's validation.

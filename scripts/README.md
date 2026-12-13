@@ -19,7 +19,7 @@
 |---|---|
 | setup_data_workspace.py init | 6개 직무별 원본/매핑 폴더 및 137개 통계표 수집 대장 생성. 기존 파일 덮어쓰기 금지 |
 | setup_data_workspace.py status | 로컬 원본·매핑·후보 CSV+JSON 해시 상태를 읽기 전용으로 집계 |
-| setup_data_workspace.py refresh | 원본·매핑·후보 파일 상태 및 SHA256을 수집 대장에 기록. 수동 검토 필드는 보존 |
+| setup_data_workspace.py refresh --dataset-id ID | 본인 담당 표의 로컬 원본·매핑·후보 상태 및 SHA256만 갱신. 다른 행과 수동 검토 필드 보존. 전체 자료가 한 PC에 있을 때만 --all-local 사용 |
 | setup_data_workspace.py mapping-template | 선택한 통계표의 YAML 매핑 초안 생성. 원문 확인 전에는 실행 불가 |
 | setup_data_workspace.py inspect | 원본 CSV 헤더·샘플 미리보기. 원본 수정 및 의미 자동 추정 없음 |
 | discover_kosis_scope.py / collect_catalog.py | KOSIS 표 목록·메타데이터 후보 탐색. 실제 관측값 수집·승인을 의미하지 않음 |

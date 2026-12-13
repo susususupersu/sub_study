@@ -477,14 +477,23 @@ def _evidence_matches(evidence, row, project, raw_path, mapping_path, candidate_
     return csv_profile(candidate_path.read_bytes(), str(candidate_path))["rows"] == evidence["rows"]
 
 
-def refresh_acquisition_register(root: str | Path = ROOT) -> dict:
-    """Persist file-presence and hash status while preserving all manual review fields."""
+def refresh_acquisition_register(
+    root: str | Path = ROOT, *, dataset_id: str | None = None, all_local: bool = False,
+) -> dict:
+    """Refresh only a selected local dataset, or an explicitly complete local workspace."""
+    if (dataset_id is None) == (not all_local):
+        raise ValueError("Select exactly one refresh scope: dataset_id or all_local")
     project = Path(root).resolve()
     register_path = project / "data/metadata/kosis_acquisition_register.csv"
+    original_bytes = register_path.read_bytes()
     rows = read_csv_rows(register_path)
+    indexed = _unique_index(rows, "dataset_id", "Acquisition register")
+    if dataset_id is not None and dataset_id not in indexed:
+        raise ValueError(f"Unknown dataset_id: {dataset_id}")
+    selected_rows = rows if all_local else [indexed[dataset_id]]
     counts = Counter()
 
-    for row in rows:
+    for row in selected_rows:
         for field in CURRENTNESS_REVIEW_FIELDS:
             row.setdefault(field, "")
         if not row.get("currentness_review_status"):
@@ -569,13 +578,17 @@ def refresh_acquisition_register(root: str | Path = ROOT) -> dict:
             writer = csv.DictWriter(handle, fieldnames=REGISTER_FIELDS, lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
+        if register_path.read_bytes() != original_bytes:
+            raise RuntimeError("Acquisition register changed during refresh; retry after review")
         os.replace(temporary_path, register_path)
     finally:
         if temporary_path and temporary_path.exists():
             temporary_path.unlink()
 
     return {
-        "rows_refreshed": len(rows),
+        "rows_refreshed": len(selected_rows),
+        "rows_preserved": len(rows) - len(selected_rows),
+        "scope": "all_local" if all_local else dataset_id,
         "counts": dict(counts),
         "review_fields_preserved": True,
         "catalog_modified": False,

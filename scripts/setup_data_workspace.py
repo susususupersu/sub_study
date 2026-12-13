@@ -55,8 +55,14 @@ def main():
     status_parser = subparsers.add_parser("status", help="Show live local data intake status")
     status_parser.add_argument("--json", action="store_true", help="Print machine-readable JSON")
 
-    subparsers.add_parser(
-        "refresh", help="Persist local file presence and hashes in the acquisition register"
+    refresh_parser = subparsers.add_parser(
+        "refresh", help="Persist local file presence and hashes for an explicit scope"
+    )
+    refresh_scope = refresh_parser.add_mutually_exclusive_group(required=True)
+    refresh_scope.add_argument("--dataset-id", help="One locally managed dataset ID")
+    refresh_scope.add_argument(
+        "--all-local", action="store_true",
+        help="All datasets are managed on this PC; not for independent team PCs",
     )
 
     mapping_parser = subparsers.add_parser(
@@ -81,7 +87,7 @@ def main():
     elif args.command == "status":
         print_status(args.json)
     elif args.command == "refresh":
-        result = refresh_acquisition_register(ROOT)
+        result = refresh_acquisition_register(ROOT, dataset_id=args.dataset_id, all_local=args.all_local)
         print(json.dumps(result, ensure_ascii=False, indent=2))
     elif args.command == "mapping-template":
         path = create_mapping_template(args.dataset_id, root=ROOT)
