@@ -182,7 +182,7 @@ flowchart LR
     G -->|보완| D
 ```
 
-GitHub Desktop Fetch/Pull 후 config/team.json의 branch_prefix를 확인한다. 현재 tasks/member-XX/Issue번호-주제 형식이다(2026-12-13 승인 반영, 기존 work/member-03은 보존). 한 Issue의 작성자는 한 명, 리뷰어는 다른 팀원이다. feat/fix/data/docs/test/chore 등의 Commit, Refs #번호 연결, 종료 승인 때만 Closes 사용. main 직접 push, force push, 타인 브랜치 삭제 금지. CI는 사람 리뷰를 대체하지 않는다. main은 GitHub Ruleset에서 PR, 동료 승인 1명 이상, 새 검토 대상 커밋의 기존 승인 무효화 및 CI 4개를 요구한다. 우회 예외 없이 기존 삭제·강제 Push 방지도 유지한다.
+GitHub Desktop Fetch/Pull 후 config/team.json의 branch_prefix를 확인한다. 현재 고정 브랜치 work/member-01~06을 사용한다(2026-12-14 사용자 정정). branch_prefix는 호환성 필드이며 정확한 브랜치명이다. 한 번에 한 Issue를 진행하고 병합 후 고정 브랜치를 삭제하지 않으며 다음 작업 전 최신 main을 반영한다. 한 Issue의 작성자는 한 명, 리뷰어는 다른 팀원이다. feat/fix/data/docs/test/chore 등의 Commit, Refs #번호 연결, 종료 승인 때만 Closes 사용. main 직접 push, force push, 타인 브랜치 삭제 금지. CI는 사람 리뷰를 대체하지 않는다. main은 GitHub Ruleset에서 PR, 동료 승인 1명 이상, 새 검토 대상 커밋의 기존 승인 무효화 및 CI 4개를 요구한다. 우회 예외 없이 기존 삭제·강제 Push 방지도 유지한다.
 
 Project #1의 5개 View는 업무·진행·로드맵·검수·장애 관리용이다. 2026-12-14 승인된 P1~P4 중 Area/Priority, 검수·장애 View 및 열린 카드 16개의 날짜 입력은 완료했다. 사용자가 로드맵 날짜 필드를 연결했으며 2026-12-14 연결된 화면에서 16/16 일정 표시를 확인했다. 화면의 세션 경고 및 상태 표시 차이는 서버 값으로 대조한다. 실제 팀원 배정은 남아 있다. [Git 협업](guides/git-workflow.md) · [관리자](guides/github-admin.md) · [Project](guides/project-board.md).
 

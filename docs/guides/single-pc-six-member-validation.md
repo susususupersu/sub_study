@@ -12,7 +12,7 @@
 - 작업공간: member_01~member_06별 별도 Git Clone 6개.
 - Git 사용자: Clone마다 별도 로컬 user.name / user.email. 이메일 도메인은 예약된 .invalid를 사용하며 실제 GitHub 계정이 아니다.
 - Git 원격: 임시 로컬 bare repository. GitHub에서는 현재 main 및 작업 브랜치를 읽기만 하며, GitHub branch / Issue / PR / Project를 생성·수정하지 않는다.
-- 브랜치: config/team.json의 각 branch_prefix를 사용하되 테스트용 99901~99906 식별자를 사용한다.
+- 브랜치: config/team.json의 각 branch_prefix를 정확한 고정 브랜치명으로 사용한다. 시뮬레이션은 독립 로컬 origin에서만 수행한다.
 - Python: member_01/03/05는 Python 3.12, member_02/04/06은 Python 3.13. 버전별 가상환경 1개씩만 설치하고, 같은 버전의 3개 Clone은 Windows 디렉터리 Junction으로 공통 환경에 연결한다.
 - 데이터: 모든 테스트 기여물은 임시 Clone 내부 single_pc_validation/ 아래에만 생성한다. 실제 KOSIS 관측값은 0건이다.
 

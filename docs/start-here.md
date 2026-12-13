@@ -13,7 +13,7 @@
    - #15 전략기획/투자·혁신, #16 마케팅/시장·성장, #45 재무·회계·총무/재무·회계
    - #17 6개 직무 결과 통합, #18 통합 1+직무별 6 Dashboard, #19 통합 보고서·6인 발표, #20 최종 검수·포트폴리오
 5. [데이터 착수](guides/data-acquisition.md), [권리 검수](guides/data-rights.md), [전처리](guides/data-processing.md)를 읽는다. 실제 원본 수집·파일 적재·분석은 담당 팀원이 직접 수행한다.
-6. 본인 `config/team.json` 작업 경로와 Issue별 단기 브랜치에서 작업한다. 원본을 수정하지 않고 승인 CSV만 Python 스크립트·Dashboard에서 조회한다.
+6. 본인 `config/team.json` 작업 경로와 고정 브랜치 `work/member-XX`에서 작업한다. 원본을 수정하지 않고 승인 CSV만 Python 스크립트·Dashboard에서 조회한다.
 7. [6인 운영설명서](guides/six-member-operation.md), [Git 협업](guides/git-workflow.md), [AI 운영 규칙](../AGENTS.md)을 따른다.
 
 ## 공통 범위 제외
@@ -30,7 +30,7 @@ Issue #7, #8, #9, #11~#20 및 신규 #45, Milestone #3~#8은 2026-12-11 승인 �
 
 ## 실제 팀원 첫날 검수 체크리스트 (PR #44 병합 후)
 
-- GitHub Desktop에서 Clone 후 현재 브랜치가 main인지 확인하고 Fetch/Pull한다. 본인 작업은 팀 회의에서 담당 Issue와 리뷰어를 합의한 뒤 main 기반 단기 브랜치에서 시작한다.
+- GitHub Desktop에서 Clone 후 현재 브랜치가 main인지 확인하고 Fetch/Pull한다. 본인 작업은 팀 회의에서 담당 Issue와 리뷰어를 합의한 뒤 본인 고정 브랜치 `work/member-XX`를 선택하고 최신 main을 반영한 뒤 시작한다.
 - VS Code에서 저장소 루트를 열고 setup.bat(Windows) 또는 bash scripts/setup.sh(Linux/macOS)를 실행한다. 기존 환경 삭제나 전역 설정 변경은 하지 않는다.
 - Python 인터프리터를 .venv로 선택하고 아래 명령을 실행한다. PowerShell 활성화가 제한되면 정책을 바꾸지 말고 .venv의 Python을 직접 호출한다.
 
@@ -46,5 +46,5 @@ Linux/macOS는 위 실행 파일 대신 .venv/bin/python을 사용한다.
 
 - 통합 및 6개 직무 페이지를 확인하고 Ctrl+C로 본인이 실행한 서버를 종료한다. 승인 데이터가 없으면 실제 KPI가 표시되지 않는 것이 정상이다.
 - GitHub Desktop의 Changes가 비어 있는지 확인한다. 의도하지 않은 변경을 커밋하지 않는다.
-- 팀 회의에서 본인 역할과 Issue, 다른 리뷰어를 확인한 후 단기 브랜치를 사용한다. 실제 검수 증빙은 본인 PC에서만 기록한다.
+- 팀 회의에서 본인 역할과 Issue, 다른 리뷰어를 확인한 후 본인 고정 브랜치를 사용한다. 실제 검수 증빙은 본인 PC에서만 기록한다.
 - 제출할 증빙: member ID, OS/Python 버전, 검수 명령과 결과, Dashboard 확인, Git 변경 여부, 오류 및 해결 여부. API 키·개인정보·권리 미확정 원본은 첨부하지 않는다. 무료 AI는 선택이며 AI 없이도 모든 절차를 수행할 수 있다.

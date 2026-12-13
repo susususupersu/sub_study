@@ -52,7 +52,7 @@ Issue→단기 branch→로컬 수정→테스트→PR→동료 리뷰→CI→�
 
 ## 8. 6인 작업 계약
 - config/team.json은 확정 직무명·분석범위·내부 코드·독립 공간의 단일 기준이다. 실제 계정은 배정 전 비워 둔다.
-- 각자 analysis/members/member_XX, portfolio/member_XX에서 작업. 개발 브랜치는 `branch_prefix/Issue번호-주제` 형식의 단기 브랜치로 만들고 PR 병합 후 정리한다. 직무별 Python 스크립트과 공통 모듈은 Issue 단위 단일 작성자 및 동료 리뷰로 통합.
+- 각자 analysis/members/member_XX, portfolio/member_XX에서 작업. 개발은 본인 고정 브랜치 `work/member-01`~`work/member-06`(config/team.json의 branch_prefix 정확한 값)에서 진행한다. 한 번에 한 Issue를 작업하고 PR 병합 후에도 브랜치를 유지하며 최신 main을 반영한다. 직무별 Python 스크립트과 공통 모듈은 Issue 단위 단일 작성자 및 동료 리뷰로 통합.
 - 6명 모두 독립 분석 질문과 모듈 기여를 맡는다. 통합·품질·자동화는 공동 책임이며 Dashboard는 통합 1+직무별 6페이지다.
 - 6인 이상의 실제 증빙 없이 최종 완료를 표시하지 않는다.
 

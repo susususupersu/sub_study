@@ -15,7 +15,7 @@ from src.team import load_team_config  # noqa: E402
 
 
 def simulation_branch_name(member: dict, index: int) -> str:
-    return f"{member['branch_prefix']}/999{index:02d}-single-pc-validation"
+    return member["branch_prefix"]
 
 
 def simulated_identity(member: dict) -> tuple[str, str]:
@@ -95,7 +95,7 @@ def log_run(command, cwd, log_path, timeout=2400):
 
 def source_state():
     branch = run(["git", "branch", "--show-current"], ROOT).stdout.strip()
-    if branch != "setup/six-role-integration":
+    if branch not in {"main", "setup/six-role-integration", "tasks/member-01/6-post-cutover-docs"}:
         raise RuntimeError(f"Unexpected source branch: {branch}")
     if run(["git", "status", "--porcelain", "--untracked-files=all"], ROOT).stdout.strip():
         raise RuntimeError("Source worktree must be clean")

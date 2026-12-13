@@ -2,7 +2,7 @@
   "members": [
     {
       "id": "member_01",
-      "branch_prefix": "tasks/member-01",
+      "branch_prefix": "work/member-01",
       "workspace": "analysis/members/member_01",
       "proposed_area": "structure",
       "domain_label": "기업구조",
@@ -14,7 +14,7 @@
     },
     {
       "id": "member_02",
-      "branch_prefix": "tasks/member-02",
+      "branch_prefix": "work/member-02",
       "workspace": "analysis/members/member_02",
       "proposed_area": "management",
       "domain_label": "경영",
@@ -26,7 +26,7 @@
     },
     {
       "id": "member_03",
-      "branch_prefix": "tasks/member-03",
+      "branch_prefix": "work/member-03",
       "workspace": "analysis/members/member_03",
       "proposed_area": "employment",
       "domain_label": "고용·인재",
@@ -38,7 +38,7 @@
     },
     {
       "id": "member_04",
-      "branch_prefix": "tasks/member-04",
+      "branch_prefix": "work/member-04",
       "workspace": "analysis/members/member_04",
       "proposed_area": "innovation",
       "domain_label": "투자·혁신",
@@ -50,7 +50,7 @@
     },
     {
       "id": "member_05",
-      "branch_prefix": "tasks/member-05",
+      "branch_prefix": "work/member-05",
       "workspace": "analysis/members/member_05",
       "proposed_area": "market",
       "domain_label": "시장·성장",
@@ -62,7 +62,7 @@
     },
     {
       "id": "member_06",
-      "branch_prefix": "tasks/member-06",
+      "branch_prefix": "work/member-06",
       "workspace": "analysis/members/member_06",
       "proposed_area": "finance",
       "domain_label": "재무·회계",

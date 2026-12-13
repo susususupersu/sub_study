@@ -1,5 +1,5 @@
 # 직무별 분석 및 통합 계약 (실제 데이터 조사 후 확정)
-- 화면·문서에는 `config/team.json`의 회사 직무명(`job_function`)을 표시한다. 개인 브랜치 이름공간은 `branch_prefix`로 관리하며, 실제 브랜치는 Issue 단위 단기 브랜치로 생성한다. `proposed_area`의 내부 코드는 `structure`, `management`, `employment`, `innovation`, `market`, `finance`로 고정하며, 폴더·CSV·Issue 라벨 호환을 위해 유지한다.
+- 화면·문서에는 `config/team.json`의 회사 직무명(`job_function`)을 표시한다. 개인 고정 브랜치는 호환성을 위해 `branch_prefix` 필드에 정확한 `work/member-XX` 이름을 저장하며 하위 브랜치 이름공간으로 사용하지 않는다. `proposed_area`의 내부 코드는 `structure`, `management`, `employment`, `innovation`, `market`, `finance`로 고정하며, 폴더·CSV·Issue 라벨 호환을 위해 유지한다.
 - 직무별 Python 스크립트, CSV, `src` 모듈, `outputs/01_structure`~`outputs/06_finance` 아래 `tables/`, `figures/`, `reports/`, Dashboard 페이지, portfolio를 독립 관리한다.
 - 각 질문마다 데이터 표 ID, canonical dataset_id, 모집단, 측정 단위, 집계 수준, 분류 버전, 수록기간, 결측 사유, 기준 연도 및 제외 사유를 명시한다.
 - 표준 관측 스키마 KEY: KOSIS `table_id` / year / population_code / classification_version / grain / dimension_key / metric_code / unit. `value`와 `missing_reason`은 별도. 관리대장 `dataset_id`는 `org_id:table_id`이며 관측값의 `table_id`와 구분한다.
