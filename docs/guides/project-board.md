@@ -97,3 +97,8 @@ Project의 기본 카드·View·필드·Workflow 골격은 존재한다. 다만 
 - 변경 전후 카드/Issue 상태·담당자·기존 Workflow·Area 외 20개 필드·View의 다른 설정·main 96df3f6·Ruleset 29011117 일치 검증.
 - 미완료: [4주 로드맵](https://github.com/orgs/susususupersu/projects/1/views/3) Date fields에서 Start date=Start date, Target date=Due date 연결 및 저장 후 실제 화면 확인. 공개 GraphQL의 조회된 View configuration에는 표시 필드만 지원되어 날짜 연결을 API로 변경하지 않았다. [공식 설정 안내](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-roadmap-layout).
 - 실제 팀원 PC·계정 배정·동료 리뷰·관측 자료 수집은 별도. 기존 자동화의 개별 조건 및 실행 이력 전수 확인은 미실시. 날짜별 위 역사 기록은 당시 상태이며 이 현행 기준보다 우선하지 않는다.
+
+## 2026-12-14 로드맵 UI 최종 일정 검수 — 최신
+- 사용자 Date fields 설정 완료 후 연결된 실제 로드맵에서 16개 열린 업무의 날짜 범위 표시 확인: #6~8 12/14~20, #9~11 12/21~27, #12~16/#45 12/28~1/3, #17~20 1/4~10. 날짜 연결 안내 및 날짜 필드 미설정 표시 없음. 기존 API의 날짜 32개와 일치.
+- 단, 연결된 브라우저에는 계정/세션 갱신 경고 및 오류 알림이 남고 일정 막대의 접근성 상태 라벨은 일부 서버 값과 다름. 독립 CLI 재조회: Done 3, In Progress 7, Backlog 9로 기존 값과 일치. 상태를 임의 변경하지 않았으며 날짜 표시 검수 완료와 브라우저 상태 표시 검수 잔여를 구분한다.
+- 기존 날짜 연결 미완료 기록은 과거 이력. 현재는 날짜 표시 확인 완료, 세션 정상화 및 상태 표시 재확인만 남음. 실제 팀원 검수, 일반 PR 승인/병합, 사용자 최종 승인 별도.
