@@ -329,3 +329,11 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - Corrected the six-clone report generator to count Python starter suites; historical reports preserved. Regression-tested report rendering, not a new full six-clone simulation.
 - Expanded docs/start-here.md with per-member setup/check commands, no-AI operation, evidence requirements and draft/merge boundary. Actual team PCs, human review and actual approved data remain pending.
 - Local source validation preceded commit; GitHub Actions results and PR head are tracked separately.
+
+## 2026-12-13 six-clone final integration and operating-doc reconciliation
+- Source commit 4e756e478cc92cc39767d9c598af199e3361a9e6; GitHub Actions run 49083598842, Windows/Linux x Python 3.12/3.13 4/4 success.
+- Single Windows PC full six-clone simulation passed: each of 6 clones, Python 3.12.16 (01/03/05) or 3.13.8 (02/04/06), 119 pytest and 15 Python starters. 714 total repeated test executions, 90 starter executions; not 714 distinct test definitions.
+- Local concurrent pushes and automated diff checks 6/6; local six-member merge, conflict resolution and force-push rejection passed; local main SHA unchanged ba98a69bc79611e8fbd142f435e3e34b1fe22ad3. All six worktrees clean. Errors 0, GitHub writes 0, human reviews 0, real observations 0. Shared per-version environments, not six independent hardware/accounts. Report JSON SHA256 3b2571c4ec9f633e9fb314c3929363d1e72328b0883aff3e5a41be91bf9828dd.
+- New actual-remote blocker: work/member-03 conflicts with the corresponding slash-separated task branch namespace. Existing branches and unrelated histories preserved. Remote Ruleset only establishes deletion/non-fast-forward protection; branch protection details inaccessible (403). Do not infer that remote direct pushes or missing reviews are blocked.
+- Existing 15 open PRs reconciled by changed path and blob equality; archived references in docs/decisions/archive/README.md. #24 has 3/3 identical files; other PRs require semantic review. No existing PR closed/merged or branch deleted.
+- Operating docs align the first-day starting point, team meeting, optional free AI, output path, issue closure boundary and namespace collision checks with the existing approved scope. No new runtime feature or actual data added.

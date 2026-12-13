@@ -1,10 +1,14 @@
 # sub_study — 공동개발 환경
 6인 / 4주 / KOSIS 중견기업 통계 후보 137개. 실제 데이터 미검수.
 원본 및 권리 검수 후 Git 기반 CSV/Python 사용. SQL 언어·쿼리·학습과 PostgreSQL/관계형 DB 운영은 전면 제외.
+## 시작하기
+[팀원 첫날 시작](docs/start-here.md) · [첫 회의 체크리스트](docs/guides/first-meeting.md) · [Git 협업 가이드](docs/guides/git-workflow.md)
+PR #44 병합 전에는 통합 작업 브랜치에서 검수만 진행합니다. 실제 분석 브랜치는 승인된 main을 기준으로 시작합니다.
+
 ## 실행
 Windows: scripts/setup.bat; Linux: bash scripts/setup.sh
 가상환경에서 python scripts/setup_data_workspace.py init 및 python scripts/setup_data_workspace.py status로 6개 직무 데이터 작업대를 준비·확인합니다.
-그 다음 python scripts/check_environment.py, python -m ruff check src scripts dashboard tests, python -m pytest -q, python scripts/run_all.py --mode starter를 실행합니다.
+그 다음 python scripts/check_environment.py, python -m ruff check src scripts dashboard analysis tests, python -m pytest -q, python scripts/run_all.py --mode starter를 실행합니다.
 Dashboard: python -m streamlit run dashboard/app.py
 ## 6인 직무
 경영기획 · 경영관리 · 인사 · 전략기획 · 마케팅 · 재무·회계·총무. 상세 분석 범위와 내부 코드는 [직무 매핑](docs/specification/domain-proposal.md) 참조.

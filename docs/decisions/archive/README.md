@@ -41,3 +41,25 @@
 
 ## 원격 백업
 전체 Git 이력과 26개 refs를 포함한 검증된 Git bundle은 사용자 PC에 별도 보관한다. 비공개 PC 경로와 백업 해시는 공개 저장소에 기록하지 않는다.
+
+## 2026-12-13 기존 Open PR 보존 검토 (미병합)
+현행 통합 브랜치 4e756e478cc92cc39767d9c598af199e3361a9e6와 15개 기존 Open PR의 merge-base 대비 변경 경로 및 Git blob을 전수 대조했다. 아래 수치는 동일 바이트 여부이며 기능·의미의 동일성을 보장하지 않는다. 역사적 원본은 PR과 커밋에 보존한다.
+| PR | 변경 경로 | 동일 blob 또는 삭제 상태 | 현행 미존재 | 다른 blob | 후속 검토 |
+|---|---:|---:|---:|---:|---|
+| [#22](https://github.com/susususupersu/sub_study/pull/22) | 4 | 0 | 1 | 3 | Project 별도 승인 |
+| [#24](https://github.com/susususupersu/sub_study/pull/24) | 3 | 3 | 0 | 0 | 정확히 동일; 정리 후보 |
+| [#25](https://github.com/susususupersu/sub_study/pull/25) | 1 | 0 | 1 | 0 | 구형 DB, 보존 후 정리 후보 |
+| [#26](https://github.com/susususupersu/sub_study/pull/26) | 8 | 0 | 1 | 7 | 구형 5영역 Dashboard, 기능 대조 |
+| [#27](https://github.com/susususupersu/sub_study/pull/27) | 16 | 0 | 6 | 10 | 구형 DB 적재, 기능 대조 |
+| [#28](https://github.com/susususupersu/sub_study/pull/28) | 5 | 0 | 0 | 5 | 현행 Python 지원과 기능 대조 |
+| [#29](https://github.com/susususupersu/sub_study/pull/29) | 3 | 0 | 0 | 3 | #27 기반, 승인 게이트 대조 |
+| [#30](https://github.com/susususupersu/sub_study/pull/30) | 1 | 0 | 0 | 1 | #24 기반, 메타데이터 테스트 대조 |
+| [#31](https://github.com/susususupersu/sub_study/pull/31) | 2 | 1 | 0 | 1 | 카탈로그 검사 대조 |
+| [#32](https://github.com/susususupersu/sub_study/pull/32) | 1 | 0 | 1 | 0 | 공식 출처 증거 원문 보존·재검토 |
+| [#33](https://github.com/susususupersu/sub_study/pull/33) | 62 | 0 | 32 | 30 | 구형 안내서, 필요한 학습 설명 대조 |
+| [#34](https://github.com/susususupersu/sub_study/pull/34) | 2 | 0 | 1 | 1 | Project 역사적 검수 |
+| [#35](https://github.com/susususupersu/sub_study/pull/35) | 1 | 0 | 0 | 1 | 단위 검사 대조 |
+| [#37](https://github.com/susususupersu/sub_study/pull/37) | 1 | 0 | 1 | 0 | 4주 로드맵 원문 보존·재검토 |
+| [#38](https://github.com/susususupersu/sub_study/pull/38) | 2 | 0 | 0 | 2 | 과거 인수인계 기록 |
+- 기존 PR과 브랜치는 닫거나 삭제하지 않았다. 정리는 실제 기능 대조 및 사용자 승인 후 진행한다.
+- member_03 기존 브랜치 원본: https://github.com/susususupersu/sub_study/commit/ba7211068c49206afeac24886fe3dda7cd8ffef5 ; 별도 recovery 참조: https://github.com/susususupersu/sub_study/commit/c55a6667073eeddb1f3ef93ef6f31745984e1209 . 두 참조의 이력 동일성을 가정하지 않는다.

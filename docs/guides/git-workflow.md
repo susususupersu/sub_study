@@ -7,13 +7,14 @@
 - 한 Issue·한 Python 스크립트의 작성 책임자는 한 명으로 정하고, 다른 팀원이 리뷰한다. 공통 `src/`, 스키마, 환경 변경은 별도 Issue로 분리한다.
 
 ## 1. 작업 시작
-1. GitHub Desktop에서 `main`을 선택하고 Fetch origin/Pull origin을 실행한다.
+1. PR #44 병합 전에는 `setup/six-role-integration`에서 읽기·실행 검수만 한다. 병합이 승인된 후 GitHub Desktop에서 `main`을 선택하고 Fetch origin/Pull origin을 실행한다.
 2. 기존 변경사항이 있으면 내용을 확인하고 커밋하거나 별도 보관한다. 다른 사람의 변경을 덮어쓰지 않는다.
 3. 담당 Issue에서 완료 기준, 직무, 데이터 범위, 검수자를 확인한다. 계정이 확정되지 않은 상태에서는 임의로 Assignee를 지정하지 않는다.
 
 ## 2. Issue별 단기 브랜치 생성
 - `config/team.json`의 담당자 `branch_prefix`를 확인한다.
 - 브랜치 이름은 `<branch_prefix>/<issue번호>-<짧은-주제>`로 만든다. 예: `work/member-02/123-management-analysis`.
+- 브랜치 생성 전 `git ls-remote --heads origin`과 로컬 브랜치 목록을 대조한다. 기존 `work/member-03`처럼 상위 이름의 브랜치가 존재하면 하위 이름을 만들 수 없다. 충돌 시 관리자에게 보고하고 별도 결정 전 이름 변경·삭제를 하지 않는다.
 - 같은 Issue를 여러 명이 동시에 수정하지 않는다. 협업이 필요하면 담당자와 파일 범위를 Issue에 명시한다.
 - 개인 실습은 `practice/member-XX/<주제>`를 사용하고, 실제 분석 브랜치와 구분한다.
 
@@ -27,7 +28,7 @@
 ## 4. Commit 및 Pull Request
 - Commit 제목: `feat:`, `fix:`, `data:`, `docs:`, `test:`, `chore:` 중 하나로 시작한다.
 - Push는 본인이 작업 중인 Issue 브랜치에만 한다.
-- PR 제목에 Issue와 담당 직무를 알아볼 수 있게 적고, 본문에 `Closes #이슈번호` 및 변경 파일·검수 명령·결과·한계·복구 방법을 기록한다.
+- PR 제목에 Issue와 담당 직무를 알아볼 수 있게 적고, 본문에 `Refs #이슈번호` 및 변경 파일·검수 명령·결과·한계·복구 방법을 기록한다. Issue 종료 승인이 별도로 완료된 경우에만 `Closes #이슈번호`를 사용한다.
 - 개인 포트폴리오에는 실제 본인 기여, 리뷰, AI 활용 및 테스트 증거만 기록한다.
 
 ## 5. 동료 리뷰 및 병합

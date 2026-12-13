@@ -33,7 +33,7 @@ Issue → `branch_prefix/Issue번호-주제` 단기 branch → 작업 → 로컬
 `python scripts/bootstrap_tracking.py --dry-run` 및 `python scripts/bootstrap_org_project.py`는 로컬 계획만 확인하며, 이 스크립트 실행만으로 원격 Issue나 Project가 자동 변경되지는 않는다. 6인 × 4종 개인별 업무 제안 24개는 중복 여부를 검토할 초안이며, 별도 승인 전에는 신규 Issue로 생성하지 않는다. 2026-12-11 승인 범위에서 기존 Issue #7, #8, #9, #11~#20과 신규 #45는 별도 정비되었다. Organization Project #1의 View·Field·Workflow·카드는 이번 승인 범위에 포함되지 않아 변경하지 않았다. 2026-12-09 UI에서 5개 View·8개 사용자 정의 필드·6개 Status가 관측되었으나, 개별 Workflow·View 필터·권한은 최신 재검수가 남아 있다.
 
 ## 오류 대응
-설치 실패는 기존 `.venv`를 삭제하지 말고 로그와 Python 경로를 확인한다. Python 스크립트 충돌은 담당자와 셀 단위로 비교 후 재실행한다. 데이터 권리·해시·병합 승인 충돌은 조회를 중지하고 증거를 검수한다. 직접 main push 및 force push 금지.
+설치 실패는 기존 `.venv`를 삭제하지 말고 로그와 Python 경로를 확인한다. Python 스크립트 충돌은 담당자와 Python 코드 변경 단위로 비교 후 재실행한다. 데이터 권리·해시·병합 승인 충돌은 조회를 중지하고 증거를 검수한다. 직접 main push 및 force push 금지.
 
 ## 완료 기준
 6인 협업 검증 증거(실제 PC별 검수가 가능하면 우선, 불가능하면 단일 PC 시뮬레이션과 제한사항 기록), 구성원별 분석 질문·모듈·PR·리뷰·기여 증빙, 팀원이 수행한 실제 데이터 수집·파일 적재·분석, 통합 Dashboard, 보고·발표, 최종 Release 승인. 단일 PC 시뮬레이션은 실제 GitHub 계정 권한과 사람의 동료 리뷰를 대체하지 않는다.

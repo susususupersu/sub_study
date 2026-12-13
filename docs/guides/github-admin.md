@@ -34,3 +34,9 @@
 - Organization Project #1의 View·Field·Workflow 및 카드 Area 옵션을 읽기 전용으로 재확인한다. Project 권한이 확보되기 전까지 수정하지 않는다.
 - 팀원 6명 실제 계정과 참여 동의가 확인된 후 계정·담당자 배정을 별도 승인으로 진행한다.
 - Draft PR #44 동료 리뷰, 실제 팀원 PC 교차 테스트, main 병합은 별도 검수·승인 대상이다.
+
+## 2026-12-13 원격 보호·브랜치 정합성 (읽기 전용)
+- Ruleset 29011117은 main의 삭제 및 non-fast-forward를 금지한다. 조회한 branch 요약의 required status checks는 off다. 상세 branch-protection API는 연결 권한 제한(403)으로 조회하지 못했다. 따라서 PR 필수·동료 리뷰·CI 필수·일반 직접 push 금지가 서버에서 강제된다고 주장하지 않는다.
+- work/member-03 브랜치(ba7211068c49206afeac24886fe3dda7cd8ffef5)는 work/member-03/<issue>-<topic> 생성과 충돌한다. recovery/member-03(c55a6667073eeddb1f3ef93ef6f31745984e1209) 및 main과 공통 조상이 없다는 GitHub 비교 결과를 확인했다. 해당 팀원 작업은 독립 이력으로 보존해야 한다.
+- 해결 후보: 기존 브랜치의 원본 이력과 참조를 검증한 뒤 별도 보존 이름으로 이동하거나, 6인 branch_prefix를 새 공통 이름 공간으로 변경. 둘 다 사용자 승인 전 보류한다.
+- 2026-12-13 기준 GitHub 원격 브랜치·권한·Ruleset·Project는 수정하지 않았다. 단일 PC의 local bare origin 보호 훅은 실제 GitHub 권한 검수와 구분한다.
