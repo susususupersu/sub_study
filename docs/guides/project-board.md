@@ -86,3 +86,14 @@ Project의 기본 카드·View·필드·Workflow 골격은 존재한다. 다만 
 - main 96df3f684cfc476630310e74037f5dd9cce99c6d, [PR #44](https://github.com/susususupersu/sub_study/pull/44) 병합 완료. Project 카드 Status와 실제 GitHub 검수 결과는 동일한 상태로 간주하지 않는다.
 - 최소 읽기 권한 read:project (GitHub 공식 API 안내). 별도 승인 후 관리자 본인이 gh auth refresh --hostname github.com --scopes read:project로 인증을 갱신하고 브라우저에서 인증을 확인한다. 이후 GraphQL query로 Organization Project #1의 필드·옵션·카드만 조회한다. token 원문을 출력하거나 공유하지 않는다. 기존 로그인 세션을 재확인한다.
 - 공식 안내: https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-api-to-manage-projects ; https://cli.github.com/manual/gh_auth_refresh . 이 단계는 권한 조사이며 실제 인증 갱신, Project 수정 또는 일정 확정은 수행하지 않았다.
+
+## 2026-12-14 P1~P4 실제 정비 결과 — 현행 기준
+- 관리자 인증 read:project 및 project는 각각 사용자 승인과 본인 인증으로 갱신했다. 인증 권한 자체는 개별 변경 대상에 한정되지 않으므로 추가 변경은 별도 승인. 토큰 원문 기록 금지.
+- Project #1 실제 조회: 카드 19, 전체 필드 21(사용자 정의 8), View 5, Workflow 7(활성 4). Status는 Backlog 9/In Progress 7/Done 3, Ready/Review/Approval 0. 실제 팀원 분석 실적이 아니다.
+- P1 Area 기존 7개 옵션의 ID·이름·색·설명 및 카드 값 보존, management 추가(8개). #13 management, #45 finance/Normal.
+- P2 검수·승인 View는 Review owner, Evidence, Priority, Due date 추가(9개 표시). 장애 업무 View는 Blocker, Evidence, Review owner, Priority, Due date 추가(10개 표시). 기존 필터·그룹·정렬 유지.
+- P3 M4 Milestone #6 설명에서 Notebook만 제거. 번호·제목·기한·상태 및 연결 Issue 수 보존.
+- P4 승인된 16개 열린 카드 일정: #6~8 2026-12-14~20, #9~11 12-21~27, #12~16 및 #45 12-28~2027-01-03, #17~20 2027-01-04~10. Start date/Due date 32개 값 전수 확인. 종료 카드 #5/#21/#23 불변. Milestone due date는 변경 범위 밖으로 유지.
+- 변경 전후 카드/Issue 상태·담당자·기존 Workflow·Area 외 20개 필드·View의 다른 설정·main 96df3f6·Ruleset 29011117 일치 검증.
+- 미완료: [4주 로드맵](https://github.com/orgs/susususupersu/projects/1/views/3) Date fields에서 Start date=Start date, Target date=Due date 연결 및 저장 후 실제 화면 확인. 공개 GraphQL의 조회된 View configuration에는 표시 필드만 지원되어 날짜 연결을 API로 변경하지 않았다. [공식 설정 안내](https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/customizing-the-roadmap-layout).
+- 실제 팀원 PC·계정 배정·동료 리뷰·관측 자료 수집은 별도. 기존 자동화의 개별 조건 및 실행 이력 전수 확인은 미실시. 날짜별 위 역사 기록은 당시 상태이며 이 현행 기준보다 우선하지 않는다.

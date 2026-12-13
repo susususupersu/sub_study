@@ -184,7 +184,7 @@ flowchart LR
 
 GitHub Desktop Fetch/Pull 후 config/team.json의 branch_prefix를 확인한다. 현재 tasks/member-XX/Issue번호-주제 형식이다(2026-12-13 승인 반영, 기존 work/member-03은 보존). 한 Issue의 작성자는 한 명, 리뷰어는 다른 팀원이다. feat/fix/data/docs/test/chore 등의 Commit, Refs #번호 연결, 종료 승인 때만 Closes 사용. main 직접 push, force push, 타인 브랜치 삭제 금지. CI는 사람 리뷰를 대체하지 않는다. main은 GitHub Ruleset에서 PR, 동료 승인 1명 이상, 새 검토 대상 커밋의 기존 승인 무효화 및 CI 4개를 요구한다. 우회 예외 없이 기존 삭제·강제 Push 방지도 유지한다.
 
-Project #1의 5개 View는 업무·진행·로드맵·검수·장애 관리용이다. 현재 카드·일정·권한 정비는 승인 대기. [Git 협업](guides/git-workflow.md) · [관리자](guides/github-admin.md) · [Project](guides/project-board.md).
+Project #1의 5개 View는 업무·진행·로드맵·검수·장애 관리용이다. 2026-12-14 승인된 P1~P4 중 Area/Priority, 검수·장애 View 및 열린 카드 16개의 날짜 입력은 완료했다. 로드맵 날짜 필드 연결·실제 팀원 배정은 남아 있다. [Git 협업](guides/git-workflow.md) · [관리자](guides/github-admin.md) · [Project](guides/project-board.md).
 
 ## 10. AI·학습 및 포트폴리오
 
@@ -223,7 +223,7 @@ python scripts/backup_restore_csv.py restore --archive <백업.zip> --destinatio
 
 ## 12. 4주 운영 및 결과물
 
-2026-12-14 시작 예정, 실제 시작과 일정은 팀 합의로 유연 운영. 아래는 기존 단계 A~I를 주차별로 묶은 안내이며 새로운 일정 확정은 아니다.
+사용자 승인 일정은 2026-12-14~2027-01-10(4주)이며 Project의 열린 업무 16개에 입력·검수했다. 팀의 실제 착수 및 진행은 별도로 확인하고, 이후 일정 변경은 합의하여 반영한다.
 
 | 주차 | 활동 | 증거 |
 |---|---|---|
@@ -236,7 +236,7 @@ python scripts/backup_restore_csv.py restore --archive <백업.zip> --destinatio
 
 ## 13. 관리자 착수 전환 및 검수 한계
 
-[관리자 착수 전환·정리 체크리스트](guides/clean-start-checklist.md)에 최초 main 병합·보호 규칙 복원·새 Clone 검수 및 승인된 임시 흔적 정리 결과를 기록했다. 남은 작업은 Project 조회 복구, 실제 팀원 PC 검수, 계정·담당자 합의 및 사용자 최종 승인이다. 기존 팀원 기여·Git 이력·복원 근거와 운영용 테스트는 보존한다. 관리 변경 및 정리의 대상별 승인이 필요하다.
+[관리자 착수 전환·정리 체크리스트](guides/clean-start-checklist.md)에 최초 main 병합·보호 규칙 복원·새 Clone 검수 및 승인된 임시 흔적 정리 결과를 기록했다. 남은 작업은 Project 로드맵 화면의 날짜 필드 연결 및 확인, 실제 팀원 PC 검수, 계정·담당자 합의 및 사용자 최종 승인이다. 기존 팀원 기여·Git 이력·복원 근거와 운영용 테스트는 보존한다. 관리 변경 및 정리의 대상별 승인이 필요하다.
 
 2026-12-13 기준 6개 직무 구조·137개 후보·CSV 처리/승인·Dashboard·AI 스킬·자동화·백업 인프라는 준비했으나 실제 관측값·분석 승인·사람 리뷰·실제 6대 PC 검수는 완료하지 않았다. 커밋별 검수는 [PR #44](https://github.com/susususupersu/sub_study/pull/44)와 [QA](qa.md) 참조. 팀원은 환경 검수 → 담당 표 확인 → 원문 및 권리 → 원본 수집 → 전처리 및 승인 → 분석 → PR·리뷰 → 통합 및 기여 증거를 남긴다.
 

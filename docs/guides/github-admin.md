@@ -33,7 +33,7 @@
 - SQL·PostgreSQL 관련 기존 기록은 과거 이력 섹션에만 남아 있으며 현행 작업 요구사항에서는 제외한다.
 
 ## 남은 작업
-- Organization Project #1의 View·Field·Workflow 및 카드 Area 옵션을 읽기 전용으로 재확인한다. Project 권한이 확보되기 전까지 수정하지 않는다.
+- Project #1의 승인된 Area/Priority·View·업무 일정 정비와 인증 복구를 완료했다. 로드맵 날짜 필드 연결은 UI에서 확인해야 하며, 추가 권한·Project 변경은 별도 승인 대상이다.
 - 팀원 6명 실제 계정과 참여 동의가 확인된 후 계정·담당자 배정을 별도 승인으로 진행한다.
 - 최초 PR #44는 사용자 예외 승인으로 병합 및 검수 완료. 실제 팀원 PC 교차 테스트·일반 동료 리뷰는 별도 검수 대상이며 이후 main 병합에는 복원된 보호 규칙을 적용한다.
 
@@ -61,3 +61,9 @@
 - main 96df3f684cfc476630310e74037f5dd9cce99c6d, CI 4/4 및 자동 snapshot 성공. 현행 workflow 파일은 validate, snapshot, bootstrap-org-project, bootstrap-tracking 네 개. 이전 실행 기록의 존재와 현행 파일을 구분한다.
 - 구형 PR 9개 및 작업 브랜치 10개 정리, 통합 head 자동 삭제 포함 원격 11개·열린 PR 6개(정리 직후). 기존 팀원/recovery, 태그, 백업 보존.
 - Project 인증: 읽기 전용에 필요한 최소 OAuth scope는 read:project. gh auth refresh --hostname github.com --scopes read:project는 인증 범위 변경이므로 사용자 별도 승인 후 수행한다. project 쓰기 scope는 이번 범위에서 요청하지 않는다. https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-api-to-manage-projects 및 https://cli.github.com/manual/gh_auth_refresh 참조. 실제 인증 갱신 및 Project 수정 미실행.
+
+## 2026-12-14 Project 후속 정비 완료 범위
+- 사용자 P1~P4 및 project 쓰기 인증 별도 승인에 따라 Area 8개, #13 management, #45 finance/Normal, 검수·장애 View 표시 필드 및 16개 카드 날짜 32개 값을 정비했다. M4 설명의 Notebook 제거 완료.
+- 원격 변경 전후 전수 대조에서 기존 19개 카드/Issue 상태, 담당자, 7개 Workflow, Area 외 20개 필드, View 필터·그룹·정렬 및 main 보호 규칙 불변.
+- 로드맵 Date fields의 Start date/Due date 연결 및 실제 UI 확인만 잔여. 상세 현행 상태와 공식 안내는 [Project 운영](project-board.md) 참조. 실제 팀원 PC/계정/담당자 합의 및 일반 PR 리뷰는 별도.
+- 인증 scope 확대 자체와 개별 변경 승인을 구분한다. 현행 project 인증의 추가 사용 또는 권한 제거, 추가 main 병합, 기존 PR 종료·브랜치 삭제는 별도 승인 대상.
