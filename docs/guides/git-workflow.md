@@ -7,7 +7,7 @@
 - 한 Issue·한 Python 스크립트의 작성 책임자는 한 명으로 정하고, 다른 팀원이 리뷰한다. 공통 `src/`, 스키마, 환경 변경은 별도 Issue로 분리한다.
 
 ## 1. 작업 시작
-1. PR #44 병합 전에는 `setup/six-role-integration`에서 읽기·실행 검수만 한다. 병합이 승인된 후 GitHub Desktop에서 `main`을 선택하고 Fetch origin/Pull origin을 실행한다.
+1. 최초 PR #44 병합이 완료되었다. GitHub Desktop에서 `main`을 선택하고 Fetch origin/Pull origin을 실행한다. 기존 개인 변경사항이 있다면 다음 단계에 따라 먼저 보존한다.
 2. 기존 변경사항이 있으면 내용을 확인하고 커밋하거나 별도 보관한다. 다른 사람의 변경을 덮어쓰지 않는다.
 3. 담당 Issue에서 완료 기준, 직무, 데이터 범위, 검수자를 확인한다. 계정이 확정되지 않은 상태에서는 임의로 Assignee를 지정하지 않는다.
 

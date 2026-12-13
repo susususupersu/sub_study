@@ -1,5 +1,7 @@
 # GitHub 관리 및 조직 Project 운영 기준
 
+> **현행 기준(2026-12-13):** 최초 main 통합 96df3f6 완료. [PR #44 최종 결과](https://github.com/susususupersu/sub_study/pull/44) 및 [main CI](https://github.com/susususupersu/sub_study/actions/runs/49118176767) 참조. 아래 날짜별 과거 기록은 해당 시점의 사실이며 현재 상태와 다를 수 있다.
+
 ## 저장소·권한
 - 대상 저장소: `susususupersu/sub_study` (Public), 기본 브랜치 `main`.
 - 팀은 6인 체제다. 실제 GitHub 계정과 참여 동의가 확인되기 전에는 초대·담당자·권한을 변경하지 않는다.
@@ -33,23 +35,29 @@
 ## 남은 작업
 - Organization Project #1의 View·Field·Workflow 및 카드 Area 옵션을 읽기 전용으로 재확인한다. Project 권한이 확보되기 전까지 수정하지 않는다.
 - 팀원 6명 실제 계정과 참여 동의가 확인된 후 계정·담당자 배정을 별도 승인으로 진행한다.
-- Draft PR #44 동료 리뷰, 실제 팀원 PC 교차 테스트, main 병합은 별도 검수·승인 대상이다.
+- 최초 PR #44는 사용자 예외 승인으로 병합 및 검수 완료. 실제 팀원 PC 교차 테스트·일반 동료 리뷰는 별도 검수 대상이며 이후 main 병합에는 복원된 보호 규칙을 적용한다.
 
-## 2026-12-13 원격 보호·브랜치 정합성 (읽기 전용)
+## 2026-12-13 원격 보호·브랜치 정합성 (당시 읽기 전용 이력)
 - Ruleset 29011117은 main의 삭제 및 non-fast-forward를 금지한다. 조회한 branch 요약의 required status checks는 off다. 상세 branch-protection API는 연결 권한 제한(403)으로 조회하지 못했다. 따라서 PR 필수·동료 리뷰·CI 필수·일반 직접 push 금지가 서버에서 강제된다고 주장하지 않는다.
 - work/member-03 브랜치(ba7211068c49206afeac24886fe3dda7cd8ffef5)는 work/member-03/<issue>-<topic> 생성과 충돌한다. recovery/member-03(c55a6667073eeddb1f3ef93ef6f31745984e1209) 및 main과 공통 조상이 없다는 GitHub 비교 결과를 확인했다. 해당 팀원 작업은 독립 이력으로 보존해야 한다.
 - 2026-12-13 A 승인: 6인 branch_prefix를 `tasks/member-01`~`tasks/member-06`으로 변경한다. 기존 `work/member-03` 및 recovery 참조는 변경하지 않는다.
 - 2026-12-13 기준 GitHub 원격 브랜치·권한·Ruleset·Project는 수정하지 않았다. 단일 PC의 local bare origin 보호 훅은 실제 GitHub 권한 검수와 구분한다.
 
-## 2026-12-13 A~G 승인 이후 실제 관리자 조회
+## 2026-12-13 A~G 승인 이후 실제 관리자 조회 (당시 이력)
 - 로컬 인증 CLI의 GET 조회: 조직 Owner 6명, 저장소 Admin 6명. 기존 동등 권한은 유지하고 실제 계정/Owner 변경은 실행하지 않는다. 개인 계정명은 여기 공개하지 않는다.
 - effective rules API 응답: deletion, non_fast_forward 두 규칙만 존재(Ruleset 29011117); classic branch protection 조회는 HTTP 404 Branch not protected. 따라서 PR·동료 승인·CI 기술적 강제는 미적용으로 확인했다.
 - B 승인 범위는 강화 명세 및 확인이다. 추천 규칙: main 대상으로 PR 필수, 작성자 외 승인 1명 이상, 새로운 코드 변경 후 stale 승인 무효화, required status checks 네 조합(현재 실제 이름 validate (ubuntu-latest, 3.12), validate (ubuntu-latest, 3.13), validate (windows-latest, 3.12), validate (windows-latest, 3.13)), 최신 base 검수, deletion/non_fast_forward 유지. 실제 적용 전 정확한 상태검사 이름 및 GitHub App, 관리자 bypass/긴급 복구 절차를 확인한다. 모든 Owner가 ruleset을 변경할 수 있다는 운영상 한계도 별도 합의한다.
 - Project read-only GraphQL 조회는 기존 인증의 read:project scope 부족으로 차단. 기존 UI 기록과 신규 Issue 본문 정비를 구분한다. 권한 갱신·토큰 발급을 자동 실행하지 않는다.
 - 실제 main 기준 Actions 목록은 7개 active(이전 DB/Release 3개 포함). 통합 작업 브랜치의 4개 현행 workflow와 구분하며 main 병합 전 구형 수동 workflow를 실행하지 않는다.
 
-## 2026-12-13 B 실제 적용 및 검수
+## 2026-12-13 B 실제 적용 및 검수 (당시 이력)
 - 사용자 B 승인 후 기존 Ruleset 29011117에 PR 및 required_status_checks를 추가했다. main 대상, active, bypass_actors=[], deletion/non_fast_forward 기존 규칙 유지.
 - 승인 리뷰 1명 이상, dismiss_stale_reviews_on_push=true, strict_required_status_checks_policy=true. GitHub Actions App ID 15368의 validate (ubuntu-latest, 3.12), validate (ubuntu-latest, 3.13), validate (windows-latest, 3.12), validate (windows-latest, 3.13) 네 실제 check-run 이름을 사용한다. 세 병합 방식은 기존 허용 상태 유지. 서버 기본값 require_extra_approval_for_unattributed_changes=true는 사람 협업자가 없는 Copilot PR의 추가 승인에만 적용된다.
 - PUT 이후 ruleset GET 및 effective main rules GET 모두 일치. main SHA 불변. 실제 직접 push/리뷰 시도 및 계정 변경은 수행하지 않았다. 기존 6인 Owner/Admin 유지. 적용 전후 JSON 및 payload는 별도 로컬 복구 기록에 보존.
 - 공식 규격: https://docs.github.com/en/rest/repos/rules . 현재 PR #44는 Draft이며 main 병합·Project·계정 권한 변경은 별도 승인.
+
+## 최초 운영 전환 완료 — 2026-12-13
+- 사용자 예외 승인에 따라 PR #44만 동료 승인 1→0으로 일시 변경해 Merge commit 병합, 직후 1명으로 복원 검증. 실제 동료 승인 0건. 다른 보호 규칙 및 우회 예외 없음 유지. 이후 일반 PR에는 예외를 적용하지 않는다.
+- main 96df3f684cfc476630310e74037f5dd9cce99c6d, CI 4/4 및 자동 snapshot 성공. 현행 workflow 파일은 validate, snapshot, bootstrap-org-project, bootstrap-tracking 네 개. 이전 실행 기록의 존재와 현행 파일을 구분한다.
+- 구형 PR 9개 및 작업 브랜치 10개 정리, 통합 head 자동 삭제 포함 원격 11개·열린 PR 6개(정리 직후). 기존 팀원/recovery, 태그, 백업 보존.
+- Project 인증: 읽기 전용에 필요한 최소 OAuth scope는 read:project. gh auth refresh --hostname github.com --scopes read:project는 인증 범위 변경이므로 사용자 별도 승인 후 수행한다. project 쓰기 scope는 이번 범위에서 요청하지 않는다. https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-api-to-manage-projects 및 https://cli.github.com/manual/gh_auth_refresh 참조. 실제 인증 갱신 및 Project 수정 미실행.

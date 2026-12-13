@@ -1,5 +1,7 @@
 # GitHub Projects 운영 및 검수 상태
 
+> **현행 기준(2026-12-13):** 최초 main 통합 96df3f6 완료. [PR #44 최종 결과](https://github.com/susususupersu/sub_study/pull/44) 및 [main CI](https://github.com/susususupersu/sub_study/actions/runs/49118176767) 참조. 아래 날짜별 과거 기록은 해당 시점의 사실이며 현재 상태와 다를 수 있다.
+
 Project #1: https://github.com/orgs/susususupersu/projects/1
 
 ## 실제 UI 확인 기록 (2026-12-09, 읽기 전용)
@@ -31,7 +33,7 @@ Project #1: https://github.com/orgs/susususupersu/projects/1
 
 ## 남은 검수
 - 팀원 6명 실제 PC에서 Clone·Python 환경 설치·Python 스크립트 실행·PR 절차 교차 실행.
-- Draft PR #44 동료 리뷰 및 CI 재확인. main 병합은 별도 승인 전까지 하지 않는다.
+- 최초 PR #44의 병합 및 main CI 검수는 완료했다. 이후 일반 PR은 동료 승인 1명 이상과 CI 4개를 요구한다.
 - 계정 초대·담당자 배정·권한 변경·Release·외부 공개는 별도 승인 대상.
 
 ## 2026-12-11 최신 Project #1 실사 — 읽기 전용
@@ -79,3 +81,8 @@ Project의 기본 카드·View·필드·Workflow 골격은 존재한다. 다만 
 - Project #1 재조회는 read:project 권한 부재로 실패했다. 12월 11일의 #13/#45 및 로드맵 기록은 마지막 확인값이며 최신 상태로 단정하지 않는다.
 - 별도 승인 제안: #13 Area=management, #45 Area=finance/Priority=Normal, 기존 상태·기여 보존. Start/Due의 날짜 필드 지정 및 필요한 카드만 팀 합의 일정 입력, QA #23은 실제 분석 성과에서 제외한다. 기존 카드·필드·자동화 삭제나 전역 상태 초기화는 금지.
 - 2026-12-14 시작 예정의 유연 4주 참고 범위(미확정): 12/14~20 환경·분담, 12/21~27 원문·정의·후보, 12/28~1/3 직무 분석, 1/4~10 통합·발표·포트폴리오. 실제 날짜를 새로 확정하거나 Project/Milestone에 기입한 것이 아니다.
+
+## 2026-12-13 최초 통합 완료 및 조회 복구 절차
+- main 96df3f684cfc476630310e74037f5dd9cce99c6d, [PR #44](https://github.com/susususupersu/sub_study/pull/44) 병합 완료. Project 카드 Status와 실제 GitHub 검수 결과는 동일한 상태로 간주하지 않는다.
+- 최소 읽기 권한 read:project (GitHub 공식 API 안내). 별도 승인 후 관리자 본인이 gh auth refresh --hostname github.com --scopes read:project로 인증을 갱신하고 브라우저에서 인증을 확인한다. 이후 GraphQL query로 Organization Project #1의 필드·옵션·카드만 조회한다. token 원문을 출력하거나 공유하지 않는다. 기존 로그인 세션을 재확인한다.
+- 공식 안내: https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-api-to-manage-projects ; https://cli.github.com/manual/gh_auth_refresh . 이 단계는 권한 조사이며 실제 인증 갱신, Project 수정 또는 일정 확정은 수행하지 않았다.

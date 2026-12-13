@@ -2,7 +2,7 @@
 
 > 6인 · 4주 · KOSIS 중견기업 기본통계 · VS Code + Python + CSV + GitHub + Streamlit
 >
-> 2026-12-13 통합 환경 기준. 실제 작업 착수는 main 통합 및 관리자 승인 후. 이 문서는 구축된 기능의 사용 안내이며 실제 분석 완료를 뜻하지 않는다.
+> 2026-12-13 최초 main 통합 완료 기준. 실제 팀 업무 착수는 역할·계정·검수자 합의 후. 이 문서는 구축된 기능의 사용 안내이며 실제 분석 완료를 뜻하지 않는다.
 
 ## 1. 프로젝트 목적과 현재 상태
 
@@ -26,7 +26,7 @@
 
 ## 3. 첫날 설치 및 검수
 
-[Python](https://www.python.org/downloads/) 3.12 기본 또는 3.13, [VS Code](https://code.visualstudio.com/) Python 확장, [GitHub Desktop](https://desktop.github.com/)을 준비한다. [저장소](https://github.com/susususupersu/sub_study)를 Clone하고 루트를 VS Code로 연다. PR #44가 Draft인 동안 통합 브랜치는 읽기·실행 검수용이며 실제 분석은 승인된 main에서 시작한다. 기존 환경·PATH를 임의 삭제/변경하지 않는다.
+[Python](https://www.python.org/downloads/) 3.12 기본 또는 3.13, [VS Code](https://code.visualstudio.com/) Python 확장, [GitHub Desktop](https://desktop.github.com/)을 준비한다. [저장소](https://github.com/susususupersu/sub_study)를 Clone하고 루트를 VS Code로 연다. PR #44는 2026-12-13 병합되었다. main을 Clone 또는 Fetch/Pull하고 기존 개인 변경사항을 보존한 뒤 실제 팀 검수를 진행한다. 기존 환경·PATH를 임의 삭제/변경하지 않는다.
 
 Windows PowerShell (루트):
 
@@ -236,7 +236,7 @@ python scripts/backup_restore_csv.py restore --archive <백업.zip> --destinatio
 
 ## 13. 관리자 착수 전환 및 검수 한계
 
-[관리자 착수 전환·정리 체크리스트](guides/clean-start-checklist.md)에 따라 최종 PR의 검수·리뷰·승인, 브랜치 충돌 및 실제 원격 보호, Project·계정·담당자 정비, main 병합, 새 Clone 실증, 승인된 임시 흔적 정리 순으로 진행한다. 기존 팀원 기여·Git 이력·복원 근거와 운영용 테스트는 보존한다. 관리 변경 및 정리의 대상별 승인이 필요하다.
+[관리자 착수 전환·정리 체크리스트](guides/clean-start-checklist.md)에 최초 main 병합·보호 규칙 복원·새 Clone 검수 및 승인된 임시 흔적 정리 결과를 기록했다. 남은 작업은 Project 조회 복구, 실제 팀원 PC 검수, 계정·담당자 합의 및 사용자 최종 승인이다. 기존 팀원 기여·Git 이력·복원 근거와 운영용 테스트는 보존한다. 관리 변경 및 정리의 대상별 승인이 필요하다.
 
 2026-12-13 기준 6개 직무 구조·137개 후보·CSV 처리/승인·Dashboard·AI 스킬·자동화·백업 인프라는 준비했으나 실제 관측값·분석 승인·사람 리뷰·실제 6대 PC 검수는 완료하지 않았다. 커밋별 검수는 [PR #44](https://github.com/susususupersu/sub_study/pull/44)와 [QA](qa.md) 참조. 팀원은 환경 검수 → 담당 표 확인 → 원문 및 권리 → 원본 수집 → 전처리 및 승인 → 분석 → PR·리뷰 → 통합 및 기여 증거를 남긴다.
 

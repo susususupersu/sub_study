@@ -2,7 +2,7 @@
 
 [팀원 통합 사용 설명서](team-manual.md) · [전체 파일 색인](repository-file-index.md)
 
-1. GitHub Desktop에서 저장소를 Clone하고 VS Code로 루트를 연다. 아직 PR #44가 Draft 상태라면 검수용 작업 브랜치에서 확인하고, main 병합 전에는 main을 기준으로 새 작업을 시작하지 않는다.
+1. GitHub Desktop에서 저장소를 Clone하고 VS Code로 루트를 연다. 2026-12-13 PR #44 병합 완료 후에는 main에서 시작한다. 이전 통합 브랜치는 자동 삭제되었으며 기존 개인 변경사항을 먼저 보존한다.
 2. Windows는 `scripts/setup.bat`, Linux는 `bash scripts/setup.sh`를 실행한다. Python 3.12를 기본으로 하고 3.13도 지원한다.
 3. `scripts/check_environment.py`, `python -m pytest -q`, `analysis/00_environment.py` 순서로 환경을 확인한다.
 4. GitHub 업무는 다음 순서와 역할을 기준으로 확인한다.
@@ -30,7 +30,7 @@ Issue #7, #8, #9, #11~#20 및 신규 #45, Milestone #3~#8은 2026-12-11 승인 �
 
 ## 실제 팀원 첫날 검수 체크리스트 (PR #44 병합 후)
 
-- GitHub Desktop에서 Clone 후 현재 브랜치가 main인지 확인하고 Fetch/Pull한다. PR이 Draft이면 검수용 브랜치에서 읽기·실행만 하고 실제 분석 브랜치는 만들지 않는다.
+- GitHub Desktop에서 Clone 후 현재 브랜치가 main인지 확인하고 Fetch/Pull한다. 본인 작업은 팀 회의에서 담당 Issue와 리뷰어를 합의한 뒤 main 기반 단기 브랜치에서 시작한다.
 - VS Code에서 저장소 루트를 열고 setup.bat(Windows) 또는 bash scripts/setup.sh(Linux/macOS)를 실행한다. 기존 환경 삭제나 전역 설정 변경은 하지 않는다.
 - Python 인터프리터를 .venv로 선택하고 아래 명령을 실행한다. PowerShell 활성화가 제한되면 정책을 바꾸지 말고 .venv의 Python을 직접 호출한다.
 
