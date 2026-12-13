@@ -5,7 +5,7 @@
 | 단계 | 실행 대상 및 완료 기준 | 경계 |
 |---|---|---|
 | 1 | 통합 PR 최신 CI 및 소스·문서·복원 검수 | 기존 승인 범위 |
-| 2 | 6인 tasks 이름공간 변경(A 승인) 및 main 보호 규칙 확인 | 권한·Ruleset 실제 변경 별도 승인 |
+| 2 | 6인 tasks 이름공간 변경 및 main 보호 규칙 강화 | A·B 승인 반영; 계정 권한 변경 별도 |
 | 3 | Project #13 Area, #45 Area/Priority, 4주 일정, 계정·리뷰어 | 별도 승인 |
 | 4 | 다른 팀원 실제 PR 리뷰, 사용자 최종 승인, main 병합 | 별도 승인 |
 | 5 | 병합된 main에서 새 Clone 설치·pytest·Starter·Dashboard | 병합 후 |
@@ -17,7 +17,7 @@
 
 - **유지:** README, AGENTS, 기능 소스·설정·CSV 계약·137개 후보 목록·테스트·CI·15개 스킬·설명서·정상 팀원 파일 및 양식. 합성 fixture는 실제 관측값이 아닌 테스트 코드로 유지한다.
 - **원격 정리 후보:** 통합 PR #44 작업 브랜치는 병합·복원 확인 후 정리 검토. 기존 Open PR 15개와 연결 브랜치의 기능 대응은 [역사 기록 색인](../decisions/archive/README.md) 참조. #24 동일 blob 3/3, #25 구형 DB 등은 후보이지 삭제 승인이 아니다.
-- **보존 우선:** main, recovery/member-02~04, work/member-03의 독립 기여, 이미 병합된 팀원 PR, 태그·Release·Git 이력. 기존 notebooks는 역사적 원본으로 현재 실행하지 않는다. 활성 트리에서 이동/제외할 경우 대상 및 복구 방법 명시 후 승인받는다.
+- **보존 우선:** main, recovery/member-02~04, work/member-03의 독립 기여, 이미 병합된 팀원 PR, 태그·Release·Git 이력. 기존 notebooks/ 21개는 E 승인에 따라 활성 트리에서 제외하고 이전 Git commit 및 검증된 백업에서 보존한다.
 - **로컬 정리 후보:** 단일 PC 테스트 Clone·bare origin·가상 identity 합성 기여·임시 테스트 로그. 실제 경로·소유자·사용 중 여부·백업 SHA 대조. Junction .venv의 실제 공유 대상과 기존 검증 백업 삭제 금지.
 - **금지:** force push, reset/rebase로 공유 이력 재작성, 미승인 기존 PR 종료·브랜치 삭제, 타인 원본/비공개 자료 삭제, 계정/권한 임의 변경, 테스트 결과를 팀원 실제 기여로 기록.
 
@@ -35,7 +35,7 @@
 팀 운영 착수와 4주 후 분석 프로젝트 완성/Release는 별도 단계다.
 
 
-## 2026-12-13 실제 운영 전환 승인 명세 (제안)
+## 2026-12-13 실제 운영 전환 승인 명세 (당시 제안·이력)
 
 현재 기본 브랜치 main, 공개 저장소, 3개 병합 방식 허용, 병합 후 head 자동 삭제 활성, Discussions 활성, Wiki 비활성. Ruleset 29011117은 main 삭제·non-fast-forward만 강제한다. 상세 branch protection API는 403, 실제 계정 권한 조회는 제한되어 있다. 관리자 UI에서 최종 대조한다. PR #44 본문에는 자동 Issue 종료 키워드가 없다. 현재 실제 동료 리뷰는 미확보다.
 
@@ -76,7 +76,7 @@
 
 위 대상의 이름과 PR 번호는 정리 후보이지 실행 승인이 아니다. 실제 변경 시 새로 읽은 ref SHA, PR 상태, 승인자, 보존 bundle의 refs 및 복원 검증을 대조한다. PR 종료와 브랜치 삭제는 각각 구분한다. 자동화 테스트·CI·검수 규칙을 흔적으로 간주하여 삭제하지 않는다. 공개 GitHub의 기존 커밋 기록을 지우기 위해 이력을 재작성하지 않는다.
 
-## 2026-12-13 승인 실행 및 잔여 실행 명세
+## 2026-12-13 A·C 승인 실행 및 당시 잔여 실행 명세
 A~G 선택 승인. A 이름공간 변경과 C Issue #6/#10 제목·본문 현행화만 실제 변경 범위이며 그 외 권한·Project·기존 파일 제거·PR 종료·브랜치 삭제·main 병합·로컬 삭제는 별도 승인 대상.
 - A: 기존 work/member-03을 보존한 상태로 tasks/member-01~06 규격을 적용. 원격과 로컬에 tasks 상위 ref가 없음을 확인. 실제 작업 브랜치는 Issue 착수 후 팀원이 생성한다.
 - B: 실제 CLI effective main rules는 deletion/non_fast_forward만, classic protection 404. 조직 Owner 6명/저장소 Admin 6명 확인. [관리자 명세](github-admin.md)의 PR/리뷰/CI 정책은 별도 적용 승인 대상이다.
@@ -85,3 +85,9 @@ A~G 선택 승인. A 이름공간 변경과 C Issue #6/#10 제목·본문 현행
 - E: notebooks/ 역사 파일 21개(15 ipynb, 6 README) 전수 원본 Git blob·bundle mirror·ZIP 바이트 일치 확인. 활성 트리 제외 승인 시 해당 21개만 추적 제거, 관련 색인·가이드·계약 갱신, 원본 commit 3b26b717a98a43ff42f6e64b0b2755975af18e20 및 bundle로 별도 복원. 이력 재작성 금지. 현재 파일 제거 0.
 - F: PR #44 최신 head 및 main, CI, 사람 리뷰·승인, 자동 head 삭제 설정, 모든 remote refs 및 복원 확인. merge commit 추천(이력 보존), 실제 병합 별도 승인. 병합 전 예상 merge tree와 승인된 소스 트리 비교, 이후 main fresh clone 및 7 Dashboard 화면 확인. 실제 팀원 PC·계정·리뷰는 로컬 모의검수로 대체하지 않는다.
 - G: Documents/GitHub 아래 sub_study_six_clone_validation_44012b3_20261212, sub_study_six_clone_validation_4e756e4_20261213, sub_study_six_clone_validation_ebb4fab_20261213 세 폴더의 보고서/해시/오류0 확인. 각각의 6개 .venv junction은 sub_study-v32-verify와 sub_study-v32-verify-py313의 공통 환경을 가리킨다. 정리 승인 시 보고서/CI 로그 별도 보존 확인, 사용 중 프로세스 확인, junction 링크만 제거하고 실제 공유 대상은 보존. 기존 backup/restore/source clone은 정리 후보에서 제외한다. 기타 구형 시뮬레이션과 확인되지 않은 폴더는 추가 조사 대상으로 유지. 삭제 0.
+
+## 2026-12-13 B·E 실제 변경 승인 반영
+- B: 기존 main Ruleset 29011117에 PR 필수, 승인 1명 이상, 새 검토 대상 커밋의 승인 무효화, 4개 CI 필수 및 최신 base 검수 추가. 기존 두 규칙 및 우회 예외 없음 유지. 실제 ruleset/effective rules 독립 GET 확인. main 및 계정 권한 불변.
+- E: 사용자 승인 범위인 notebooks/ 21개(15 ipynb 및 6 README)만 활성 트리에서 제거. 이전 commit d1c4e2b0b399e75cf169641b6b0c0b17f6f4f754의 원본 blob과 별도 bundle mirror 및 source ZIP 전수 동일 확인 후 진행. 249개 활성 추적 파일 색인 대조. Git 이력 재작성 없음. 역사적 파일은 [이전 Git 트리](https://github.com/susususupersu/sub_study/tree/d1c4e2b0b399e75cf169641b6b0c0b17f6f4f754/notebooks) 및 보존 bundle에서 조회한다.
+- 복원: 별도 새 폴더에 이전 history.bundle을 clone한 뒤 해당 commit을 detached checkout한다. 기존 운영 clone을 덮어쓰거나 notebook을 main에 재도입하지 않는다.
+- 이번 승인 외 PR 종료, 기존 원격 브랜치 삭제, Project 변경, 계정 권한 변경, main 병합, 로컬 폴더 삭제는 하지 않는다.

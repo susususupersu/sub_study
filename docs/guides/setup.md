@@ -23,7 +23,7 @@ run_all.py --mode starter는 유지관리 대상 Starter Python 스크립트 15�
 
 ## 2026-12-11 이전 Notebook 기반 환경의 역사적 검증 증거
 
-아래 결과는 2026-12-12 Python-only 전환 이전의 검수 이력이다. 현재 환경의 설치·실행 요구사항으로 사용하지 않는다. 기존 notebooks/ 파일은 역사적 원본으로 보존하되 실행하지 않으며, 신규 작업은 analysis/ 아래 Python 스크립트로 수행한다.
+아래 결과는 2026-12-12 Python-only 전환 이전의 검수 이력이다. 현재 환경의 설치·실행 요구사항으로 사용하지 않는다. 기존 notebooks/ 파일은 이전 Git 이력 및 검증된 백업에만 보존하며, 신규 작업은 analysis/ 아래 Python 스크립트로 수행한다.
 
 최신 기능 구현 커밋 f930b8f 기준으로 Windows 단일 PC에서 검증했다.
 
@@ -49,4 +49,4 @@ run_all.py --mode starter는 유지관리 대상 Starter Python 스크립트 15�
 
 
 ## 2026-12-12 최종 실행환경 변경
-공통 개발환경은 VS Code + Python 3.12/3.13 + Git + CSV + Streamlit이다. Jupyter, Notebook 실행, 커널 및 Ollama/로컬 AI는 공통·개인 작업공간의 필수 구성에서 제외한다. 기존 notebooks/는 역사적 원본으로 보존하며 실행하지 않는다. 신규 작업은 analysis/ 아래 .py 파일로 진행한다. 모든 작업은 AI 없이 실행 가능해야 한다. 무료 AI는 선택 사항이고, 관리자 개인 로컬 AI는 별도 프로젝트로만 사용한다. 외부 AI에 미승인 원본·비밀을 보내지 않는다.
+공통 개발환경은 VS Code + Python 3.12/3.13 + Git + CSV + Streamlit이다. Jupyter, Notebook 실행, 커널 및 Ollama/로컬 AI는 공통·개인 작업공간의 필수 구성에서 제외한다. 기존 notebooks/ 21개 파일은 2026-12-13 E 승인에 따라 활성 트리에서 제외하며, 이전 Git 이력과 검증된 백업에 원본을 보존한다. 신규 작업은 analysis/ 아래 .py 파일로 진행한다. 모든 작업은 AI 없이 실행 가능해야 한다. 무료 AI는 선택 사항이고, 관리자 개인 로컬 AI는 별도 프로젝트로만 사용한다. 외부 AI에 미승인 원본·비밀을 보내지 않는다.

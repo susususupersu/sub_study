@@ -68,7 +68,7 @@ Linux/macOS는 bash scripts/setup.sh 및 .venv/bin/python으로 바꾼다. macOS
 | .github/ISSUE_TEMPLATE, PULL_REQUEST_TEMPLATE.md | 업무·데이터·분석·오류·PR 양식 | 전원 |
 | .github/workflows/ | CI, snapshot, 관리자 수동 계획/적용 | 전원·관리자 |
 | docs/ | 명세·가이드·QA·역사 기록·보고/발표 양식 | 전원 |
-| notebooks/ | 역사적 원본, 현재 실행 대상 아님 | 역사 조회 |
+
 
 [전체 파일 색인](repository-file-index.md)에는 실제 추적 경로별 역할을 기록한다. [구조 상세](repository-map.md) · [코드 읽기](code-reading-guide.md). .venv, .work, 원본, 비공개 후보와 개인 로그는 최종 Git 운영 트리에 넣지 않는다.
 
@@ -182,7 +182,7 @@ flowchart LR
     G -->|보완| D
 ```
 
-GitHub Desktop Fetch/Pull 후 config/team.json의 branch_prefix를 확인한다. 현재 tasks/member-XX/Issue번호-주제 형식이다(2026-12-13 승인 반영, 기존 work/member-03은 보존). 한 Issue의 작성자는 한 명, 리뷰어는 다른 팀원이다. feat/fix/data/docs/test/chore 등의 Commit, Refs #번호 연결, 종료 승인 때만 Closes 사용. main 직접 push, force push, 타인 브랜치 삭제 금지. CI는 사람 리뷰를 대체하지 않는다. 실제 원격 보호와 운영 규칙의 강제 범위는 별도 확인한다.
+GitHub Desktop Fetch/Pull 후 config/team.json의 branch_prefix를 확인한다. 현재 tasks/member-XX/Issue번호-주제 형식이다(2026-12-13 승인 반영, 기존 work/member-03은 보존). 한 Issue의 작성자는 한 명, 리뷰어는 다른 팀원이다. feat/fix/data/docs/test/chore 등의 Commit, Refs #번호 연결, 종료 승인 때만 Closes 사용. main 직접 push, force push, 타인 브랜치 삭제 금지. CI는 사람 리뷰를 대체하지 않는다. main은 GitHub Ruleset에서 PR, 동료 승인 1명 이상, 새 검토 대상 커밋의 기존 승인 무효화 및 CI 4개를 요구한다. 우회 예외 없이 기존 삭제·강제 Push 방지도 유지한다.
 
 Project #1의 5개 View는 업무·진행·로드맵·검수·장애 관리용이다. 현재 카드·일정·권한 정비는 승인 대기. [Git 협업](guides/git-workflow.md) · [관리자](guides/github-admin.md) · [Project](guides/project-board.md).
 
@@ -239,3 +239,6 @@ python scripts/backup_restore_csv.py restore --archive <백업.zip> --destinatio
 [관리자 착수 전환·정리 체크리스트](guides/clean-start-checklist.md)에 따라 최종 PR의 검수·리뷰·승인, 브랜치 충돌 및 실제 원격 보호, Project·계정·담당자 정비, main 병합, 새 Clone 실증, 승인된 임시 흔적 정리 순으로 진행한다. 기존 팀원 기여·Git 이력·복원 근거와 운영용 테스트는 보존한다. 관리 변경 및 정리의 대상별 승인이 필요하다.
 
 2026-12-13 기준 6개 직무 구조·137개 후보·CSV 처리/승인·Dashboard·AI 스킬·자동화·백업 인프라는 준비했으나 실제 관측값·분석 승인·사람 리뷰·실제 6대 PC 검수는 완료하지 않았다. 커밋별 검수는 [PR #44](https://github.com/susususupersu/sub_study/pull/44)와 [QA](qa.md) 참조. 팀원은 환경 검수 → 담당 표 확인 → 원문 및 권리 → 원본 수집 → 전처리 및 승인 → 분석 → PR·리뷰 → 통합 및 기여 증거를 남긴다.
+
+### 역사적 Notebook 원본 조회
+현재 실행용 저장소에는 notebooks/가 없다. 이전 파일 21개는 [보존된 Git 트리](https://github.com/susususupersu/sub_study/tree/d1c4e2b0b399e75cf169641b6b0c0b17f6f4f754/notebooks) 및 관리자 검증 백업에서만 조회한다. 실제 팀원 분석은 analysis/의 Python 파일을 사용한다.

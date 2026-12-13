@@ -1,8 +1,8 @@
 # 저장소 전체 파일 색인
 
-[팀원 통합 설명서](team-manual.md) 참조. Actual tracked paths plus newly added documentation at this checkpoint. Test names are extracted from source. Historical notebooks are not active. Local data, .work and .venv are excluded.
+[팀원 통합 설명서](team-manual.md) 참조. Actual tracked paths plus newly added documentation at this checkpoint. Test names are extracted from source. Historical notebook files are excluded from the active tree and preserved in prior Git history and backup. Local data, .work and .venv are excluded.
 
-Tracked file inventory: 270. Recheck git ls-files after subsequent changes.
+Tracked file inventory: 249. Recheck git ls-files after subsequent changes.
 
 ## (root) (11)
 
@@ -202,32 +202,6 @@ Tracked file inventory: 270. Recheck git ls-files after subsequent changes.
 | `docs/templates/presentation.md` | 최종 발표 구성안 (템플릿) |
 | `docs/templates/report.md` | 대한민국 중견기업 종합 분석 보고서 (템플릿) |
 | `docs/workplan.md` | 4주 업무 계획 |
-
-## notebooks (21)
-
-| Path | Role |
-|---|---|
-| `notebooks/00_data_setup.ipynb` | Historical only; not executed |
-| `notebooks/00_environment.ipynb` | Historical only; not executed |
-| `notebooks/01_structure/analysis.ipynb` | Historical only; not executed |
-| `notebooks/02_management/analysis.ipynb` | Historical only; not executed |
-| `notebooks/03_employment/analysis.ipynb` | Historical only; not executed |
-| `notebooks/04_innovation/analysis.ipynb` | Historical only; not executed |
-| `notebooks/05_market/analysis.ipynb` | Historical only; not executed |
-| `notebooks/06_finance/analysis.ipynb` | Historical only; not executed |
-| `notebooks/99_integration/integration.ipynb` | Historical only; not executed |
-| `notebooks/members/member_01/README.md` | Historical only; not executed |
-| `notebooks/members/member_01/practice.ipynb` | Historical only; not executed |
-| `notebooks/members/member_02/README.md` | Historical only; not executed |
-| `notebooks/members/member_02/practice.ipynb` | Historical only; not executed |
-| `notebooks/members/member_03/README.md` | Historical only; not executed |
-| `notebooks/members/member_03/practice.ipynb` | Historical only; not executed |
-| `notebooks/members/member_04/README.md` | Historical only; not executed |
-| `notebooks/members/member_04/practice.ipynb` | Historical only; not executed |
-| `notebooks/members/member_05/README.md` | Historical only; not executed |
-| `notebooks/members/member_05/practice.ipynb` | Historical only; not executed |
-| `notebooks/members/member_06/README.md` | Historical only; not executed |
-| `notebooks/members/member_06/practice.ipynb` | Historical only; not executed |
 
 ## outputs (22)
 

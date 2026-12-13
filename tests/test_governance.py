@@ -15,7 +15,7 @@ def test_agent_policy_and_references():
 
 
 def test_no_synthetic_demo_in_user_facing_paths():
-    assert not (ROOT / "notebooks/00_synthetic_practice.ipynb").exists()
+    assert not (ROOT / "notebooks").exists()
     common = read_utf8(ROOT / "dashboard/components/common.py")
     assert "합성 데이터로 화면 기능 실습" not in common
     assert "synthetic_flat.csv" not in common

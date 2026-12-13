@@ -4,7 +4,7 @@
 - 대상 저장소: `susususupersu/sub_study` (Public), 기본 브랜치 `main`.
 - 팀은 6인 체제다. 실제 GitHub 계정과 참여 동의가 확인되기 전에는 초대·담당자·권한을 변경하지 않는다.
 - PR 작성은 팀원 모두 가능하도록 운영하되, 실제 Merge/Admin 권한은 조직 설정을 읽기 전용으로 확인한 뒤 결정한다. Owner 권한을 임의로 부여하지 않는다.
-- main 삭제 및 non-fast-forward 방지 Ruleset이 원격 조회에서 활성으로 확인됐다. PR/동료 리뷰/CI는 운영 규칙으로 유지한다.
+- 2026-12-13 B 승인 이후 main 보호 Ruleset 29011117에 기존 삭제·non-fast-forward 방지와 PR 필수, 승인 리뷰 1명 이상, stale 승인 무효화, GitHub Actions CI 4개 및 최신 base 요구가 적용됐다. 우회 예외는 없다.
 - Actions 외부 PR에 비밀정보를 전달하지 않는다. 조직 보안정책 변경은 별도 승인.
 
 ## Labels 및 Milestones
@@ -47,3 +47,9 @@
 - B 승인 범위는 강화 명세 및 확인이다. 추천 규칙: main 대상으로 PR 필수, 작성자 외 승인 1명 이상, 새로운 코드 변경 후 stale 승인 무효화, required status checks 네 조합(현재 실제 이름 validate (ubuntu-latest, 3.12), validate (ubuntu-latest, 3.13), validate (windows-latest, 3.12), validate (windows-latest, 3.13)), 최신 base 검수, deletion/non_fast_forward 유지. 실제 적용 전 정확한 상태검사 이름 및 GitHub App, 관리자 bypass/긴급 복구 절차를 확인한다. 모든 Owner가 ruleset을 변경할 수 있다는 운영상 한계도 별도 합의한다.
 - Project read-only GraphQL 조회는 기존 인증의 read:project scope 부족으로 차단. 기존 UI 기록과 신규 Issue 본문 정비를 구분한다. 권한 갱신·토큰 발급을 자동 실행하지 않는다.
 - 실제 main 기준 Actions 목록은 7개 active(이전 DB/Release 3개 포함). 통합 작업 브랜치의 4개 현행 workflow와 구분하며 main 병합 전 구형 수동 workflow를 실행하지 않는다.
+
+## 2026-12-13 B 실제 적용 및 검수
+- 사용자 B 승인 후 기존 Ruleset 29011117에 PR 및 required_status_checks를 추가했다. main 대상, active, bypass_actors=[], deletion/non_fast_forward 기존 규칙 유지.
+- 승인 리뷰 1명 이상, dismiss_stale_reviews_on_push=true, strict_required_status_checks_policy=true. GitHub Actions App ID 15368의 validate (ubuntu-latest, 3.12), validate (ubuntu-latest, 3.13), validate (windows-latest, 3.12), validate (windows-latest, 3.13) 네 실제 check-run 이름을 사용한다. 세 병합 방식은 기존 허용 상태 유지. 서버 기본값 require_extra_approval_for_unattributed_changes=true는 사람 협업자가 없는 Copilot PR의 추가 승인에만 적용된다.
+- PUT 이후 ruleset GET 및 effective main rules GET 모두 일치. main SHA 불변. 실제 직접 push/리뷰 시도 및 계정 변경은 수행하지 않았다. 기존 6인 Owner/Admin 유지. 적용 전후 JSON 및 payload는 별도 로컬 복구 기록에 보존.
+- 공식 규격: https://docs.github.com/en/rest/repos/rules . 현재 PR #44는 Draft이며 main 병합·Project·계정 권한 변경은 별도 승인.
