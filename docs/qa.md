@@ -15,6 +15,10 @@
 - [x] PR #47 초기 검수 기준 head `116708b0aed9ec8e47341d79749a869796795e0b`, [PR #47](https://github.com/susususupersu/sub_study/pull/47).
 - [x] GitHub Actions run [49244436060](https://github.com/susususupersu/sub_study/actions/runs/49244436060): 위 기준 head에서 Ubuntu/Windows × Python 3.12/3.13 CI 4/4 성공. PR 검수 기록 기준 pytest 124 passed, Python Starter 15개 통과. 후속 문서 통합 커밋의 검수는 최신 PR CI 상태를 별도로 확인한다.
 - [x] 기존 테스트 계약 문구 2개 누락을 수정하고 테스트를 유지한 채 재검수 통과.
+- [x] 최신 통합 정합성 커밋 `99b4495c28629382c9e737c43f4aa2e2af70e788`, GitHub Actions run [49252135029](https://github.com/susususupersu/sub_study/actions/runs/49252135029) Ubuntu/Windows × Python 3.12/3.13 4/4 성공. 각 환경 pytest 124 passed, Python Starter 15개 통과, Ruff 및 import 검수 성공.
+- [x] 257개 tracked file tree 확인. 19개 주요 안내 문서의 상대 링크 92개를 검사해 깨진 링크 0건.
+- [x] 비공개 recovery 백업의 로컬 폴더명·경로·아카이브 체크섬은 새 공개 문서에서 제외하고, 독립 복원·CRC·SHA256·Git blob ID 검수의 통과 사실과 검증 건수만 기록.
+- [x] PR #48 중복 대조: main 대비 PR #47은 7개 커밋·46개 경로, PR #48은 8개 커밋·24개 경로. PR #48의 24개 경로는 모두 PR #47 변경 경로에 포함되며, 그중 9개 파일 blob은 동일하고 15개 파일은 내용이 다름. 경로 중복만으로 의미 동등성을 단정하지 않으며 두 PR 동시 병합은 금지. PR #48은 별도 승인 전 open 상태로 보존.
 - [ ] 동료 리뷰 및 main 병합 대기. main은 변경하지 않음.
 - [ ] 실제 6대 PC·팀원별 GitHub 계정/권한·사람의 동료 리뷰·실제 KOSIS 데이터 수집과 분석은 별도 검수.
 
