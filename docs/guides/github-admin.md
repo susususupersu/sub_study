@@ -49,7 +49,7 @@
 
 ## 2026-12-13 원격 보호·브랜치 정합성 (당시 읽기 전용 이력)
 - Ruleset 29011117은 main의 삭제 및 non-fast-forward를 금지한다. 조회한 branch 요약의 required status checks는 off다. 상세 branch-protection API는 연결 권한 제한(403)으로 조회하지 못했다. 따라서 PR 필수·동료 리뷰·CI 필수·일반 직접 push 금지가 서버에서 강제된다고 주장하지 않는다.
-- work/member-03 브랜치(ba7211068c49206afeac24886fe3dda7cd8ffef5)는 work/member-03/<issue>-<topic> 생성과 충돌한다. recovery/member-03(c55a6667073eeddb1f3ef93ef6f31745984e1209) 및 main과 공통 조상이 없다는 GitHub 비교 결과를 확인했다. 해당 팀원 작업은 독립 이력으로 보존해야 한다.
+- 당시 원격 work/member-03 ref(ba7211068c49206afeac24886fe3dda7cd8ffef5)는 work/member-03/<issue>-<topic> 생성과 충돌했다. recovery/member-03(c55a6667073eeddb1f3ef93ef6f31745984e1209)와 main은 공통 조상이 없었다. 이 비교는 당시 이력이며 현재 복구 refs는 2026-12-14 백업·복원 검증 후 원격에서 삭제되었다.
 - 2026-12-13 A 승인: 6인 branch_prefix를 `tasks/member-01`~`tasks/member-06`으로 변경한다. 기존 `work/member-03` 및 recovery 참조는 변경하지 않는다.
 - 2026-12-13 기준 GitHub 원격 브랜치·권한·Ruleset·Project는 수정하지 않았다. 단일 PC의 local bare origin 보호 훅은 실제 GitHub 권한 검수와 구분한다.
 
@@ -64,7 +64,7 @@
 - 사용자 B 승인 후 기존 Ruleset 29011117에 PR 및 required_status_checks를 추가했다. main 대상, active, bypass_actors=[], deletion/non_fast_forward 기존 규칙 유지.
 - 승인 리뷰 1명 이상, dismiss_stale_reviews_on_push=true, strict_required_status_checks_policy=true. GitHub Actions App ID 15368의 validate (ubuntu-latest, 3.12), validate (ubuntu-latest, 3.13), validate (windows-latest, 3.12), validate (windows-latest, 3.13) 네 실제 check-run 이름을 사용한다. 세 병합 방식은 기존 허용 상태 유지. 서버 기본값 require_extra_approval_for_unattributed_changes=true는 사람 협업자가 없는 Copilot PR의 추가 승인에만 적용된다.
 - PUT 이후 ruleset GET 및 effective main rules GET 모두 일치. main SHA 불변. 실제 직접 push/리뷰 시도 및 계정 변경은 수행하지 않았다. 기존 6인 Owner/Admin 유지. 적용 전후 JSON 및 payload는 별도 로컬 복구 기록에 보존.
-- 공식 규격: https://docs.github.com/en/rest/repos/rules . 현재 PR #44는 Draft이며 main 병합·Project·계정 권한 변경은 별도 승인.
+- 공식 규격: https://docs.github.com/en/rest/repos/rules . 당시 PR #44는 Draft였으며 2026-12-13 main에 병합되었다. 아래 내용은 해당 시점의 역사 기록이다.
 
 ## 최초 운영 전환 완료 — 2026-12-13
 - 사용자 예외 승인에 따라 PR #44만 동료 승인 1→0으로 일시 변경해 Merge commit 병합, 직후 1명으로 복원 검증. 실제 동료 승인 0건. 다른 보호 규칙 및 우회 예외 없음 유지. 이후 일반 PR에는 예외를 적용하지 않는다.

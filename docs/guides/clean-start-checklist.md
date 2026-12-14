@@ -1,6 +1,6 @@
 # 관리자용 착수 전환·정리 검수표
 
-> **현행 기준(2026-12-14):** main `e46190ec`. PR #44 최초 통합과 PR #46 운영 문서 현행화는 병합 완료. 최신 main CI는 [4/4 성공](https://github.com/susususupersu/sub_study/actions/runs/49131124315)입니다. 현재 고정 브랜치는 `work/member-01`~`work/member-06`이며, 아래 날짜별 `tasks/member` 기록은 당시 변경 이력이지 현재 작업 지침이 아닙니다. Project #1의 19개 카드·5개 View·21개 필드·7개 Workflow(4개 활성)와 16개 열린 업무 일정 표시 검수는 완료했습니다.
+> **현행 기준(2026-12-14):** main `e46190ec`. PR #44 최초 통합과 PR #46 운영 문서 현행화는 병합 완료. 최신 main CI는 [4/4 성공](https://github.com/susususupersu/sub_study/actions/runs/49131124315)입니다. 현재 고정 브랜치는 `work/member-01`~`work/member-06`이며, recovery/member-02~04 원격 refs는 백업·복원 검증 후 삭제되어 로컬 관리자 백업에만 보존합니다. 아래 날짜별 `tasks/member` 기록은 당시 변경 이력이지 현재 작업 지침이 아닙니다. Project #1의 19개 카드·5개 View·21개 필드·7개 Workflow(4개 활성)와 16개 열린 업무 일정 표시 검수는 완료했습니다.
 
 목적: 최종 팀 운영 소스와 구축 과정의 임시 산출물을 분리한다. 기존 Git 이력, 사람의 기여, 복구 근거를 보존한다. 아래는 최초 통합의 검수 결과 및 남은 업무를 구분한 기록이며 새로운 원격 변경을 승인하는 문서가 아니다.
 

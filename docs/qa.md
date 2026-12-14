@@ -387,4 +387,4 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - Updated active documentation and file index; governance regression requires absence of notebooks/ in a clean source tree. Original notebook test filenames retained since they now test Python; no additional file removal authorized.
 
 ## 2026-12-14 고정 브랜치 운영 기준 — 최신
-사용자 정정에 따라 work/member-01~06 고정 브랜치로 운영한다. 기존 tasks 이름공간 기록은 과거 이력이다. 기존 work/member-03 독립 커밋과 recovery/member-02~04를 보존한다. 고정 브랜치는 병합 후 삭제하지 않으며 다음 작업 전 최신 main을 반영한다. 최초 배포 정비에 한해 사용자 승인으로 동료 승인 요구를 일시 조정할 수 있고, 기존 CI·기타 보호 규칙을 유지하며 즉시 1명으로 복원한다. 실제 팀원 계정·PC·분석 자료 확인은 별도다.
+사용자 정정에 따라 work/member-01~06 고정 브랜치로 운영한다. 기존 tasks 이름공간 기록은 과거 이력이다. work/member-03 독립 커밋은 원격 고정 브랜치에 보존한다. recovery/member-02~04 원격 refs는 2026-12-14 exact bundle·ZIP 백업 및 복원 검증 후 삭제했고 관리자 PC의 로컬 백업에 보존한다. 고정 브랜치는 병합 후 삭제하지 않으며 다음 작업 전 최신 main을 반영한다. 최초 배포 정비의 일시적 리뷰 예외는 종료되었으며 일반 PR은 동료 승인 1명과 CI 4개를 요구한다. 실제 팀원 계정·PC·분석 자료 확인은 별도다.
