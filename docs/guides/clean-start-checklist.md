@@ -103,7 +103,7 @@ A~G 선택 승인. A 이름공간 변경과 C Issue #6/#10 제목·본문 현행
 ## 2026-12-13 최종 통합 및 정리 실행 결과
 - main 96df3f684cfc476630310e74037f5dd9cce99c6d, 예상 tree dc08c126e3bf3ace1d1e3b5ee586b9ba870873e1 일치. 최초 PR #44 예외 승인으로 병합 후 동료 승인 1명 즉시 복원. 실제 동료 리뷰 0건.
 - [main CI 4/4](https://github.com/susususupersu/sub_study/actions/runs/49118176767), [snapshot 성공](https://github.com/susususupersu/sub_study/actions/runs/49118176752). 별도 Clone 249개 파일, 두 Python 환경에서 각 124 pytest 및 15 starter 통과. 신규 팀원 설치는 미검수.
-- PR #29,#30,#24,#25,#26,#27,#28,#31,#35 종료, 관련 head 및 중복 fix/dashboard-approval-gate 삭제 완료. 기존 main/recovery/member-02~04/work/member-03 및 PR #22,#32,#33,#34,#37,#38 보존. 정리 직후 원격 11개, 열린 PR 6개.
+- 당시(2026-12-13) PR #29,#30,#24,#25,#26,#27,#28,#31,#35 종료, 관련 head 및 중복 fix/dashboard-approval-gate 삭제 완료. 그 시점에는 main/recovery/member-02~04/work/member-03 및 PR #22,#32,#33,#34,#37,#38을 보존했고 원격 11개·열린 PR 6개였다. recovery refs는 이후 2026-12-14 exact bundle·ZIP 복원 검증 후 별도 승인에 따라 원격에서 삭제했다.
 - 기존 백업 및 정리 전 mirror/bundle, 소스 ZIP, PR 원문·댓글·검수 로그를 별도 로컬 보존. Project/계정 변경과 추가 병합은 승인 대상이다.
 
 ## 2026-12-14 Project 최종 정비 검수
