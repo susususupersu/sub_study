@@ -9,7 +9,7 @@
 
 - [x] README, AGENTS, CONTRIBUTING, Start Here, Team Manual, Repository Map, Workplan 현행화.
 - [x] GitHub Project·관리자·착수 전환·QA 운영 문서에서 현행 상태와 과거 이력 구분.
-- [x] Mermaid 시각 가이드 8개 추가: 저장소 구조, 6인 역할, 데이터 수명주기, GitHub 협업, Dashboard, 4주 로드맵, 품질 게이트, 시각 가이드 색인.
+- [x] 시각 가이드 문서 8개 구성: Mermaid 다이어그램 7개와 전체 색인 1개.
 - [x] Dashboard·KOSIS 수집·CSV 처리·AI 활용 가이드, 프롬프트, 품질 체크리스트, 발표·보고서·포트폴리오 양식 정비.
 - [x] 테스트 파일명 2개 변경: `test_data_setup_notebook.py` → `test_data_setup_read_only.py`, `test_notebook_templates.py` → `test_python_starters.py`. 테스트 로직은 유지.
 - [x] PR #47 초기 검수 기준 head `116708b0aed9ec8e47341d79749a869796795e0b`, [PR #47](https://github.com/susususupersu/sub_study/pull/47).
