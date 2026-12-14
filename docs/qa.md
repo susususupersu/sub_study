@@ -406,7 +406,7 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - Updated active documentation and file index; governance regression requires absence of notebooks/ in a clean source tree. Original notebook test filenames retained since they now test Python; no additional file removal authorized.
 
 ## 2026-12-14 고정 브랜치 운영 기준 — 최신
-사용자 정정에 따라 work/member-01~06 고정 브랜치로 운영한다. 기존 tasks 이름공간 기록은 과거 이력이다. 현재 원격 work/member-03 HEAD는 `e46190ec`이며, 과거 독립 커밋 `2d591ef2b41efe7c8a9d6cf21894b67822097437` 및 관련 이력은 관리자 PC의 검증된 history.bundle에 보존한다. recovery/member-02~04 원격 refs는 578개 Git blob 복원·CRC·SHA256·Git blob ID 검수 후 삭제했으며 재생성하지 않는다. 고정 브랜치는 병합 후 삭제하지 않으며 다음 작업 전 최신 main을 반영한다. 최초 배포의 일시적 리뷰 예외는 종료되었고 일반 PR은 동료 승인 1명과 CI 4개를 요구한다. 실제 팀원 계정·PC·분석 자료 확인은 별도다.
+사용자 정정에 따라 work/member-01~06 고정 브랜치로 운영한다. 기존 tasks 이름공간 기록은 과거 이력이다. 현재 원격 work/member-03 HEAD는 `e46190ec`이며, 과거 독립 커밋 및 관련 이력은 관리자 PC의 비공개 검증 history.bundle에 보존한다. recovery/member-02~04 원격 refs는 578개 Git blob 복원·CRC·SHA256·Git blob ID 검수 후 삭제했으며 재생성하지 않는다. 고정 브랜치는 병합 후 삭제하지 않으며 다음 작업 전 최신 main을 반영한다. 최초 배포의 일시적 리뷰 예외는 종료되었고 일반 PR은 동료 승인 1명과 CI 4개를 요구한다. 실제 팀원 계정·PC·분석 자료 확인은 별도다.
 
 
 ## 2026-12-14 문서 PR·브랜치 현황 재대조 — 최신
@@ -415,4 +415,4 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - PR #47은 최초 40개 문서 변경에 기존 문서 6개(`docs/guides/backup-restore.md`, `data-workspace.md`, `local-release.md`, `single-pc-six-member-validation.md`, `docs/specification/project.md`, `docs/decisions/archive/README.md`)의 최신 변경을 선택 이식해 총 46개 파일을 변경했다. 기준 content head `46824ecd`의 CI run 49247697329는 4/4 성공(각 matrix 124 pytest, 15 Python starters). 이후 QA·착수 체크리스트 정합성만 추가 조정하며 코드·데이터·Project 설정은 바꾸지 않는다.
 - PR #48: base main, head docs/onboarding-governance-cleanup, 24개 문서 파일 변경. PR #47과 공통 파일이 많으며 두 브랜치는 분기됨. PR #48은 별도 리뷰·병합 없이 열린 상태로 보존한다.
 - 중복 통합 방지: PR #47을 문서 정비의 주 통합 후보로 사용한다. PR #48의 중복 파일을 통째로 병합하지 않았으며, #47에 없던 위 6개 기존 문서만 선택 이식했다. 두 PR을 함께 병합하지 않는다. PR #48 종료·브랜치 삭제는 별도 승인 전 수행하지 않는다.
-- recovery 백업: history.bundle SHA256 `d39f3c7e9d084addc4c7ef5f87844a4d4aeae170cd533194ae0fbaf76e92af04`; member-02 ZIP `e6e1f06b93933eb29821ffc76670edbbafe27c28203c20379769a29bc7d784f4`; member-03 ZIP `8fa88685512f0da55919c07c7dac1d8a9d7c3ada642bf5ec9beb3a6e6a7c7ffb`; member-04 ZIP `fc3e439419424eb2da90f7e861a573db48984ae33b8e6450f532e371b856b221`. 바이너리는 공개 저장소가 아닌 관리자 PC에 보관한다.
+- recovery 백업: history.bundle의 36 refs와 세 recovery 스냅샷을 독립 복원 검증했다. 총 578개 Git blob의 ZIP CRC·파일 SHA256·Git blob ID 대조 및 git bundle verify·git fsck가 통과했다. 비공개 백업 경로·폴더명·아카이브 체크섬은 관리자 전용 manifest에만 보관하며 공개 저장소에는 기록하지 않는다.

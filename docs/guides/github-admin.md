@@ -51,7 +51,7 @@
 
 ## 2026-12-13 원격 보호·브랜치 정합성 (당시 읽기 전용 이력)
 - Ruleset 29011117은 main의 삭제 및 non-fast-forward를 금지한다. 조회한 branch 요약의 required status checks는 off다. 상세 branch-protection API는 연결 권한 제한(403)으로 조회하지 못했다. 따라서 PR 필수·동료 리뷰·CI 필수·일반 직접 push 금지가 서버에서 강제된다고 주장하지 않는다.
-- 당시 원격 work/member-03 ref(ba7211068c49206afeac24886fe3dda7cd8ffef5)는 work/member-03/<issue>-<topic> 생성과 충돌했다. recovery/member-03(c55a6667073eeddb1f3ef93ef6f31745984e1209)와 main은 공통 조상이 없었다. 이 비교는 당시 이력이며 현재 복구 refs는 2026-12-14 백업·복원 검증 후 원격에서 삭제되었다.
+- 당시 원격 work/member-03 ref는 work/member-03/<issue>-<topic> 생성과 충돌했고, recovery/member-03 스냅샷과 main은 공통 조상이 없었다. 이 비교는 당시 이력이며 현재 복구 refs는 2026-12-14 백업·복원 검증 후 원격에서 삭제되었다. 복구 스냅샷의 정확한 commit ID와 아카이브 체크섬은 비공개 관리자 manifest에만 보관한다.
 - 2026-12-13 A 승인: 6인 branch_prefix를 `tasks/member-01`~`tasks/member-06`으로 변경한다. 기존 `work/member-03` 및 recovery 참조는 변경하지 않는다.
 - 2026-12-13 기준 GitHub 원격 브랜치·권한·Ruleset·Project는 수정하지 않았다. 단일 PC의 local bare origin 보호 훅은 실제 GitHub 권한 검수와 구분한다.
 
