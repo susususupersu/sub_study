@@ -33,7 +33,7 @@ gantt
 | 단계 | 업무 | 완료 기준 |
 |---|---|---|
 | A | 6인 직무·저장소 구조 | 역할명·내부 코드·작업 경로 일치, 기존 이력 보존 |
-| B | 공통 실행환경 및 협업 | Python 3.12/3.13, Windows/Linux CI, 6인 Clone·고정 브랜치·PR |
+| B | 공통 실행환경 및 협업 | Python 3.13.8, Windows/Linux CI, 6인 Clone·고정 브랜치·PR |
 | C | KOSIS 목록·정의·권리 검수 | 137개 후보의 ID·출처·정의·권리 확인 |
 | D | 팀원 원본 수집 | 공식 원문·원본 SHA 기록 |
 | E | Python 전처리·표준화 | dataset_id/table_id 구분, 결측·단위·해시·품질검사 |

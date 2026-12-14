@@ -162,7 +162,7 @@ AI 없이 전 과정 실행 가능하다. 무료 AI 사용 시 Issue, AGENTS.md 
 | 환경·Ruff·compileall | Python 버전·패키지·구문 |
 | pytest | 데이터 규격, 해시, 권리, 승인, 병합, UI, 역할, 스킬, 자동화, 백업 |
 | Starter | 유지관리 Python 초기 스크립트 15개 |
-| CI | Windows/Linux × Python 3.12/3.13 |
+| CI | Windows/Linux × Python 3.13.8 |
 | 단일 PC 6인 | 독립 Clone·로컬 push·diff·병합·충돌·보호 훅 |
 | CSV 백업 | metadata/reference/승인 processed 및 증거, raw/후보 기본 제외 |
 | 소스 복원 | Git bundle 참조·이력, 소스 ZIP 및 해시 |
