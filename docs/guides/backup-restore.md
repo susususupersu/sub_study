@@ -72,3 +72,15 @@ PowerShell에서 저장소 루트 기준으로 실행한다. 출력 ZIP과 복�
 - manifest 승인 데이터: 0건
 - 실제 KOSIS 관측값: 0건
 - 기본 백업은 메타데이터·참조 정의·README를 대상으로 하며, 승인된 processed CSV는 manifest 등록 후에만 포함된다.
+
+
+## 2026-12-14 Git 이력·복구 브랜치 별도 백업 검증
+
+> 이 항목은 위 CSV/Python 데이터 백업과 별개인 **관리자 전용 Git 이력 복구 백업**입니다.
+
+- `history.bundle`, 복원 검증 저장소, 직무별 exact Git blob ZIP 및 manifest는 관리자 PC의 비공개 저장 위치에 별도 보관합니다. 공개 저장소에는 로컬 경로·폴더명·백업 아카이브 체크섬을 기록하지 않습니다.
+- `git bundle verify` 성공, `git bundle list-heads`에서 36개 refs 확인, 복원 저장소의 `git fsck --full --no-reflogs` 오류 없음.
+- 세 recovery 스냅샷을 독립 복원해 총 578개 Git blob을 확인했습니다. ZIP CRC, 파일 SHA256 및 Git blob ID 대조가 모두 통과했습니다.
+- 과거 줄바꿈 변환 ZIP은 exact backup으로 인정하지 않았으며, 원본 Git blob 바이트를 보존한 exact 백업을 관리자 전용 manifest와 함께 사용합니다.
+- `recovery/member-02`~`recovery/member-04` 원격 refs는 백업·복원 검증 후 삭제되었습니다. 현재 GitHub 원격 브랜치가 아니라 관리자 PC의 비공개 백업에 보존된 복구 자료입니다.
+- 복원 저장소와 ZIP은 암호화되지 않은 관리자 전용 자료입니다. 공개 저장소·팀 공유 폴더에 업로드하지 않습니다. 새 폴더에서 복원하고 실제 원격 refs 재생성·push는 별도 사용자 승인을 받은 뒤 진행합니다.

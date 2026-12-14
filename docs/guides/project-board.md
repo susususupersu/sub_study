@@ -1,6 +1,8 @@
 # GitHub Projects 운영 및 검수 상태
 
-> **현행 기준(2026-12-13):** 최초 main 통합 96df3f6 완료. [PR #44 최종 결과](https://github.com/susususupersu/sub_study/pull/44) 및 [main CI](https://github.com/susususupersu/sub_study/actions/runs/49118176767) 참조. 아래 날짜별 과거 기록은 해당 시점의 사실이며 현재 상태와 다를 수 있다.
+[4주 로드맵 시각 자료](../visuals/four-week-roadmap.md) · [품질·승인 게이트](../visuals/quality-gates.md)
+
+> **현행 기준(2026-12-14):** main `e46190ec`; PR #44·#46 병합 완료, 최신 main CI [4/4 성공](https://github.com/susususupersu/sub_study/actions/runs/49131124315). Project #1은 카드 19개·View 5개·전체 필드 21개·Workflow 7개(활성 4개)입니다. P1~P4 정비와 열린 업무 16개의 일정 32개 입력, 로드맵 16/16 표시 확인을 완료했습니다. 날짜별 이전 기록은 당시 상태이며 현재 기준은 이 요약과 마지막 최신 검수 섹션을 따릅니다.
 
 Project #1: https://github.com/orgs/susususupersu/projects/1
 

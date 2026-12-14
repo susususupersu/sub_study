@@ -40,7 +40,7 @@
 - [기타 실습 파일](https://github.com/susususupersu/sub_study/tree/ba98a69bc79611e8fbd142f435e3e34b1fe22ad3/notebooks/06_english)
 
 ## 원격 백업
-전체 Git 이력과 26개 refs를 포함한 검증된 Git bundle은 사용자 PC에 별도 보관한다. 비공개 PC 경로와 백업 해시는 공개 저장소에 기록하지 않는다.
+2026-12-14 현재 recovery/member-02~04 원격 refs는 exact backup·독립 복원 검증 후 삭제되었다. 관리자 PC의 비공개 저장 위치에 36 refs를 포함한 history.bundle, 복원 검증 저장소, 직무별 exact Git blob ZIP 및 manifest를 별도 보관한다. git bundle verify와 git fsck가 통과했고, 578개 Git blob의 ZIP CRC·파일 SHA256·Git blob ID 대조를 완료했다. 로컬 경로·폴더명·백업 아카이브 체크섬은 비공개 관리자 manifest에만 기록하며 공개 저장소에는 기록하지 않는다. 상세는 [백업·복원 가이드](../../guides/backup-restore.md)를 참조한다.
 
 ## 2026-12-13 기존 Open PR 보존 검토 (미병합)
 현행 통합 브랜치 4e756e478cc92cc39767d9c598af199e3361a9e6와 15개 기존 Open PR의 merge-base 대비 변경 경로 및 Git blob을 전수 대조했다. 아래 수치는 동일 바이트 여부이며 기능·의미의 동일성을 보장하지 않는다. 역사적 원본은 PR과 커밋에 보존한다.
@@ -84,4 +84,4 @@
 - Project 로드맵의 기존 열린 탭은 계정 세션 갱신 경고 및 날짜 필드 선택 미완료를 표시한다. 갱신하지 않은 탭이므로 최신 카드 값의 증거가 아니다. CLI read:project 권한 부족은 여전히 해결되지 않았다.
 
 ## 2026-12-14 고정 브랜치 운영 기준 — 최신
-사용자 정정에 따라 work/member-01~06 고정 브랜치로 운영한다. 기존 tasks 이름공간 기록은 과거 이력이다. 기존 work/member-03 독립 커밋과 recovery/member-02~04를 보존한다. 고정 브랜치는 병합 후 삭제하지 않으며 다음 작업 전 최신 main을 반영한다. 최초 배포 정비에 한해 사용자 승인으로 동료 승인 요구를 일시 조정할 수 있고, 기존 CI·기타 보호 규칙을 유지하며 즉시 1명으로 복원한다. 실제 팀원 계정·PC·분석 자료 확인은 별도다.
+당시 사용자 정정에 따라 work/member-01~06 고정 브랜치 운영을 확정하고 recovery/member-02~04 원격 refs를 보존하는 방향으로 기록했다. 이후 2026-12-14 별도 승인으로 exact bundle·ZIP 백업 및 복원 검증을 마친 뒤 recovery refs를 원격에서 삭제했다. 현재 복구본은 관리자 PC의 비공개 백업에만 있다. 고정 브랜치는 병합 후 삭제하지 않고 최신 main을 반영한다. 최초 배포의 일시적 리뷰 예외는 종료되었으며 일반 PR은 동료 승인 1명과 CI 4개를 요구한다.
