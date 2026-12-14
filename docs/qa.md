@@ -1,6 +1,6 @@
 # 팀 검수 대장
 
-> **현재 운영 스냅샷(2026-12-14 08:31 UTC):** main `e46190ec`. 고정 브랜치 `work/member-01`~`work/member-06` 중 member-01은 문서 PR #47 작업 head `116708b0`, member-02~06은 `e46190ec`. 별도 과거 문서 브랜치 `docs/onboarding-governance-cleanup`은 PR #48로 열려 있음. recovery/member-02~04 원격 refs는 검증된 관리자 백업 이후 삭제되어 현재 0개. PR #47/#48은 미병합. Project #1은 19개 카드(Backlog 9 / In Progress 7 / Done 3), 5개 View, 7개 Workflow(활성 4), 열린 업무 일정 표시 16/16. KOSIS 137개는 후보 목록이며 실제 원본 수집·권리·최신성·분석 승인은 아직 완료되지 않음.
+> **현재 운영 스냅샷(2026-12-14):** main `e46190ec`. `work/member-01`은 문서 정비 PR #47 진행 브랜치이며, `work/member-02`~`work/member-06`은 main `e46190ec` 기준이다. 별도 문서 브랜치 `docs/onboarding-governance-cleanup`은 PR #48로 열려 있다. recovery/member-02~04 원격 refs는 검증된 관리자 백업 이후 삭제되어 현재 0개. PR #47/#48은 미병합. Project #1은 19개 카드(Backlog 9 / In Progress 7 / Done 3), 5개 View, 7개 Workflow(활성 4), 열린 업무 일정 표시 16/16. KOSIS 137개는 후보 목록이며 실제 원본 수집·권리·최신성·분석 승인은 아직 완료되지 않음.
 >
 > **이번 문서 정비의 독립 검수 한계:** 실제 6대 PC, 계정별 권한, 사람의 동료 리뷰, Project Workflow 개별 트리거는 검증하지 않았다. recovery/member-02~04의 578개 Git blob은 독립 복원·ZIP CRC·파일 SHA256·Git blob ID 대조 후 원격 refs만 삭제했다. 관리자 PC의 history.bundle 및 직무별 exact Git blob ZIP은 별도 보존되며 원격 recovery 재생성은 금지한다. PR #47/#48 모두 실제 동료 리뷰는 아직 없다.
 
@@ -411,8 +411,8 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 
 ## 2026-12-14 문서 PR·브랜치 현황 재대조 — 최신
 
-- 원격 refs 조회 결과: `main=e46190ec`; `work/member-01=116708b0`; `work/member-02~06=e46190ec`; `docs/onboarding-governance-cleanup=3bccdca0`; recovery/member-02~04는 원격에 없음.
-- PR #47은 최초 40개 문서 변경에서 출발했다. 후속 정합성 작업에서는 #47에 없던 기존 문서 6개(`docs/guides/backup-restore.md`, `data-workspace.md`, `local-release.md`, `single-pc-six-member-validation.md`, `docs/specification/project.md`, `docs/decisions/archive/README.md`)의 유용한 최신 변경을 선택적으로 이식한다. 신규 파일·코드·데이터·Project 설정은 추가하지 않는다.
+- 원격 refs 조회 결과: `main=e46190ec`; `work/member-01`은 PR #47 진행 브랜치; `work/member-02~06=e46190ec`; `docs/onboarding-governance-cleanup`은 PR #48 진행 브랜치; recovery/member-02~04는 원격에 없음.
+- PR #47은 최초 40개 문서 변경에 기존 문서 6개(`docs/guides/backup-restore.md`, `data-workspace.md`, `local-release.md`, `single-pc-six-member-validation.md`, `docs/specification/project.md`, `docs/decisions/archive/README.md`)의 최신 변경을 선택 이식해 총 46개 파일을 변경했다. 기준 content head `46824ecd`의 CI run 49247697329는 4/4 성공(각 matrix 124 pytest, 15 Python starters). 이후 QA·착수 체크리스트 정합성만 추가 조정하며 코드·데이터·Project 설정은 바꾸지 않는다.
 - PR #48: base main, head docs/onboarding-governance-cleanup, 24개 문서 파일 변경. PR #47과 공통 파일이 많으며 두 브랜치는 분기됨. PR #48은 별도 리뷰·병합 없이 열린 상태로 보존한다.
-- 중복 통합 방지: PR #47을 문서 정비의 주 통합 후보로 사용한다. PR #48의 중복 파일을 통째로 병합하지 않고, #47에 없던 위 6개 기존 문서만 선택적으로 이식한다. 두 PR을 함께 병합하지 않는다. PR #48 종료·브랜치 삭제는 별도 승인 전 수행하지 않는다.
+- 중복 통합 방지: PR #47을 문서 정비의 주 통합 후보로 사용한다. PR #48의 중복 파일을 통째로 병합하지 않았으며, #47에 없던 위 6개 기존 문서만 선택 이식했다. 두 PR을 함께 병합하지 않는다. PR #48 종료·브랜치 삭제는 별도 승인 전 수행하지 않는다.
 - recovery 백업: history.bundle SHA256 `d39f3c7e9d084addc4c7ef5f87844a4d4aeae170cd533194ae0fbaf76e92af04`; member-02 ZIP `e6e1f06b93933eb29821ffc76670edbbafe27c28203c20379769a29bc7d784f4`; member-03 ZIP `8fa88685512f0da55919c07c7dac1d8a9d7c3ada642bf5ec9beb3a6e6a7c7ffb`; member-04 ZIP `fc3e439419424eb2da90f7e861a573db48984ae33b8e6450f532e371b856b221`. 바이너리는 공개 저장소가 아닌 관리자 PC에 보관한다.
