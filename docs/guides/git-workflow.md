@@ -1,33 +1,87 @@
 # GitHub 6인 공동개발 워크플로
 
-## 기본 원칙
-- main은 통합용 보호 브랜치다. 직접 push, force push, 이력 재작성 금지.
-- 팀원 6명은 정확히 work/member-01~06 고정 브랜치를 사용한다. config/team.json의 branch_prefix는 실제 브랜치명이며 하위 브랜치 경로를 추가하지 않는다.
-- 개인별 작업공간과 직무는 config/team.json을 기준으로 한다. 한 번에 한 Issue만 진행하고 다른 팀원 1명이 리뷰한다.
+[한눈에 보는 협업 흐름](../visuals/git-workflow.md) · [첫날 시작](../start-here.md)
 
-## 1. 최초 착수
-1. GitHub Desktop에서 저장소 Clone 또는 Fetch origin/Pull origin을 실행한다.
-2. 기존 미커밋 변경을 먼저 보존한다. 본인 work/member-XX 브랜치를 선택한다. 기존 로컬 브랜치가 원격과 다르면 강제 초기화하지 말고 관리자와 대조한다.
-3. main을 최신 상태로 가져오고 본인 작업 브랜치에서 Branch → Update from main (또는 git merge origin/main)을 실행한다. 충돌 시 원본과 변경 의미를 검토한다.
-4. 담당 Issue, 데이터 범위, 검수자, 완료 기준을 확인한다.
+## 핵심 원칙
 
-## 2. 작업 및 검수
-- 한 Issue의 작성자는 한 명이다. 공통 src 변경은 별도 Issue로 합의하고 해당 고정 브랜치에서 순차 진행한다.
-- 원본 CSV는 로컬에 보존하고 승인된 데이터만 Git에 반영한다.
-- python scripts/check_environment.py, python -m pytest -q, python scripts/run_all.py --mode starter 실행. git diff --check 및 원본·비밀·개인정보 포함 여부 확인.
-- commit 메시지에 feat/fix/data/docs/test/chore 등을 사용한다. Push는 본인 고정 브랜치에만 한다.
+- `main`은 통합 브랜치이며 직접 push·force push·공유 이력 재작성은 금지합니다.
+- 팀원은 `config/team.json`에 지정된 고정 브랜치 `work/member-01`~`work/member-06`을 사용합니다.
+- **Issue별 새 브랜치를 만들지 않습니다.** 한 번에 하나의 Issue를 본인 고정 브랜치에서 진행합니다.
+- 고정 브랜치는 PR 병합 후에도 삭제하지 않습니다. 다음 작업 전에 최신 `origin/main`을 반영합니다.
+- 다른 팀원 1명 이상의 승인과 CI 4개 통과 후 승인 권한을 가진 관리자가 병합합니다.
 
-## 3. PR 및 병합
-- base=main, compare=본인 work/member-XX. 본문에 Refs #Issue번호, 변경 범위, 테스트, 한계, 복구 방법을 기록한다. 승인 없이 Closes를 사용하지 않는다.
-- 다른 팀원 한 명 이상의 승인 및 CI 4개 통과 후 관리자가 승인된 병합을 수행한다. 일반 운영에서 구축용 일시 예외를 재사용하지 않는다.
-- 병합 후 고정 브랜치는 삭제하지 않는다. 최신 main을 본인 브랜치에 merge하고 push한다. 다음 Issue 시작 전 변경사항이 없는지 확인한다.
-- 개인 실습과 실제 분석 성과를 구분한다. 타인 브랜치와 recovery 브랜치는 변경하지 않는다.
+## 협업 흐름도
 
-## 4. 충돌 및 복구
-- 원본 커밋과 미커밋 변경을 먼저 보존하고, 충돌을 해결한 뒤 테스트한다. reset --hard나 force push로 해결하지 않는다.
-- 기존 work/member-03의 독립 이력은 보존한다. 최초 구축에서는 최신 운영 트리와 독립 이력을 연결하며 구형 Notebook/DB를 활성 트리에 재도입하지 않는다.
+```mermaid
+flowchart TD
+    A["main · 최신 기준"] --> B["담당 Issue · 완료 기준"]
+    B --> C["본인 work/member-XX"]
+    C --> D["코드 · 데이터 · 문서 변경"]
+    D --> E["로컬 검사 · diff 검수"]
+    E --> F["PR: base main"]
+    F --> G["동료 리뷰 1명 이상"]
+    G --> H["CI 4개 통과"]
+    H --> I{"관리자 병합 승인"}
+    I -->|승인| J["main 통합"]
+    I -->|보완| C
+    J --> K["고정 브랜치 유지 · 최신 main 반영"]
+    K --> B
+```
+
+## 1. 최초 Clone과 브랜치 연결
+
+1. GitHub Desktop에서 저장소를 Clone하고 Fetch origin/Pull origin으로 최신 `main`을 확인합니다.
+2. 기존 로컬 변경사항이 있으면 먼저 보존합니다. 강제 초기화하지 않습니다.
+3. 최초 로컬 연결 시 본인 원격 고정 브랜치를 tracking branch로 가져옵니다.
+
+예: member-01:
+
+```bash
+git fetch origin
+git switch --track origin/work/member-01
+git merge origin/main
+```
+
+이미 로컬 `work/member-XX`가 있으면 해당 브랜치로 전환한 후 `git fetch origin`과 `git merge origin/main`을 실행합니다. GitHub Desktop에서는 Branch 메뉴에서 본인 고정 브랜치를 선택하고 Update from main을 실행할 수 있습니다.
+
+## 2. 작업 및 로컬 검수
+
+- 담당 Issue, 데이터 범위, 리뷰어, 완료 기준을 확인합니다.
+- 한 번에 하나의 Issue만 진행합니다. 공통 `src/`·schema 변경은 별도 Issue로 합의합니다.
+- 원본 CSV는 로컬에서 보존하고 승인된 데이터만 Git에 반영합니다.
+- 실행: `python scripts/check_environment.py`, `python -m ruff check src scripts dashboard analysis tests`, `python -m pytest -q`, `python scripts/run_all.py --mode starter`.
+- `git diff --check`와 비밀·개인정보·원본 포함 여부를 확인합니다.
+- Commit 메시지에는 `feat`, `fix`, `data`, `docs`, `test`, `chore` 등을 사용합니다.
+
+## 3. Push와 PR
+
+1. 본인 고정 브랜치에만 push합니다.
+2. PR의 base는 `main`, compare는 본인 `work/member-XX`입니다.
+3. PR 본문에 연결 Issue, 변경 파일·범위, 테스트 명령·결과, 제한사항, 복구 방법을 기록합니다.
+4. Issue 종료가 승인되지 않았다면 `Closes` 대신 `Refs`를 사용합니다.
+5. 동료 리뷰 승인 1명 이상과 아래 CI 4개 성공을 확인합니다.
+   - `validate (ubuntu-latest, 3.12)`
+   - `validate (ubuntu-latest, 3.13)`
+   - `validate (windows-latest, 3.12)`
+   - `validate (windows-latest, 3.13)`
+6. 승인 권한을 가진 관리자가 병합합니다. CI는 사람 리뷰를 대체하지 않습니다.
+
+## 4. 병합 후
+
+- 본인 고정 브랜치를 삭제하지 않습니다.
+- `git fetch origin` 후 본인 브랜치에서 `git merge origin/main`을 실행하고 push합니다.
+- 다음 Issue를 시작하기 전에 worktree가 clean인지 확인합니다.
+
+## 5. 충돌·복구
+
+- 충돌 전에 현재 브랜치·HEAD·worktree·미커밋 변경을 기록합니다.
+- 필요한 경우 별도 백업 또는 새 Clone에서 비교합니다. 원본을 덮어쓰지 않습니다.
+- `git reset --hard`, force push, rebase로 공유 이력을 임의 재작성하지 않습니다.
+- 타인 고정 브랜치는 변경·삭제하지 않습니다. `recovery/member-02`~`recovery/member-04` 원격 refs는 2026-12-14 백업·복원 검증 후 삭제되어 현재 원격에 없습니다. 관리자 PC의 exact bundle·ZIP은 별도 승인 없이 복원·push하지 않습니다.
+- 해결 후 관련 테스트와 diff를 다시 검수합니다.
 
 ## 공식 참고
+
 - https://docs.github.com/en/desktop
 - https://docs.github.com/en/get-started/using-github/github-flow
 - https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests

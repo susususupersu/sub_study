@@ -1,12 +1,30 @@
 # 팀 검수 대장
-- [ ] 최신 PR #44 HEAD에서 단일 Windows PC 6개 격리 Clone·Git identity·branch·local origin·Python 3.12/3.13 가상환경·15개 Python starter·Dashboard·merge/충돌 재검수 (이전 Python-only 20d9bc5 6/6 결과는 역사적 기준이며 최신 currentness 변경분 재검수 대기)
-- [!] 실제 6대 PC·OS 계정 권한·6개 실제 GitHub 계정·네트워크 환경·사람의 동료 리뷰는 단일 PC로 검증할 수 없어 미실시
-- [ ] 실제 조직 Projects / 권한 / Issue / PR / CI 실습
-- [ ] 137 후보 원문 정의·권리·모집단·단위 및 원본 해시 확인 (실제 수집·적재·분석은 팀원 수행)
-- [ ] 실제 승인 CSV / 병합 적합성 / 직무별 분석과 종합 분석
-- [ ] 15종 AI 스킬 활용 증거 및 6인 모듈/리뷰/발표/개인 기여
-- [ ] 최종 Dashboard 통합 1+직무별 6페이지, 보고서, 발표, Release 승인
 
+> **현재 운영 스냅샷(2026-12-14):** main `e46190ec` 기준 최초 통합 PR #44와 문서 현행화 PR #46 병합 완료. main 검증 4개 matrix job 성공 및 snapshot 성공. 원격 고정 브랜치 `work/member-01`~`work/member-06` 확인. Project #1은 19개 카드(Backlog 9 / In Progress 7 / Done 3), 5개 View, 7개 Workflow(활성 4), 열린 업무 일정 표시 16/16. KOSIS 137개는 후보 목록이며 실제 원본 수집·권리·최신성·분석 승인은 아직 완료되지 않음.
+>
+> **이번 문서 정비의 독립 검수 한계:** GitHub API에서 실제 6대 PC, 팀원별 권한, 사람의 동료 리뷰, Project Workflow 개별 트리거는 검증하지 않았다. 원격 브랜치 전수 조회에서는 `recovery/member-02`~`recovery/member-04`가 확인되지 않았으며, 별도 로컬 백업 파일의 존재·해시는 확인 전까지 미검증으로 둔다. `docs/onboarding-governance-cleanup`은 main보다 4개 커밋 앞선 별도 브랜치로 확인되어 수정·병합하지 않았다.
+
+
+> **현재 기준(2026-12-14):** main `e46190ec`, PR #44·#46 병합 완료. 최신 main CI는 [4/4 성공](https://github.com/susususupersu/sub_study/actions/runs/49131124315)입니다. 아래 날짜별 검수 기록은 당시 실행 증거로 보존하며, 현재 미완료 항목과 혼동하지 않습니다.
+
+## 현재 완료·미완료 상태
+
+- [x] main 최초 통합 및 운영 문서 PR #46 병합
+- [x] 최신 main의 Ubuntu/Windows × Python 3.12/3.13 CI 4개 성공
+- [x] 원격 고정 브랜치 `work/member-01`~`work/member-06` 존재 및 `config/team.json`과 이름 일치
+- [x] Project #1: 19개 카드, 5개 View, 21개 필드, 7개 Workflow(4개 활성) 확인
+- [x] Project P1~P4 정비, 열린 업무 16개 날짜 32개 입력, 실제 로드맵 일정 16/16 표시 확인
+- [!] 연결 브라우저 세션 갱신 경고와 일부 상태 접근성 라벨 차이 잔존. 서버 Status는 Backlog 9 / In Progress 7 / Done 3으로 대조됨.
+- [ ] 실제 6대 PC·OS·네트워크 환경과 6개 실제 GitHub 계정·권한 검수
+- [ ] 실제 팀원 역할·담당 Issue·Review owner 배정 및 사람의 동료 리뷰
+- [ ] 137개 후보의 원문 정의·권리·모집단·단위·최신성·원본 해시 확인
+- [ ] 실제 원본 CSV 확보·승인·표준화 및 직무별 분석
+- [ ] 승인 데이터 기반 Dashboard 7개 페이지, 종합 보고서·발표·포트폴리오 검수
+- [ ] 최종 백업·복원 및 Release 승인
+
+> **완료 판단 원칙:** 인프라 구축·CI 성공·Project 일정 입력은 실제 팀원 검수나 실제 데이터 분석 완료를 의미하지 않습니다.
+
+---
 
 ## 2026-12-11 독립 재검수 및 실행환경 사전검사 개선
 - [x] v3.2 SOURCE_TEAM을 새 작업 디렉터리에 추출하고 파일 구조 재확인.

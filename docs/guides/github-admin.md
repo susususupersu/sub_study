@@ -1,6 +1,18 @@
 # GitHub 관리 및 조직 Project 운영 기준
 
-> **현행 기준(2026-12-13):** 최초 main 통합 96df3f6 완료. [PR #44 최종 결과](https://github.com/susususupersu/sub_study/pull/44) 및 [main CI](https://github.com/susususupersu/sub_study/actions/runs/49118176767) 참조. 아래 날짜별 과거 기록은 해당 시점의 사실이며 현재 상태와 다를 수 있다.
+[Project 일정 시각 자료](../visuals/four-week-roadmap.md) · [GitHub 협업 흐름](../visuals/git-workflow.md)
+
+> **현행 기준(2026-12-14):** main `e46190ec`; PR #44와 PR #46 병합 완료. 최신 main CI [4/4 성공](https://github.com/susususupersu/sub_study/actions/runs/49131124315). 현재 원격 고정 브랜치는 `work/member-01`~`work/member-06`입니다. 아래 날짜별 기록은 당시 관측·변경 이력이며 현재 기준과 충돌하면 이 요약과 최신 Project/QA 기록을 우선합니다.
+
+## 현재 운영 요약
+
+- **main 보호:** PR 필수, 동료 승인 1명 이상, stale 승인 무효화, Windows/Ubuntu × Python 3.12/3.13 CI 4개 필수. 관리자 우회 예외 없음.
+- **팀 브랜치:** `work/member-01`~`work/member-06` 고정 사용. Issue별 단기 브랜치 생성 금지, 병합 후 고정 브랜치 보존.
+- **Organization Project #1:** 카드 19개, View 5개, 전체 필드 21개(사용자 정의 8개), Workflow 7개(활성 4개). Status는 Backlog 9 / In Progress 7 / Done 3.
+- **Project 정비:** Area/Priority, 검수·장애 View 및 16개 열린 업무의 시작·마감일 32개 입력과 로드맵 16/16 일정 표시 확인 완료.
+- **복구 refs:** recovery/member-02~04는 2026-12-14 exact bundle·ZIP 및 복원 검증 후 원격에서 삭제됨. 36 refs가 든 history.bundle과 복원 저장소는 관리자 PC의 별도 백업에 보존하며 공개 Git에 올리지 않음. [백업·복원 가이드](backup-restore.md) 참조.
+- **남은 실제 운영 확인:** 팀원 6명의 실제 계정·담당자 배정, 6대 PC 검수, 사람의 동료 리뷰, 실제 원본 수집·분석.
+- **브라우저 잔여:** 연결 세션 경고와 일부 상태 접근성 라벨 차이는 서버 Status와 구분해 재확인합니다.
 
 ## 저장소·권한
 - 대상 저장소: `susususupersu/sub_study` (Public), 기본 브랜치 `main`.
@@ -39,7 +51,7 @@
 
 ## 2026-12-13 원격 보호·브랜치 정합성 (당시 읽기 전용 이력)
 - Ruleset 29011117은 main의 삭제 및 non-fast-forward를 금지한다. 조회한 branch 요약의 required status checks는 off다. 상세 branch-protection API는 연결 권한 제한(403)으로 조회하지 못했다. 따라서 PR 필수·동료 리뷰·CI 필수·일반 직접 push 금지가 서버에서 강제된다고 주장하지 않는다.
-- work/member-03 브랜치(ba7211068c49206afeac24886fe3dda7cd8ffef5)는 work/member-03/<issue>-<topic> 생성과 충돌한다. recovery/member-03(c55a6667073eeddb1f3ef93ef6f31745984e1209) 및 main과 공통 조상이 없다는 GitHub 비교 결과를 확인했다. 해당 팀원 작업은 독립 이력으로 보존해야 한다.
+- 당시 원격 work/member-03 ref(ba7211068c49206afeac24886fe3dda7cd8ffef5)는 work/member-03/<issue>-<topic> 생성과 충돌했다. recovery/member-03(c55a6667073eeddb1f3ef93ef6f31745984e1209)와 main은 공통 조상이 없었다. 이 비교는 당시 이력이며 현재 복구 refs는 2026-12-14 백업·복원 검증 후 원격에서 삭제되었다.
 - 2026-12-13 A 승인: 6인 branch_prefix를 `tasks/member-01`~`tasks/member-06`으로 변경한다. 기존 `work/member-03` 및 recovery 참조는 변경하지 않는다.
 - 2026-12-13 기준 GitHub 원격 브랜치·권한·Ruleset·Project는 수정하지 않았다. 단일 PC의 local bare origin 보호 훅은 실제 GitHub 권한 검수와 구분한다.
 
@@ -54,7 +66,7 @@
 - 사용자 B 승인 후 기존 Ruleset 29011117에 PR 및 required_status_checks를 추가했다. main 대상, active, bypass_actors=[], deletion/non_fast_forward 기존 규칙 유지.
 - 승인 리뷰 1명 이상, dismiss_stale_reviews_on_push=true, strict_required_status_checks_policy=true. GitHub Actions App ID 15368의 validate (ubuntu-latest, 3.12), validate (ubuntu-latest, 3.13), validate (windows-latest, 3.12), validate (windows-latest, 3.13) 네 실제 check-run 이름을 사용한다. 세 병합 방식은 기존 허용 상태 유지. 서버 기본값 require_extra_approval_for_unattributed_changes=true는 사람 협업자가 없는 Copilot PR의 추가 승인에만 적용된다.
 - PUT 이후 ruleset GET 및 effective main rules GET 모두 일치. main SHA 불변. 실제 직접 push/리뷰 시도 및 계정 변경은 수행하지 않았다. 기존 6인 Owner/Admin 유지. 적용 전후 JSON 및 payload는 별도 로컬 복구 기록에 보존.
-- 공식 규격: https://docs.github.com/en/rest/repos/rules . 현재 PR #44는 Draft이며 main 병합·Project·계정 권한 변경은 별도 승인.
+- 공식 규격: https://docs.github.com/en/rest/repos/rules . 당시 PR #44는 Draft였으며 2026-12-13 main에 병합되었다. 아래 내용은 해당 시점의 역사 기록이다.
 
 ## 최초 운영 전환 완료 — 2026-12-13
 - 사용자 예외 승인에 따라 PR #44만 동료 승인 1→0으로 일시 변경해 Merge commit 병합, 직후 1명으로 복원 검증. 실제 동료 승인 0건. 다른 보호 규칙 및 우회 예외 없음 유지. 이후 일반 PR에는 예외를 적용하지 않는다.
@@ -69,4 +81,4 @@
 - 인증 scope 확대 자체와 개별 변경 승인을 구분한다. 현행 project 인증의 추가 사용 또는 권한 제거, 추가 main 병합, 기존 PR 종료·브랜치 삭제는 별도 승인 대상.
 
 ## 2026-12-14 고정 브랜치 운영 기준 — 최신
-사용자 정정에 따라 work/member-01~06 고정 브랜치로 운영한다. 기존 tasks 이름공간 기록은 과거 이력이다. 기존 work/member-03 독립 커밋과 recovery/member-02~04를 보존한다. 고정 브랜치는 병합 후 삭제하지 않으며 다음 작업 전 최신 main을 반영한다. 최초 배포 정비에 한해 사용자 승인으로 동료 승인 요구를 일시 조정할 수 있고, 기존 CI·기타 보호 규칙을 유지하며 즉시 1명으로 복원한다. 실제 팀원 계정·PC·분석 자료 확인은 별도다.
+사용자 정정에 따라 work/member-01~06 고정 브랜치로 운영한다. 기존 tasks 이름공간 기록은 과거 이력이다. work/member-03 독립 커밋은 원격 고정 브랜치에 보존한다. recovery/member-02~04 원격 refs는 2026-12-14 별도 승인 후 exact bundle·ZIP 백업 및 복원 검증을 마치고 삭제했다. 현재 원격 활성 브랜치가 아니며 관리자 PC의 로컬 백업에서만 복구할 수 있다. 최초 배포 정비의 일시적 리뷰 예외는 종료되었으며 일반 PR은 동료 승인 1명과 CI 4개를 요구한다. 실제 팀원 계정·PC·분석 자료 확인은 별도다.

@@ -1,5 +1,7 @@
 # 초보자용 코드 읽기 순서
 
+[저장소 구조도](repository-map.md) · [시각 가이드](visuals/README.md) · [첫날 시작](start-here.md)
+
 1. `config/team.json`: 6인 직무명, 분석 범위, 내부 코드, 페이지 경로를 확인한다.
 2. `src/team.py`: 팀 설정을 검증하고 직무명과 내부 코드를 연결한다.
 3. `dashboard/components/overview.py`: 팀 설정을 읽어 6개 직무 페이지와 승인 KPI를 만든다.
