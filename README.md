@@ -2,7 +2,7 @@
 
 6명이 KOSIS 중견기업 기본통계를 직무별로 조사·분석하고, 검수된 결과를 통합해 Dashboard·보고서·발표·포트폴리오를 완성하는 4주 공동 프로젝트입니다.
 
-- **현재 기반:** VS Code + Python 3.12(기본) / 3.13(지원) + CSV + GitHub + Streamlit
+- **현재 기반:** VS Code + Python 3.13.8(공통 고정 버전) + CSV + GitHub + Streamlit
 - **데이터 상태:** KOSIS 통계표 137개는 조사 후보 메타데이터입니다. 실제 관측값 수집·권리 검수·분석 승인은 아직 완료되지 않았습니다.
 - **현행 제외:** Jupyter/Notebook, SQL/PostgreSQL, 공통 Ollama·로컬 AI, 초기 ML
 - **AI 사용:** 무료 AI는 선택 사항이며, AI 없이도 전 과정을 수행할 수 있습니다. 관리자 개인 로컬 AI는 별도 프로젝트입니다.

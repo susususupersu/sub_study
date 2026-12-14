@@ -8,7 +8,7 @@
 
 6명이 KOSIS 중견기업 기본통계(2015년 이후)를 조사하고, 공식 원문과 권리를 검수한 자료만 Python으로 분석해 직무별 결과, 통합 Dashboard, 보고서, 발표 및 포트폴리오를 완성합니다.
 
-- 공통 환경: VS Code + Python 3.12/3.13 + CSV + GitHub + Streamlit.
+- 공통 환경: VS Code + Python 3.13.8 + CSV + GitHub + Streamlit.
 - 현행 제외: Jupyter/Notebook/커널, SQL/PostgreSQL, Ollama/공통 로컬 AI, 초기 ML.
 - AI 및 유료 구독은 필수가 아닙니다. 모든 업무는 AI 없이도 수행 가능해야 합니다.
 - 관리자 개인 로컬 AI는 별도 프로젝트이며 공통 환경에 포함하지 않습니다.

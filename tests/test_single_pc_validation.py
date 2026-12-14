@@ -104,11 +104,12 @@ def test_shared_environment_junction_command_quotes_paths():
 def test_report_counts_python_starter_suites_not_notebooks(tmp_path):
     report = {"members": [
         {"member_id": "member_01", "job_function": "test",
-         "python_expected": "3.12", "full_ci": "passed"},
+         "python_expected": "3.13.8", "full_ci": "passed"},
         {"member_id": "member_02", "job_function": "test",
-         "python_expected": "3.13", "full_ci": "failed"},
+         "python_expected": "3.13.8", "full_ci": "failed"},
     ]}
     write_report(tmp_path, report)
     text = (tmp_path / "report.md").read_text(encoding="utf-8")
     assert "Python starter suites: 1/6 passed" in text
+    assert "- Python versions: 3.13.8" in text
     assert "Notebook executions" not in text

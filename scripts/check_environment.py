@@ -1,9 +1,10 @@
 import sys
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import importlib
 
-SUPPORTED_PYTHON = {(3, 12), (3, 13)}
+SUPPORTED_PYTHON = {(3, 13, 8)}
 REQUIRED_MODULES = (
     "pandas", "numpy", "scipy", "matplotlib", "streamlit", "plotly",
     "yaml",
@@ -20,12 +21,12 @@ def find_missing_modules(importer=importlib.import_module):
     return missing
 
 
-
 def main():
-    current = sys.version_info[:2]
+    current = sys.version_info[:3]
     if current not in SUPPORTED_PYTHON:
-        supported = ", ".join(f"{major}.{minor}" for major, minor in sorted(SUPPORTED_PYTHON))
-        raise SystemExit(f"Supported Python versions: {supported}; found {current[0]}.{current[1]}.")
+        supported = ", ".join(".".join(map(str, version)) for version in sorted(SUPPORTED_PYTHON))
+        found = ".".join(map(str, current))
+        raise SystemExit(f"Supported Python version: {supported}; found {found}.")
     missing = find_missing_modules()
     if missing:
         raise SystemExit(
@@ -36,6 +37,6 @@ def main():
     print("Python:", sys.version.split()[0], "font:", configure() or "NOT VERIFIED")
     print("Import check passed. Real data and actual team PCs are separate tests.")
 
+
 if __name__ == "__main__":
     main()
-

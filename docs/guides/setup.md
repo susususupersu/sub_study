@@ -6,26 +6,29 @@
 
 ## 1. 지원 환경
 
-- Python 3.12: 기본 버전
-- Python 3.13: 추가 지원
+- Python 3.13.8: 유일한 공통 표준 버전(패치 버전까지 고정)
 - IDE: VS Code + Python 확장
 - 데이터: CSV + Python
 - Dashboard: Streamlit
 - Jupyter/Notebook/커널, SQL/PostgreSQL, Ollama/공통 로컬 AI는 사용하지 않습니다.
 
-설치 스크립트는 저장소 안의 `.venv`에 의존성을 설치하고 `pip check`를 수행합니다. 전역 PATH, 기존 Python 설치, 기존 `.venv`를 자동 삭제·변경하지 않습니다.
+설치 스크립트는 저장소 안의 `.venv`에 Python 3.13.8 의존성을 설치하고 `pip check`를 수행합니다. 전역 PATH, 기존 Python 설치, 기존 `.venv`를 자동 삭제·변경하지 않습니다.
+
+기존 `.venv`가 Python 3.12 등 다른 버전이면 설치 스크립트는 이를 덮어쓰지 않고 중단합니다. 기존 폴더를 `.venv-py312-backup`처럼 이름을 바꿔 보존한 뒤 다시 설치하고, 새 환경 검수 완료 전에는 백업을 삭제하지 마세요.
 
 ## 2. 설치
 
 Windows PowerShell, 저장소 루트:
 
 ```powershell
+uv python find 3.13.8  # 설치된 정확한 버전 경로 확인
 .\scripts\setup.bat
 ```
 
 Linux/macOS:
 
 ```bash
+uv python find 3.13.8  # 설치된 정확한 버전 경로 확인
 bash scripts/setup.sh
 ```
 

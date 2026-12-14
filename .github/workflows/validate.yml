@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        python-version: ["3.12", "3.13"]
+        python-version: ["3.13.8"]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
@@ -37,7 +37,7 @@ jobs:
           cmd /d /c 'call scripts\setup.bat "Z:\nonexistent-sub-study\python.exe"'
           if ($LASTEXITCODE -eq 0) { throw "Invalid interpreter accepted" }
           if ((Get-FileHash .venv\pyvenv.cfg).Hash -ne $before) { throw "Existing venv changed" }
-          $actual = & .venv\Scripts\python.exe -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}')"
+          $actual = & .venv\Scripts\python.exe -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}')"
           if ($actual -ne "${{ matrix.python-version }}") { throw "Existing venv changed or wrong Python version: $actual" }
       - name: Validate isolated environment and Python scripts
         run: python scripts/ci_validate.py

@@ -1,6 +1,6 @@
 name: mid_enterprise
-python_default: "3.12"
-python_supported: ["3.12", "3.13"]
+python_default: "3.13.8"
+python_supported: ["3.13.8"]
 alpha: 0.05
 random_seed: 42
 data_status: pending_catalog

@@ -184,7 +184,7 @@ def create_member(out, origin, member, index):
         "simulated_git_name": name,
         "simulated_git_email": email,
         "commit": commit,
-        "python_expected": "3.12" if index in (1, 3, 5) else "3.13",
+        "python_expected": "3.13.8",
         "push": "pending",
         "setup": "pending",
         "full_ci": "pending",
@@ -326,7 +326,7 @@ def write_report(out, report):
         "- Synthetic Git identities use the reserved .invalid domain.",
         "- Pushes target only a temporary local bare repository, never GitHub.",
         "- Automated diff checks do not replace human review or real GitHub permissions.",
-        "- Two shared Python environments (3.12/3.13), each linked to three clones; per-member dependency isolation is not reproduced.",
+        "- One shared Python 3.13.8 environment linked to all six clones; per-member dependency isolation is not reproduced.",
         "- Separate hardware, OS-user, network, and real GitHub account/permission isolation are not reproduced.",
         "- Synthetic branch files are not real contributions, data, analysis, or portfolio evidence.",
         "",
@@ -340,140 +340,129 @@ def write_report(out, report):
 def configure_member_environments(
     output_dir: Path,
     infos: list[dict],
-    py312: Path,
-    py313: Path,
-    shared_python312_env: Path | None = None,
-    shared_python313_env: Path | None = None,
+    python3138: Path,
+    shared_python3138_env: Path | None = None,
 ) -> list[str]:
-    """Create one validated venv per supported Python version and link all six clones."""
-    interpreters = {"3.12": py312, "3.13": py313}
-    supplied = {
-        "3.12": shared_python312_env,
-        "3.13": shared_python313_env,
-    }
+    """Create one validated Python 3.13.8 venv and link all six member clones."""
+    version = "3.13.8"
     errors = []
+    if len(infos) != 6:
+        return [f"Expected six member clones, found {len(infos)}"]
+    if any(item["python_expected"] != version for item in infos):
+        return ["All six members must use the project Python 3.13.8 baseline"]
+    if not python3138.is_file() or py_version(python3138) != version:
+        return [f"Invalid Python {version} interpreter: {python3138}"]
 
-    for version, interpreter in interpreters.items():
-        group = [item for item in infos if item["python_expected"] == version]
-        if len(group) != 3:
-            errors.append(f"Expected three members for Python {version}, found {len(group)}")
-            continue
+    seed = infos[0]
+    seed_workspace = Path(seed["workspace"])
+    seed_venv = seed_workspace / ".venv"
+    setup_log = output_dir / "logs" / "python_3138_setup.log"
 
-        seed = group[0]
-        seed_workspace = Path(seed["workspace"])
-        seed_venv = seed_workspace / ".venv"
-        setup_log = output_dir / "logs" / f"python_{version.replace('.', '')}_setup.log"
-        external_env = supplied[version]
-
-        if external_env is not None:
-            shared_env = external_env.expanduser().resolve()
-            shared_python = shared_env / "Scripts" / "python.exe"
-            if not shared_python.is_file() or py_version(shared_python).split(".")[:2] != version.split("."):
-                errors.append(f"External shared environment is invalid for Python {version}: {shared_env}")
-                for info in group:
-                    info["setup"] = "failed: invalid shared environment"
-                    info["full_ci"] = "not run"
-                continue
-            if seed_venv.exists():
-                errors.append(f"Refusing to replace existing seed .venv: {seed_venv}")
-                for info in group:
-                    info["setup"] = "failed: seed .venv already exists"
-                    info["full_ci"] = "not run"
-                continue
-            junction = run(
-                [
-                    "powershell.exe", "-NoLogo", "-NoProfile", "-NonInteractive",
-                    "-Command", powershell_junction_command(seed_venv, shared_env),
-                ],
-                cwd=seed_workspace,
-                check=False,
-            )
-            if junction.returncode:
-                errors.append(f"Could not link shared Python {version} environment: {junction.stderr[-2000:]}")
-                for info in group:
-                    info["setup"] = "failed: shared environment junction"
-                    info["full_ci"] = "not run"
-                continue
-            seed["setup"] = "shared environment linked"
-            seed["setup_log"] = None
-        else:
-            setup_script = seed_workspace / "scripts" / "setup.bat"
-            command = powershell_batch_command(setup_script, interpreter)
-            setup = log_run(
-                [
-                    "powershell.exe", "-NoLogo", "-NoProfile", "-NonInteractive",
-                    "-Command", command,
-                ],
-                seed_workspace,
-                setup_log,
-                timeout=1800,
-            )
-            seed["setup_log"] = str(setup_log)
-            seed["setup"] = "passed" if setup.returncode == 0 else "failed"
-            if setup.returncode:
-                errors.append(f"Python {version} seed setup failed; see {setup_log}")
-                seed["full_ci"] = "not run"
-                for info in group[1:]:
-                    info["setup"] = "not run: seed setup failed"
-                    info["full_ci"] = "not run"
-                continue
-            shared_env = seed_venv
-
+    if shared_python3138_env is not None:
+        shared_env = shared_python3138_env.expanduser().resolve()
         shared_python = shared_env / "Scripts" / "python.exe"
-        actual_version = py_version(shared_python)
-        if actual_version.split(".")[:2] != version.split("."):
-            errors.append(f"Python {version} seed environment reports {actual_version}")
-            for info in group:
-                info["setup"] = "failed: wrong Python version"
+        if not shared_python.is_file() or py_version(shared_python) != version:
+            errors.append(f"External shared environment is invalid for Python {version}: {shared_env}")
+            for info in infos:
+                info["setup"] = "failed: invalid shared environment"
                 info["full_ci"] = "not run"
-            continue
-
-        seed["python_actual"] = actual_version
-        seed["shared_environment"] = str(shared_env)
-        seed["environment_mode"] = "shared_version_seed"
-
-        for info in group[1:]:
-            workspace = Path(info["workspace"])
-            link = workspace / ".venv"
-            if link.exists() or link.is_symlink():
-                errors.append(f"Refusing to replace existing member environment: {link}")
-                info["setup"] = "failed: .venv already exists"
+            return errors
+        if seed_venv.exists() or seed_venv.is_symlink():
+            errors.append(f"Refusing to replace existing seed .venv: {seed_venv}")
+            for info in infos:
+                info["setup"] = "failed: seed .venv already exists"
                 info["full_ci"] = "not run"
-                continue
-            junction = run(
-                [
-                    "powershell.exe", "-NoLogo", "-NoProfile", "-NonInteractive",
-                    "-Command", powershell_junction_command(link, shared_env),
-                ],
-                cwd=workspace,
-                check=False,
-            )
-            if junction.returncode:
-                errors.append(f"{info['member_id']} Python {version} junction failed: {junction.stderr[-2000:]}")
+            return errors
+        junction = run(
+            [
+                "powershell.exe", "-NoLogo", "-NoProfile", "-NonInteractive",
+                "-Command", powershell_junction_command(seed_venv, shared_env),
+            ],
+            cwd=seed_workspace,
+            check=False,
+        )
+        if junction.returncode:
+            errors.append(f"Could not link shared Python {version} environment: {junction.stderr[-2000:]}")
+            for info in infos:
                 info["setup"] = "failed: shared environment junction"
                 info["full_ci"] = "not run"
-                continue
-            info["setup"] = "shared environment junction passed"
-            info["environment_mode"] = "shared_version_junction"
-            info["shared_environment"] = str(shared_env)
-            info["setup_log"] = None
-            info["python_actual"] = py_version(link / "Scripts" / "python.exe")
-
-        for info in group:
-            if info.get("python_actual") != actual_version:
-                errors.append(f"{info['member_id']} Python version mismatch for shared {version} environment")
-                info["setup"] = "failed: version mismatch"
+            return errors
+        seed["setup"] = "shared environment linked"
+        seed["setup_log"] = None
+    else:
+        setup_script = seed_workspace / "scripts" / "setup.bat"
+        command = powershell_batch_command(setup_script, python3138)
+        setup = log_run(
+            [
+                "powershell.exe", "-NoLogo", "-NoProfile", "-NonInteractive",
+                "-Command", command,
+            ],
+            seed_workspace,
+            setup_log,
+            timeout=1800,
+        )
+        seed["setup_log"] = str(setup_log)
+        seed["setup"] = "passed" if setup.returncode == 0 else "failed"
+        if setup.returncode:
+            errors.append(f"Python {version} seed setup failed; see {setup_log}")
+            seed["full_ci"] = "not run"
+            for info in infos[1:]:
+                info["setup"] = "not run: seed setup failed"
                 info["full_ci"] = "not run"
-            elif info.get("setup", "").startswith("failed"):
-                continue
-            else:
-                info["full_ci"] = "pending"
+            return errors
+        shared_env = seed_venv
+
+    shared_python = shared_env / "Scripts" / "python.exe"
+    actual_version = py_version(shared_python)
+    if actual_version != version:
+        errors.append(f"Python {version} seed environment reports {actual_version}")
+        for info in infos:
+            info["setup"] = "failed: wrong Python version"
+            info["full_ci"] = "not run"
+        return errors
+
+    seed["python_actual"] = actual_version
+    seed["shared_environment"] = str(shared_env)
+    seed["environment_mode"] = "shared_python_3138_seed"
+
+    for info in infos[1:]:
+        workspace = Path(info["workspace"])
+        link = workspace / ".venv"
+        if link.exists() or link.is_symlink():
+            errors.append(f"Refusing to replace existing member environment: {link}")
+            info["setup"] = "failed: .venv already exists"
+            info["full_ci"] = "not run"
+            continue
+        junction = run(
+            [
+                "powershell.exe", "-NoLogo", "-NoProfile", "-NonInteractive",
+                "-Command", powershell_junction_command(link, shared_env),
+            ],
+            cwd=workspace,
+            check=False,
+        )
+        if junction.returncode:
+            errors.append(f"{info['member_id']} Python {version} junction failed: {junction.stderr[-2000:]}")
+            info["setup"] = "failed: shared environment junction"
+            info["full_ci"] = "not run"
+            continue
+        info["setup"] = "shared environment junction passed"
+        info["environment_mode"] = "shared_python_3138_junction"
+        info["shared_environment"] = str(shared_env)
+        info["setup_log"] = None
+        info["python_actual"] = py_version(link / "Scripts" / "python.exe")
+
+    for info in infos:
+        if info.get("setup", "").startswith("failed"):
+            continue
+        if info.get("python_actual") != actual_version:
+            errors.append(f"{info['member_id']} Python version mismatch for shared {version} environment")
+            info["setup"] = "failed: version mismatch"
+            info["full_ci"] = "not run"
+        else:
+            info["full_ci"] = "pending"
 
     return errors
-
-
-
-
 
 
 def main() -> int:
@@ -481,10 +470,8 @@ def main() -> int:
         description="Simulate six isolated sub_study members on one Windows PC."
     )
     parser.add_argument("--output-dir", required=True)
-    parser.add_argument("--python312")
-    parser.add_argument("--python313")
-    parser.add_argument("--shared-python312-env")
-    parser.add_argument("--shared-python313-env")
+    parser.add_argument("--python3138")
+    parser.add_argument("--shared-python3138-env")
     parser.add_argument("--execute", action="store_true",
                         help="Create local clones/environments and run validation.")
     args = parser.parse_args()
@@ -495,18 +482,14 @@ def main() -> int:
         return 0
     if os.name != "nt":
         raise SystemExit("This validation runner currently targets Windows only.")
-    if not args.python312 or not args.python313:
-        raise SystemExit("--python312 and --python313 executable paths are required.")
+    if not args.python3138:
+        raise SystemExit("--python3138 Python 3.13.8 executable path is required.")
 
     out = validate_output_path(args.output_dir)
-    py312 = Path(args.python312).expanduser().resolve()
-    py313 = Path(args.python313).expanduser().resolve()
-    shared312 = Path(args.shared_python312_env).expanduser().resolve() if args.shared_python312_env else None
-    shared313 = Path(args.shared_python313_env).expanduser().resolve() if args.shared_python313_env else None
-    if not py312.is_file() or py_version(py312).split(".")[:2] != ["3", "12"]:
-        raise SystemExit(f"Invalid Python 3.12 executable: {py312}")
-    if not py313.is_file() or py_version(py313).split(".")[:2] != ["3", "13"]:
-        raise SystemExit(f"Invalid Python 3.13 executable: {py313}")
+    python3138 = Path(args.python3138).expanduser().resolve()
+    shared3138 = Path(args.shared_python3138_env).expanduser().resolve() if args.shared_python3138_env else None
+    if not python3138.is_file() or py_version(python3138) != "3.13.8":
+        raise SystemExit(f"Invalid Python 3.13.8 executable: {python3138}")
 
     branch, head, remote = source_state()
     members = load_team_config()["members"]
@@ -521,9 +504,8 @@ def main() -> int:
         "source_commit": head,
         "remote_url_read_only": remote,
         "platform": sys.platform,
-        "python312": str(py312),
-        "python313": str(py313),
-        "environment_strategy": "one shared virtual environment per Python version, linked to three member clones each",
+        "python3138": str(python3138),
+        "environment_strategy": "one shared Python 3.13.8 virtual environment, linked to all six member clones",
         "clone_count": 0,
         "members": [],
         "errors": [],
@@ -569,7 +551,7 @@ def main() -> int:
         report["local_reviews"] = "6/6 automated diff checks passed"
 
         environment_errors = configure_member_environments(
-            out, infos, py312, py313, shared312, shared313
+            out, infos, python3138, shared3138
         )
         report["errors"].extend(environment_errors)
 
@@ -581,7 +563,7 @@ def main() -> int:
             venv_python = workspace / ".venv" / "Scripts" / "python.exe"
             actual = py_version(venv_python)
             info["python_actual"] = actual
-            if actual.split(".")[:2] != expected.split("."):
+            if actual != expected:
                 info["setup"] = "failed: wrong Python version"
                 report["errors"].append(
                     f"{info['member_id']} expected {expected}, received {actual}"

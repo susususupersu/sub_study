@@ -15,7 +15,7 @@
 | 구분 | 표준 |
 |---|---|
 | IDE | VS Code + Python 확장 |
-| Python | 3.12 기본, 3.13 지원 |
+| Python | 3.13.8 고정 표준 |
 | 데이터 | CSV + Python |
 | 버전관리·협업 | Git + GitHub + GitHub Desktop |
 | Dashboard | Streamlit |
@@ -28,7 +28,7 @@
 - main 기준 커밋은 e46190ec이며, 팀원 고정 브랜치 work/member-01~work/member-06은 모두 원격에 존재한다.
 - work/member-01은 문서 정비 PR #47이 진행 중인 브랜치다. 이 PR에는 동료 리뷰가 아직 없으므로, member-01은 별도 Issue의 코드 변경을 이 브랜치에 섞지 말고 PR #47의 리뷰·병합 여부를 먼저 확인한다.
 - work/member-02~work/member-06은 확인 당시 main 기준이다.
-- PR #47의 최신 확인 CI는 Ubuntu/Windows × Python 3.12/3.13 4개 모두 성공했다. 이는 GitHub의 격리된 CI 결과이지 실제 팀원 PC 6대의 설치 검수가 아니다.
+- PR #47 당시 CI는 Ubuntu/Windows × Python 3.12/3.13 4개 모두 성공했다. 이후 공통 기준을 Python 3.13.8로 통일했으며, 현재 CI는 Ubuntu/Windows × Python 3.13.8 2개 job을 실행한다. 이는 GitHub의 격리된 CI 결과이지 실제 팀원 PC 6대의 설치 검수가 아니다.
 - 실제 팀원 GitHub 계정·담당자·리뷰어는 아직 팀 합의 및 배정이 필요하다. config/team.json의 assignee는 비어 있다.
 - 실제 팀원 6대 PC에서 Clone·설치·실행·PR까지 완료한 검수도 아직 남아 있다.
 
@@ -146,7 +146,7 @@ Project의 주요 필드는 Status, Assignees, Linked pull requests, Sub-issues 
 | Project | Issue·담당자·상태·기한·장애를 보드로 관리 | 전체 업무·진행·로드맵·검수·장애 View 확인 |
 | Pull Request(PR) | 내 브랜치의 변경을 main에 합쳐 달라고 요청 | base=main, compare=본인 브랜치 |
 | Review | 다른 팀원이 변경의 정확성·위험·테스트를 검토 | 다른 팀원 1명 이상 승인 필요 |
-| Actions / CI | Push·PR 때 자동으로 실행되는 검사 | Windows/Linux × Python 3.12/3.13 총 4개 통과 확인 |
+| Actions / CI | Push·PR 때 자동으로 실행되는 검사 | Windows/Linux × Python 3.13.8 총 2개 통과 확인 |
 | Release / Tag | 특정 버전을 공식 배포 단위로 표시 | 최종 검수와 별도 승인 전 생성·공개하지 않음 |
 
 ### GitHub Desktop에서 자주 누르는 기능
@@ -248,7 +248,7 @@ PR 본문에는 변경 목적, 연결 Issue, 수정 파일, 실행한 테스트�
 - GitHub 계정 및 저장소 접근 확인
 - GitHub Desktop 설치
 - VS Code 설치 및 Python 확장 활성화
-- Python 3.12 설치(기본). 3.13은 선택 검수
+- Python 3.13.8 설치(필수, 공통 고정 버전)
 - 유료 AI·API 키·Jupyter·SQL·PostgreSQL·Ollama 설치 불필요
 
 **2단계 — Clone 및 저장소 열기**
@@ -320,7 +320,7 @@ Linux/macOS:
 ### 첫날 종료 체크리스트
 
 - [ ] GitHub 계정으로 저장소 접근 가능
-- [ ] GitHub Desktop / VS Code / Python 3.12 준비
+- [ ] GitHub Desktop / VS Code / Python 3.13.8 준비
 - [ ] 저장소 Clone 완료
 - [ ] .venv 환경 설치 및 Python 인터프리터 선택
 - [ ] 환경 검사·Ruff·pytest·Starter 결과 기록
@@ -356,10 +356,8 @@ Linux/macOS:
 
 GitHub Actions에서 아래 네 작업이 모두 성공해야 한다.
 
-- validate (ubuntu-latest, 3.12)
-- validate (ubuntu-latest, 3.13)
-- validate (windows-latest, 3.12)
-- validate (windows-latest, 3.13)
+- validate (ubuntu-latest, 3.13.8)
+- validate (windows-latest, 3.13.8)
 
 테스트 실패를 숨기거나 검수 기준을 낮추지 않는다. 실제 팀원 PC·계정·사람 리뷰·실제 통계 분석은 자동 CI만으로 완료 처리할 수 없다.
 

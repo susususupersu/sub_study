@@ -23,7 +23,7 @@ flowchart TD
 - GitHub 계정 및 저장소 접근 권한
 - [GitHub Desktop](https://desktop.github.com/)
 - [Visual Studio Code](https://code.visualstudio.com/)와 Python 확장
-- Python 3.12 권장(기본), 3.13 지원
+- Python 3.13.8 설치(공통 고정 버전)
 - 유료 AI, API 키, Jupyter, Notebook, SQL, PostgreSQL, Ollama는 필요하지 않습니다.
 
 ## 2. 저장소 받기
