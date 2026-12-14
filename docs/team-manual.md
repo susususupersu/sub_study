@@ -189,9 +189,9 @@ python scripts/backup_restore_csv.py restore --archive <백업.zip> --destinatio
 
 ## 13. 관리자 착수 전환 및 검수 한계
 
-[관리자 착수 전환·정리 체크리스트](guides/clean-start-checklist.md)에 최초 main 병합·보호 규칙 복원·새 Clone 검수 및 승인된 임시 흔적 정리 결과를 기록했다. 남은 작업은 브라우저 세션 정상화 및 상태 표시 재확인, 실제 팀원 PC 검수, 계정·담당자 합의, 일반 문서 PR 리뷰·병합 및 사용자 최종 승인이다. 기존 팀원 기여·Git 이력·복원 근거와 운영용 테스트는 보존한다. 관리 변경 및 정리의 대상별 승인이 필요하다.
+[관리자 착수 전환·정리 체크리스트](guides/clean-start-checklist.md)에 최초 main 병합·보호 규칙 복원·새 Clone 검수 및 승인된 임시 흔적 정리 결과를 기록했다. 남은 작업은 실제 팀원 PC 검수, 계정·담당자 합의, 실제 데이터 수집·분석, 사람의 동료 리뷰 및 사용자 최종 승인이다. PR #46 운영 문서 현행화는 이미 main에 병합되었다. 기존 팀원 기여·Git 이력·복원 근거와 운영용 테스트는 보존한다. 관리 변경 및 정리의 대상별 승인이 필요하다.
 
-2026-12-13 기준 6개 직무 구조·137개 후보·CSV 처리/승인·Dashboard·AI 스킬·자동화·백업 인프라는 준비했으나 실제 관측값·분석 승인·사람 리뷰·실제 6대 PC 검수는 완료하지 않았다. 커밋별 검수는 [PR #44](https://github.com/susususupersu/sub_study/pull/44)와 [QA](qa.md) 참조. 팀원은 환경 검수 → 담당 표 확인 → 원문 및 권리 → 원본 수집 → 전처리 및 승인 → 분석 → PR·리뷰 → 통합 및 기여 증거를 남긴다.
+2026-12-14 기준 main `e46190ec`에 최초 통합 PR #44와 운영 문서 PR #46이 병합되었다. 6개 직무 구조·137개 후보·CSV 처리/승인·Dashboard·AI 스킬·자동화·백업 인프라는 준비했으나 실제 관측값·분석 승인·사람 리뷰·실제 6대 PC 검수는 완료하지 않았다. 통합 근거는 [PR #44](https://github.com/susususupersu/sub_study/pull/44), 문서 현행화는 [PR #46](https://github.com/susususupersu/sub_study/pull/46), 최신 상태는 [QA](qa.md)를 참조한다. 팀원은 환경 검수 → 담당 표 확인 → 원문 및 권리 → 원본 수집 → 전처리 및 승인 → 분석 → PR·리뷰 → 통합 및 기여 증거를 남긴다.
 
 ### 역사적 Notebook 원본 조회
 현재 실행용 저장소에는 notebooks/가 없다. 이전 파일 21개는 [보존된 Git 트리](https://github.com/susususupersu/sub_study/tree/d1c4e2b0b399e75cf169641b6b0c0b17f6f4f754/notebooks) 및 관리자 검증 백업에서만 조회한다. 실제 팀원 분석은 analysis/의 Python 파일을 사용한다.
