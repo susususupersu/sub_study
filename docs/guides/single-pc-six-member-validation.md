@@ -51,7 +51,7 @@
 
 기존에 준비한 Python 3.13.8 환경을 재사용하려면 다음과 같이 실행한다.
 
-    $SHARED3138 = Join-Path $OUT 'members\member_01\.venv'
+    $SHARED3138 = 'C:\path\to\existing-python-3.13.8-venv'  # 실제 기존 가상환경 경로로 교체
     .\.venv\Scripts\python.exe scripts\simulate_six_member_pc.py --output-dir $OUT --python3138 $PY3138 --shared-python3138-env $SHARED3138 --execute
 
 공통 가상환경을 제공하지 않으면 --shared-python3138-env 인수를 생략한다. 이 경우 대표 Clone에서 setup.bat을 한 번 실행하고 나머지 5개 Clone은 해당 환경에 Junction으로 연결한다.
