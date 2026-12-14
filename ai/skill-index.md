@@ -1,5 +1,9 @@
 # 프로젝트 스킬 선택표
 
+[시각적 업무 흐름](../docs/visuals/quality-gates.md) · [AI 운영 규칙](../docs/guides/ai.md) · [품질 검수표](review_checklists/ai-quality-cycle.md)
+
+기획 → 출처 조사 → 데이터 엔지니어링 → EDA/통계 → 시각화/Dashboard → 문서·포트폴리오 → 독립 검수 순서로 필요한 스킬만 선택합니다. 모든 스킬을 매 작업에 일괄 적용하지 않습니다.
+
 | 스킬 | 적용 상황 | 주요 산출물 |
 |---|---|---|
 | [project-planning](../.github/skills/01_project_management/project-planning/SKILL.md) | 분석 기획·범위·업무 분담 및 완료 기준 설계 | 분석 질문·근거·범위·Issue 초안 |

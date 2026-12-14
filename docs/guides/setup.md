@@ -1,52 +1,95 @@
-# 공통 실행 환경
+# 공통 Python 실행환경 가이드
 
-## 지원 버전과 설치
+> 이 문서는 Python 설치·실행·검수만 다룹니다. 팀원 첫 착수 순서는 [첫날 시작](../start-here.md)을 따릅니다.
 
-- 기본 Python: 3.12. 추가 지원: 3.13. 저장소 기본값은 .python-version의 3.12이다.
-- Windows: scripts/setup.bat
-- Linux/macOS: bash scripts/setup.sh
-- 설치 스크립트는 저장소 안의 .venv에 requirements.txt를 설치하고 pip check를 실행한다.
-- Python 설치·전역 PATH 변경·기존 .venv 삭제를 자동 수행하지 않는다. 기존 .venv가 잘못되었으면 오류를 표시하고 그대로 보존한다.
-- VS Code에서는 저장소 .venv Python 인터프리터만 선택한다.
+[시각적 착수 흐름](../visuals/README.md) · [첫날 시작](../start-here.md)
 
-## 권장 검수 순서
+## 1. 지원 환경
 
-저장소 루트의 활성 가상환경에서:
+- Python 3.12: 기본 버전
+- Python 3.13: 추가 지원
+- IDE: VS Code + Python 확장
+- 데이터: CSV + Python
+- Dashboard: Streamlit
+- Jupyter/Notebook/커널, SQL/PostgreSQL, Ollama/공통 로컬 AI는 사용하지 않습니다.
 
-    python scripts/check_environment.py
-    python -m ruff check src scripts dashboard analysis tests
-    python -m pytest -q
-    python scripts/run_all.py --mode starter
-    python -m streamlit run dashboard/app.py
+설치 스크립트는 저장소 안의 `.venv`에 의존성을 설치하고 `pip check`를 수행합니다. 전역 PATH, 기존 Python 설치, 기존 `.venv`를 자동 삭제·변경하지 않습니다.
 
-run_all.py --mode starter는 유지관리 대상 Starter Python 스크립트 15개를 실행한다. pytest는 별도 실행한다. 실제 KOSIS 통계의 정의·모집단 적합성이나 팀원의 실제 분석 결과를 검증하는 도구가 아니다.
+## 2. 설치
 
-## 2026-12-11 이전 Notebook 기반 환경의 역사적 검증 증거
+Windows PowerShell, 저장소 루트:
 
-아래 결과는 2026-12-12 Python-only 전환 이전의 검수 이력이다. 현재 환경의 설치·실행 요구사항으로 사용하지 않는다. 기존 notebooks/ 파일은 이전 Git 이력 및 검증된 백업에만 보존하며, 신규 작업은 analysis/ 아래 Python 스크립트로 수행한다.
+```powershell
+.\scripts\setup.bat
+```
 
-최신 기능 구현 커밋 f930b8f 기준으로 Windows 단일 PC에서 검증했다.
+Linux/macOS:
 
-- Python 3.12.16: 전체 CI pytest 99 passed, Starter Notebook 14/14 PASS, 종료 코드 0.
-- Python 3.13.8: 별도 clean Clone에서 전체 CI pytest 99 passed, Starter Notebook 14/14 PASS, 종료 코드 0.
-- Python 3.13 검증 Clone의 .venv는 같은 버전의 공통 로컬 가상환경에 Junction 연결했다. 여러 Clone을 동시에 돌리는 검증 구성이지 독립된 6대 PC 또는 6개 OS 사용자 환경 검증은 아니다.
-- 두 버전 모두 Ruff, compileall, pip check 및 환경 검사를 통과했다.
-- Notebook 실행 중 Windows Proactor/ZMQ RuntimeWarning이 출력되었지만 14개 Notebook과 전체 CI는 성공했다.
-- Streamlit 서버는 127.0.0.1:8502에서 시작해 health endpoint HTTP 200 / ok를 반환했다. 실제 브라우저에서 통합 Dashboard와 직무별 6페이지를 각각 열어 페이지 제목·초기 데이터 게이트·오류 표시 여부를 확인한 뒤 서버를 종료했다.
-- Dashboard AppTest는 통합 1개와 직무별 6개 페이지의 시작, 미승인 자료 차단, 검색 및 빈 결과 상태를 테스트한다.
+```bash
+bash scripts/setup.sh
+```
 
-## 검증 범위와 한계
+VS Code에서 Python 인터프리터를 저장소의 `.venv`로 선택합니다. PowerShell 실행 정책을 변경하지 말고 아래처럼 가상환경 Python을 직접 호출할 수 있습니다.
 
-- 실제 팀원 6대 PC의 독립 설치·계정별 GitHub 권한·네트워크 환경·사람의 동료 리뷰는 미검증이다.
-- 실제 KOSIS 관측값 수집·파일 적재·분석은 수행하지 않았다.
-- 브라우저 수동 검수는 7개 페이지의 초기 로딩·콘텐츠 확인이다. 실제 승인 CSV가 연결된 이후의 분석 결과·필터·대규모 데이터 성능 검수는 미실시다.
-- 137개 표의 domain/owner는 아직 카탈로그에서 승인되지 않았다. 별도 domain_assignment_candidates.csv는 검토 후보이며 Dashboard의 승인 자료로 사용하지 않는다.
-- GitHub Actions run 48807333012 (기능 구현 commit f930b8f), run 48807625384 (분류 후보/검수 기록 commit 5d30fbc), 최신 문서 commit f4b577a의 run 48809664346은 모두 Windows/Linux × Python 3.12/3.13 4개 job 전체 성공했다.
+## 3. 검수 명령
 
-## 복원
+Windows:
 
-검수된 snapshot ZIP은 새 디렉터리에 복원한다. 기존 저장소·원본·개인 작업·가상환경을 덮어쓰지 않는다. 복원 후 setup, check_environment, pytest, Starter Python 스크립트을 재실행하고 snapshot manifest의 SHA256을 비교한다.
+```powershell
+.\.venv\Scripts\python.exe scripts\check_environment.py
+.\.venv\Scripts\python.exe -m ruff check src scripts dashboard analysis tests
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe scripts\run_all.py --mode starter
+```
 
+Linux/macOS:
 
-## 2026-12-12 최종 실행환경 변경
-공통 개발환경은 VS Code + Python 3.12/3.13 + Git + CSV + Streamlit이다. Jupyter, Notebook 실행, 커널 및 Ollama/로컬 AI는 공통·개인 작업공간의 필수 구성에서 제외한다. 기존 notebooks/ 21개 파일은 2026-12-13 E 승인에 따라 활성 트리에서 제외하며, 이전 Git 이력과 검증된 백업에 원본을 보존한다. 신규 작업은 analysis/ 아래 .py 파일로 진행한다. 모든 작업은 AI 없이 실행 가능해야 한다. 무료 AI는 선택 사항이고, 관리자 개인 로컬 AI는 별도 프로젝트로만 사용한다. 외부 AI에 미승인 원본·비밀을 보내지 않는다.
+```bash
+.venv/bin/python scripts/check_environment.py
+.venv/bin/python -m ruff check src scripts dashboard analysis tests
+.venv/bin/python -m pytest -q
+.venv/bin/python scripts/run_all.py --mode starter
+```
+
+- Ruff는 정적 검사, pytest는 회귀 테스트, Starter는 유지관리 대상 Python 시작 스크립트 15개를 확인합니다.
+- 실제 KOSIS 통계의 정의·모집단·권리 적합성이나 팀원의 실제 분석 결과를 대신 검증하지 않습니다.
+- 실패 시 명령·오류 전문·Python 버전·현재 브랜치를 기록합니다. 테스트를 통과시키기 위해 검수 조건을 임의로 완화하지 않습니다.
+
+## 4. Dashboard 실행
+
+Windows:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run dashboard/app.py
+```
+
+Linux/macOS:
+
+```bash
+.venv/bin/python -m streamlit run dashboard/app.py
+```
+
+통합 홈과 직무별 6개 페이지를 확인합니다. 승인된 데이터가 없으면 실제 KPI가 표시되지 않는 것이 정상입니다. 본인이 실행한 서버는 `Ctrl+C`로 종료합니다.
+
+## 5. 데이터 작업대 준비
+
+최초 1회:
+
+```bash
+python scripts/setup_data_workspace.py init
+```
+
+이후 상태 확인:
+
+```bash
+python scripts/setup_data_workspace.py status
+```
+
+원본 CSV 수집·매핑·표준화·승인 절차는 [6개 직무 데이터 셋업](data-workspace.md)과 [데이터 처리·승인 흐름](data-processing.md)을 따릅니다.
+
+## 6. 오류·복구 원칙
+
+- 기존 `.venv`, 원본 CSV, 개인 작업 폴더를 먼저 삭제하지 않습니다.
+- Python 경로와 버전을 확인한 뒤 오류를 재현합니다.
+- 공유 환경을 임의로 변경하지 말고 팀에 장애와 해결 방법을 기록합니다.
+- 과거 Notebook 실행 결과는 [QA 대장](../qa.md)의 날짜별 역사 기록에만 남아 있으며 현재 실행·검수 요구사항이 아닙니다.

@@ -1,8 +1,11 @@
 # 저장소 전체 파일 색인
 
-[팀원 통합 설명서](team-manual.md) 참조. Actual tracked paths plus newly added documentation at this checkpoint. Test names are extracted from source. Historical notebook files are excluded from the active tree and preserved in prior Git history and backup. Local data, .work and .venv are excluded.
+PR #47 작업 트리에서 Git이 추적하는 파일의 전체 경로와 역할을 확인하는 유지보수용 색인입니다. 신규 팀원은 이 파일부터 읽지 말고 [README](../README.md) → [첫날 시작](start-here.md) 순서로 진행하세요.
 
-Tracked file inventory: 249. Recheck git ls-files after subsequent changes.
+- 기준 트리: PR #47 작업 트리 (`work/member-01`, base `main` `e46190ec`)
+- 추적 파일: 257개 (PR #47 작업 트리)
+- 제외: 로컬 `.venv/`, `.work/`, 비공개 원본·후보, 역사적 Notebook 실행 폴더
+- 파일 추가·이동·삭제 후에는 실제 `git ls-files`와 대조해 색인을 갱신합니다.
 
 ## (root) (11)
 
@@ -164,7 +167,7 @@ Tracked file inventory: 249. Recheck git ls-files after subsequent changes.
 | `data/reference/README.md` | reference |
 | `data/reference/mapping.template.yaml` | Unfilled mapping template |
 
-## docs (34)
+## docs (42)
 
 | Path | Role |
 |---|---|
@@ -200,7 +203,15 @@ Tracked file inventory: 249. Recheck git ls-files after subsequent changes.
 | `docs/start-here.md` | 첫날 시작 |
 | `docs/team-manual.md` | Integrated team manual |
 | `docs/templates/presentation.md` | 최종 발표 구성안 (템플릿) |
-| `docs/templates/report.md` | 대한민국 중견기업 종합 분석 보고서 (템플릿) |
+| `docs/templates/report.md` | 대한민국 중견기업 종합 분석 보고서 템플릿 |
+| `docs/visuals/README.md` | 시각 가이드 전체 색인 |
+| `docs/visuals/repository-architecture.md` | Repository Architecture 다이어그램 |
+| `docs/visuals/six-member-map.md` | 6인 직무·책임 지도 |
+| `docs/visuals/data-lifecycle.md` | KOSIS 데이터 수명주기 |
+| `docs/visuals/git-workflow.md` | 6인 고정 브랜치 GitHub 협업 흐름 |
+| `docs/visuals/dashboard-map.md` | 통합 1 + 직무별 6 Dashboard 구조 |
+| `docs/visuals/four-week-roadmap.md` | 4주 운영 로드맵 |
+| `docs/visuals/quality-gates.md` | 품질·승인 게이트 |
 | `docs/workplan.md` | 4주 업무 계획 |
 
 ## outputs (22)
@@ -295,7 +306,7 @@ Tracked file inventory: 249. Recheck git ls-files after subsequent changes.
 | `tests/test_catalog_completeness.py` | Regression: summary counts unresolved metadata without treating pending as verified; summary detects duplicate and blank table ids; +2 more |
 | `tests/test_dashboard.py` | Regression: pages start and block unapproved data; unapproved local view |
 | `tests/test_dashboard_overview_ui.py` | Regression: overview search and status |
-| `tests/test_data_setup_notebook.py` | Regression: data setup script is read only |
+| `tests/test_data_setup_read_only.py` | Regression: data setup script is read only |
 | `tests/test_data_workspace.py` | Regression: build register joins three sources and keeps assignment provisional; build register rejects source or assignment mismatch; +14 more |
 | `tests/test_domain_assignment.py` | Regression: category and cross cutting assignment rules; unknown category or unmapped other title fails closed; +5 more |
 | `tests/test_e2e_pipeline.py` | Regression: csv to dashboard with review gate |
@@ -309,7 +320,7 @@ Tracked file inventory: 249. Recheck git ls-files after subsequent changes.
 | `tests/test_kosis_metadata_evidence.py` | Regression: kosis detail evidence covers catalog exactly once; kosis detail evidence matches catalog identity and period; +1 more |
 | `tests/test_local_import.py` | Regression: candidate hash and guard |
 | `tests/test_mixed_metric_units.py` | Regression: flat rows keep metric specific units; annual adapter rejects multiple metrics in same year |
-| `tests/test_notebook_templates.py` | Regression: python templates |
+| `tests/test_python_starters.py` | Regression: python templates |
 | `tests/test_org_project_plan.py` | Regression: plan only scoped existing issues; issue defaults preserve actual closed state; +3 more |
 | `tests/test_overview_gate.py` | Regression: overview matches current catalog; empty approval state never counts observations |
 | `tests/test_repository_publish.py` | Regression: publish and lookup; query rechecks live approval; +1 more |

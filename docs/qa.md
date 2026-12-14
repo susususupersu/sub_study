@@ -1,12 +1,49 @@
 # 팀 검수 대장
-- [ ] 최신 PR #44 HEAD에서 단일 Windows PC 6개 격리 Clone·Git identity·branch·local origin·Python 3.12/3.13 가상환경·15개 Python starter·Dashboard·merge/충돌 재검수 (이전 Python-only 20d9bc5 6/6 결과는 역사적 기준이며 최신 currentness 변경분 재검수 대기)
-- [!] 실제 6대 PC·OS 계정 권한·6개 실제 GitHub 계정·네트워크 환경·사람의 동료 리뷰는 단일 PC로 검증할 수 없어 미실시
-- [ ] 실제 조직 Projects / 권한 / Issue / PR / CI 실습
-- [ ] 137 후보 원문 정의·권리·모집단·단위 및 원본 해시 확인 (실제 수집·적재·분석은 팀원 수행)
-- [ ] 실제 승인 CSV / 병합 적합성 / 직무별 분석과 종합 분석
-- [ ] 15종 AI 스킬 활용 증거 및 6인 모듈/리뷰/발표/개인 기여
-- [ ] 최종 Dashboard 통합 1+직무별 6페이지, 보고서, 발표, Release 승인
 
+> **현재 운영 스냅샷(2026-12-14):** main `e46190ec`. `work/member-01`은 문서 정비 PR #47 진행 브랜치이며, `work/member-02`~`work/member-06`은 main `e46190ec` 기준이다. 별도 문서 브랜치 `docs/onboarding-governance-cleanup`은 PR #48로 열려 있다. recovery/member-02~04 원격 refs는 검증된 관리자 백업 이후 삭제되어 현재 0개. PR #47/#48은 미병합. Project #1은 19개 카드(Backlog 9 / In Progress 7 / Done 3), 5개 View, 7개 Workflow(활성 4), 열린 업무 일정 표시 16/16. KOSIS 137개는 후보 목록이며 실제 원본 수집·권리·최신성·분석 승인은 아직 완료되지 않음.
+>
+> **이번 문서 정비의 독립 검수 한계:** 실제 6대 PC, 계정별 권한, 사람의 동료 리뷰, Project Workflow 개별 트리거는 검증하지 않았다. recovery/member-02~04의 578개 Git blob은 독립 복원·ZIP CRC·파일 SHA256·Git blob ID 대조 후 원격 refs만 삭제했다. 관리자 PC의 history.bundle 및 직무별 exact Git blob ZIP은 별도 보존되며 원격 recovery 재생성은 금지한다. PR #47/#48 모두 실제 동료 리뷰는 아직 없다.
+
+
+## 2026-12-14 PR #47 — 6인 착수·운영 문서 및 시각 가이드 최종 정비
+
+- [x] README, AGENTS, CONTRIBUTING, Start Here, Team Manual, Repository Map, Workplan 현행화.
+- [x] GitHub Project·관리자·착수 전환·QA 운영 문서에서 현행 상태와 과거 이력 구분.
+- [x] 시각 가이드 문서 8개 구성: Mermaid 다이어그램 7개와 전체 색인 1개.
+- [x] Dashboard·KOSIS 수집·CSV 처리·AI 활용 가이드, 프롬프트, 품질 체크리스트, 발표·보고서·포트폴리오 양식 정비.
+- [x] 테스트 파일명 2개 변경: `test_data_setup_notebook.py` → `test_data_setup_read_only.py`, `test_notebook_templates.py` → `test_python_starters.py`. 테스트 로직은 유지.
+- [x] PR #47 초기 검수 기준 head `116708b0aed9ec8e47341d79749a869796795e0b`, [PR #47](https://github.com/susususupersu/sub_study/pull/47).
+- [x] GitHub Actions run [49244436060](https://github.com/susususupersu/sub_study/actions/runs/49244436060): 위 기준 head에서 Ubuntu/Windows × Python 3.12/3.13 CI 4/4 성공. PR 검수 기록 기준 pytest 124 passed, Python Starter 15개 통과. 후속 문서 통합 커밋의 검수는 최신 PR CI 상태를 별도로 확인한다.
+- [x] 기존 테스트 계약 문구 2개 누락을 수정하고 테스트를 유지한 채 재검수 통과.
+- [x] 최신 통합 정합성 커밋 `99b4495c28629382c9e737c43f4aa2e2af70e788`, GitHub Actions run [49252135029](https://github.com/susususupersu/sub_study/actions/runs/49252135029) Ubuntu/Windows × Python 3.12/3.13 4/4 성공. 각 환경 pytest 124 passed, Python Starter 15개 통과, Ruff 및 import 검수 성공.
+- [x] 257개 tracked file tree 확인. 19개 주요 안내 문서의 상대 링크 92개를 검사해 깨진 링크 0건.
+- [x] 비공개 recovery 백업의 로컬 폴더명·경로·아카이브 체크섬은 새 공개 문서에서 제외하고, 독립 복원·CRC·SHA256·Git blob ID 검수의 통과 사실과 검증 건수만 기록.
+- [x] PR #48 중복 대조: main 대비 PR #47은 7개 커밋·46개 경로, PR #48은 8개 커밋·24개 경로. PR #48의 24개 경로는 모두 PR #47 변경 경로에 포함되며, 그중 9개 파일 blob은 동일하고 15개 파일은 내용이 다름. 경로 중복만으로 의미 동등성을 단정하지 않으며 두 PR 동시 병합은 금지. PR #48은 별도 승인 전 open 상태로 보존.
+- [ ] 동료 리뷰 및 main 병합 대기. main은 변경하지 않음.
+- [ ] 실제 6대 PC·팀원별 GitHub 계정/권한·사람의 동료 리뷰·실제 KOSIS 데이터 수집과 분석은 별도 검수.
+
+**검수 한계:** CI는 GitHub Actions의 격리된 Ubuntu/Windows 실행환경 결과다. 실제 팀원 PC, 실제 데이터 승인, 데이터 분석 결과 또는 Project Workflow 개별 트리거를 검증한 것이 아니다.
+
+> **현재 기준(2026-12-14):** main `e46190ec`, PR #44·#46 병합 완료. 최신 main CI는 [4/4 성공](https://github.com/susususupersu/sub_study/actions/runs/49131124315)입니다. 아래 날짜별 검수 기록은 당시 실행 증거로 보존하며, 현재 미완료 항목과 혼동하지 않습니다.
+
+## 현재 완료·미완료 상태
+
+- [x] main 최초 통합 및 운영 문서 PR #46 병합
+- [x] 최신 main의 Ubuntu/Windows × Python 3.12/3.13 CI 4개 성공
+- [x] 원격 고정 브랜치 `work/member-01`~`work/member-06` 존재 및 `config/team.json`과 이름 일치
+- [x] Project #1: 19개 카드, 5개 View, 21개 필드, 7개 Workflow(4개 활성) 확인
+- [x] Project P1~P4 정비, 열린 업무 16개 날짜 32개 입력, 실제 로드맵 일정 16/16 표시 확인
+- [!] 연결 브라우저 세션 갱신 경고와 일부 상태 접근성 라벨 차이 잔존. 서버 Status는 Backlog 9 / In Progress 7 / Done 3으로 대조됨.
+- [ ] 실제 6대 PC·OS·네트워크 환경과 6개 실제 GitHub 계정·권한 검수
+- [ ] 실제 팀원 역할·담당 Issue·Review owner 배정 및 사람의 동료 리뷰
+- [ ] 137개 후보의 원문 정의·권리·모집단·단위·최신성·원본 해시 확인
+- [ ] 실제 원본 CSV 확보·승인·표준화 및 직무별 분석
+- [ ] 승인 데이터 기반 Dashboard 7개 페이지, 종합 보고서·발표·포트폴리오 검수
+- [ ] 최종 백업·복원 및 Release 승인
+
+> **완료 판단 원칙:** 인프라 구축·CI 성공·Project 일정 입력은 실제 팀원 검수나 실제 데이터 분석 완료를 의미하지 않습니다.
+
+---
 
 ## 2026-12-11 독립 재검수 및 실행환경 사전검사 개선
 - [x] v3.2 SOURCE_TEAM을 새 작업 디렉터리에 추출하고 파일 구조 재확인.
@@ -373,4 +410,13 @@ Windows 인코딩 수정 근거: Windows 기본 인코딩에 의존하지 않도
 - Updated active documentation and file index; governance regression requires absence of notebooks/ in a clean source tree. Original notebook test filenames retained since they now test Python; no additional file removal authorized.
 
 ## 2026-12-14 고정 브랜치 운영 기준 — 최신
-사용자 정정에 따라 work/member-01~06 고정 브랜치로 운영한다. 기존 tasks 이름공간 기록은 과거 이력이다. 기존 work/member-03 독립 커밋과 recovery/member-02~04를 보존한다. 고정 브랜치는 병합 후 삭제하지 않으며 다음 작업 전 최신 main을 반영한다. 최초 배포 정비에 한해 사용자 승인으로 동료 승인 요구를 일시 조정할 수 있고, 기존 CI·기타 보호 규칙을 유지하며 즉시 1명으로 복원한다. 실제 팀원 계정·PC·분석 자료 확인은 별도다.
+사용자 정정에 따라 work/member-01~06 고정 브랜치로 운영한다. 기존 tasks 이름공간 기록은 과거 이력이다. 현재 원격 work/member-03 HEAD는 `e46190ec`이며, 과거 독립 커밋 및 관련 이력은 관리자 PC의 비공개 검증 history.bundle에 보존한다. recovery/member-02~04 원격 refs는 578개 Git blob 복원·CRC·SHA256·Git blob ID 검수 후 삭제했으며 재생성하지 않는다. 고정 브랜치는 병합 후 삭제하지 않으며 다음 작업 전 최신 main을 반영한다. 최초 배포의 일시적 리뷰 예외는 종료되었고 일반 PR은 동료 승인 1명과 CI 4개를 요구한다. 실제 팀원 계정·PC·분석 자료 확인은 별도다.
+
+
+## 2026-12-14 문서 PR·브랜치 현황 재대조 — 최신
+
+- 원격 refs 조회 결과: `main=e46190ec`; `work/member-01`은 PR #47 진행 브랜치; `work/member-02~06=e46190ec`; `docs/onboarding-governance-cleanup`은 PR #48 진행 브랜치; recovery/member-02~04는 원격에 없음.
+- PR #47은 최초 40개 문서 변경에 기존 문서 6개(`docs/guides/backup-restore.md`, `data-workspace.md`, `local-release.md`, `single-pc-six-member-validation.md`, `docs/specification/project.md`, `docs/decisions/archive/README.md`)의 최신 변경을 선택 이식해 총 46개 파일을 변경했다. 기준 content head `46824ecd`의 CI run 49247697329는 4/4 성공(각 matrix 124 pytest, 15 Python starters). 이후 QA·착수 체크리스트 정합성만 추가 조정하며 코드·데이터·Project 설정은 바꾸지 않는다.
+- PR #48: base main, head docs/onboarding-governance-cleanup, 24개 문서 파일 변경. PR #47과 공통 파일이 많으며 두 브랜치는 분기됨. PR #48은 별도 리뷰·병합 없이 열린 상태로 보존한다.
+- 중복 통합 방지: PR #47을 문서 정비의 주 통합 후보로 사용한다. PR #48의 중복 파일을 통째로 병합하지 않았으며, #47에 없던 위 6개 기존 문서만 선택 이식했다. 두 PR을 함께 병합하지 않는다. PR #48 종료·브랜치 삭제는 별도 승인 전 수행하지 않는다.
+- recovery 백업: history.bundle의 36 refs와 세 recovery 스냅샷을 독립 복원 검증했다. 총 578개 Git blob의 ZIP CRC·파일 SHA256·Git blob ID 대조 및 git bundle verify·git fsck가 통과했다. 비공개 백업 경로·폴더명·아카이브 체크섬은 관리자 전용 manifest에만 보관하며 공개 저장소에는 기록하지 않는다.
