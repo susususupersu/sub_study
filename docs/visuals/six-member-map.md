@@ -28,15 +28,15 @@ flowchart TB
 
 ## 운영 책임
 
-| Member | 직무 | 분석 영역 코드 | Python 분석 파일 | Dashboard |
-|---|---|---|---|---|
-| 01 | 경영기획 | structure | analysis/01_structure/analysis.py | pages/1_structure.py |
-| 02 | 경영관리 | management | analysis/02_management/analysis.py | pages/2_management.py |
-| 03 | 인사 | employment | analysis/03_employment/analysis.py | pages/3_employment.py |
-| 04 | 전략기획 | innovation | analysis/04_innovation/analysis.py | pages/4_innovation.py |
-| 05 | 마케팅 | market | analysis/05_market/analysis.py | pages/5_market.py |
-| 06 | 재무·회계·총무 | finance | analysis/06_finance/analysis.py | pages/6_finance.py |
+| Member | 직무 | 분석 영역 코드 | 담당 Issue — 공식 등록 제목 |
+|---|---|---|---|
+| 01 | 경영기획 | structure | [[M4] 직무 1 — 경영기획 / 기업구조 분석](https://github.com/susususupersu/sub_study/issues/12) |
+| 02 | 경영관리 | management | [[M4] 직무 2 — 경영관리 / 경영 분석](https://github.com/susususupersu/sub_study/issues/13) |
+| 03 | 인사 | employment | [[M4] 직무 3 — 인사 / 고용·인재 분석](https://github.com/susususupersu/sub_study/issues/14) |
+| 04 | 전략기획 | innovation | [[M4] 직무 4 — 전략기획 / 투자·혁신 분석](https://github.com/susususupersu/sub_study/issues/15) |
+| 05 | 마케팅 | market | [[M4] 직무 5 — 마케팅 / 시장·성장 분석](https://github.com/susususupersu/sub_study/issues/16) |
+| 06 | 재무·회계·총무 | finance | [[M4] 직무 6 — 재무·회계·총무 / 재무·회계 분석](https://github.com/susususupersu/sub_study/issues/45) |
 
-모든 팀원은 직무 분석과 별도로 공통 모듈·품질·자동화·문서 개선에 기여합니다. 실제 계정과 Issue 담당자는 팀 회의에서 합의하기 전까지 임의 지정하지 않습니다.
+모든 팀원은 직무 분석과 별도로 공통 모듈·품질·자동화·문서 개선에 기여합니다. 실제 계정과 Issue 담당자는 팀 회의에서 합의하기 전까지 임의 지정하지 않습니다. 표의 Issue 링크는 GitHub에 등록된 공식 제목으로 표시했습니다.
 
 [운영 상세](../guides/six-member-operation.md) · [6인 역할 및 프로젝트 명세](../specification/domain-proposal.md)

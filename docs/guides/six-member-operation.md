@@ -15,7 +15,30 @@
 
 각 팀원은 직무 분석뿐 아니라 공통 모듈·품질·자동화·문서 개선에도 기여합니다. 99 통합 영역은 승인된 직무 결과만 연결합니다.
 
-## 2. 개인 작업 경로와 Dashboard
+
+## 2. 담당 Issue — GitHub 등록 공식 제목
+
+| 팀원 | 담당 Issue (공식 등록 제목) |
+|---|---|
+| 01 | [[M4] 직무 1 — 경영기획 / 기업구조 분석](https://github.com/susususupersu/sub_study/issues/12) |
+| 02 | [[M4] 직무 2 — 경영관리 / 경영 분석](https://github.com/susususupersu/sub_study/issues/13) |
+| 03 | [[M4] 직무 3 — 인사 / 고용·인재 분석](https://github.com/susususupersu/sub_study/issues/14) |
+| 04 | [[M4] 직무 4 — 전략기획 / 투자·혁신 분석](https://github.com/susususupersu/sub_study/issues/15) |
+| 05 | [[M4] 직무 5 — 마케팅 / 시장·성장 분석](https://github.com/susususupersu/sub_study/issues/16) |
+| 06 | [[M4] 직무 6 — 재무·회계·총무 / 재무·회계 분석](https://github.com/susususupersu/sub_study/issues/45) |
+
+### 공동 통합 Issue
+
+| 단계 | 공동 업무 (공식 등록 제목) |
+|---|---|
+| M5 | [[M5] 6개 직무 결과 통합 및 종합 분석](https://github.com/susususupersu/sub_study/issues/17) |
+| M6 | [[M6] Streamlit 통합 및 6개 직무별 Dashboard](https://github.com/susususupersu/sub_study/issues/18) |
+| M6 | [[M6] 통합 보고서 및 6인 발표자료](https://github.com/susususupersu/sub_study/issues/19) |
+| M7 | [[M7] AI·자동화·6인 포트폴리오 및 최종 Release 검수](https://github.com/susususupersu/sub_study/issues/20) |
+
+화면에는 Issue 번호만 단독으로 표시하지 않고 GitHub에 등록된 공식 제목을 사용합니다. 실제 assignee와 리뷰어는 팀 회의에서 합의하기 전까지 임의 지정하지 않습니다.
+
+## 3. 개인 작업 경로와 Dashboard
 
 | 팀원 | 개인 연습·모듈 공간 | Dashboard |
 |---|---|---|
@@ -28,7 +51,7 @@
 
 개인별 기여 증거는 `portfolio/member_XX/`에 기록합니다. 실제 담당자·계정이 배정되면 `config/team.json`의 assignee를 팀 합의에 따라 갱신합니다.
 
-## 3. 업무 진행 흐름
+## 4. 업무 진행 흐름
 
 ```mermaid
 flowchart TD
@@ -43,7 +66,7 @@ flowchart TD
     H --> I["통합 Dashboard·보고서·포트폴리오"]
 ```
 
-## 4. 실제 팀원 첫날 실행
+## 5. 실제 팀원 첫날 실행
 
 1. [첫날 시작](../start-here.md)을 따라 저장소를 Clone하고 `main`을 Fetch/Pull합니다.
 2. Windows는 `scripts/setup.bat`, Linux/macOS는 `bash scripts/setup.sh`를 실행합니다.
@@ -53,7 +76,7 @@ flowchart TD
 6. 본인 직무 Python 스크립트와 개인 작업 공간에서 진행하고, 공통 `src/` 변경은 별도 Issue로 합의합니다.
 7. Dashboard 통합 홈과 직무별 화면을 확인합니다. 승인 데이터가 없으면 실제 KPI가 비어 있는 것이 정상입니다.
 
-## 5. 데이터·Git·AI 원칙
+## 6. 데이터·Git·AI 원칙
 
 - 원본 CSV는 `data/original/`에 보존하고 수정·덮어쓰기하지 않습니다.
 - 137개는 통계표 후보 메타데이터이며 실제 관측값 137개가 아닙니다.
@@ -64,7 +87,7 @@ flowchart TD
 - 무료 AI는 선택 사항이며, 팀원 모두 AI 없이 수행할 수 있어야 합니다. 외부 AI에 미승인 원본·API 키·개인정보를 보내지 않습니다.
 - Jupyter/Notebook, SQL/PostgreSQL, 공통 Ollama/로컬 AI는 현재 스터디 실행환경에 포함하지 않습니다.
 
-## 6. 프로젝트 완료 기준
+## 7. 프로젝트 완료 기준
 
 6인 실제 환경 검수, 실제 원본·권리·최신성 검수, 승인 CSV, 직무별 분석과 동료 리뷰, 통합 Dashboard, 보고서·발표, 개인·팀 기여 증거, 백업·복원 검수 및 Release 승인까지 확인해야 합니다. 단일 PC 시뮬레이션과 CI 성공은 실제 팀원 PC·계정·사람의 리뷰를 대체하지 않습니다.
 

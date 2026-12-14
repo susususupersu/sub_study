@@ -14,7 +14,7 @@
 
 ## 2. 6인 역할과 독립 작업공간
 
-직무명·분석범위·내부 코드·개인 경로·Dashboard 페이지·고정 브랜치의 단일 기준은 `config/team.json`입니다. 사람에게 읽기 쉬운 직무표와 담당 Issue는 [6인 직무·책임표](guides/six-member-operation.md)를 확인하세요.
+직무명·분석범위·내부 코드·개인 경로·Dashboard 페이지·고정 브랜치의 단일 기준은 `config/team.json`입니다. 직무별 공식 GitHub Issue 제목과 담당 경로는 [6인 직무·담당 Issue 공식 제목표](guides/six-member-operation.md)를 확인하세요.
 
 각자 `analysis/members/member_XX/`와 `portfolio/member_XX/`에서 개인 작업과 기여 증거를 관리합니다. 실제 계정과 담당자는 팀 회의에서 합의하기 전까지 비워 둡니다. 137개 후보 표의 분야별 개수는 확정 분석 대상이나 개인별 업무량이 아닙니다.
 

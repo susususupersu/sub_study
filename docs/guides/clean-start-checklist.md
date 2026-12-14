@@ -23,7 +23,7 @@
 
 - **유지:** README, AGENTS, 기능 소스·설정·CSV 계약·137개 후보 목록·테스트·CI·15개 스킬·설명서·정상 팀원 파일 및 양식. 합성 fixture는 실제 관측값이 아닌 테스트 코드로 유지한다.
 - **원격 정리 결과:** 통합 PR #44 병합 후 head 자동 삭제 및 별도 승인된 기존 PR 9개 종료/브랜치 10개 삭제 완료. [역사 기록 색인](../decisions/archive/README.md)에는 이전 검토 시점의 원문을 보존한다. 나머지 6개 역사 PR도 2026-12-14 별도 승인 및 복구 검증 후 미병합 종료·해당 브랜치 삭제 완료.
-- **현재 보존 상태:** main, work/member-01~06, work/member-03의 독립 기여(현재 원격 HEAD `2d591ef2`), 이미 병합된 팀원 PR, 태그·Release·Git 이력. recovery/member-02~04 원격 refs는 2026-12-14 별도 승인 후 exact bundle·ZIP 복원 검증을 마치고 삭제했다. 로컬 관리자 백업은 [백업·복원 가이드](backup-restore.md)에 기록한다. 기존 notebooks/ 21개는 활성 트리에서 제외하고 이전 Git 이력 및 검증 백업에 보존한다.
+- **현재 보존 상태:** main과 고정 브랜치 work/member-01~06(현재 원격 HEAD는 main `e46190ec`, PR #47의 member-01은 `116708b0`), 이미 병합된 팀원 PR, 태그·Release·Git 이력. member-03의 과거 독립 커밋 `2d591ef2b41efe7c8a9d6cf21894b67822097437` 및 관련 이력은 관리자 PC의 검증된 history.bundle에 보존하며 현재 원격 work/member-03 HEAD는 `e46190ec`이다. recovery/member-02~04 원격 refs는 2026-12-14 별도 승인 후 exact bundle·ZIP 복원 검증을 마치고 삭제했다. 로컬 관리자 백업은 [백업·복원 가이드](backup-restore.md)에 기록한다. 기존 notebooks/ 21개는 활성 트리에서 제외하고 이전 Git 이력 및 검증 백업에 보존한다.
 - **로컬 정리 결과:** 승인된 실증 폴더 3개 및 공유 .venv Junction 링크 18개만 정리했다. 보고서·로그 24개 및 실제 공유 환경 2개 보존. 기타 경로는 별도 승인 전 삭제하지 않는다.
 - **금지:** force push, reset/rebase로 공유 이력 재작성, 미승인 기존 PR 종료·브랜치 삭제, 타인 원본/비공개 자료 삭제, 계정/권한 임의 변경, 테스트 결과를 팀원 실제 기여로 기록.
 

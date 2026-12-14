@@ -72,3 +72,19 @@ PowerShell에서 저장소 루트 기준으로 실행한다. 출력 ZIP과 복�
 - manifest 승인 데이터: 0건
 - 실제 KOSIS 관측값: 0건
 - 기본 백업은 메타데이터·참조 정의·README를 대상으로 하며, 승인된 processed CSV는 manifest 등록 후에만 포함된다.
+
+
+## 2026-12-14 Git 이력·복구 브랜치 별도 백업 검증
+
+> 이 항목은 위 CSV/Python 데이터 백업과 별개인 **Git 이력 복구용 관리자 백업**입니다.
+
+- 관리자 PC의 `sub_study_recovery_cleanup_20261214_e46190e` 폴더에 `history.bundle`, 복원 검증 저장소, 직무별 exact Git blob ZIP 및 manifest를 별도 보관합니다.
+- `history.bundle` SHA256: `d39f3c7e9d084addc4c7ef5f87844a4d4aeae170cd533194ae0fbaf76e92af04`.
+- `git bundle verify` 성공, `git bundle list-heads`에서 36개 refs 확인, 복원 저장소의 `git fsck --full --no-reflogs` 오류 없음.
+- 복원 저장소에서 다음 세 recovery HEAD와 tree를 확인했습니다.
+  - member-02: commit `cc51b277cda11bbf64db31f36d8b0afeccaefc95`, 193개 파일 검증, exact blob ZIP SHA256 `e6e1f06b93933eb29821ffc76670edbbafe27c28203c20379769a29bc7d784f4`.
+  - member-03: commit `c55a6667073eeddb1f3ef93ef6f31745984e1209`, 193개 파일 검증, exact blob ZIP SHA256 `8fa88685512f0da55919c07c7dac1d8a9d7c3ada642bf5ec9beb3a6e6a7c7ffb`.
+  - member-04: commit `64fa3b85b3f1af8c7c4ccb420b35932fcb570f19`, 192개 파일 검증, exact blob ZIP SHA256 `fc3e439419424eb2da90f7e861a573db48984ae33b8e6450f532e371b856b221`.
+- `member-02_recovery.zip`은 과거 줄바꿈 변환본으로 exact backup으로 인정하지 않습니다. 위의 `member-02_exact_git_blobs.zip`을 정확한 바이트 보존본으로 사용합니다.
+- `recovery/member-02`~`recovery/member-04` 원격 refs는 위 백업·복원 검증 후 삭제되었습니다. 현재 GitHub 원격 브랜치가 아니라 로컬 관리자 백업에 보존된 복구 자료입니다.
+- 복원 저장소와 ZIP은 암호화되지 않은 관리자 전용 자료입니다. 공개 저장소·팀 공유 폴더에 업로드하지 않습니다. 새 폴더에서 복원하고 실제 원격 refs 재생성·push는 별도 사용자 승인을 받은 뒤 진행합니다.

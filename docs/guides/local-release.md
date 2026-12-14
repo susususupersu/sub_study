@@ -1,9 +1,39 @@
-# 로컬 통합 검수 및 원격 반영 준비
-2026-12-11 사용자 승인에 따라 clean-start 변경은 `setup/six-role-integration` 작업 브랜치에서 수행한다. main 직접 push, force push, 이력 재작성은 금지한다. 기존 브랜치와 PR은 기능별 대조 전 삭제·닫기·병합하지 않는다. 새 PR은 다른 팀원 리뷰와 CI를 거친 뒤 병합 여부를 결정한다.
-로컬: setup, pytest, run_all, 후보 생성, Dashboard 7개 페이지, 스킬 계약, 파일 링크, 원본 해시 및 복원 확인.
-최종: 6인 Windows/Linux 실측, 공식 자료 권리 및 실제 분석, 개인 기여, 발표/보고서, Release 별도 승인.
+# 로컬 통합 검수 및 Release 준비
 
-## Starter source snapshot
-- Run `python scripts/verify_snapshot.py --output-dir <new-outside-repository-path>` using a verified Git checkout.
-- The ZIP contains exact committed Git blob bytes, not working-tree EOL conversions or uncommitted edits. The manifest records the commit, archive SHA256 and every file SHA256. Existing output is not overwritten.
-- Source-only snapshots reject tracked private data, generated data, secret paths and symlinks; approved project data and Git history are backed up separately. Automatic snapshot runs on main push; the artifact retention is 14 days, not permanent backup.
+> 관리자·통합 담당자용 참고 문서입니다. 일반 팀원의 일상 작업은 [Git 협업 워크플로](git-workflow.md)를 따릅니다. 과거 특정 clean-start 브랜치에서 수행한 작업을 현재 절차로 재사용하지 않습니다.
+
+## 1. 통합 전 검수
+
+- 현재 브랜치·HEAD·원격·worktree 상태를 확인하고 미커밋 변경을 보존합니다.
+- main에 통합할 PR의 base/head, 변경 파일, Issue 연결, 사람 리뷰, CI 상태를 확인합니다.
+- main 직접 push, force push, 공유 이력 재작성은 하지 않습니다.
+- 승인된 변경만 PR로 제출하고, 다른 팀원 1명 이상의 리뷰와 CI 4개 통과를 확인합니다.
+
+## 2. 로컬 검수 명령
+
+```bash
+python scripts/check_environment.py
+python -m ruff check src scripts dashboard analysis tests
+python -m pytest -q
+python scripts/run_all.py --mode starter
+python scripts/verify_snapshot.py --output-dir <저장소-외부-새-경로>
+```
+
+Dashboard 변경이 있으면 통합 홈과 직무별 6개 페이지를 실제 실행해 확인합니다. 실제 승인 CSV가 없는 상태에서 통계 수치나 분석 성과를 만들어내지 않습니다.
+
+## 3. Snapshot과 백업 구분
+
+- `verify_snapshot.py`는 Git에 커밋된 소스 트리의 무결성을 확인하는 snapshot을 생성합니다.
+- snapshot ZIP은 정확한 Git blob 바이트, commit ID, 파일별 SHA256을 기록합니다.
+- main push 자동 snapshot의 보존 기간은 14일입니다. 장기 백업이나 데이터 복원본으로 간주하지 않습니다.
+- 원본·비공개 후보·승인 데이터·Git 이력 백업은 [백업·복원 가이드](backup-restore.md)의 범위와 별도 보관 정책을 따릅니다.
+
+## 4. Release 완료 조건
+
+- 실제 팀원 PC·계정·동료 리뷰 검수
+- 데이터 출처·권리·정의·모집단·단위·최신성 및 승인 CSV 검수
+- 6개 직무 분석과 통합 결과 재현
+- Dashboard 7개 페이지, 보고서, 발표, 포트폴리오 증거 검수
+- 테스트·백업·복원 증거와 최종 승인
+
+Release 생성·공개는 별도 승인 전 수행하지 않습니다.

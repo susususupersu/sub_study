@@ -62,7 +62,7 @@ Windows PowerShell에서 저장소 루트 기준으로 실행합니다.
 
 ## 5. 담당 직무와 업무 확인
 
-먼저 [6인 직무·책임표](guides/six-member-operation.md)에서 본인 역할, 분석 경로, Dashboard 페이지, 담당 Issue를 확인합니다. 실제 GitHub 계정·담당자·검수자는 팀 회의에서 합의하기 전까지 임의로 배정하지 않습니다.
+먼저 [6인 직무·담당 Issue 공식 제목표](guides/six-member-operation.md)에서 본인 역할, GitHub에 등록된 담당 Issue 제목, 분석 경로와 Dashboard 페이지를 확인합니다. 실제 GitHub 계정·담당자·검수자는 팀 회의에서 합의하기 전까지 임의로 배정하지 않습니다.
 
 공통 기반 업무:
 - [M0] [6인 GitHub 운영환경·Projects·Milestones·Labels 정비](https://github.com/susususupersu/sub_study/issues/6)
