@@ -20,7 +20,7 @@
 
 ## 팀원이 실제로 진행하는 순서
 
-\`\`\`mermaid
+```mermaid
 flowchart LR
     A["README"] --> B["첫날 시작"]
     B --> C["Clone · 설치"]
@@ -30,16 +30,16 @@ flowchart LR
     F --> G["분석 · 테스트"]
     G --> H["PR · 동료 리뷰 · CI"]
     H --> I["승인된 main"]
-\`\`\`
+```
 
 ## 프로젝트 구조 한눈에 보기
 
-- \`config/\`: 직무·경로·환경의 기준 설정
-- \`data/\`: 원본·메타데이터·매핑·승인 CSV
-- \`src/\`, \`scripts/\`, \`tests/\`: 공통 Python 모듈·실행·자동 검수
-- \`analysis/\`: 6개 직무별 분석과 통합 분석
-- \`dashboard/\`, \`outputs/\`, \`portfolio/\`: 시각화·결과물·기여 증거
-- \`docs/\`, \`ai/\`, \`.github/\`: 운영 문서·AI 지침·협업 자동화
+- `config/`: 직무·경로·환경의 기준 설정
+- `data/`: 원본·메타데이터·매핑·승인 CSV
+- `src/`, `scripts/`, `tests/`: 공통 Python 모듈·실행·자동 검수
+- `analysis/`: 6개 직무별 분석과 통합 분석
+- `dashboard/`, `outputs/`, `portfolio/`: 시각화·결과물·기여 증거
+- `docs/`, `ai/`, `.github/`: 운영 문서·AI 지침·협업 자동화
 
 자세한 경로는 [저장소 구조도](docs/repository-map.md), 실제 파일 전체 목록은 [저장소 파일 색인](docs/repository-file-index.md)을 확인하세요.
 
@@ -49,7 +49,7 @@ flowchart LR
 2. 권리·정의·모집단·단위·최신성 검수 전 데이터는 공개 저장소에 올리지 않습니다.
 3. 승인된 CSV만 분석·Dashboard·통합 결과에 사용합니다.
 4. 137개 후보 목록을 실제 관측값이나 분석 완료 실적으로 표현하지 않습니다.
-5. 개인 고정 브랜치 \`work/member-01\`~\`work/member-06\`에서 작업하고, main은 PR·동료 리뷰·CI를 거쳐 통합합니다.
+5. 개인 고정 브랜치 `work/member-01`~`work/member-06`에서 작업하고, main은 PR·동료 리뷰·CI를 거쳐 통합합니다.
 
 ## 주요 참고 문서
 

@@ -4,7 +4,7 @@
 
 ## 4주 로드맵
 
-\`\`\`mermaid
+```mermaid
 gantt
     title sub_study 4주 운영 로드맵
     dateFormat YYYY-MM-DD
@@ -17,7 +17,7 @@ gantt
     6개 직무별 데이터 분석 :a3, 2026-12-28, 7d
     section 4주차 · 통합
     종합 분석·Dashboard·보고·검수 :a4, 2027-01-04, 7d
-\`\`\`
+```
 
 ## 주차별 완료 기준
 

@@ -10,12 +10,12 @@
 | 6인 직무·계정 배정 | 10분 | 직무별 담당자와 실제 GitHub 계정 확인 |
 | Clone·환경 실행 | 15분 | Python 버전, VS Code, GitHub Desktop, pytest·Starter 실행 |
 | Issue·데이터 담당 합의 | 15분 | 담당 Issue, 통계표 후보, 교차 검수자, 완료 기준 합의 |
-| Git·PR 실습 | 5분 | 본인 고정 브랜치 \`work/member-XX\` 확인; Issue별 새 브랜치 생성 금지 |
+| Git·PR 실습 | 5분 | 본인 고정 브랜치 `work/member-XX` 확인; Issue별 새 브랜치 생성 금지 |
 | 다음 행동·장애 정리 | 5분 | 담당자, 다음 회의, 장애·재현 단계 기록 |
 
 ## 회의에서 확정할 항목
 
-- 실제 GitHub 계정과 \`config/team.json\`의 \`assignee\` 매핑
+- 실제 GitHub 계정과 `config/team.json`의 `assignee` 매핑
 - 담당 Issue와 통계표 단위의 작업 범위
 - 각 Issue의 동료 리뷰어(작성자와 다른 팀원)
 - 데이터 원문·권리·최신성 검수 담당과 교차 검수자

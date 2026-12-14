@@ -15,7 +15,7 @@
 5. 마케팅 — 시장·성장
 6. 재무·회계·총무 — 재무·회계
 
-직무명·내부 코드·작업 경로·Dashboard 페이지·브랜치명은 \`config/team.json\`을 단일 기준으로 사용합니다. 실제 GitHub 계정과 담당자는 팀 합의 전까지 미배정 상태입니다. 자세한 역할은 [6인 직무·책임표](../guides/six-member-operation.md)를 참고합니다.
+직무명·내부 코드·작업 경로·Dashboard 페이지·브랜치명은 `config/team.json`을 단일 기준으로 사용합니다. 실제 GitHub 계정과 담당자는 팀 합의 전까지 미배정 상태입니다. 자세한 역할은 [6인 직무·책임표](../guides/six-member-operation.md)를 참고합니다.
 
 ## 3. 공통 기술 환경
 
@@ -26,19 +26,19 @@
 
 ## 4. 데이터·분석 계약
 
-- 원본 CSV는 \`data/original/\`에 보존하고 직접 수정하지 않습니다.
+- 원본 CSV는 `data/original/`에 보존하고 직접 수정하지 않습니다.
 - 공식 출처·표 ID·조사기간·모집단·정의·단위·결측·최신성·이용권리를 확인합니다.
 - 후보 CSV+JSON은 비공개 경로에 새 이름으로 생성하고 SHA256을 기록합니다.
 - catalog 승인, 재배포 권리, manifest, 출처 URL, 수록기간 및 해시가 일치한 데이터만 분석·Dashboard에 연결합니다.
-- 통합 병합은 승인된 \`merge_registry.csv\`의 키·모집단·단위·cardinality·검수 근거가 일치할 때만 수행합니다.
+- 통합 병합은 승인된 `merge_registry.csv`의 키·모집단·단위·cardinality·검수 근거가 일치할 때만 수행합니다.
 - 합성 fixture는 자동화 테스트 전용이며 실제 통계로 표현하지 않습니다.
 
 세부 규격은 [데이터 처리 명세](data.md), [직무 매핑](domain-proposal.md), [데이터 착수 가이드](../guides/data-acquisition.md)를 따릅니다.
 
 ## 5. Git 협업과 승인
 
-- 각 구성원은 \`work/member-01\`~\`work/member-06\` 중 본인 고정 브랜치를 사용합니다. Issue별 신규 브랜치를 만들지 않습니다.
-- 한 번에 하나의 Issue를 작업하고, PR base는 \`main\`으로 지정합니다.
+- 각 구성원은 `work/member-01`~`work/member-06` 중 본인 고정 브랜치를 사용합니다. Issue별 신규 브랜치를 만들지 않습니다.
+- 한 번에 하나의 Issue를 작업하고, PR base는 `main`으로 지정합니다.
 - main 직접 push, force push, 공유 이력 재작성, 타인·복구 브랜치 삭제는 금지합니다.
 - 일반 병합은 다른 팀원 1명 이상의 승인과 CI 4개 통과 후 승인 권한을 가진 관리자가 수행합니다.
 - 계정·권한·Project 설정·Release·외부 공개 변경은 별도 승인 대상입니다.

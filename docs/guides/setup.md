@@ -11,43 +11,43 @@
 - Dashboard: Streamlit
 - Jupyter/Notebook/커널, SQL/PostgreSQL, Ollama/공통 로컬 AI는 사용하지 않습니다.
 
-설치 스크립트는 저장소 안의 \`.venv\`에 의존성을 설치하고 \`pip check\`를 수행합니다. 전역 PATH, 기존 Python 설치, 기존 \`.venv\`를 자동 삭제·변경하지 않습니다.
+설치 스크립트는 저장소 안의 `.venv`에 의존성을 설치하고 `pip check`를 수행합니다. 전역 PATH, 기존 Python 설치, 기존 `.venv`를 자동 삭제·변경하지 않습니다.
 
 ## 2. 설치
 
 Windows PowerShell, 저장소 루트:
 
-\`\`\`powershell
+```powershell
 .\scripts\setup.bat
-\`\`\`
+```
 
 Linux/macOS:
 
-\`\`\`bash
+```bash
 bash scripts/setup.sh
-\`\`\`
+```
 
-VS Code에서 Python 인터프리터를 저장소의 \`.venv\`로 선택합니다. PowerShell 실행 정책을 변경하지 말고 아래처럼 가상환경 Python을 직접 호출할 수 있습니다.
+VS Code에서 Python 인터프리터를 저장소의 `.venv`로 선택합니다. PowerShell 실행 정책을 변경하지 말고 아래처럼 가상환경 Python을 직접 호출할 수 있습니다.
 
 ## 3. 검수 명령
 
 Windows:
 
-\`\`\`powershell
+```powershell
 .\.venv\Scripts\python.exe scripts\check_environment.py
 .\.venv\Scripts\python.exe -m ruff check src scripts dashboard analysis tests
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe scripts\run_all.py --mode starter
-\`\`\`
+```
 
 Linux/macOS:
 
-\`\`\`bash
+```bash
 .venv/bin/python scripts/check_environment.py
 .venv/bin/python -m ruff check src scripts dashboard analysis tests
 .venv/bin/python -m pytest -q
 .venv/bin/python scripts/run_all.py --mode starter
-\`\`\`
+```
 
 - Ruff는 정적 검사, pytest는 회귀 테스트, Starter는 유지관리 대상 Python 시작 스크립트 15개를 확인합니다.
 - 실제 KOSIS 통계의 정의·모집단·권리 적합성이나 팀원의 실제 분석 결과를 대신 검증하지 않습니다.
@@ -57,37 +57,37 @@ Linux/macOS:
 
 Windows:
 
-\`\`\`powershell
+```powershell
 .\.venv\Scripts\python.exe -m streamlit run dashboard/app.py
-\`\`\`
+```
 
 Linux/macOS:
 
-\`\`\`bash
+```bash
 .venv/bin/python -m streamlit run dashboard/app.py
-\`\`\`
+```
 
-통합 홈과 직무별 6개 페이지를 확인합니다. 승인된 데이터가 없으면 실제 KPI가 표시되지 않는 것이 정상입니다. 본인이 실행한 서버는 \`Ctrl+C\`로 종료합니다.
+통합 홈과 직무별 6개 페이지를 확인합니다. 승인된 데이터가 없으면 실제 KPI가 표시되지 않는 것이 정상입니다. 본인이 실행한 서버는 `Ctrl+C`로 종료합니다.
 
 ## 5. 데이터 작업대 준비
 
 최초 1회:
 
-\`\`\`bash
+```bash
 python scripts/setup_data_workspace.py init
-\`\`\`
+```
 
 이후 상태 확인:
 
-\`\`\`bash
+```bash
 python scripts/setup_data_workspace.py status
-\`\`\`
+```
 
 원본 CSV 수집·매핑·표준화·승인 절차는 [6개 직무 데이터 셋업](data-workspace.md)과 [데이터 처리·승인 흐름](data-processing.md)을 따릅니다.
 
 ## 6. 오류·복구 원칙
 
-- 기존 \`.venv\`, 원본 CSV, 개인 작업 폴더를 먼저 삭제하지 않습니다.
+- 기존 `.venv`, 원본 CSV, 개인 작업 폴더를 먼저 삭제하지 않습니다.
 - Python 경로와 버전을 확인한 뒤 오류를 재현합니다.
 - 공유 환경을 임의로 변경하지 말고 팀에 장애와 해결 방법을 기록합니다.
 - 과거 Notebook 실행 결과는 [QA 대장](../qa.md)의 날짜별 역사 기록에만 남아 있으며 현재 실행·검수 요구사항이 아닙니다.

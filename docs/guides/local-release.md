@@ -11,19 +11,19 @@
 
 ## 2. 로컬 검수 명령
 
-\`\`\`bash
+```bash
 python scripts/check_environment.py
 python -m ruff check src scripts dashboard analysis tests
 python -m pytest -q
 python scripts/run_all.py --mode starter
 python scripts/verify_snapshot.py --output-dir <저장소-외부-새-경로>
-\`\`\`
+```
 
 Dashboard 변경이 있으면 통합 홈과 직무별 6개 페이지를 실제 실행해 확인합니다. 실제 승인 CSV가 없는 상태에서 통계 수치나 분석 성과를 만들어내지 않습니다.
 
 ## 3. Snapshot과 백업 구분
 
-- \`verify_snapshot.py\`는 Git에 커밋된 소스 트리의 무결성을 확인하는 snapshot을 생성합니다.
+- `verify_snapshot.py`는 Git에 커밋된 소스 트리의 무결성을 확인하는 snapshot을 생성합니다.
 - snapshot ZIP은 정확한 Git blob 바이트, commit ID, 파일별 SHA256을 기록합니다.
 - main push 자동 snapshot의 보존 기간은 14일입니다. 장기 백업이나 데이터 복원본으로 간주하지 않습니다.
 - 원본·비공개 후보·승인 데이터·Git 이력 백업은 [백업·복원 가이드](backup-restore.md)의 범위와 별도 보관 정책을 따릅니다.
