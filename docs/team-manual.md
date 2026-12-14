@@ -172,7 +172,7 @@ python scripts/backup_restore_csv.py verify --archive <백업.zip>
 python scripts/backup_restore_csv.py restore --archive <백업.zip> --destination <새로운_복원폴더>
 ```
 
-백업은 암호화되지 않으며 기존 파일을 덮어쓰지 않는다. Git bundle 복원은 새 폴더에서 정확한 commit을 checkout하고 테스트한다. Git 백업은 Issue/PR/Project 조직 설정 전체 백업이 아니다. [백업 가이드](guides/backup-restore.md) · [QA 대장](qa.md) · [6인 시뮬레이션](guides/single-pc-six-member-validation.md).
+백업은 암호화되지 않으며 기존 파일을 덮어쓰지 않는다. Git bundle 복원은 새 폴더에서 정확한 commit을 checkout하고 테스트한다. Git 백업은 Issue/PR/Project 조직 설정 전체 백업이 아니다. recovery/member-02~04 원격 refs는 백업·복원 검증 후 삭제되었으며 관리자 전용 로컬 백업에만 남아 있다. 일반 팀원은 복구 refs를 만들거나 push하지 않는다. [백업 가이드](guides/backup-restore.md) · [QA 대장](qa.md) · [6인 시뮬레이션](guides/single-pc-six-member-validation.md).
 
 ## 12. 4주 운영 및 결과물
 

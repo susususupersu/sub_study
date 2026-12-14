@@ -7,6 +7,7 @@
 - [x] main 최초 통합 및 운영 문서 PR #46 병합
 - [x] 최신 main의 Ubuntu/Windows × Python 3.12/3.13 CI 4개 성공
 - [x] 원격 고정 브랜치 `work/member-01`~`work/member-06` 존재 및 `config/team.json`과 이름 일치
+- [x] recovery/member-02~04 Git 이력 백업·복원 검증: bundle 36 refs, `git bundle verify`·`git fsck` 통과, exact blob ZIP 3개 SHA256 일치. 원격 recovery refs는 검증 후 삭제되고 로컬 관리자 백업에 보존.
 - [x] Project #1: 19개 카드, 5개 View, 21개 필드, 7개 Workflow(4개 활성) 확인
 - [x] Project P1~P4 정비, 열린 업무 16개 날짜 32개 입력, 실제 로드맵 일정 16/16 표시 확인
 - [!] 연결 브라우저 세션 갱신 경고와 일부 상태 접근성 라벨 차이 잔존. 서버 Status는 Backlog 9 / In Progress 7 / Done 3으로 대조됨.
@@ -15,7 +16,7 @@
 - [ ] 137개 후보의 원문 정의·권리·모집단·단위·최신성·원본 해시 확인
 - [ ] 실제 원본 CSV 확보·승인·표준화 및 직무별 분석
 - [ ] 승인 데이터 기반 Dashboard 7개 페이지, 종합 보고서·발표·포트폴리오 검수
-- [ ] 최종 백업·복원 및 Release 승인
+- [ ] 실제 승인 데이터 기준 CSV 백업·복원 및 Release 승인
 
 > **완료 판단 원칙:** 인프라 구축·CI 성공·Project 일정 입력은 실제 팀원 검수나 실제 데이터 분석 완료를 의미하지 않습니다.
 

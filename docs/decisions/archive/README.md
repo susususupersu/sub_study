@@ -40,7 +40,7 @@
 - [기타 실습 파일](https://github.com/susususupersu/sub_study/tree/ba98a69bc79611e8fbd142f435e3e34b1fe22ad3/notebooks/06_english)
 
 ## 원격 백업
-전체 Git 이력과 26개 refs를 포함한 검증된 Git bundle은 사용자 PC에 별도 보관한다. 비공개 PC 경로와 백업 해시는 공개 저장소에 기록하지 않는다.
+2026-12-14 현재 recovery/member-02~04 원격 refs는 exact backup·복원 검증 후 삭제되었다. 관리자 PC의 `sub_study_recovery_cleanup_20261214_e46190e`에 36 refs를 포함한 `history.bundle`과 복원 저장소, 직무별 exact Git blob ZIP을 보관한다. bundle SHA256은 `d39f3c7e9d084addc4c7ef5f87844a4d4aeae170cd533194ae0fbaf76e92af04`이며 `git bundle verify`, `git fsck`, 복원 refs 대조가 통과했다. 비공개 PC 절대 경로와 백업 자료는 공개 저장소에 올리지 않는다. 상세는 [백업·복원 가이드](../guides/backup-restore.md)를 참조한다.
 
 ## 2026-12-13 기존 Open PR 보존 검토 (미병합)
 현행 통합 브랜치 4e756e478cc92cc39767d9c598af199e3361a9e6와 15개 기존 Open PR의 merge-base 대비 변경 경로 및 Git blob을 전수 대조했다. 아래 수치는 동일 바이트 여부이며 기능·의미의 동일성을 보장하지 않는다. 역사적 원본은 PR과 커밋에 보존한다.

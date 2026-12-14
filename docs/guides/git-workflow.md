@@ -75,7 +75,7 @@ git merge origin/main
 - 충돌 전에 현재 브랜치·HEAD·worktree·미커밋 변경을 기록합니다.
 - 필요한 경우 별도 백업 또는 새 Clone에서 비교합니다. 원본을 덮어쓰지 않습니다.
 - `git reset --hard`, force push, rebase로 공유 이력을 임의 재작성하지 않습니다.
-- 타인 고정 브랜치와 `recovery/member-02`~`recovery/member-04`는 변경·삭제하지 않습니다.
+- 타인 고정 브랜치는 변경·삭제하지 않습니다. `recovery/member-02`~`recovery/member-04` 원격 refs는 2026-12-14 백업·복원 검증 후 삭제되어 현재 원격에 없습니다. 관리자 PC의 exact bundle·ZIP은 별도 승인 없이 복원·push하지 않습니다.
 - 해결 후 관련 테스트와 diff를 다시 검수합니다.
 
 ## 공식 참고
