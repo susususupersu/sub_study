@@ -2,7 +2,7 @@
 
 > 6인 · 4주 · KOSIS 중견기업 기본통계 · VS Code + Python + CSV + GitHub + Streamlit
 >
-> 2026-12-13 최초 main 통합 완료 기준. 실제 팀 업무 착수는 역할·계정·검수자 합의 후. 이 문서는 구축된 기능의 사용 안내이며 실제 분석 완료를 뜻하지 않는다.
+> 2026-12-14 기준: PR #44 최초 통합과 PR #46 운영 문서 현행화가 main에 병합되었습니다. 실제 팀 업무 착수·계정 배정·데이터 분석 완료 여부는 별도 검수합니다. 이 문서는 기능 사용을 설명하며 실제 분석 완료를 뜻하지 않습니다.
 
 ## 1. 프로젝트 목적과 현재 상태
 
@@ -12,65 +12,28 @@
 
 ## 2. 6인 역할과 독립 작업공간
 
-| 팀원 | 회사 직무 / 분석 범위 | 내부 코드 | 후보 표 | 분석 경로 | Issue |
-|---|---|---|---:|---|---|
-| 01 | 경영기획 / 기업구조 | structure | 18 | analysis/01_structure | #12 |
-| 02 | 경영관리 / 경영 | management | 19 | analysis/02_management | #13 |
-| 03 | 인사 / 고용·인재 | employment | 19 | analysis/03_employment | #14 |
-| 04 | 전략기획 / 투자·혁신 | innovation | 41 | analysis/04_innovation | #15 |
-| 05 | 마케팅 / 시장·성장 | market | 27 | analysis/05_market | #16 |
-| 06 | 재무·회계·총무 / 재무·회계 | finance | 13 | analysis/06_finance | #45 |
-| 전체 | 검수 및 통합 | integration | — | analysis/99_integration | #17~#20 |
+직무명·분석범위·내부 코드·개인 경로·Dashboard 페이지·고정 브랜치의 단일 기준은 `config/team.json`입니다. 사람에게 읽기 쉬운 직무표와 담당 Issue는 [6인 직무·책임표](guides/six-member-operation.md)를 확인하세요.
 
-후보 수는 확정 분석 대상이나 업무량이 아니다. 각자 analysis/members/member_XX/와 portfolio/member_XX/를 사용한다. config/team.json은 역할·분석범위·경로·브랜치 이름공간의 기준이며 실제 계정은 팀 합의 전 null이다. [직무 명세](specification/domain-proposal.md) · [6인 운영](guides/six-member-operation.md).
+각자 `analysis/members/member_XX/`와 `portfolio/member_XX/`에서 개인 작업과 기여 증거를 관리합니다. 실제 계정과 담당자는 팀 회의에서 합의하기 전까지 비워 둡니다. 137개 후보 표의 분야별 개수는 확정 분석 대상이나 개인별 업무량이 아닙니다.
 
 ## 3. 첫날 설치 및 검수
 
-[Python](https://www.python.org/downloads/) 3.12 기본 또는 3.13, [VS Code](https://code.visualstudio.com/) Python 확장, [GitHub Desktop](https://desktop.github.com/)을 준비한다. [저장소](https://github.com/susususupersu/sub_study)를 Clone하고 루트를 VS Code로 연다. PR #44는 2026-12-13 병합되었다. main을 Clone 또는 Fetch/Pull하고 기존 개인 변경사항을 보존한 뒤 실제 팀 검수를 진행한다. 기존 환경·PATH를 임의 삭제/변경하지 않는다.
-
-Windows PowerShell (루트):
-
-```powershell
-.\scripts\setup.bat
-.\.venv\Scripts\python.exe scripts/check_environment.py
-.\.venv\Scripts\python.exe -m ruff check src scripts dashboard analysis tests
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe scripts/run_all.py --mode starter
-.\.venv\Scripts\python.exe scripts/setup_data_workspace.py init
-.\.venv\Scripts\python.exe scripts/setup_data_workspace.py status
-.\.venv\Scripts\python.exe -m streamlit run dashboard/app.py
-```
-
-Linux/macOS는 bash scripts/setup.sh 및 .venv/bin/python으로 바꾼다. macOS 실제 검수는 별도이며 CI는 Windows/Linux다. VS Code 인터프리터는 .venv로 선택한다. PowerShell 활성화 제한은 정책 변경 없이 위 직접 호출로 대응한다.
-
-기대 결과: 환경·pytest·15 Starter 통과, Dashboard 통합 1+직무별 6페이지, 승인 자료 없으면 실제 KPI 없음. 본인이 실행한 서버는 Ctrl+C로 종료하고 GitHub Desktop Changes를 확인한다. [설치 가이드](guides/setup.md) · [첫날 체크리스트](start-here.md).
+첫날의 실제 실행 순서는 [팀원 첫날 시작](start-here.md)을 따릅니다. Python 설치·가상환경·검수 명령은 [공통 실행환경 가이드](guides/setup.md)에 모았습니다. 이 설명서에서는 동일한 설치 명령을 반복하지 않고 데이터·코드·협업의 사용 원리를 설명합니다.
 
 ## 4. 저장소 구조와 사용 책임
 
-| 경로 | 기능 | 담당 |
+저장소는 다음 여섯 계층으로 구분합니다.
+
+| 계층 | 주요 경로 | 책임 |
 |---|---|---|
-| README.md / AGENTS.md / CONTRIBUTING.md | 진입점, AI·협업·데이터 승인 규칙 | 전원 |
-| .vscode / requirements.* / pyproject.toml / .python-version | Python 개발환경·의존성·설정 | 전원 |
-| config/ | 프로젝트·팀·데이터 스키마·그래프 설정 | 공통 |
-| data/metadata/ | 후보 목록·상세 검수·수집 대장·catalog/dictionary/manifest/merge_registry | 전원 |
-| data/original/ | 직무별 원본 CSV 로컬 보존, Git 제외 | 표 담당자 |
-| data/reference/ | 매핑 YAML 및 공통 템플릿 | 표 담당자 |
-| .work/candidates/ | 비공개 표준화 후보 CSV+JSON, Git 제외 | 표 담당자 |
-| data/processed/ | 권리·검수 승인 CSV 및 증거 | 담당자·리뷰어 |
-| analysis/ | 환경·데이터 준비, 6직무 분석, 통합, 6개 개인 연습 | 전원 |
-| src/ | 재사용 공통 Python 모듈 | 공통 기여자 |
-| scripts/ | 환경, 처리, 검수, 자동화, 백업 명령 | 전원·관리자 |
-| dashboard/ | 통합 홈·6직무 페이지·공통 컴포넌트 | 전원 |
-| tests/ | 회귀·품질·승인·환경·UI·협업 자동 검수 | 전원 |
-| outputs/ | 직무별 tables, figures, reports 및 99_integration | 전원 |
-| portfolio/ | 개인 기록 6개·공통 양식·팀 쇼케이스 | 전원 |
-| ai/ 및 .github/skills/ | 선택적 AI 프롬프트·검수표·15개 스킬 | 전원 |
-| .github/ISSUE_TEMPLATE, PULL_REQUEST_TEMPLATE.md | 업무·데이터·분석·오류·PR 양식 | 전원 |
-| .github/workflows/ | CI, snapshot, 관리자 수동 계획/적용 | 전원·관리자 |
-| docs/ | 명세·가이드·QA·역사 기록·보고/발표 양식 | 전원 |
+| 운영·명세 | `README.md`, `AGENTS.md`, `docs/`, `.github/`, `ai/` | 진입·승인·협업·AI 지침 |
+| 설정 | `config/`, `.vscode/`, `pyproject.toml` | 직무·환경·스키마 |
+| 데이터 | `data/`, `.work/candidates/` | 원본·메타데이터·매핑·승인 |
+| 공통 코드 | `src/`, `scripts/`, `tests/` | 재사용 모듈·실행·자동 검수 |
+| 분석 | `analysis/` | 직무별·통합·개인 분석 |
+| 전달 | `dashboard/`, `outputs/`, `portfolio/` | 시각화·보고·기여 증거 |
 
-
-[전체 파일 색인](repository-file-index.md)에는 실제 추적 경로별 역할을 기록한다. [구조 상세](repository-map.md) · [코드 읽기](code-reading-guide.md). .venv, .work, 원본, 비공개 후보와 개인 로그는 최종 Git 운영 트리에 넣지 않는다.
+실제 디렉터리와 파일 책임은 [저장소 구조도](repository-map.md), 전체 추적 경로는 [저장소 파일 색인](repository-file-index.md)를 기준으로 합니다. `.venv`, `.work`, 원본·비공개 후보와 개인 로그는 공개 Git 운영 트리에 넣지 않습니다.
 
 ## 5. 데이터 처리 및 승인
 
@@ -170,17 +133,7 @@ python -m streamlit run dashboard/app.py. 통합 홈에서 후보·영역 배정
 
 ## 9. GitHub 협업
 
-```mermaid
-flowchart LR
-    A["승인된 main"] --> B["Issue / 담당·리뷰어"]
-    B --> C["단기 branch"]
-    C --> D["개발·검수"]
-    D --> E["Commit / Push / PR"]
-    E --> F["동료 리뷰 + CI"]
-    F --> G{"병합 승인"}
-    G -->|승인| H["main 통합"]
-    G -->|보완| D
-```
+협업은 본인 고정 브랜치 `work/member-01`~`work/member-06`에서 한 번에 하나의 Issue를 진행하고, PR·동료 리뷰·CI를 거쳐 main에 통합하는 방식입니다. Issue마다 새 브랜치를 만들지 않습니다. 실제 명령·충돌 복구·병합 후 갱신은 [Git 협업 워크플로](guides/git-workflow.md)를 단일 기준으로 사용합니다.
 
 GitHub Desktop Fetch/Pull 후 config/team.json의 branch_prefix를 확인한다. 현재 고정 브랜치 work/member-01~06을 사용한다(2026-12-14 사용자 정정). branch_prefix는 호환성 필드이며 정확한 브랜치명이다. 한 번에 한 Issue를 진행하고 병합 후 고정 브랜치를 삭제하지 않으며 다음 작업 전 최신 main을 반영한다. 한 Issue의 작성자는 한 명, 리뷰어는 다른 팀원이다. feat/fix/data/docs/test/chore 등의 Commit, Refs #번호 연결, 종료 승인 때만 Closes 사용. main 직접 push, force push, 타인 브랜치 삭제 금지. CI는 사람 리뷰를 대체하지 않는다. main은 GitHub Ruleset에서 PR, 동료 승인 1명 이상, 새 검토 대상 커밋의 기존 승인 무효화 및 CI 4개를 요구한다. 우회 예외 없이 기존 삭제·강제 Push 방지도 유지한다.
 

@@ -1,8 +1,11 @@
 # 저장소 전체 파일 색인
 
-[팀원 통합 설명서](team-manual.md) 참조. Actual tracked paths plus newly added documentation at this checkpoint. Test names are extracted from source. Historical notebook files are excluded from the active tree and preserved in prior Git history and backup. Local data, .work and .venv are excluded.
+현재 `main`에서 Git이 추적하는 파일의 전체 경로와 역할을 확인하는 유지보수용 색인입니다. 신규 팀원은 이 파일부터 읽지 말고 [README](../README.md) → [첫날 시작](start-here.md) 순서로 진행하세요.
 
-Tracked file inventory: 249. Recheck git ls-files after subsequent changes.
+- 기준 트리: main `e46190ec`
+- 추적 파일: 249개
+- 제외: 로컬 `.venv/`, `.work/`, 비공개 원본·후보, 역사적 Notebook 실행 폴더
+- 파일 추가·이동·삭제 후에는 실제 `git ls-files`와 대조해 색인을 갱신합니다.
 
 ## (root) (11)
 

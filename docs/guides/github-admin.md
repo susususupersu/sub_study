@@ -1,6 +1,15 @@
 # GitHub 관리 및 조직 Project 운영 기준
 
-> **현행 기준(2026-12-13):** 최초 main 통합 96df3f6 완료. [PR #44 최종 결과](https://github.com/susususupersu/sub_study/pull/44) 및 [main CI](https://github.com/susususupersu/sub_study/actions/runs/49118176767) 참조. 아래 날짜별 과거 기록은 해당 시점의 사실이며 현재 상태와 다를 수 있다.
+> **현행 기준(2026-12-14):** main `e46190ec`; PR #44와 PR #46 병합 완료. 최신 main CI [4/4 성공](https://github.com/susususupersu/sub_study/actions/runs/49131124315). 현재 원격 고정 브랜치는 `work/member-01`~`work/member-06`입니다. 아래 날짜별 기록은 당시 관측·변경 이력이며 현재 기준과 충돌하면 이 요약과 최신 Project/QA 기록을 우선합니다.
+
+## 현재 운영 요약
+
+- **main 보호:** PR 필수, 동료 승인 1명 이상, stale 승인 무효화, Windows/Ubuntu × Python 3.12/3.13 CI 4개 필수. 관리자 우회 예외 없음.
+- **팀 브랜치:** `work/member-01`~`work/member-06` 고정 사용. Issue별 단기 브랜치 생성 금지, 병합 후 고정 브랜치 보존.
+- **Organization Project #1:** 카드 19개, View 5개, 전체 필드 21개(사용자 정의 8개), Workflow 7개(활성 4개). Status는 Backlog 9 / In Progress 7 / Done 3.
+- **Project 정비:** Area/Priority, 검수·장애 View 및 16개 열린 업무의 시작·마감일 32개 입력과 로드맵 16/16 일정 표시 확인 완료.
+- **남은 실제 운영 확인:** 팀원 6명의 실제 계정·담당자 배정, 6대 PC 검수, 사람의 동료 리뷰, 실제 원본 수집·분석.
+- **브라우저 잔여:** 연결 세션 경고와 일부 상태 접근성 라벨 차이는 서버 Status와 구분해 재확인합니다.
 
 ## 저장소·권한
 - 대상 저장소: `susususupersu/sub_study` (Public), 기본 브랜치 `main`.
