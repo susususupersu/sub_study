@@ -59,3 +59,136 @@ Issue→단기 branch→로컬 수정→테스트→PR→동료 리뷰→CI→�
 
 ## 2026-12-12 최종 실행환경 변경
 공통 개발환경은 VS Code + Python 3.12/3.13 + Git + CSV + Streamlit이다. Jupyter, Notebook 실행, 커널 및 Ollama/로컬 AI는 공통·개인 작업공간의 필수 구성에서 제외한다. 기존 notebooks/ 21개 파일은 2026-12-13 E 승인에 따라 활성 트리에서 제외하며, 이전 Git 이력과 검증된 백업에 원본을 보존한다. 신규 작업은 analysis/ 아래 .py 파일로 진행한다. 모든 작업은 AI 없이 실행 가능해야 한다. 무료 AI는 선택 사항이고, 관리자 개인 로컬 AI는 별도 프로젝트로만 사용한다. 외부 AI에 미승인 원본·비밀을 보내지 않는다.
+
+## 9. 변수·함수·클래스 명명 규칙
+
+### 9.1 기본 원칙
+- 이름만 보고 데이터의 의미와 코드의 역할을 파악할 수 있어야 한다.
+- Python 코드의 변수명·함수명·클래스명은 영어로 작성한다. 한글 발음 표기나 의미가 불명확한 축약어는 사용하지 않는다.
+- 같은 개념에는 프로젝트 전체에서 같은 단어를 사용한다. 동일한 대상을 파일마다 다른 이름으로 부르지 않는다.
+- 변수는 명사형, 함수는 동사형으로 작성한다.
+- 짧은 이름보다 역할이 명확한 이름을 우선하되, 불필요하게 긴 문장은 피한다.
+- 기존 프로젝트에 이미 정착된 이름이 있으면 먼저 의미와 사용 범위를 확인한다. 의미를 확인하지 않고 일괄 치환하지 않는다.
+
+### 9.2 Python 명명 형식
+| 대상 | 명명 형식 | 예시 |
+|---|---|---|
+| 패키지·모듈 | snake_case | data_loader.py |
+| 변수 | snake_case | event_count |
+| 함수·메서드 | snake_case | load_event_data() |
+| 클래스 | PascalCase | EventDataLoader |
+| 상수 | UPPER_SNAKE_CASE | DEFAULT_DATA_PATH |
+| 내부 전용 함수·변수 | 앞에 밑줄(_) | _validate_columns() |
+
+- Python에서는 변수와 함수에 camelCase를 사용하지 않는다.
+- 상수는 실행 중 변경하지 않는 설정값에만 사용한다.
+- 밑줄 하나로 시작하는 이름은 모듈 내부 구현용이라는 의미로 사용한다. 실제 접근 제한이 되는 것으로 오해하지 않는다.
+
+### 9.3 변수명 작성 규칙
+1. **대상 + 상태 또는 역할** 순서로 작성한다.
+   - 원본 이벤트 데이터: raw_events_df
+   - 정제된 이벤트 데이터: cleaned_events_df
+   - 일별 요약 데이터: daily_summary_df
+   - 전환율: conversion_rate
+2. 단일 값은 단수형, 여러 값을 담는 목록·집합·데이터프레임은 복수형을 사용한다.
+   - 단일 사용자: user
+   - 사용자 목록: users
+   - 이벤트 데이터프레임: events_df
+3. 데이터프레임은 의미 있는 대상명 뒤에 _df를 붙인다. df 하나만으로 여러 데이터프레임을 구분하지 않는다.
+4. 역할이 드러나는 접미사를 일관되게 사용한다.
+   - 파일·폴더 경로: _path, _dir
+   - 개수: _count
+   - 비율(0~1): _rate 또는 _ratio 중 의미에 맞게 선택
+   - 백분율(0~100): _pct
+   - 날짜: _date
+   - 시각·타임스탬프: _at
+   - 초·분 단위 시간: _seconds, _minutes
+5. 불리언 변수는 상태를 질문하는 형태로 작성한다.
+   - is_valid, has_permission, can_retry, should_update
+   - True/False로 해석할 수 없는 이름은 피한다.
+6. 의미가 불분명한 이름을 사용하지 않는다.
+   - 지양: data, temp, result, value, obj, flag, cnt, info
+   - 권장: raw_events_df, cleaned_events_df, conversion_rate, is_valid, event_count
+7. x, y는 수학식·그래프의 축처럼 의미가 명확한 짧은 범위에서만 사용한다. i, j는 반복문의 인덱스처럼 관례가 분명한 경우에만 사용한다.
+
+### 9.4 함수명 작성 규칙
+함수명은 **동사 + 대상** 구조를 기본으로 한다. 함수 이름만으로 어떤 작업을 수행하는지 알 수 있어야 한다.
+
+| 동사 | 역할 | 예시 |
+|---|---|---|
+| load | 파일·데이터를 읽어 메모리에 적재 | load_event_data() |
+| fetch | 외부 서비스·원격 원천에서 가져오기 | fetch_kosis_data() |
+| read | 파일이나 입력 내용을 읽기 | read_config_file() |
+| clean | 오류·결측·불필요한 값 정리 | clean_event_data() |
+| normalize | 값의 범위·형식 표준화 | normalize_column_names() |
+| validate | 규칙·조건 검증 | validate_required_columns() |
+| calculate | 수치·지표 계산 | calculate_conversion_rate() |
+| aggregate | 그룹별 집계 | aggregate_daily_events() |
+| build | 여러 요소를 조합해 결과 객체 구성 | build_analysis_summary() |
+| create | 새로운 객체·구조 생성 | create_output_directory() |
+| plot | 그래프 생성 | plot_daily_event_counts() |
+| save | 파일로 저장 | save_analysis_result() |
+| export | 다른 형식·시스템으로 내보내기 | export_summary_to_csv() |
+| format | 출력·표시 형식 정리 | format_metric_summary() |
+
+- 함수 하나는 하나의 명확한 책임을 수행한다. 여러 작업이 필요하면 작은 함수로 나누고 상위 함수에서 순서대로 호출한다.
+- 함수명과 실제 동작이 일치해야 한다. 데이터를 저장하는 함수에 calculate라는 이름을 붙이지 않는다.
+- 파일 저장, 삭제, 외부 전송, 데이터 변경 등 부수 효과가 있는 작업은 save, delete, send, update, write 등 동작이 드러나는 동사를 사용한다.
+- get은 단순 조회·접근에만 사용한다. 파일 읽기, 계산, 네트워크 요청 등 여러 작업을 숨기는 이름으로 사용하지 않는다.
+- is_로 시작하는 함수는 불리언을 반환한다. validate_ 함수는 조건을 검증하고 실패 시 명확한 예외 또는 검증 결과를 제공한다. 실패를 조용히 무시하지 않는다.
+- calculate_ 함수는 계산 결과를 반환하고, 별도 요청이 없다면 파일 저장이나 전역 상태 변경을 함께 수행하지 않는다.
+
+### 9.5 함수 매개변수와 반환값
+- 매개변수도 역할이 드러나도록 작성한다.
+  - 권장: input_path, output_path, event_df, target_column, group_columns, start_date
+  - 지양: x, arg, val, obj, data1
+- 입력값과 출력값의 역할이 다르면 input_과 output_을 사용해 구분한다.
+- 함수의 반환값은 호출자가 무엇을 받는지 예측할 수 있어야 한다.
+- 가능한 경우 Python 타입 힌트를 작성한다.
+- 계산 함수, 검증 함수, 저장 함수의 책임을 혼합하지 않는다.
+
+### 9.6 프로젝트 공통 용어
+| 용어 | 의미 | 사용 예시 |
+|---|---|---|
+| raw | 원본·미가공 | raw_events_df |
+| cleaned | 오류·불필요한 값 정리 완료 | cleaned_events_df |
+| normalized | 형식·범위 표준화 완료 | normalized_data_df |
+| filtered | 조건에 따라 추출 완료 | filtered_events_df |
+| aggregated | 그룹별 집계 완료 | aggregated_daily_df |
+| summary | 핵심 결과 요약 | analysis_summary |
+| count | 개수 | visitor_count |
+| rate | 0~1 범위의 비율 | conversion_rate |
+| pct | 0~100 범위의 백분율 | conversion_pct |
+
+동일한 개념을 cleaned와 processed처럼 임의로 혼용하지 않는다. 새 용어가 필요하면 기존 용어와 의미가 겹치는지 먼저 확인하고 프로젝트 전체에서 일관되게 사용한다.
+
+### 9.7 잘못된 이름과 권장 이름
+| 지양하는 이름 | 권장하는 이름 | 개선 이유 |
+|---|---|---|
+| df | raw_events_df | 어떤 데이터인지 명확함 |
+| data | cleaned_customer_df | 데이터의 대상과 상태가 드러남 |
+| cnt | visitor_count | 무엇을 세는지 명확함 |
+| flag | is_valid | 참·거짓의 의미가 명확함 |
+| rate | conversion_rate | 어떤 비율인지 명확함 |
+| process_data() | clean_event_data() | 실제 수행 작업이 드러남 |
+| do_analysis() | calculate_conversion_rate() | 구체적인 분석 책임이 드러남 |
+| save() | save_analysis_result() | 저장 대상이 명확함 |
+| get_data() | load_event_data() | 가져오는 데이터와 동작이 명확함 |
+
+### 9.8 기존 코드의 이름 변경 절차
+기존 코드의 변수명·함수명을 통일할 때는 다음 순서를 따른다.
+
+1. 변경 대상 파일과 현재 이름, 실제 역할을 확인한다.
+2. 기존 이름과 새 이름의 대응표를 작성한다.
+3. 해당 이름을 사용하는 import, 함수 호출부, 테스트, 문서, 설정 파일을 검색한다.
+4. 변수명·함수명 변경과 데이터 처리 로직 변경을 분리한다. 이름 변경만으로 계산 결과나 실행 동작이 달라져서는 안 된다.
+5. 관련 참조를 모두 갱신한 후 테스트와 실제 실행으로 확인한다.
+6. CSV 컬럼명, 데이터 계약, 설정 키, CLI 인자, 외부 API 등 다른 프로그램과 연결된 공개 인터페이스는 내부 변수명과 구분한다. 이러한 인터페이스 변경은 별도 영향 분석과 사용자 승인을 거친다.
+7. 작업 결과에 변경 전 이름 → 변경 후 이름, 수정 파일, 실행한 검증과 결과를 기록한다.
+
+### 9.9 AI 코딩 에이전트 준수 사항
+- 새로 작성하거나 수정하는 Python 코드에는 이 명명 규칙을 적용한다.
+- 기존 코드의 이름이 규칙과 다르더라도 현재 작업 범위와 무관한 파일까지 임의로 일괄 변경하지 않는다.
+- 이름만 바꾸는 작업에서는 계산식, 데이터 구조, 실행 순서, 결과값을 임의로 변경하지 않는다.
+- 이름의 의미가 불명확하면 추측해서 변경하지 말고 사용 위치와 실제 역할을 확인한다.
+- 최종 보고에는 명명 규칙 적용 여부, 변경한 이름의 대응표, 테스트 결과를 포함한다.
