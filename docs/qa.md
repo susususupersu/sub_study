@@ -5,6 +5,21 @@
 > **이번 문서 정비의 독립 검수 한계:** GitHub API에서 실제 6대 PC, 팀원별 권한, 사람의 동료 리뷰, Project Workflow 개별 트리거는 검증하지 않았다. 원격 브랜치 전수 조회에서는 `recovery/member-02`~`recovery/member-04`가 확인되지 않았으며, 별도 로컬 백업 파일의 존재·해시는 확인 전까지 미검증으로 둔다. `docs/onboarding-governance-cleanup`은 main보다 4개 커밋 앞선 별도 브랜치로 확인되어 수정·병합하지 않았다.
 
 
+## 2026-12-14 PR #47 — 6인 착수·운영 문서 및 시각 가이드 최종 정비
+
+- [x] README, AGENTS, CONTRIBUTING, Start Here, Team Manual, Repository Map, Workplan 현행화.
+- [x] GitHub Project·관리자·착수 전환·QA 운영 문서에서 현행 상태와 과거 이력 구분.
+- [x] Mermaid 시각 가이드 8개 추가: 저장소 구조, 6인 역할, 데이터 수명주기, GitHub 협업, Dashboard, 4주 로드맵, 품질 게이트, 시각 가이드 색인.
+- [x] Dashboard·KOSIS 수집·CSV 처리·AI 활용 가이드, 프롬프트, 품질 체크리스트, 발표·보고서·포트폴리오 양식 정비.
+- [x] 테스트 파일명 2개 변경: `test_data_setup_notebook.py` → `test_data_setup_read_only.py`, `test_notebook_templates.py` → `test_python_starters.py`. 테스트 로직은 유지.
+- [x] 최종 PR head `9d6479a118f6307aed5025d115399dcab5560b44`, [PR #47](https://github.com/susususupersu/sub_study/pull/47).
+- [x] GitHub Actions run [49243938353](https://github.com/susususupersu/sub_study/actions/runs/49243938353): Ubuntu/Windows × Python 3.12/3.13 CI 4/4 성공. 확인된 테스트 로그 124 passed, 15 Python starters passed.
+- [x] 기존 테스트 계약 문구 2개 누락을 수정하고 테스트를 유지한 채 재검수 통과.
+- [ ] 동료 리뷰 및 main 병합 대기. main은 변경하지 않음.
+- [ ] 실제 6대 PC·팀원별 GitHub 계정/권한·사람의 동료 리뷰·실제 KOSIS 데이터 수집과 분석은 별도 검수.
+
+**검수 한계:** CI는 GitHub Actions의 격리된 Ubuntu/Windows 실행환경 결과다. 실제 팀원 PC, 실제 데이터 승인, 데이터 분석 결과 또는 Project Workflow 개별 트리거를 검증한 것이 아니다.
+
 > **현재 기준(2026-12-14):** main `e46190ec`, PR #44·#46 병합 완료. 최신 main CI는 [4/4 성공](https://github.com/susususupersu/sub_study/actions/runs/49131124315)입니다. 아래 날짜별 검수 기록은 당시 실행 증거로 보존하며, 현재 미완료 항목과 혼동하지 않습니다.
 
 ## 현재 완료·미완료 상태
