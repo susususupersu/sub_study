@@ -37,6 +37,7 @@
 ## 4. 데이터 계약
 
 - 원본 덮어쓰기 금지. `data/original/`의 원본은 불변이며 이름 변경·줄바꿈 정규화·삭제도 임의로 수행하지 않는다.
+- 합성과 실제 데이터를 명확히 구분한다. 테스트 fixture 외에 합성값을 사용자 화면·실제 분석·성과 보고에 사용하지 않는다.
 - 개인정보, API 키, 비밀정보, 재배포 권리 미확정 자료는 공개 Git에 넣지 않는다.
 - `catalog.csv`, `dictionary.csv`, `manifest.csv`, `merge_registry.csv`를 연결해 사용한다.
 - `.work/candidates/`는 비공개 후보이며 Git 추적하지 않는다. 후보 CSV와 JSON 증거 쌍을 보존한다.
