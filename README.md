@@ -11,7 +11,7 @@
 
 | 누구 | 첫 파일 | 다음 문서 |
 |---|---|---|
-| 신규 팀원 | [첫날 시작](docs/start-here.md) | [팀원 통합 사용 설명서](docs/team-manual.md) |
+| 신규 팀원 | [팀원 통합 착수 가이드](docs/team-onboarding.md) | [첫날 시작](docs/start-here.md) · [팀원 통합 사용 설명서](docs/team-manual.md) |
 | 직무 담당자 | [6인 직무·책임표](docs/guides/six-member-operation.md) | [데이터 착수 가이드](docs/guides/data-acquisition.md) |
 | 코드 구조 확인 | [저장소 구조도](docs/repository-map.md) | [코드 읽기 가이드](docs/code-reading-guide.md) |
 | Git 작업 | [Git 협업 워크플로](docs/guides/git-workflow.md) | [기여 규칙](CONTRIBUTING.md) |

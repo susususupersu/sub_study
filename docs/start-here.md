@@ -2,7 +2,7 @@
 
 > 이 문서는 README 다음에 여는 **실행용 시작 안내**입니다. 상세한 원리·예외·데이터 규칙은 [팀원 통합 사용 설명서](team-manual.md)를 참고하세요.
 
-[시각 가이드 전체](visuals/README.md) · [저장소 구조도](repository-map.md) · [통합 운영설명서](team-manual.md)
+[팀원 통합 착수 가이드](team-onboarding.md) · [시각 가이드 전체](visuals/README.md) · [저장소 구조도](repository-map.md) · [통합 운영설명서](team-manual.md)
 
 ## 전체 진행 흐름
 
