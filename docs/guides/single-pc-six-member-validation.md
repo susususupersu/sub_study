@@ -49,6 +49,10 @@
     $OUT = Join-Path $env:USERPROFILE 'sub_study_single_pc_validation_YYYYMMDD'
     .\.venv\Scripts\python.exe scripts\simulate_six_member_pc.py --output-dir $OUT --python3138 $PY3138
 
+실제 6인 로컬 검증을 실행하려면 `--execute`를 추가한다. 첫 번째 Clone에서 `.venv`를 만들고 나머지 5개 Clone은 해당 환경에 연결한다.
+
+    .\.venv\Scripts\python.exe scripts\simulate_six_member_pc.py --output-dir $OUT --python3138 $PY3138 --execute
+
 기존에 준비한 Python 3.13.8 환경을 재사용하려면 다음과 같이 실행한다.
 
     $SHARED3138 = 'C:\path\to\existing-python-3.13.8-venv'  # 실제 기존 가상환경 경로로 교체
