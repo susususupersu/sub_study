@@ -9,3 +9,6 @@ from src.repository import approved_catalog  # noqa: E402
 
 if __name__ == "__main__":
     print("Approved tables:", len(approved_catalog(domain="management")))
+
+
+print("faksdjfalsdk")
