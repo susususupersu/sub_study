@@ -168,6 +168,7 @@ sub_study/
 - 현재 브랜치의 `data/metadata/`에는 빈 템플릿과 안내만 있습니다. 137개·117개 후보 목록은 현재 활성 파일로 들어 있지 않습니다.
 - PR #49에서 기존 메타데이터 파일 14개가 제거됐습니다. 그 안에는 137개 후보가 들어 있던 `catalog.csv`, `kosis_web_inventory_full.csv`, `domain_assignment_candidates.csv`, `kosis_domain_review_register.csv` 등이 포함됩니다.
 - 삭제된 내용은 Git 이력에서 확인할 수 있지만, 공식 원본 인벤토리로 검증된 최신 목록이라고 간주하면 안 됩니다.
+- PR #49 이전 기준 commit `e46190e`에서 확인한 과거 파일은 `catalog.csv` 137행, `kosis_web_inventory_full.csv` 137행, `domain_assignment_candidates.csv` 137행, `kosis_acquisition_register.csv` 137행, `kosis_domain_review_register.csv` 137행입니다. `kosis_web_inventory_partial.csv`는 81행, `kosis_remaining_metadata_review.csv`는 126행, `kosis_basic_metadata_review.csv`는 11행이었습니다. 서로 다른 목적의 파일이므로 81·126을 117 목록으로 간주하면 안 됩니다.
 - 2026-12-16 현재 Library에서 확인된 `KOSIS 중견기업 기본통계 137개 통계표 직무별 매핑.html`은 137개 행, 11개 원본 카테고리, 직무별 18·19·19·41·27·13개로 표시합니다. 이는 137개 1차 매핑 초안이며 최종 분석량이 아닙니다.
 - 최신 `SUB_STUDY_TEAM_PLAYBOOK_20261216_v6.0`은 137개와 117개 목록을 원본 inventory와 대조하도록 명시합니다. 별도 117개 원본 파일은 현재 Project·Library·Drive 검색에서 찾지 못했습니다. 137개 매핑 HTML의 117번 행은 별도 목록의 총량을 의미하지 않습니다.
 - 117개 목록의 원본이 확보되면 table_id 기준으로 137개 이력 목록과 대조합니다. 확인 전에는 숫자·분류·담당자를 확정하지 않습니다.
