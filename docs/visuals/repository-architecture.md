@@ -23,7 +23,7 @@ flowchart TB
       META -.출처·기간·단위.-> PROC
     end
     subgraph CODE["③ 공통 코드"]
-      SRC["src/\nconfig · team · data · analysis · visualization"]
+      SRC["src/\nconfig · console · team · data · analysis · visualization"]
     end
     subgraph WORK["④ 실제 분석"]
       A1["analysis/01~06/\n직무별 Python 분석"]

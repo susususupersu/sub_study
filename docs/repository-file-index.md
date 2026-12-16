@@ -14,6 +14,7 @@
 | data/reference/ | 원문 정의·선택적 YAML 매핑 |
 | data/processed/ | 정제 CSV |
 | src/README.md | 활성 Python 모듈과 과거 모듈 구분 |
+| src/console.py | 한국어 콘솔 출력 인코딩 보정 |
 | src/data.py | CSV 로딩·정제·병합 보조 |
 | src/analysis.py | 직무별 분석 미리보기 |
 | scripts/setup.bat | Python 3.13.8 환경 설치 |
