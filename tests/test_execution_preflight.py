@@ -1,7 +1,7 @@
 from scripts.check_environment import find_missing_modules, REQUIRED_MODULES
 from scripts.run_all import starter_scripts
-from scripts.setup_data_workspace import _ensure_console_encoding
 from src.config import ROOT
+from src.console import ensure_console_encoding
 import shutil
 
 
@@ -31,7 +31,7 @@ def test_korean_console_output_uses_utf8_when_required():
             self.encoding = encoding
 
     console = FakeConsole()
-    _ensure_console_encoding(console)
+    ensure_console_encoding(console)
     assert console.encoding == "utf-8"
 
 

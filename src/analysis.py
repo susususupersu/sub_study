@@ -1,10 +1,12 @@
 """Small reusable preview helper for the six job-specific analysis starters."""
 from src.config import ROOT
+from src.console import ensure_console_encoding
 from src.data import load_csv
 from src.team import load_team_config
 
 
 def preview_domain(domain):
+    ensure_console_encoding()
     team = load_team_config()
     matches = [
         (index, member)

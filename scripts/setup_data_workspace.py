@@ -3,24 +3,10 @@ import argparse
 import csv
 from pathlib import Path
 import shutil
-import sys
 
 from src.config import ROOT
+from src.console import ensure_console_encoding
 from src.team import load_team_config
-
-
-def _ensure_console_encoding(stream=None):
-    """Keep Korean status text printable on redirected Windows consoles."""
-    stream = sys.stdout if stream is None else stream
-    encoding = getattr(stream, "encoding", None)
-    if not encoding:
-        return
-    try:
-        "데이터".encode(encoding)
-    except (LookupError, UnicodeEncodeError):
-        reconfigure = getattr(stream, "reconfigure", None)
-        if callable(reconfigure):
-            reconfigure(encoding="utf-8")
 
 
 def workspace_status(root=ROOT):
@@ -77,7 +63,7 @@ def initialize_data_workspace(root=ROOT):
 
 
 def print_status(report):
-    _ensure_console_encoding()
+    ensure_console_encoding()
     print("sub_study 데이터 작업공간")
     print(f"원본 CSV: {report['raw_csvs']}")
     print(f"정제 CSV: {report['processed_csvs']}")

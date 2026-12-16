@@ -2,8 +2,9 @@
 
 ## 현재 사용하는 모듈
 - `config.py`: 저장소 루트와 경로
-- `team.py`: 6인 직무·브랜치 설정
-- `data.py`: CSV 읽기·인코딩 처리·정제·안전한 DataFrame 병합
+- `console.py`: 한국어 콘솔 출력 인코딩 보정
+- `team.py`: 6인 직무·브랜치 설정과 검증
+- `data.py`: CSV 읽기·인코딩 처리·안전한 DataFrame 병합
 - `analysis.py`: 직무별 데이터 미리보기와 기본 요약
 - `visualization.py`: 공통 시각화 보조
 
