@@ -92,7 +92,7 @@ main{width:100%;overflow-wrap:anywhere} .grid>*{min-width:0} .quick{display:flex
  <div class="quick"><a href="#first">처음 설치하기</a><a href="#daily">오늘 작업 시작</a><a href="#practice">첫 분석 따라 하기</a><a href="#help">오류 해결</a></div>
 <label for="role"><b>내 직무 선택　</b></label><select id="role"><option value="">멤버 번호를 선택하세요</option><option value="1">01 · 기업구조</option><option value="2">02 · 경영</option><option value="3">03 · 고용·인재</option><option value="4">04 · 투자·혁신</option><option value="5">05 · 시장·성장</option><option value="6">06 · 재무·회계</option></select>
 <div id="my" aria-live="polite" class="callout">멤버 번호는 <a href="#members">7장 직무표</a>에서 확인하세요. 선택하면 내 브랜치와 폴더가 여기에 표시됩니다.</div><div class="pills"><span class="pill">Python 3.13.8</span><span class="pill">VS Code</span><span class="pill">CSV</span><span class="pill">GitHub</span><span class="pill">Streamlit</span><span class="pill">기간 없는 진척도 관리</span></div>
- <div class="callout warn"><strong><a href="https://github.com/susususupersu/sub_study/pull/56">2026년 12월 16일 · PR #56</a></strong>　 이 문서와 설정 스크립트는 새 운영 기준을 반영합니다. 환경·협업 변경과 저장소 구조 검토를 분리했습니다. Project #1의 실제 설정 반영 여부는 별도 확인이 필요합니다. 실제 화면 적용 전까지는 설계안과 현재 화면을 구분해 주세요.</div>
+ <div class="callout warn"><strong><a href="https://github.com/susususupersu/sub_study/pull/56">2026년 12월 16일 · PR #56</a></strong>　 이 문서와 설정 스크립트는 새 운영 기준을 반영합니다. 환경·협업 변경과 저장소 구조 검토를 분리했습니다. 프로젝트 보드에서 직무와 진행 단계를 확인하세요.</div>
 </div>
 
 <section id="first"><h2>첫날　내 PC에서 처음 실행하기</h2><p class="lead">Windows · GitHub Desktop · VS Code의 PowerShell 기준입니다. 이미 설치했다면 <a href="#daily">매일 작업 순서</a>로 이동하세요.</p>
@@ -186,19 +186,11 @@ Get-Content .\.python-version</pre>
  <tr><td>M6</td><td>#18, #19</td><td>Dashboard·보고서·발표</td></tr>
  <tr><td>M7</td><td>#20</td><td>개인·팀 포트폴리오</td></tr></table>
  <p><strong>운영 원칙:</strong> Milestone Due date는 비워둡니다. 순서는 기본 흐름일 뿐, 앞 단계가 완벽히 끝나야 다음 단계를 시작할 수 있다는 뜻은 아닙니다.</p>
- <details><summary>관리자용: 기존 Project #1을 새 구조로 바꾸는 순서</summary>
-  <ol>
-   <li>현재 Project 카드와 8개 필드 값을 먼저 내보내거나 기록합니다. 의미 있는 기존 값은 삭제하지 않습니다.</li>
-   <li>Status 6개 중 Ready·Review·Approval에 있는 카드를 하나씩 확인해 Backlog / In Progress / Done 중 실제 상태에 맞게 옮깁니다. 일괄 자동 변환하지 않습니다.</li>
-   <li>전체 업무 View는 유지합니다. 진행 보드는 진척도 보드로 정리하고, 4주 로드맵·검수·승인·장애 업무 View는 새 3개 View 구성에 맞춰 정리합니다.</li>
-   <li>기존 필드 중 Priority와 Area는 유지합니다. Review owner, Start date, Due date, Effort는 더 이상 사용하지 않습니다.</li>
-   <li>Member와 Work type은 새 단일 선택 필드로 만들고, KOSIS table ID와 Data path는 텍스트 필드로 만듭니다.</li>
-   <li>Blocker는 Note, Evidence는 Output link로 이름을 바꾸는 방안을 우선 검토합니다. 이름 변경이 불가능하면 기존 값을 보존한 후 새 필드를 만들고, 기존 필드는 확인 후 정리합니다.</li>
-   <li>Milestone M0~M7의 이름과 설명을 새 대분류로 정리하고 Due date는 비워둡니다.</li>
-   <li>Project Workflow 4개 자동화는 별도 요청이 없는 한 그대로 유지합니다.</li>
-  </ol>
-  <p class="note">실제 Project #1에는 아직 위 변경을 적용하지 않았습니다. 기존 값 보존과 카드 상태 매핑을 확인한 후 관리자 UI에서 진행해야 합니다.</p>
- </details>
+ <details><summary>내 업무 카드를 찾고 진행 상황을 기록하는 방법</summary>
+ <ol><li><a href="https://github.com/orgs/susususupersu/projects/1/views/1">전체 업무</a>에서 Member로 본인 번호와 Common을 확인합니다. Member는 직무 번호이며 GitHub 계정 배정과 별개입니다.</li>
+ <li><a href="https://github.com/orgs/susususupersu/projects/1/views/2">진척도 보드</a>에서 실제 시작한 카드만 In Progress로 옮깁니다. 진행에 막힌 내용은 Note에 적습니다.</li>
+ <li><a href="https://github.com/orgs/susususupersu/projects/1/views/3">단계별 로드맵</a>에서 M0~M7 행과 상태 열을 함께 읽습니다. 예를 들어 M4 행의 In Progress 열은 분석 중인 업무입니다.</li>
+ <li>실제로 사용한 표 ID와 경로, 결과 링크를 기록하고 이슈의 완료 기준을 충족하면 Done으로 옮깁니다.</li></ol></details>
  <h3>Status 3개</h3>
  <table><tr><th>Status</th><th>의미</th><th>언제 바꾸나?</th></tr>
  <tr><td><span class="tag">Backlog</span></td><td>아직 시작 전</td><td>업무를 등록했지만 착수하지 않은 상태</td></tr>
@@ -220,7 +212,7 @@ Get-Content .\.python-version</pre>
  <tr><td><strong>Output link</strong></td><td>Commit / PR / 결과 파일 URL</td><td>결과나 증거를 바로 열 수 있는 링크</td></tr>
  <tr><td><strong>Note</strong></td><td>짧은 메모</td><td>필요한 설명만 간단히 기록</td></tr></table>
  <p class="note">기본 필드인 Status, Assignees, Milestone, Labels 등은 위 8개 사용자 정의 필드와 별도로 사용합니다. 기존 Review owner, Start date, Due date, Effort, Blocker, Evidence는 새 기준에서 제외합니다.</p>
- <div class="callout warn"><strong>실제 Project 적용 상태:</strong> 위 구성은 새 목표 명세입니다. 현재 Project #1의 실제 Status 6개·View 5개·기존 사용자 정의 필드 8개는 아직 바뀌지 않았습니다. 저장소 스크립트는 기존 필드/뷰를 감지하면 삭제나 부분 변경 없이 중단하도록 보호했습니다.</div>
+ <div class="callout">2026년 12월 16일 적용 확인 · 상태 3개, 화면 3개, 사용자 정의 필드 8개. 카드 19개 중 초기 업무 18개에 Member와 Work type을 연결했습니다.</div>
 </section>
 
 <section id="workflow">
