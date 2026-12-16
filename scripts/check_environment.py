@@ -8,8 +8,8 @@ REQUIRED_MODULES = (
     "pandas",
     "scipy",
     "matplotlib",
-    "plotly",
     "streamlit",
+    "plotly",
     "yaml",
 )
 
