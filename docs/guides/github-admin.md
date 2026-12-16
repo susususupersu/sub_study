@@ -1,58 +1,47 @@
 # GitHub 관리자 설정 안내
 
-이 문서는 저장소 관리자용입니다. 팀원은 Project 카드와 Issue를 사용하되 Ruleset·Workflow·Project 구조를 임의로 바꾸지 않습니다.
+이 문서는 관리자 참고용입니다. 팀원이 사용하는 방법은 [단일 팀 사용 가이드](../team-guide.html)를 기준으로 합니다.
 
 ## 1. main Ruleset
-
-2026-12-16 읽기 전용으로 확인한 Ruleset:
-
+2026-12-16 읽기 전용 확인 기록:
 - 이름: Protect main from deletion and force pushes
 - ID: 29011117
 - 대상: refs/heads/main
 - 상태: active
-- main 삭제 방지
-- non-fast-forward 방지
-- PR 필수
+- main 삭제 방지, non-fast-forward 방지, PR 필수
 - required approving review count = 0
 - 필수 status check 없음
-- 허용 Merge 방식: merge / squash / rebase
+- Merge 방식: merge / squash / rebase 허용
+- 추가 조건 require_extra_approval_for_unattributed_changes 활성
+- Branch Protection API는 연결 권한 제한으로 403을 반환했으므로 별도 설정 상세는 미확인.
+이번 작업에서 Ruleset·Branch Protection을 변경하지 않았습니다.
 
-추가 조건 require_extra_approval_for_unattributed_changes가 활성화되어 있습니다. Branch Protection API는 연결 권한 제한으로 403을 반환했으므로 별도 Branch Protection 상세 상태는 확인하지 못했습니다. 실제 Merge가 차단되면 관리자 UI에서 원인을 확인하고 임의 우회하지 않습니다.
+## 2. 팀 협업 정책
+- 본인 고정 브랜치 work/member-01~06 사용
+- main 직접 Push 금지
+- PR 작성자는 자기 PR 직접 Merge 가능
+- 동료 리뷰는 선택 사항, 필수 Approve 아님
+- Force Push·공유 이력 재작성·타인 브랜치 삭제 금지
 
-브랜치 설정은 이번 작업에서 변경하지 않았습니다.
+## 3. Project #1 목표 구성
+| 구분 | 목표 |
+|---|---|
+| Status | Backlog / In Progress / Done |
+| View | 전체 업무 / 진척도 보드 / 단계별 로드맵 |
+| Milestone | M0~M7 기간 없는 대분류, Due date 없음 |
+| 사용자 정의 필드 8개 | Member / Priority / Area / Work type / KOSIS table ID / Data path / Output link / Note |
+| 제외 | 검수·승인 View, 장애 업무 View, Start/Due date, Effort, Blocker, Review owner, Evidence |
 
-## 2. 작성자 직접 Merge 정책
+기본 GitHub 필드 Status·Assignees·Milestone·Labels는 별도로 활용합니다. 단계별 로드맵은 Board 형태로 Milestone 기준 그룹, 진척도 보드는 Status 기준 그룹으로 구성합니다.
 
-- PR 작성자는 자기 PR을 직접 Merge할 수 있습니다.
-- 동료 Approve는 필수 조건이 아닙니다.
-- 동료 검토는 품질 향상을 위한 선택 절차입니다.
-- main 직접 Push는 금지합니다.
-- 고정 브랜치 work/member-01~06은 Merge 후에도 유지합니다.
+**실제 UI 적용 상태:** 이번 작업은 저장소 문서와 설정 스크립트만 새 기준으로 변경했습니다. Organization Project #1의 실제 View·Status·Field·Milestone은 수정하지 않았습니다. 현재 UI는 이전 5개 View·6개 Status·8개 사용자 정의 필드 구성이 남아 있을 수 있습니다. UI 적용 후 실제 화면에서 확인해야 합니다.
 
-## 3. GitHub Actions
+## 4. Project 자동화
+마지막 실사 기록에서 확인한 활성 Project Workflow 4개는 Auto-add to project, Auto-add sub-issues to project, Auto-close issue, Item added to project입니다. 이번 작업에서 이 자동화는 변경하지 않았습니다.
 
-2026-12-16 CI 제거 결정 이후 PR 브랜치에서 유지하는 관리자용 Workflow:
-
-| Workflow 파일 | 역할 | 실행 주의 |
-|---|---|---|
-| bootstrap-tracking.yml | Issue·Milestone·Label 구성안 미리보기 | 읽기 전용 출력. 원격 항목을 생성하지 않음 |
-| bootstrap-org-project.yml | Organization Project 설정 | 기본 dry-run. apply는 실제 Project 변경 |
-
-두 Workflow는 workflow_dispatch 수동 실행이며 main에서만 동작하도록 제한되어 있습니다.
-
-bootstrap-org-project.yml은 apply=true와 별도 SUB_STUDY_PROJECT_TOKEN이 있어야 실제 변경합니다. 조직 Project 변경은 별도 승인 후 관리자만 실행합니다.
-
-validate.yml은 CI 제거 결정에 따라 삭제합니다. snapshot.yml은 PR #56에서 이미 제외된 상태입니다. main은 PR #56 병합 전까지 과거 파일을 유지할 수 있습니다.
-
-## 4. Project Workflow와 Actions 구분
-
-Project Workflow는 Project 카드·Status를 자동 관리합니다. GitHub Actions는 코드나 스크립트를 실행합니다. 두 기능을 같은 것으로 취급하지 않습니다.
-
-Project #1은 마지막 확인 기록 기준 View 5개, Status 6개, 사용자 정의 필드 8개, Workflow 7개 중 4개 활성입니다. 세부 조건 변경 전 실제 UI를 확인합니다.
-
-## 5. 관리자 변경 원칙
-
-- Issue·Milestone·Label·Project·Ruleset·계정 권한은 변경 전 대상과 영향 범위를 확인합니다.
-- Project Workflow와 Actions는 기본 설정을 보존합니다.
-- 조직 Project apply, 권한·계정 변경, Release·외부 공개는 별도 승인 대상으로 둡니다.
-- 기존 Git 이력과 6개 고정 브랜치를 보존합니다.
+## 5. GitHub Actions
+- bootstrap-tracking.yml: Milestone·Issue·Label 구성안 미리보기, 읽기 전용
+- bootstrap-org-project.yml: 새 Project 구성 또는 읽기 전용 확인을 위한 관리자 Workflow
+- validate.yml은 CI 제거 결정에 따라 작업 브랜치에서 삭제
+- tests/, 테스트 전용 pyproject.toml 제거
+- Project bootstrap 스크립트는 기존 Review owner/Start date/Due date/Effort/Blocker/Evidence 필드나 과거 View가 감지되면 기존 데이터를 삭제·변경하지 않고 중단하도록 보호함

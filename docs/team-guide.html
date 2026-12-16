@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="sub_study 6인 중견기업 데이터 분석 프로젝트의 GitHub·Python·CSV·협업·포트폴리오 통합 사용 설명서">
+<title>sub_study | 팀 사용 가이드</title>
+<style>
+:root{--ink:#17233a;--muted:#62718a;--line:#dce3ec;--paper:#f4f7fb;--white:#fff;--navy:#14233d;--blue:#2865bd;--blue-soft:#eaf2ff;--green:#19734a;--amber:#946200;--red:#9a3939;--radius:15px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.72 "Pretendard","Noto Sans KR","Malgun Gothic",Arial,sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.layout{display:grid;grid-template-columns:265px minmax(0,1fr);min-height:100vh}
+aside{background:var(--navy);color:#fff;padding:26px 18px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{padding:0 10px 22px;border-bottom:1px solid #34445f;margin-bottom:18px}
+.brand .mark{font-size:12px;letter-spacing:.13em;color:#a9c6f3;font-weight:800}
+.brand h1{font-size:23px;line-height:1.3;margin:8px 0 4px}
+.brand p{font-size:12px;color:#bdc9dc;margin:0}
+nav{display:grid;gap:4px}
+nav a{display:block;padding:8px 11px;border-radius:9px;color:#dbe5f5;font-size:13px}
+nav a:hover,nav a.active{background:#263d60;color:#fff;text-decoration:none}
+.nav-caption{font-size:10px;letter-spacing:.12em;color:#8fa6c6;padding:17px 11px 4px;text-transform:uppercase}
+.side-note{font-size:11px;color:#aebbd0;line-height:1.6;border-top:1px solid #34445f;padding:16px 10px;margin-top:20px}
+main{min-width:0;padding:38px clamp(20px,4vw,58px) 80px;max-width:1200px}
+.hero{background:linear-gradient(135deg,#fff 0%,#edf4ff 100%);border:1px solid var(--line);border-radius:22px;padding:32px;margin-bottom:25px}
+.kicker{font-size:11px;letter-spacing:.14em;font-weight:800;color:var(--blue)}
+.hero h2{font-size:clamp(27px,4vw,40px);line-height:1.2;margin:9px 0 12px}
+.hero p{max-width:760px;color:#4e6079;margin:0}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pill{display:inline-flex;align-items:center;border:1px solid #cfdaeb;background:#fff;color:#31435e;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
+.callout{border-left:4px solid var(--blue);background:var(--blue-soft);padding:13px 16px;border-radius:0 10px 10px 0;margin:18px 0;color:#24446f}
+.callout.warn{border-left-color:#d49a25;background:#fff7e7;color:#6c4d11}
+section{scroll-margin-top:20px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin:20px 0;box-shadow:0 3px 12px rgba(23,35,58,.035)}
+section h2{font-size:23px;line-height:1.35;margin:0 0 8px}
+section h3{font-size:17px;margin:24px 0 8px}
+section h4{font-size:14px;margin:17px 0 6px}
+.lead{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{border:1px solid var(--line);border-radius:12px;padding:15px;background:#fff}
+.card h3,.card h4{margin:0 0 7px}
+.card p{margin:0;color:#56667d;font-size:13px}
+.card .num{font-size:12px;color:var(--blue);font-weight:800;letter-spacing:.08em}
+table{width:100%;border-collapse:collapse;margin:13px 0 18px;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:10px 11px;text-align:left;vertical-align:top}
+th{background:#f2f5f9;color:#35445a;font-weight:800}
+td small,.muted{color:var(--muted)}
+code,pre{font-family:Consolas,"Cascadia Code",monospace}
+code{background:#eef2f7;padding:2px 5px;border-radius:5px;font-size:.92em}
+pre{overflow:auto;background:#14233d;color:#eaf1fb;border-radius:11px;padding:16px;font-size:12px;line-height:1.65}
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:16px 0}
+.flow .step{flex:1 1 130px;min-width:120px;border:1px solid #cbd8e8;border-radius:10px;background:#f8fbff;padding:12px;text-align:center;font-size:12px;font-weight:700}
+.flow .arrow{align-self:center;color:#7990ae;font-weight:900}
+.tag{display:inline-block;border-radius:6px;padding:3px 7px;background:#edf2f8;color:#455772;font-size:11px;font-weight:700}
+.tag.green{background:#e8f6ee;color:#17623f}.tag.amber{background:#fff3d8;color:#805a0c}.tag.red{background:#faeaea;color:#8b3333}
+ul,ol{padding-left:22px}li{margin:5px 0}
+.checklist{list-style:none;padding:0;display:grid;gap:7px}
+.checklist li{padding-left:27px;position:relative}
+.checklist li:before{content:"□";position:absolute;left:2px;top:0;color:#5576a5;font-size:18px;font-weight:700}
+details{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:11px 0;background:#fbfcfe}
+summary{cursor:pointer;font-weight:800;color:#31435e}
+.note{font-size:12px;color:var(--muted)}
+.member{border-top:3px solid #7ea4d9}
+.footer{padding:25px 8px;color:var(--muted);font-size:12px;text-align:center}
+@media(max-width:850px){.layout{grid-template-columns:1fr}aside{position:relative;height:auto;padding:16px}nav{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-caption,.side-note{display:none}.brand{padding-bottom:12px;margin-bottom:10px}main{padding:18px 14px 50px}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid,.grid.three{grid-template-columns:1fr}.hero,section{padding:20px}.flow{display:grid;grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg);justify-self:center}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+ <div class="brand"><div class="mark">SUB_STUDY · TEAM HANDBOOK</div><h1>팀 사용 가이드</h1><p>처음부터 따라 하는 GitHub · Python · 데이터 분석</p></div>
+ <nav>
+  <div class="nav-caption">시작하기</div>
+  <a href="#start">처음 읽기</a><a href="#project">프로젝트 이해</a>
+  <div class="nav-caption">업무 운영</div>
+  <a href="#github">GitHub 기능</a><a href="#board">Project 보드·로드맵</a><a href="#workflow">실제 협업 순서</a>
+  <div class="nav-caption">분석하기</div>
+  <a href="#repository">저장소 구조</a><a href="#data">데이터 작업</a><a href="#members">6개 직무</a><a href="#code">Python·src·import</a><a href="#dashboard">Dashboard</a>
+  <div class="nav-caption">결과 만들기</div>
+  <a href="#portfolio">포트폴리오</a><a href="#checklist">팀 체크리스트</a><a href="#faq">용어·주의사항</a>
+ </nav>
+ <div class="side-note">기간이 아니라 대분류별 진척도로 운영합니다.<br>팀원은 이 HTML 하나를 기본 설명서로 사용합니다.</div>
+</aside>
+<main>
+<div class="hero" id="start">
+ <div class="kicker">ONE FILE · BEGINNER FRIENDLY</div>
+ <h2>sub_study<br>6인 데이터 분석 프로젝트</h2>
+ <p>이 문서는 팀원이 GitHub를 처음 사용하더라도 프로젝트가 무엇인지, 어디서 작업하는지, 데이터를 어떻게 분석하고 결과를 어떻게 남기는지 실제 순서대로 안내합니다.</p>
+ <div class="pills"><span class="pill">Python 3.13.8</span><span class="pill">VS Code</span><span class="pill">CSV</span><span class="pill">GitHub</span><span class="pill">Streamlit</span><span class="pill">기간 없는 진척도 관리</span></div>
+ <div class="callout warn"><strong>현재 적용 상태:</strong> 이 문서와 설정 스크립트는 새 운영 기준을 반영합니다. PR #56은 아직 main에 병합되지 않았고, Organization Project #1의 실제 View·Status·Field도 아직 변경되지 않았습니다. 실제 화면 적용 전까지는 설계안과 현재 화면을 구분해 주세요.</div>
+</div>
+
+<section id="project">
+ <h2>1. 우리가 만드는 프로젝트</h2>
+ <p class="lead">6명이 각자 회사의 직무 관점에서 중견기업 통계를 분석하고, 결과를 비교·통합해 Dashboard와 보고서, 포트폴리오를 만듭니다.</p>
+ <div class="grid three">
+  <div class="card"><div class="num">01 · 데이터</div><h3>KOSIS 통계표</h3><p>필요한 통계표를 직접 탐색하고 선택합니다. 실제 다운로드한 CSV만 분석합니다.</p></div>
+  <div class="card"><div class="num">02 · 분석</div><h3>6개 직무</h3><p>기업구조·경영·인사·투자혁신·시장성장·재무회계 관점으로 분석합니다.</p></div>
+  <div class="card"><div class="num">03 · 결과</div><h3>통합 산출물</h3><p>비교 가능한 결과를 모아 Dashboard, 보고서, 발표, 개인·팀 포트폴리오를 만듭니다.</p></div>
+ </div>
+ <h3>공통 개발환경</h3>
+ <table><tr><th>구분</th><th>사용 도구</th><th>설명</th></tr>
+ <tr><td>코드 작성</td><td>VS Code + Python 3.13.8</td><td>각자 Python 파일(.py)을 작성합니다.</td></tr>
+ <tr><td>데이터</td><td>CSV + pandas</td><td>원본과 정제본을 구분합니다.</td></tr>
+ <tr><td>협업</td><td>GitHub + GitHub Desktop</td><td>Issue, Commit, PR, Merge로 협업합니다.</td></tr>
+ <tr><td>결과 화면</td><td>Streamlit</td><td>직무별 분석 결과를 화면으로 보여줍니다.</td></tr>
+ <tr><td>AI</td><td>선택 사항</td><td>무료 AI를 선택적으로 사용하며 AI 없이도 모든 업무가 가능해야 합니다.</td></tr></table>
+ <p><strong>공통 환경에서 제외:</strong> Jupyter/Notebook, SQL/PostgreSQL, 공통 Ollama·로컬 AI, 초기 ML. 개인이 다른 AI 도구를 선택적으로 활용하는 것은 별개입니다.</p>
+ <div class="callout">Python 3.13.8은 PR #56의 작업 브랜치에 반영되어 있습니다. main은 PR 병합 전까지 기존 Python 3.12 설정일 수 있으므로, 팀 전체 전환 완료로 오해하지 마세요.</div>
+</section>
+
+<section id="github">
+ <h2>2. GitHub 기능을 쉽게 이해하기</h2>
+ <p class="lead">GitHub는 파일 저장소이면서 업무 관리와 협업 기록을 남기는 공간입니다.</p>
+ <table><tr><th>기능</th><th>쉽게 말하면</th><th>우리 팀에서 하는 일</th></tr>
+ <tr><td><strong>Repository</strong></td><td>프로젝트 전체 저장소</td><td><code>sususususupersu/sub_study</code> 코드·문서·결과물 보관</td></tr>
+ <tr><td><strong>Branch</strong></td><td>개인 작업 공간</td><td>각자 <code>work/member-01~06</code>에서 작업</td></tr>
+ <tr><td><strong>Commit</strong></td><td>작업 저장 기록</td><td>무엇을 바꿨는지 제목과 함께 기록</td></tr>
+ <tr><td><strong>Push</strong></td><td>내 작업을 GitHub로 올리기</td><td>본인 브랜치에 변경 내용 공유</td></tr>
+ <tr><td><strong>Fetch / Pull</strong></td><td>원격 최신 변경 가져오기</td><td>최신 main과 다른 팀원의 통합 변경 확인</td></tr>
+ <tr><td><strong>Issue</strong></td><td>해야 할 일 카드</td><td>분석·데이터·개발·문서 업무를 등록</td></tr>
+ <tr><td><strong>Label</strong></td><td>업무 분류 꼬리표</td><td>유형(type), 직무영역(area), 우선순위(priority) 표시</td></tr>
+ <tr><td><strong>Milestone</strong></td><td>큰 업무 단계 묶음</td><td>기간 없이 M0~M7 대분류로 진행 상황 관리</td></tr>
+ <tr><td><strong>Project</strong></td><td>업무 현황판</td><td>Issue를 모아 전체·진척도·단계별로 확인</td></tr>
+ <tr><td><strong>Pull Request(PR)</strong></td><td>내 작업을 main에 합치는 요청</td><td>변경 목적·파일·실행 결과를 적고 Merge</td></tr>
+ <tr><td><strong>Merge</strong></td><td>작업을 main에 합치기</td><td>작성자가 자기 PR을 직접 Merge 가능</td></tr>
+ <tr><td><strong>GitHub Actions</strong></td><td>저장소에서 실행되는 자동 작업</td><td>관리자용 수동 설정 도구 2개 유지</td></tr>
+ <tr><td><strong>Project Workflow</strong></td><td>Project 카드 자동화</td><td>열린 Issue 자동 추가, 카드 상태 자동 변경 등</td></tr>
+ <tr><td><strong>Ruleset</strong></td><td>브랜치 보호 규칙</td><td>main 삭제·강제 이력 변경 방지와 PR 정책</td></tr></table>
+ <h3>Actions와 Project Workflow는 다릅니다</h3>
+ <div class="grid">
+  <div class="card"><h3>GitHub Actions</h3><p>코드나 Python 스크립트를 실행하는 자동화입니다. 현재는 CI를 제거했고, 관리자용 수동 Workflow 2개만 유지합니다.</p></div>
+  <div class="card"><h3>Project Workflow</h3><p>Project 카드의 자동 추가·상태 변경을 관리합니다. 마지막 확인 기록의 활성 4개 자동화는 별도 변경 없이 보존 대상입니다.</p></div>
+ </div>
+ <div class="callout">현재 <code>validate.yml</code>, <code>tests/</code>, 테스트용 <code>pyproject.toml</code>은 제거 결정에 따라 작업 브랜치에서 제외했습니다. 자동 CI 결과가 표시되지 않는 것이 정상입니다.</div>
+</section>
+
+<section id="board">
+ <h2>3. Project 보드와 기간 없는 로드맵</h2>
+ <p class="lead">일정표가 아니라 어떤 큰 단계에서 어떤 업무가 진행 중인지 확인하는 보드입니다.</p>
+ <h3>Milestone M0~M7</h3>
+ <div class="grid">
+  <div class="card"><div class="num">M0</div><h3>프로젝트 방향·역할·협업 기반</h3><p>프로젝트 목적, 6개 직무, GitHub 사용 기준</p></div>
+  <div class="card"><div class="num">M1</div><h3>개발환경·작업공간</h3><p>Python 3.13.8, VS Code, GitHub, CSV 폴더</p></div>
+  <div class="card"><div class="num">M2</div><h3>데이터 탐색·선정</h3><p>KOSIS 통계표 탐색, 분석 질문, 필요한 표 선택</p></div>
+  <div class="card"><div class="num">M3</div><h3>데이터 수집·전처리</h3><p>CSV 수동 다운로드, 원본 보존, 변환·정리</p></div>
+  <div class="card"><div class="num">M4</div><h3>직무별 데이터 분석</h3><p>6개 직무별 EDA·통계 분석</p></div>
+  <div class="card"><div class="num">M5</div><h3>통합 분석·비교</h3><p>비교 가능한 결과 연결, 종합 해석</p></div>
+  <div class="card"><div class="num">M6</div><h3>Dashboard·보고서·발표</h3><p>시각화, Streamlit, 보고서, 발표자료</p></div>
+  <div class="card"><div class="num">M7</div><h3>개인·팀 포트폴리오</h3><p>실제 기여와 팀 성과를 증거와 함께 정리</p></div>
+ </div>
+ <p><strong>운영 원칙:</strong> Milestone Due date는 비워둡니다. 순서는 기본 흐름일 뿐, 앞 단계가 완벽히 끝나야 다음 단계를 시작할 수 있다는 뜻은 아닙니다.</p>
+ <h3>Status 3개</h3>
+ <table><tr><th>Status</th><th>의미</th><th>언제 바꾸나?</th></tr>
+ <tr><td><span class="tag">Backlog</span></td><td>아직 시작 전</td><td>업무를 등록했지만 착수하지 않은 상태</td></tr>
+ <tr><td><span class="tag">In Progress</span></td><td>진행 중</td><td>실제로 작업을 시작했을 때</td></tr>
+ <tr><td><span class="tag green">Done</span></td><td>완료</td><td>Issue에 적은 작업 결과가 끝났을 때</td></tr></table>
+ <h3>View 3개</h3>
+ <table><tr><th>View</th><th>형태</th><th>사용법</th></tr>
+ <tr><td>전체 업무</td><td>Table</td><td>모든 Issue와 담당·유형·결과 링크를 한 번에 확인</td></tr>
+ <tr><td>진척도 보드</td><td>Board</td><td>Status 기준으로 묶어 시작 전·진행 중·완료 확인</td></tr>
+ <tr><td>단계별 로드맵</td><td>Board</td><td>Milestone 기준으로 묶어 대분류별 진행 확인</td></tr></table>
+ <h3>사용자 정의 필드 8개</h3>
+ <table><tr><th>필드</th><th>입력 예시</th><th>설명</th></tr>
+ <tr><td><strong>Member</strong></td><td>Common / M1~M6</td><td>담당 팀원 슬롯. GitHub 계정 연결 전에도 M1~M6로 구분</td></tr>
+ <tr><td><strong>Priority</strong></td><td>High / Normal / Low</td><td>업무 중요도. 모든 일을 High로 두지 않기</td></tr>
+ <tr><td><strong>Area</strong></td><td>structure / management / employment / innovation / market / finance / common / integration</td><td>업무가 관련된 직무·공통 영역</td></tr>
+ <tr><td><strong>Work type</strong></td><td>Operation / Data / Analysis / Development / Visualization / Documentation / Portfolio</td><td>업무 종류</td></tr>
+ <tr><td><strong>KOSIS table ID</strong></td><td>예: 실제 선택한 table_id</td><td>관련 통계표가 있을 때만 입력</td></tr>
+ <tr><td><strong>Data path</strong></td><td><code>data/processed/01_structure/...</code></td><td>관련 CSV 경로</td></tr>
+ <tr><td><strong>Output link</strong></td><td>Commit / PR / 결과 파일 URL</td><td>결과나 증거를 바로 열 수 있는 링크</td></tr>
+ <tr><td><strong>Note</strong></td><td>짧은 메모</td><td>필요한 설명만 간단히 기록</td></tr></table>
+ <p class="note">기본 필드인 Status, Assignees, Milestone, Labels 등은 위 8개 사용자 정의 필드와 별도로 사용합니다. 기존 Review owner, Start date, Due date, Effort, Blocker, Evidence는 새 기준에서 제외합니다.</p>
+ <div class="callout warn"><strong>실제 Project 적용 상태:</strong> 위 구성은 새 목표 명세입니다. 현재 Project #1의 실제 Status 6개·View 5개·기존 사용자 정의 필드 8개는 아직 바뀌지 않았습니다. 저장소 스크립트는 기존 필드/뷰를 감지하면 삭제나 부분 변경 없이 중단하도록 보호했습니다.</div>
+</section>
+
+<section id="workflow">
+ <h2>4. 실제 협업 순서</h2>
+ <p class="lead">복잡한 승인 단계 없이 Issue에서 시작해 본인 브랜치 작업, PR, 직접 Merge, 결과 기록 순서로 진행합니다.</p>
+ <div class="flow">
+  <div class="step">① Issue 확인<br><small>할 일·완료 기준</small></div><div class="arrow">→</div>
+  <div class="step">② 내 브랜치<br><small>work/member-XX</small></div><div class="arrow">→</div>
+  <div class="step">③ 코드·데이터 작업<br><small>실제 실행</small></div><div class="arrow">→</div>
+  <div class="step">④ Commit / Push<br><small>작업 기록 공유</small></div><div class="arrow">→</div>
+  <div class="step">⑤ PR 생성<br><small>base = main</small></div><div class="arrow">→</div>
+  <div class="step">⑥ 직접 Merge<br><small>작성자 수행</small></div><div class="arrow">→</div>
+  <div class="step">⑦ 기록 갱신<br><small>Issue·Project·Portfolio</small></div>
+ </div>
+ <h3>초보자용 실제 순서</h3>
+ <ol>
+  <li>GitHub에서 본인 담당 Issue를 열고 목적과 완료 기준을 읽습니다.</li>
+  <li>GitHub Desktop에서 본인 고정 브랜치 <code>work/member-01</code>~<code>work/member-06</code>을 선택합니다.</li>
+  <li>필요한 CSV나 Python 파일을 수정합니다. 원본 CSV는 수정하지 않습니다.</li>
+  <li>변경한 Python 파일을 직접 실행하고 결과가 예상대로 나오는지 확인합니다.</li>
+  <li>GitHub Desktop에서 변경 파일을 확인하고 Commit합니다. 예: <code>기업구조 EDA, M1</code>.</li>
+  <li><strong>Push origin</strong>을 눌러 본인 브랜치에 올립니다.</li>
+  <li>Pull Request를 만들 때 base는 <code>main</code>, compare는 본인 브랜치로 선택합니다.</li>
+  <li>PR 본문에 목적, 연결 Issue, 변경 파일, 직접 실행한 내용, 결과와 한계를 적습니다.</li>
+  <li>작성자가 본인 PR을 직접 Merge합니다. 동료 리뷰는 선택적으로 받을 수 있습니다.</li>
+  <li>Merge 후 Issue와 Project 상태를 실제 진행에 맞게 갱신하고 포트폴리오에 링크를 기록합니다.</li>
+ </ol>
+ <div class="callout warn">main 직접 Push, Force Push, 공유 이력 재작성, 타인 브랜치 변경·삭제는 금지합니다. 문제가 생기면 강제 초기화하지 말고 현재 상태를 보존한 채 팀에 공유합니다.</div>
+</section>
+
+<section id="repository">
+ <h2>5. 저장소 구조</h2>
+ <p class="lead">폴더 이름만 외우지 말고, 무엇을 저장하는 곳인지 이해하면 됩니다.</p>
+ <pre>sub_study/
+├── README.md                 # 프로젝트 첫 화면
+├── AGENTS.md                 # 공통 작업 규칙
+├── config/
+│   └── team.json             # 6인 직무·브랜치·경로 기준
+├── scripts/
+│   ├── setup.bat / setup.sh  # 개발환경 설치
+│   ├── check_environment.py # Python 환경 확인
+│   ├── setup_data_workspace.py # 데이터 폴더·목록 준비
+│   ├── convert_csv.py       # CSV 인코딩 변환
+│   └── run_all.py           # 공통 시작 파일 실행
+├── data/
+│   ├── original/             # KOSIS 원본 CSV
+│   ├── metadata/             # 실제 수집한 표 기록
+│   └── processed/            # 변환·정제 CSV
+├── src/                      # 여러 팀원이 같이 쓰는 Python 함수
+├── analysis/
+│   ├── 01_structure/         # M1 기업구조
+│   ├── 02_management/        # M2 경영
+│   ├── 03_employment/        # M3 고용·인재
+│   ├── 04_innovation/        # M4 투자·혁신
+│   ├── 05_market/            # M5 시장·성장
+│   ├── 06_finance/           # M6 재무·회계
+│   ├── 99_integration/       # 직무 결과 통합 확인
+│   └── members/              # 개인 연습·재사용 모듈
+├── dashboard/                # Streamlit 화면
+├── outputs/                  # 표·그래프·보고서
+├── portfolio/                # 개인·팀 포트폴리오
+└── docs/team-guide.html      # 팀 공통 단일 사용설명서</pre>
+ <table><tr><th>폴더</th><th>언제 쓰나?</th></tr>
+ <tr><td><code>config/</code></td><td>내 직무와 경로, 팀 기준을 확인할 때</td></tr>
+ <tr><td><code>scripts/</code></td><td>설치, CSV 변환, 데이터 폴더 준비처럼 반복 작업할 때</td></tr>
+ <tr><td><code>data/original/</code></td><td>KOSIS에서 받은 원본을 그대로 보관할 때</td></tr>
+ <tr><td><code>data/metadata/</code></td><td>실제로 받은 표의 ID와 출처를 기록할 때</td></tr>
+ <tr><td><code>data/processed/</code></td><td>분석에 사용할 변환·정제 CSV를 저장할 때</td></tr>
+ <tr><td><code>src/</code></td><td>다른 직무도 재사용할 공통 Python 함수를 둘 때</td></tr>
+ <tr><td><code>analysis/</code></td><td>내 직무의 실제 분석 코드를 작성할 때</td></tr>
+ <tr><td><code>dashboard/</code></td><td>분석 결과를 웹 화면으로 보여줄 때</td></tr>
+ <tr><td><code>outputs/</code></td><td>최종 표·그래프·보고서를 저장할 때</td></tr>
+ <tr><td><code>portfolio/</code></td><td>내가 실제로 기여한 내용을 증거와 함께 남길 때</td></tr></table>
+</section>
+
+<section id="data">
+ <h2>6. 데이터 작업 순서</h2>
+ <p class="lead">데이터를 많이 모으는 것보다 분석 질문에 필요한 표를 정확히 고르는 것이 먼저입니다.</p>
+ <div class="flow">
+  <div class="step">분석 질문 정하기</div><div class="arrow">→</div>
+  <div class="step">KOSIS 표 선택</div><div class="arrow">→</div>
+  <div class="step">CSV 수동 다운로드</div><div class="arrow">→</div>
+  <div class="step">원본 보존</div><div class="arrow">→</div>
+  <div class="step">UTF-8 변환·정리</div><div class="arrow">→</div>
+  <div class="step">EDA·통계 분석</div>
+ </div>
+ <ol>
+  <li>어떤 문제를 알고 싶은지 한 문장으로 씁니다.</li>
+  <li>KOSIS에서 필요한 표를 직접 찾아 표 ID, 통계표명, 제공기관을 확인합니다.</li>
+  <li>수록기간, 모집단, 단위, 분류, 주석, 이용조건을 확인합니다.</li>
+  <li>CSV를 직접 다운로드해 <code>data/original/NN_domain/</code>에 저장합니다.</li>
+  <li>실제 다운로드한 표만 <code>data/metadata/dataset_register.csv</code>에 기록합니다.</li>
+  <li>필요하면 <code>scripts/convert_csv.py</code>로 새 UTF-8 변환본을 <code>data/processed/</code>에 만듭니다.</li>
+  <li>Python으로 결측, 중복, 단위, 분모, 기간을 확인한 뒤 EDA와 통계 분석을 진행합니다.</li>
+ </ol>
+ <h3>데이터를 다룰 때 지킬 것</h3>
+ <ul>
+  <li>원본 CSV는 수정하거나 덮어쓰지 않습니다.</li>
+  <li>0과 결측은 다른 의미일 수 있으므로 구분합니다.</li>
+  <li>단위·모집단·기간이 다르면 무조건 합치지 않습니다.</li>
+  <li>실제 다운로드하지 않은 표를 수집 완료로 표시하지 않습니다.</li>
+  <li>개인정보·비밀정보·재배포 권리가 불명확한 원본은 공개 저장소에 올리지 않습니다.</li>
+  <li>137개와 117개는 별도 후보 목록으로 보존합니다. 원본 table_id를 대조하기 전까지 합치거나 숫자를 확정하지 않습니다.</li>
+ </ul>
+ <div class="callout">원본과 변환본을 별도 보관하면 인코딩이나 분석 코드가 잘못되어도 원본으로 다시 시작할 수 있습니다.</div>
+</section>
+
+<section id="members">
+ <h2>7. 6개 직무와 개인 작업 위치</h2>
+ <p class="lead">직무명과 폴더 경로는 <code>config/team.json</code>이 기준입니다. 실제 GitHub 계정은 팀 회의에서 연결합니다.</p>
+ <div class="grid three">
+  <div class="card member"><div class="num">M1 · work/member-01</div><h3>경영기획 / 기업구조</h3><p><code>analysis/01_structure/</code><br>기업 현황·규모·유형·산업별 기업 특성</p></div>
+  <div class="card member"><div class="num">M2 · work/member-02</div><h3>경영관리 / 경영</h3><p><code>analysis/02_management/</code><br>경영활동·운영 현황·경영성과</p></div>
+  <div class="card member"><div class="num">M3 · work/member-03</div><h3>인사 / 고용·인재</h3><p><code>analysis/03_employment/</code><br>고용·인력·인재·조직 구성</p></div>
+  <div class="card member"><div class="num">M4 · work/member-04</div><h3>전략기획 / 투자·혁신</h3><p><code>analysis/04_innovation/</code><br>투자·기술혁신·연구개발·신사업</p></div>
+  <div class="card member"><div class="num">M5 · work/member-05</div><h3>마케팅 / 시장·성장</h3><p><code>analysis/05_market/</code><br>시장 구조·진출·성장·경쟁력</p></div>
+  <div class="card member"><div class="num">M6 · work/member-06</div><h3>재무·회계·총무</h3><p><code>analysis/06_finance/</code><br>재무구조·매출·수익성·자산·부채</p></div>
+ </div>
+ <h3>각자 사용하는 주요 위치</h3>
+ <table><tr><th>무엇을 하나?</th><th>파일 위치</th></tr>
+ <tr><td>실제 분석 코드</td><td><code>analysis/01_structure/analysis.py</code> 등 본인 직무 폴더</td></tr>
+ <tr><td>개인 연습·공통 모듈 제안</td><td><code>analysis/members/member_XX/</code></td></tr>
+ <tr><td>Dashboard 페이지</td><td><code>dashboard/pages/1_structure.py</code> 등</td></tr>
+ <tr><td>개인 포트폴리오</td><td><code>portfolio/member_XX/README.md</code></td></tr></table>
+</section>
+
+<section id="code">
+ <h2>8. Python 공통 함수와 import 사용법</h2>
+ <p class="lead"><code>src/</code>는 여러 직무가 같이 사용하는 공통 함수 창고입니다. 같은 코드를 여러 번 복사하지 말고 필요한 함수를 가져와 사용합니다.</p>
+ <h3>가장 쉬운 import</h3>
+ <pre>from src.data import load_csv, safe_merge
+from src.config import ROOT
+from src.team import load_team_config, member_for_domain
+
+# 저장소 기준 경로 만들기
+csv_path = ROOT / "data" / "processed" / "01_structure" / "company.csv"
+
+# CSV 읽기
+company_df = load_csv(csv_path, dtype="string", keep_default_na=False)</pre>
+ <table><tr><th>표현</th><th>뜻</th></tr>
+ <tr><td><code>from src.data import load_csv</code></td><td>src/data.py에서 load_csv 함수 하나만 가져옵니다.</td></tr>
+ <tr><td><code>from src.data import load_csv, safe_merge</code></td><td>필요한 함수 여러 개를 가져옵니다.</td></tr>
+ <tr><td><code>import src.data as data_tools</code></td><td>모듈 전체를 별칭으로 가져와 data_tools.load_csv()처럼 사용합니다.</td></tr>
+ <tr><td><code>ROOT</code></td><td>내 PC의 저장 위치가 달라도 저장소 루트를 기준으로 경로를 만듭니다.</td></tr></table>
+ <h3>현재 공통 src 함수 분류</h3>
+ <table><tr><th>모듈·함수</th><th>역할</th><th>현재 사용 상태</th></tr>
+ <tr><td><code>src.config.ROOT</code></td><td>저장소 최상위 경로</td><td><span class="tag green">기본 사용</span></td></tr>
+ <tr><td><code>src.console.ensure_console_encoding()</code></td><td>한국어 콘솔 출력 지원</td><td><span class="tag green">기본 사용</span></td></tr>
+ <tr><td><code>src.team.load_team_config()</code></td><td>6인 직무·브랜치 설정 확인</td><td><span class="tag green">기본 사용</span></td></tr>
+ <tr><td><code>src.team.member_for_domain()</code></td><td>직무 코드로 팀원 설정 찾기</td><td><span class="tag green">기본 사용</span></td></tr>
+ <tr><td><code>src.data.load_csv()</code></td><td>UTF-8 BOM/CP949 CSV 읽기</td><td><span class="tag green">기본 사용</span></td></tr>
+ <tr><td><code>src.data.safe_merge()</code></td><td>Join Key·결합 관계를 명시한 병합</td><td><span class="tag amber">필요할 때 사용</span></td></tr>
+ <tr><td><code>src.analysis.preview_domain()</code></td><td>직무별 CSV 미리보기·기초 통계</td><td><span class="tag green">시작 파일에서 사용</span></td></tr>
+ <tr><td><code>src.visualization.configure()</code></td><td>Matplotlib 한글 폰트 설정</td><td><span class="tag amber">아직 기본 흐름에서 호출하지 않음</span></td></tr></table>
+ <h3>팀원이 만든 함수를 다른 사람이 쓰려면?</h3>
+ <pre># 예시: analysis/members/member_01/data_loader.py
+from pathlib import Path
+from src.data import load_csv
+
+def M1_company_size_employees(csv_path: str | Path):
+    """M1이 선택한 기업 규모·종사자 수 CSV를 읽습니다."""
+    return load_csv(csv_path, dtype="string", keep_default_na=False)
+
+# M2 등 다른 팀원은 이렇게 가져옵니다.
+from analysis.members.member_01.data_loader import M1_company_size_employees
+
+company_df = M1_company_size_employees(
+    "data/processed/01_structure/company_size.csv"
+)</pre>
+ <p>함수 이름은 팀 규칙에 따라 <code>M{번호}_{파일특징}</code> 형식으로 작성합니다. 변수는 <code>market_share_df</code>, <code>survey_year</code>처럼 의미가 드러나게 하고, 주요 처리 단계에는 주석을 남깁니다.</p>
+ <details><summary>과거 기능으로 남아 있는 모듈은 무엇인가요?</summary>
+  <p>현재 기본 실행 흐름에서 호출되지 않는 것으로 확인된 모듈입니다. 이번 작업에서 삭제하지 않았으며, 새 코드에서 무조건 사용하지 않습니다.</p>
+  <table><tr><th>모듈</th><th>과거 역할</th><th>현재 기준</th></tr>
+  <tr><td><code>src.collection</code></td><td>KOSIS API 자동 수집·목록 탐색</td><td>수동 선택·다운로드로 전환, 기본 흐름 제외</td></tr>
+  <tr><td><code>src.data_workspace</code></td><td>복잡한 후보·검토·수집 대장</td><td>현재 단순한 <code>scripts/setup_data_workspace.py</code> 사용</td></tr>
+  <tr><td><code>src.domain_assignment</code></td><td>137개 표 자동 직무 분류</td><td>팀원이 실제 필요한 표를 직접 선택</td></tr>
+  <tr><td><code>src.repository</code></td><td>승인형 후보 게시·조회</td><td>현재 업무 흐름에서 제외</td></tr>
+  <tr><td><code>src.backup_restore</code></td><td>CSV 백업·복원</td><td>별도 백업 프로젝트에서 관리</td></tr>
+  <tr><td><code>src.data</code>의 <code>checked_merge</code>, <code>approved_merge_rows</code> 등</td><td>승인 대장 기반 병합·표준화</td><td>현재 기본 업무 흐름에서 제외</td></tr></table>
+  <p class="note">이 모듈들의 물리적 삭제 여부는 전체 참조·의존성 확인과 팀 합의 후 결정합니다. 이번 작업에서는 삭제하지 않았습니다.</p>
+ </details>
+</section>
+
+<section id="dashboard">
+ <h2>9. Dashboard 사용법</h2>
+ <p class="lead">Streamlit Dashboard는 정제 CSV를 읽어 통합 홈과 직무별 화면으로 보여주는 결과 확인용 화면입니다.</p>
+ <ol>
+  <li>저장소 루트에서 터미널을 엽니다.</li>
+  <li>가상환경 Python으로 아래 명령을 실행합니다.</li>
+ </ol>
+ <pre>.\.venv\Scripts\python.exe -m streamlit run dashboard/app.py</pre>
+ <p>통합 홈에서 팀원·원본 CSV·정제 CSV 현황을 확인하고, 직무별 페이지로 이동합니다. 정제 CSV가 없으면 빈 상태 안내가 표시됩니다. 실제 데이터가 없는데 KPI나 그래프를 임의로 만들지 않습니다.</p>
+ <div class="grid">
+  <div class="card"><h3>통합 홈</h3><p><code>dashboard/app.py</code><br>6인 현황과 직무별 페이지 링크</p></div>
+  <div class="card"><h3>공통 직무 화면</h3><p><code>dashboard/components/common.py</code><br>CSV 선택, 행·열 수, 데이터 미리보기, 기초 통계</p></div>
+ </div>
+</section>
+
+<section id="portfolio">
+ <h2>10. 포트폴리오 작성법</h2>
+ <p class="lead">포트폴리오는 단순히 한 일을 나열하는 문서가 아니라, 내가 어떤 문제를 어떻게 해결했는지 실제 증거로 보여주는 자료입니다.</p>
+ <h3>개인 포트폴리오에 들어갈 내용</h3>
+ <ol>
+  <li>프로젝트와 담당 직무</li><li>해결하려던 문제와 분석 질문</li>
+  <li>데이터 출처·KOSIS table_id·기간·모집단·단위</li>
+  <li>전처리·EDA·통계 방법과 선택 이유</li><li>실제 결과와 시각화</li>
+  <li>직접 작성·수정한 코드와 공통 모듈 기여</li><li>Issue·Commit·PR 링크</li>
+  <li>오류 해결 과정과 배운 점</li><li>AI 사용 여부와 직접 검증한 내용</li><li>결과의 한계와 다음 개선</li>
+ </ol>
+ <h3>STAR로 설명하기</h3>
+ <div class="grid">
+  <div class="card"><h3>Situation</h3><p>어떤 상황과 문제가 있었나?</p></div>
+  <div class="card"><h3>Task</h3><p>내가 맡은 목표는 무엇이었나?</p></div>
+  <div class="card"><h3>Action</h3><p>어떤 데이터·코드·방법으로 해결했나?</p></div>
+  <div class="card"><h3>Result</h3><p>실제로 무엇을 확인했나? 근거는 무엇인가?</p></div>
+ </div>
+ <h3>팀 포트폴리오 자동화 방향</h3>
+ <div class="flow"><div class="step">Issue·Commit·PR</div><div class="arrow">+</div><div class="step">분석 결과·그래프</div><div class="arrow">+</div><div class="step">개인 메모</div><div class="arrow">→</div><div class="step">LLM 초안 작성</div><div class="arrow">→</div><div class="step">사람이 사실 확인</div></div>
+ <p>자동 포트폴리오 생성기는 아직 구현되지 않았습니다. GitHub 활동과 결과물은 자동 수집할 수 있지만, 본인의 판단·배움·기여는 직접 기록해야 합니다. LLM은 초안만 만들고 실제 성과·수치를 만들어내지 않습니다.</p>
+ <h3>팀 통합 포트폴리오</h3>
+ <p>6명 각각의 직무 분석 질문·분석 방법·결과·코드 기여를 한 곳에 모으고, 팀 공통 Dashboard·보고서·발표 성과와 개인 기여를 구분합니다.</p>
+</section>
+
+<section id="checklist">
+ <h2>11. 팀원 체크리스트</h2>
+ <p class="lead">각자 실제 수행한 항목만 체크합니다. 해당하지 않는 항목은 완료로 표시하지 않습니다.</p>
+ <details open><summary>첫날 — PC와 저장소 준비</summary>
+  <ul class="checklist"><li>GitHub 계정으로 저장소 접근</li><li>GitHub Desktop 설치</li><li>VS Code와 Python 확장 설치</li><li>Python 3.13.8 설치</li><li>저장소 Clone 후 VS Code에서 열기</li><li>본인 직무·브랜치·폴더 경로 확인</li><li>가상환경 설치와 Python 환경 확인</li><li>본인 고정 브랜치 선택</li></ul>
+  <pre>.\scripts\setup.bat
+.\.venv\Scripts\python.exe scripts\check_environment.py</pre>
+ </details>
+ <details><summary>데이터 작업 시작</summary>
+  <ul class="checklist"><li>분석 질문 작성</li><li>KOSIS 표 ID와 원문 확인</li><li>기간·모집단·단위·이용조건 확인</li><li>CSV 수동 다운로드</li><li>원본을 data/original에 보관</li><li>dataset_register.csv에 실제 수집 표 기록</li><li>필요한 경우 UTF-8 변환본 생성</li></ul>
+  <pre>.\.venv\Scripts\python.exe scripts\setup_data_workspace.py init
+.\.venv\Scripts\python.exe scripts\setup_data_workspace.py status</pre>
+ </details>
+ <details><summary>분석 작업</summary>
+  <ul class="checklist"><li>행·열·헤더 구조 확인</li><li>숫자·문자·날짜 형식 확인</li><li>결측과 0 구분</li><li>중복·총계 행 확인</li><li>단위·분모·기간·모집단 확인</li><li>직무별 분석 코드 작성</li><li>표·그래프와 결과 해석 저장</li><li>분석의 한계 기록</li></ul>
+ </details>
+ <details><summary>GitHub 공유</summary>
+  <ul class="checklist"><li>본인 고정 브랜치 확인</li><li>변경 파일과 개인정보 확인</li><li>변경한 Python 파일 직접 실행</li><li>Commit 및 Push</li><li>main 대상 PR 생성</li><li>목적·변경 파일·실행 결과·한계 작성</li><li>작성자가 직접 Merge</li><li>Issue·Project·포트폴리오 링크 갱신</li></ul>
+ </details>
+ <details><summary>포트폴리오</summary>
+  <ul class="checklist"><li>담당 직무와 분석 질문</li><li>데이터 출처·기간·모집단·단위</li><li>분석 방법과 선택 이유</li><li>직접 작성한 코드·결과물</li><li>Issue·Commit·PR 증거</li><li>AI 활용 여부와 직접 검증</li><li>실제 결과·한계·배운 점</li><li>면접에서 본인이 설명할 수 있는지 확인</li></ul>
+ </details>
+</section>
+
+<section id="faq">
+ <h2>12. 자주 헷갈리는 용어와 주의사항</h2>
+ <details><summary>Issue를 닫으면 프로젝트도 끝난 건가요?</summary><p>Issue는 업무 티켓이고 Project Status는 업무 현황 표시입니다. 실제 작업이 끝났을 때 두 곳의 상태를 맞춰 주세요.</p></details>
+ <details><summary>Milestone은 마감일인가요?</summary><p>이번 운영에서는 큰 업무 분류입니다. M0~M7 순서로 진척을 확인하며 Due date를 설정하지 않습니다.</p></details>
+ <details><summary>PR은 다른 사람이 반드시 승인해야 하나요?</summary><p>아닙니다. 작성자가 자기 PR을 직접 Merge할 수 있고 동료 리뷰는 선택 사항입니다.</p></details>
+ <details><summary>CI가 없는데 코드를 어떻게 확인하나요?</summary><p>변경한 Python 파일을 직접 실행하고, 실제 데이터 구조와 결과를 확인합니다. CI와 tests/는 현재 운영에서 제외했습니다.</p></details>
+ <details><summary>blocked Label이 남아 있는데 사용하나요?</summary><p>과거 기록 보존을 위해 라벨이 남아 있을 수 있지만, 별도 장애 업무 View나 Blocker 필드는 새 운영에서 사용하지 않습니다. 진행이 막히면 해당 Issue의 Note나 댓글에 짧게 기록하고 팀과 해결합니다.</p></details>
+ <details><summary>137개와 117개 중 어느 것이 맞나요?</summary><p>두 목록을 별도 후보로 보존합니다. 원본과 table_id를 대조하기 전까지 하나의 확정 목록으로 합치지 않습니다.</p></details>
+ <details><summary>다른 팀원이 만든 함수를 써도 되나요?</summary><p>네. 공통으로 재사용할 함수는 src 또는 개인 모듈에서 명확한 입력·출력과 사용법을 설명한 뒤 import해서 사용합니다.</p></details>
+ <h3>현재 상태 메모</h3>
+ <ul>
+  <li>PR #56의 Python 3.13.8 전환은 main 병합 전입니다.</li>
+  <li>실제 Project #1의 Status·View·필드는 이 새 설계로 아직 변경되지 않았습니다.</li>
+  <li>CI·tests 제거는 작업 브랜치에 반영되어 있으며 main 반영은 PR 병합 후입니다.</li>
+  <li>src의 과거 자동수집·승인·백업 모듈은 참조 확인 전까지 보존합니다.</li>
+  <li>실제 6대 PC와 팀원 계정 연결은 팀원별 착수 시 확인합니다.</li>
+ </ul>
+</section>
+<div class="footer">sub_study · 팀 공통 사용설명서 · 기준 2026-12-16 · 단일 HTML 문서</div>
+</main>
+</div>
+<script>
+const links=[...document.querySelectorAll("nav a")];
+const sections=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const observer=new IntersectionObserver(entries=>{
+ for(const entry of entries){if(entry.isIntersecting){links.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+entry.target.id));}}
+},{rootMargin:"-15% 0px -70% 0px"});
+sections.forEach(s=>observer.observe(s));
+</script>
+</body>
+</html>

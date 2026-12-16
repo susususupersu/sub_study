@@ -1,44 +1,77 @@
 # sub_study 공통 작업 규칙
 
-## 1. 목적과 환경
-6명이 KOSIS 중견기업 통계를 직무별로 분석하고 결과를 통합한다.
+이 문서는 6인 중견기업 데이터 분석 프로젝트의 현재 공통 규칙입니다. 팀원이 실제 사용법을 배울 때는 단일 안내서 [docs/team-guide.html](docs/team-guide.html)을 먼저 읽습니다.
+
+## 1. 프로젝트와 개발환경
+- 목표: 6명이 KOSIS 중견기업 통계를 각자의 직무 관점에서 분석하고, 비교·통합해 Dashboard·보고서·발표·포트폴리오를 만듭니다.
 - 공통 환경: VS Code + Python 3.13.8 + CSV + Git/GitHub + Streamlit.
-- Jupyter, SQL/PostgreSQL, 공통 Ollama·로컬 AI, 초기 ML은 제외한다.
-- AI는 선택 사항이다. 작성자는 AI가 제안한 코드와 분석을 직접 이해해야 하며, 관련 스킬은 ai/skill-index.md에서 확인한다.
+- 제외: Jupyter/Notebook, SQL/PostgreSQL, 공통 Ollama·로컬 AI, 초기 ML.
+- AI는 선택 사항입니다. AI 없이도 모든 업무를 수행할 수 있어야 하며, AI가 제안한 코드는 작성자가 직접 이해합니다.
+- Python 3.13.8 전환은 PR #56이 main에 병합된 후 팀 전체 기준으로 사용합니다.
 
-## 2. 팀과 브랜치
-- 6개 직무와 고정 브랜치는 config/team.json을 기준으로 한다.
-- work/member-01~work/member-06 외의 임의 작업 브랜치를 만들지 않는다.
-- main 직접 Push, Force Push, 공유 이력 재작성, 타인 브랜치 변경·삭제는 금지한다.
-- 담당 Issue를 확인하고 본인 브랜치에서 작업한 뒤 main 대상 PR을 만든다.
-- PR 작성자는 자기 PR을 직접 Merge할 수 있다. 동료 리뷰는 권장하지만 필수는 아니다. CI도 참고 검사이며 필수 병합 조건이 아니다.
+## 2. 6개 직무와 작업 경로
+- M1 경영기획·기업구조: `analysis/01_structure/`, `work/member-01`
+- M2 경영관리·경영: `analysis/02_management/`, `work/member-02`
+- M3 인사·고용·인재: `analysis/03_employment/`, `work/member-03`
+- M4 전략기획·투자·혁신: `analysis/04_innovation/`, `work/member-04`
+- M5 마케팅·시장·성장: `analysis/05_market/`, `work/member-05`
+- M6 재무·회계·총무: `analysis/06_finance/`, `work/member-06`
+- 직무·내부 코드·브랜치·경로의 단일 기준은 `config/team.json`입니다.
+- 실제 GitHub 계정은 팀 합의 전까지 임의로 배정하지 않습니다.
 
-## 3. 데이터
-- KOSIS 통계표는 팀원이 직접 선택하고 수동 다운로드한다. 전체 후보 목록을 자동으로 확정하거나 137개·117개를 임의로 통합하지 않는다.
-- 실제 다운로드한 통계표만 data/metadata/dataset_register.csv에 기록한다.
-- 원본 CSV는 data/original/에 보존하고 수정·덮어쓰기하지 않는다.
-- 원본은 기본적으로 Git에 올리지 않는다. 재배포 권리가 확인된 정제 자료만 공유한다.
-- 출처·table_id·기간·모집단·단위·파일 경로·담당자·이용조건을 확인한다. 모르는 값은 추측하지 않는다.
-- 합성과 실제 데이터를 구분한다. 실제 수치나 성과를 임의로 만들지 않는다.
-- 데이터 병합 전 모집단·기간·분류·단위·분모와 Join Key를 확인하고, safe_merge의 cardinality 검사를 사용한다. 원본·결과 해시는 필요한 경우 SHA256으로 확인한다.
+## 3. GitHub 업무 관리
+- 업무는 Issue로 기록하고, 본인 고정 브랜치 `work/member-01`~`work/member-06`에서 작업합니다.
+- main 직접 Push, Force Push, 공유 이력 재작성, 타인 브랜치 변경·삭제는 금지합니다.
+- PR은 base=`main`, compare=본인 고정 브랜치로 만듭니다.
+- PR 작성자는 자기 PR을 직접 Merge할 수 있습니다. 동료 리뷰는 선택 사항이며 필수 Approve 단계가 아닙니다.
+- Project 진행 상태는 Backlog / In Progress / Done 3개를 목표로 합니다.
+- Milestone M0~M7은 기간 없는 대분류이며 Due date를 사용하지 않습니다.
+- Project의 목표 View는 전체 업무 / 진척도 보드 / 단계별 로드맵입니다.
+- Project의 목표 사용자 정의 필드 8개는 Member, Priority, Area, Work type, KOSIS table ID, Data path, Output link, Note입니다.
+- 별도의 검수·승인 단계, 장애 업무 View, Blocker 필드는 사용하지 않습니다. 진행이 막히면 해당 Issue의 Note나 댓글에 간단히 기록합니다.
+- Project #1의 실제 UI 변경은 별도 적용 전까지 완료로 간주하지 않습니다. Project 자동화와 Ruleset을 임의로 변경하지 않습니다.
 
-## 4. 코드 작성
-- 공통 코드는 src/, 직무별 코드는 analysis/01_structure~06_finance에 둔다.
-- 데이터 로딩은 재사용 가능한 함수로 작성하고, 함수명은 M{번호}_{파일특징} 형식을 따른다.
-- 변수명은 의미가 드러나는 snake_case로 작성하고 주요 처리에는 짧은 주석을 남긴다.
-- Commit 메시지는 작업명, 작업자명 형식으로 작성한다. 예: 데이터 다운로드, M1.
-- 원본 파일과 미커밋 변경을 보호한다. 기존 파일을 덮어쓰기 전에 확인한다.
+## 4. 데이터 사용 원칙
+- KOSIS 통계표는 팀원이 직접 탐색·선택하고 수동 다운로드합니다.
+- 실제 다운로드한 표만 `data/metadata/dataset_register.csv`에 기록합니다.
+- 원본 CSV는 `data/original/NN_domain/`에 보존하고 수정·덮어쓰기하지 않습니다.
+- 변환·정제본은 `data/processed/NN_domain/`에 별도 저장합니다.
+- table_id, 출처, 기간, 모집단, 단위, 이용조건을 확인합니다. 모르는 값은 추측하지 않습니다.
+- 원본·개인정보·비밀정보·재배포 권리가 확인되지 않은 자료는 공개 Git에 올리지 않습니다.
+- 137개와 117개 후보 목록은 별도 목록으로 보존하고 원본 table_id 대조 전까지 합치거나 확정하지 않습니다.
+- 0과 결측을 구분합니다. 모집단·기간·단위·분모·분류가 다른 표를 무리하게 병합하지 않습니다.
 
-## 5. 포트폴리오
-개인 README에 실제 분석 질문, 데이터 출처·기간·단위, 방법, 결과, 본인 기여, 한계, Issue/PR/Commit 증거를 기록한다. LLM은 초안 작성만 보조하며 실제 기여와 수치는 사람이 검증한다.
+## 5. Python 코드 작성과 재사용
+- 공통으로 재사용할 함수는 `src/`, 직무별 실제 분석 코드는 `analysis/01_structure/`~`analysis/06_finance/`에 둡니다.
+- 필요한 함수만 명시적으로 import합니다. 예: `from src.data import load_csv, safe_merge`.
+- 데이터 로딩 함수명은 `M{멤버 번호}_{파일 특징}` 형식을 따릅니다. 예: `M5_market_share`.
+- 변수명은 값의 의미가 드러나는 영문 `snake_case`로 작성합니다. 예: `market_share_df`, `survey_year`.
+- 코드의 주요 처리 단계에는 무엇을 하는지 설명하는 주석을 작성합니다. 처리 기준이나 이유가 코드만으로 드러나지 않으면 주석에 함께 적습니다.
+- 공통 함수는 입력·출력·단위·결측 처리 방식을 docstring 또는 주석으로 설명합니다.
+- 원본 파일과 기존 미커밋 변경을 보호합니다. 기존 파일을 덮어쓰기 전에 확인합니다.
 
-## 6. 실행과 검수
-- 설치: scripts/setup.bat (Windows), bash scripts/setup.sh (Linux/macOS).
-- Windows 명령은 .\.venv\Scripts\python.exe, Linux/macOS 명령은 .venv/bin/python으로 실행한다.
-- 환경 확인: .\.venv\Scripts\python.exe scripts/check_environment.py.
-- 테스트: .\.venv\Scripts\python.exe -m pytest -q.
-- 코드 검사: .\.venv\Scripts\python.exe -m ruff check src scripts dashboard analysis tests.
-- 변경 후 실제 실행 결과와 한계를 기록한다. 작업 완료·검수 완료·최종 승인을 구분한다.
+## 6. 실행과 결과 확인
+- 설치: Windows `scripts/setup.bat`, Linux/macOS `bash scripts/setup.sh`.
+- Windows Python 실행: `.\.venv\Scripts\python.exe`; Linux/macOS: `.venv/bin/python`.
+- 환경 확인: `scripts/check_environment.py`.
+- 데이터 폴더 준비: `scripts/setup_data_workspace.py init`; 현황 확인: `status`.
+- CSV 변환: `scripts/convert_csv.py`. 원본을 덮어쓰지 않고 새 정제 파일을 만듭니다.
+- Dashboard: `python -m streamlit run dashboard/app.py`.
+- CI와 `tests/`는 2026-12-16 결정으로 제거했습니다. 자동 테스트나 별도 QA·승인 상태를 새로 만들지 않습니다.
+- 변경한 Python 파일은 작성자가 직접 실행하고 출력·데이터 구조·Dashboard를 확인합니다.
 
-## 7. 사용하지 않는 보조 기능
-기존 자동 KOSIS 인벤토리·137개 분류·복잡한 승인 대장·백업/복원·6-PC 시뮬레이션은 기본 업무 흐름에 포함하지 않는다. 관련 과거 소스는 구조 검토가 끝날 때까지 보존할 수 있지만 신규 작업의 필수 절차로 사용하지 않는다.
+## 7. 결과물과 포트폴리오
+- 분석 질문, 데이터 출처·table_id·기간·모집단·단위, 방법, 결과, 시각화, 한계를 기록합니다.
+- 개인 기여와 팀 공동 성과를 구분합니다.
+- Issue·Commit·PR·결과 파일 링크를 연결합니다.
+- AI 사용 시 도구·목적·제안·직접 검증·수정 내용을 구분합니다.
+- 측정하지 않은 시간 절감·정확도·성과 수치를 만들지 않습니다.
+- LLM 포트폴리오 자동 생성은 향후 기능이며, 현재 구현된 것으로 간주하지 않습니다.
+
+## 8. 과거 기능
+- KOSIS API 자동 수집·137개 자동 분류·승인형 데이터 게시·복잡한 검수 대장·CSV 백업/복원은 현재 기본 업무 흐름에서 제외합니다.
+- 관련 과거 소스는 의존성 확인과 별도 결정 전까지 보존합니다. 신규 코드에서 무조건 import하지 않습니다.
+- 백업·복원은 별도 프로젝트에서 관리합니다.
+
+## 9. GitHub 협업 순서
+Issue 확인 → 본인 고정 브랜치 → Python/CSV 작업 → 직접 실행 → Commit → Push → main 대상 PR → 작성자 직접 Merge → Issue·Project·Portfolio 기록.

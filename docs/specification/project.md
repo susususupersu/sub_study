@@ -1,11 +1,36 @@
 # 프로젝트 기본 명세
 
-- 목표: 6개 직무별 KOSIS 중견기업 데이터 분석과 결과 통합
-- 팀: M1 경영기획·기업구조, M2 경영관리·경영, M3 인사·고용/인재, M4 전략기획·투자/혁신, M5 마케팅·시장/성장, M6 재무·회계·총무
-- 개발환경: VS Code + Python 3.13.8 + CSV + Git/GitHub + Streamlit
-- 수집: KOSIS 수동 다운로드
-- 분석: Python 기반 EDA·통계·시각화
-- 제외: Jupyter, SQL/PostgreSQL, 공통 로컬 AI, 초기 ML
-- 협업: 고정 브랜치 work/member-01~06, main 대상 PR, 작성자 직접 Merge
-- CI: 단일 Windows/Python 3.13.8 작업, 참고 검사이며 필수 Merge gate 아님
-- 결과: 직무별 분석, 통합 분석, Dashboard, 보고서, 개인·팀 포트폴리오
+## 목적
+6개 회사 직무 관점에서 KOSIS 중견기업 통계를 분석하고 비교 가능한 결과를 통합해 Dashboard·보고서·발표·포트폴리오를 만듭니다.
+
+## 팀·직무
+M1 경영기획·기업구조 / M2 경영관리·경영 / M3 인사·고용·인재 / M4 전략기획·투자·혁신 / M5 마케팅·시장·성장 / M6 재무·회계·총무·재무회계.
+
+## 기술 기준
+- VS Code + Python 3.13.8 + CSV + Git/GitHub + Streamlit.
+- KOSIS 데이터는 팀원이 직접 선택·수동 다운로드합니다.
+- Jupyter/Notebook, SQL/PostgreSQL, 공통 로컬 AI, 초기 ML은 공통 환경에서 제외합니다.
+- AI는 선택 사항입니다.
+
+## 업무 진행
+- 고정 브랜치 work/member-01~06을 사용합니다.
+- main 직접 Push 금지, main 대상 PR 사용.
+- PR 작성자는 자기 PR을 직접 Merge할 수 있으며 동료 리뷰는 선택 사항입니다.
+- CI와 tests/는 2026-12-16 결정으로 제거했습니다.
+- 진행 상태는 Backlog / In Progress / Done 3개를 목표로 합니다.
+- 별도 검수·승인·장애 업무 단계는 운영하지 않습니다.
+
+## 기간 없는 로드맵
+M0 프로젝트 방향·역할·협업 기반
+M1 개발환경·작업공간
+M2 데이터 탐색·선정
+M3 데이터 수집·전처리
+M4 직무별 데이터 분석
+M5 통합 분석·비교
+M6 Dashboard·보고서·발표
+M7 개인·팀 포트폴리오
+
+Milestone은 업무 대분류이며 due date를 지정하지 않습니다.
+
+## 결과
+6개 직무 분석, 통합 비교, Streamlit Dashboard, 보고서·발표, 개인·팀 포트폴리오.

@@ -1,4 +1,11 @@
-# GitHub Projects 운영 및 검수 상태
+# GitHub Projects — 현행 단순 운영 기준
+
+> **현재 기준(2026-12-16):** 기간·날짜 중심의 4주 로드맵, 검수·승인 View, 장애 업무 View를 사용하지 않습니다. 팀원용 사용법은 단일 문서 [sub_study 팀 사용 가이드](../team-guide.html)를 기준으로 합니다.
+>
+> **목표 구성:** Status 3개(Backlog / In Progress / Done), View 3개(전체 업무 / 진척도 보드 / 단계별 로드맵), 사용자 정의 필드 8개(Member / Priority / Area / Work type / KOSIS table ID / Data path / Output link / Note), Milestone M0~M7 대분류. Due date는 사용하지 않습니다.
+>
+> **중요:** 아래 날짜가 붙은 Project UI 검수·변경 내역은 과거 이력 보존용입니다. 이번 작업에서는 Organization Project #1의 실제 View·Status·Field·Milestone을 수정하지 않았습니다. 새 구성은 저장소 문서와 설정 스크립트에 반영했으며, 실제 UI 적용은 별도 작업입니다.
+
 
 [4주 로드맵 시각 자료](../visuals/four-week-roadmap.md) · [품질·승인 게이트](../visuals/quality-gates.md)
 
