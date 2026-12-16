@@ -2,7 +2,7 @@
 
 ## 실제 협업 흐름
 
-\`\`\`mermaid
+```mermaid
 flowchart TD
   A["main · 보호 브랜치"] --> B["담당 Issue·완료 기준 확인"]
   B --> C["본인 work/member-XX 고정 브랜치"]
@@ -14,7 +14,7 @@ flowchart TD
   H --> I["작성자 변경 내용 확인"]
   I --> J["작성자 직접 Merge"]
   J --> K["Issue·Project·Portfolio 갱신"]
-\`\`\`
+```
 
 ## 팀 정책
 
