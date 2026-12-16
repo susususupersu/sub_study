@@ -149,7 +149,30 @@ summary{cursor:pointer;font-weight:800;color:#31435e}
   <div class="card"><div class="num">M6</div><h3>Dashboard·보고서·발표</h3><p>시각화, Streamlit, 보고서, 발표자료</p></div>
   <div class="card"><div class="num">M7</div><h3>개인·팀 포트폴리오</h3><p>실제 기여와 팀 성과를 증거와 함께 정리</p></div>
  </div>
+ <h3>기존 Issue와 대분류 연결</h3>
+ <table><tr><th>Milestone</th><th>관련 Issue</th><th>대표 작업</th></tr>
+ <tr><td>M0</td><td>#5(완료 기록), #6</td><td>6인 협업·GitHub 기반</td></tr>
+ <tr><td>M1</td><td>#7, #8, #21</td><td>Python 환경·CSV 작업공간</td></tr>
+ <tr><td>M2</td><td>#9</td><td>KOSIS 표 탐색·선정</td></tr>
+ <tr><td>M3</td><td>#10, #11</td><td>수동 수집·CSV 로딩·변환</td></tr>
+ <tr><td>M4</td><td>#12~#16, #45</td><td>6개 직무별 분석</td></tr>
+ <tr><td>M5</td><td>#17</td><td>통합 분석·비교</td></tr>
+ <tr><td>M6</td><td>#18, #19</td><td>Dashboard·보고서·발표</td></tr>
+ <tr><td>M7</td><td>#20</td><td>개인·팀 포트폴리오</td></tr></table>
  <p><strong>운영 원칙:</strong> Milestone Due date는 비워둡니다. 순서는 기본 흐름일 뿐, 앞 단계가 완벽히 끝나야 다음 단계를 시작할 수 있다는 뜻은 아닙니다.</p>
+ <details><summary>관리자용: 기존 Project #1을 새 구조로 바꾸는 순서</summary>
+  <ol>
+   <li>현재 Project 카드와 8개 필드 값을 먼저 내보내거나 기록합니다. 의미 있는 기존 값은 삭제하지 않습니다.</li>
+   <li>Status 6개 중 Ready·Review·Approval에 있는 카드를 하나씩 확인해 Backlog / In Progress / Done 중 실제 상태에 맞게 옮깁니다. 일괄 자동 변환하지 않습니다.</li>
+   <li>전체 업무 View는 유지합니다. 진행 보드는 진척도 보드로 정리하고, 4주 로드맵·검수·승인·장애 업무 View는 새 3개 View 구성에 맞춰 정리합니다.</li>
+   <li>기존 필드 중 Priority와 Area는 유지합니다. Review owner, Start date, Due date, Effort는 더 이상 사용하지 않습니다.</li>
+   <li>Member와 Work type은 새 단일 선택 필드로 만들고, KOSIS table ID와 Data path는 텍스트 필드로 만듭니다.</li>
+   <li>Blocker는 Note, Evidence는 Output link로 이름을 바꾸는 방안을 우선 검토합니다. 이름 변경이 불가능하면 기존 값을 보존한 후 새 필드를 만들고, 기존 필드는 확인 후 정리합니다.</li>
+   <li>Milestone M0~M7의 이름과 설명을 새 대분류로 정리하고 Due date는 비워둡니다.</li>
+   <li>Project Workflow 4개 자동화는 별도 요청이 없는 한 그대로 유지합니다.</li>
+  </ol>
+  <p class="note">실제 Project #1에는 아직 위 변경을 적용하지 않았습니다. 기존 값 보존과 카드 상태 매핑을 확인한 후 관리자 UI에서 진행해야 합니다.</p>
+ </details>
  <h3>Status 3개</h3>
  <table><tr><th>Status</th><th>의미</th><th>언제 바꾸나?</th></tr>
  <tr><td><span class="tag">Backlog</span></td><td>아직 시작 전</td><td>업무를 등록했지만 착수하지 않은 상태</td></tr>

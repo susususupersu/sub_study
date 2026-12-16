@@ -50,7 +50,7 @@ FIELDS = {
     "Note": ("TEXT", []),
 }
 LEGACY_FIELDS = {"Review owner", "Start date", "Due date", "Effort", "Blocker", "Evidence"}
-LEGACY_VIEWS = {"4주 로드맵", "검수·승인", "장애 업무"}
+LEGACY_VIEWS = {"진행 보드", "4주 로드맵", "검수·승인", "장애 업무"}
 VIEWS = {
     "전체 업무": ("TABLE_LAYOUT", ""),
     "진척도 보드": ("BOARD_LAYOUT", ""),

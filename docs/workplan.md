@@ -21,3 +21,15 @@
 Milestone due date, Start date, Due date, Effort, Review/Approval 단계, Blocker 업무는 사용하지 않습니다. 실제 업무의 우선순위는 필요할 때 Issue Label 또는 Project Priority로 간단히 표시합니다.
 
 [팀 사용 가이드](team-guide.html#board)
+
+## 기존 Issue 연결 기준
+- M0: #5(완료 기록), #6
+- M1: #7, #8, #21
+- M2: #9
+- M3: #10, #11
+- M4: #12~#16, #45
+- M5: #17
+- M6: #18, #19
+- M7: #20
+
+[단일 팀 사용 가이드](team-guide.html#board)

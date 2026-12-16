@@ -45,3 +45,18 @@
 - validate.yml은 CI 제거 결정에 따라 작업 브랜치에서 삭제
 - tests/, 테스트 전용 pyproject.toml 제거
 - Project bootstrap 스크립트는 기존 Review owner/Start date/Due date/Effort/Blocker/Evidence 필드나 과거 View가 감지되면 기존 데이터를 삭제·변경하지 않고 중단하도록 보호함
+
+## 6. 기존 Project #1 수동 전환 절차
+
+현재 연결된 저장소 도구로는 Organization Project v2의 실제 필드·View를 변경할 수 없습니다. 다음은 UI 적용 시 사용할 순서입니다.
+
+1. 현재 카드와 필드 값 내보내기 또는 기록.
+2. Ready·Review·Approval 상태의 각 카드를 실제 상황에 따라 Backlog / In Progress / Done으로 이동.
+3. 전체 업무는 유지하고 진행 보드를 진척도 보드로 정리, 4주 로드맵·검수·승인·장애 업무 View는 새 View 3개에 맞춰 정리.
+4. Priority·Area는 유지.
+5. Review owner·Start date·Due date·Effort는 사용 중단. 기존 값이 있으면 보존 기록 후 삭제.
+6. Member·Work type·KOSIS table ID·Data path 생성.
+7. Blocker→Note, Evidence→Output link로 이름 변경을 우선 검토하고 기존 값을 보존.
+8. Milestone M0~M7 이름·설명을 대분류 기준으로 정리하고 due date는 공란으로 유지.
+9. Project Workflow 4개 활성 자동화는 변경하지 않음.
+
