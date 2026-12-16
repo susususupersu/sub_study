@@ -349,6 +349,37 @@ company_df = load_csv(csv_path, dtype="string", keep_default_na=False)</pre>
  <tr><td><code>src.data.safe_merge()</code></td><td>Join Key·결합 관계를 명시한 병합</td><td><span class="tag amber">필요할 때 사용</span></td></tr>
  <tr><td><code>src.analysis.preview_domain()</code></td><td>직무별 CSV 미리보기·기초 통계</td><td><span class="tag green">시작 파일에서 사용</span></td></tr>
  <tr><td><code>src.visualization.configure()</code></td><td>Matplotlib 한글 폰트 설정</td><td><span class="tag amber">아직 기본 흐름에서 호출하지 않음</span></td></tr></table>
+ <h3>실제 코드 연결 흐름</h3>
+ <div class="flow">
+  <div class="step">analysis/01~06/<br>analysis.py</div><div class="arrow">→</div>
+  <div class="step">src.analysis<br>preview_domain()</div><div class="arrow">→</div>
+  <div class="step">src.data<br>load_csv()</div>
+ </div>
+ <p class="note">직무별 시작 파일은 src.analysis.preview_domain()을 호출합니다. 이 함수가 팀 설정과 저장소 경로를 읽고 정제 CSV를 불러와 기초 통계를 출력합니다.</p>
+ <div class="flow">
+  <div class="step">dashboard/pages/1~6</div><div class="arrow">→</div>
+  <div class="step">dashboard/components/common.py<br>domain_page()</div><div class="arrow">→</div>
+  <div class="step">src.data.load_csv()<br>src.team.member_for_domain()</div>
+ </div>
+ <div class="flow">
+  <div class="step">scripts/setup_data_workspace.py</div><div class="arrow">→</div>
+  <div class="step">src.team.load_team_config()<br>src.config.ROOT</div><div class="arrow">→</div>
+  <div class="step">data/original · metadata<br>data/processed</div>
+ </div>
+ <div class="flow">
+  <div class="step">scripts/convert_csv.py</div><div class="arrow">→</div>
+  <div class="step">src.data.load_csv()</div><div class="arrow">→</div>
+  <div class="step">새 UTF-8 CSV<br>data/processed/</div>
+ </div>
+ <table><tr><th>공통 함수</th><th>실제 역할</th></tr>
+ <tr><td><code>src.config.ROOT</code></td><td>저장소 루트를 계산해 모든 팀원이 같은 상대 경로 규칙을 사용하게 합니다.</td></tr>
+ <tr><td><code>src.team.load_team_config()</code></td><td>6인 구성, 직무 순서, 고정 브랜치 접두사와 계정 배정 상태를 확인합니다.</td></tr>
+ <tr><td><code>src.console.ensure_console_encoding()</code></td><td>현재 콘솔이 한국어를 출력하지 못할 때 UTF-8 출력으로 전환합니다.</td></tr>
+ <tr><td><code>src.data.load_csv(path, encoding=None, dtype=None, keep_default_na=True)</code></td><td>UTF-8 BOM 또는 CP949 CSV를 읽습니다. 필요하면 dtype과 NA 처리 방식을 명시합니다.</td></tr>
+ <tr><td><code>src.data.safe_merge(left, right, on, how="inner", validate="one_to_one")</code></td><td>결합 키의 결측과 예상 결합 관계를 확인합니다. 기본은 1:1이며 필요할 때 관계를 명시합니다.</td></tr>
+ <tr><td><code>src.visualization.configure()</code></td><td>PC에 설치된 한글 폰트를 찾아 Matplotlib에 적용합니다. 현재 기본 실행 흐름에서는 아직 호출하지 않습니다.</td></tr>
+ </table>
+ <div class="callout warn"><strong>현재 분석 수준:</strong> 직무별 analysis.py는 아직 전체 EDA를 수행하지 않고 CSV 미리보기와 숫자형 기초 통계를 출력하는 시작 파일입니다. <code>analysis/99_integration/integration.py</code>도 현재 정제 CSV 목록을 보여줄 뿐 실제 병합을 수행하지 않습니다. <code>safe_merge()</code>는 향후 통합 분석에서 사용할 공통 함수입니다.</div>
  <h3>팀원이 만든 함수를 다른 사람이 쓰려면?</h3>
  <pre># 예시: analysis/members/member_01/data_loader.py
 from pathlib import Path
@@ -364,7 +395,7 @@ from analysis.members.member_01.data_loader import M1_company_size_employees
 company_df = M1_company_size_employees(
     "data/processed/01_structure/company_size.csv"
 )</pre>
- <p>함수 이름은 팀 규칙에 따라 <code>M{번호}_{파일특징}</code> 형식으로 작성합니다. 변수는 <code>market_share_df</code>, <code>survey_year</code>처럼 의미가 드러나게 하고, 주요 처리 단계에는 주석을 남깁니다.</p>
+ <p>함수 이름은 팀 규칙에 따라 <code>M{번호}_{파일특징}</code> 형식으로 작성하며 멤버 번호의 앞자리 0은 생략합니다. 변수는 <code>market_share_df</code>, <code>survey_year</code>처럼 의미가 드러나게 하고, 주요 처리 단계에는 주석을 남깁니다.</p>
  <details><summary>과거 기능으로 남아 있는 모듈은 무엇인가요?</summary>
   <p>현재 기본 실행 흐름에서 호출되지 않는 것으로 확인된 모듈입니다. 이번 작업에서 삭제하지 않았으며, 새 코드에서 무조건 사용하지 않습니다.</p>
   <table><tr><th>모듈</th><th>과거 역할</th><th>현재 기준</th></tr>
