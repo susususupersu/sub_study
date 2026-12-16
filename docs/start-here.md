@@ -29,8 +29,8 @@ bash scripts/setup.sh
 ## 4. 데이터 작업 폴더 준비
 
 ```powershell
-\.venv\Scripts\python.exe scripts/setup_data_workspace.py init
-\.venv\Scripts\python.exe scripts/setup_data_workspace.py status
+.\.venv\Scripts\python.exe scripts/setup_data_workspace.py init
+.\.venv\Scripts\python.exe scripts/setup_data_workspace.py status
 ```
 
 실제 수집한 표만 `data/metadata/dataset_register.csv`에 기록합니다. 빈 템플릿과 작성법은 `data/metadata/README.md`를 확인하세요.
@@ -45,7 +45,7 @@ bash scripts/setup.sh
 ## 6. Dashboard
 
 ```powershell
-python -m streamlit run dashboard/app.py
+.\\.venv\\Scripts\\python.exe -m streamlit run dashboard/app.py
 ```
 
 정제 CSV가 아직 없으면 빈 상태 안내가 표시되는 것이 정상입니다.

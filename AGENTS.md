@@ -34,10 +34,10 @@
 
 ## 6. 실행과 검수
 - 설치: scripts/setup.bat (Windows), bash scripts/setup.sh (Linux/macOS).
-Windows에서는 \.venv\\Scripts\\python.exe, Linux/macOS에서는 .venv/bin/python을 사용합니다.
-- 환경 확인: \.venv\\Scripts\\python.exe scripts/check_environment.py.
-- 테스트: \.venv\\Scripts\\python.exe -m pytest -q.
-- 코드 검사: \.venv\\Scripts\\python.exe -m ruff check src scripts dashboard analysis tests.
+- Windows 명령은 .\.venv\Scripts\python.exe, Linux/macOS 명령은 .venv/bin/python으로 실행한다.
+- 환경 확인: .\.venv\Scripts\python.exe scripts/check_environment.py.
+- 테스트: .\.venv\Scripts\python.exe -m pytest -q.
+- 코드 검사: .\.venv\Scripts\python.exe -m ruff check src scripts dashboard analysis tests.
 - 변경 후 실제 실행 결과와 한계를 기록한다. 작업 완료·검수 완료·최종 승인을 구분한다.
 
 ## 7. 사용하지 않는 보조 기능

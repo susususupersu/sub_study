@@ -10,7 +10,7 @@ Windows 기준:
 2. GitHub에서 `susususupersu/sub_study`를 Clone합니다.
 3. 저장소 루트에서 `scripts\setup.bat`을 실행합니다.
 4. `.venv` Python을 VS Code 인터프리터로 선택합니다.
-5. `\.venv\Scripts\python.exe scripts/setup_data_workspace.py init`을 실행합니다.
+5. `.\.venv\Scripts\python.exe scripts/setup_data_workspace.py init`을 실행합니다.
 
 설치와 실행은 [첫 시작 안내](docs/start-here.md)를 따르세요.
 
@@ -52,19 +52,19 @@ Jupyter, SQL/PostgreSQL, 공통 Ollama·로컬 AI, 초기 ML은 사용하지 않
 
 ```powershell
 # 데이터 폴더와 메타데이터 양식 준비
-\.venv\Scripts\python.exe scripts/setup_data_workspace.py init
+.\.venv\Scripts\python.exe scripts/setup_data_workspace.py init
 
 # 현재 데이터 파일 현황
-\.venv\Scripts\python.exe scripts/setup_data_workspace.py status
+.\.venv\Scripts\python.exe scripts/setup_data_workspace.py status
 
 # CSV를 UTF-8로 변환해 processed 폴더에 저장
-\.venv\Scripts\python.exe scripts/convert_csv.py --input data/original/01_structure/source.csv --output data/processed/01_structure/source.csv
+.\.venv\Scripts\python.exe scripts/convert_csv.py --input data/original/01_structure/source.csv --output data/processed/01_structure/source.csv
 
 # 기본 실행 파일 점검
-\.venv\Scripts\python.exe scripts/run_all.py --mode starter
+.\.venv\Scripts\python.exe scripts/run_all.py --mode starter
 
 # Dashboard 실행
-\.venv\Scripts\python.exe -m streamlit run dashboard/app.py
+.\.venv\Scripts\python.exe -m streamlit run dashboard/app.py
 ```
 
 ## 6. GitHub 협업
