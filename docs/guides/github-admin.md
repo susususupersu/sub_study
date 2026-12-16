@@ -34,7 +34,7 @@
 
 기본 GitHub 필드 Status·Assignees·Milestone·Labels는 별도로 활용합니다. 단계별 로드맵은 Board 형태로 Milestone 기준 그룹, 진척도 보드는 Status 기준 그룹으로 구성합니다.
 
-**실제 UI 적용 상태:** 이번 작업은 저장소 문서와 설정 스크립트만 새 기준으로 변경했습니다. Organization Project #1의 실제 View·Status·Field·Milestone은 수정하지 않았습니다. 현재 UI는 이전 5개 View·6개 Status·8개 사용자 정의 필드 구성이 남아 있을 수 있습니다. UI 적용 후 실제 화면에서 확인해야 합니다.
+> 2026-12-16 적용 완료 · [Project #1](https://github.com/orgs/susususupersu/projects/1) 상태 3개, 화면 3개, 사용자 정의 필드 8개. 단계별 로드맵은 Milestone 행과 Status 열로 구성합니다. 아래 과거 작업 이력은 당시 기준입니다.
 
 ## 4. Project 자동화
 마지막 실사 기록에서 확인한 활성 Project Workflow 4개는 Auto-add to project, Auto-add sub-issues to project, Auto-close issue, Item added to project입니다. 이번 작업에서 이 자동화는 변경하지 않았습니다.
@@ -46,9 +46,9 @@
 - tests/, 테스트 전용 pyproject.toml 제거
 - Project bootstrap 스크립트는 기존 Review owner/Start date/Due date/Effort/Blocker/Evidence 필드나 과거 View가 감지되면 기존 데이터를 삭제·변경하지 않고 중단하도록 보호함
 
-## 6. 기존 Project #1 수동 전환 절차
+## 6. 전환 이력 (2026-12-16 완료)
 
-현재 연결된 저장소 도구로는 Organization Project v2의 실제 필드·View를 변경할 수 없습니다. 다음은 UI 적용 시 사용할 순서입니다.
+다음은 전환 당시의 계획입니다. 기존 Project에 초기 구축 스크립트를 다시 실행하지 않습니다.
 
 1. 현재 카드와 필드 값 내보내기 또는 기록.
 2. Ready·Review·Approval 상태의 각 카드를 실제 상황에 따라 Backlog / In Progress / Done으로 이동.
