@@ -14,6 +14,8 @@ Windows 기준:
 
 설치와 실행은 [첫 시작 안내](docs/start-here.md)를 따르세요.
 
+> **2026-12-16 버전 전환 주의:** GitHub main은 아직 Python 3.12입니다. Python 3.13.8 전환은 `work/member-01`의 PR #56에 반영되어 있으며, CI 53개 테스트 통과 후 Merge 대기 중입니다. main이 갱신되기 전까지 팀 전체가 3.13.8 전환 완료 상태라고 보면 안 됩니다.
+
 ## 2. 공통 개발환경
 
 - VS Code + Python **3.13.8**
