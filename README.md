@@ -18,7 +18,7 @@ GitHub 기능, Issue·Milestone·Project, 저장소 구조, KOSIS CSV 작업, Py
 
 Jupyter, SQL/PostgreSQL, 공통 Ollama·로컬 AI, 초기 ML은 공통 환경에서 제외합니다.
 
-> **버전 전환 상태:** Python 3.13.8 변경은 PR #56의 작업 브랜치에 반영되어 있습니다. main은 PR 병합 후 팀 전체 기준으로 사용합니다.
+> 팀 공통 기준은 Python 3.13.8입니다. 개인 브랜치에 최신 main을 반영한 뒤 버전을 확인하세요.
 
 ## 6개 직무
 

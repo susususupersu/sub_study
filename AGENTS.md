@@ -7,7 +7,7 @@
 - 공통 환경: VS Code + Python 3.13.8 + CSV + Git/GitHub + Streamlit.
 - 제외: Jupyter/Notebook, SQL/PostgreSQL, 공통 Ollama·로컬 AI, 초기 ML.
 - AI는 선택 사항입니다. AI 없이도 모든 업무를 수행할 수 있어야 하며, AI가 제안한 코드는 작성자가 직접 이해합니다.
-- Python 3.13.8 전환은 PR #56이 main에 병합된 후 팀 전체 기준으로 사용합니다.
+- 팀 공통 기준은 Python 3.13.8입니다. 개인 브랜치에 최신 main을 반영한 뒤 버전을 확인하세요.
 
 ## 2. 6개 직무와 작업 경로
 - M1 경영기획·기업구조: `analysis/01_structure/`, `work/member-01`

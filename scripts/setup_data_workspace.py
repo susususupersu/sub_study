@@ -54,10 +54,12 @@ def initialize_data_workspace(root=ROOT):
     metadata_dir.mkdir(parents=True, exist_ok=True)
     template = metadata_dir / "dataset_register_template.csv"
     register = metadata_dir / "dataset_register.csv"
-    if not template.is_file():
-        raise FileNotFoundError(f"Metadata template not found: {template}")
     if not register.exists():
-        shutil.copyfile(template, register)
+        if template.is_file():
+            shutil.copyfile(template, register)
+        else:
+            with register.open("x", encoding="utf-8", newline="") as stream:
+                stream.write('table_id,table_name,source_url,downloaded_at,period,population,unit,file_path,member,usage_terms,notes\n')
 
     return workspace_status(project)
 
