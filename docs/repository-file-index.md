@@ -10,6 +10,7 @@
 | data/original/ | 원본 CSV, 로컬 보존 |
 | data/metadata/ | 실제 수집 표의 최소 메타데이터 |
 | data/processed/ | 정제 CSV |
+| src/README.md | 활성 Python 모듈과 과거 모듈 구분 |
 | src/data.py | CSV 로딩·정제·안전한 병합 |
 | src/analysis.py | 직무별 분석 시작 도우미 |
 | scripts/setup.bat | Python 3.13.8 환경 설치 |
