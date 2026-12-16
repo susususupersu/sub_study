@@ -11,9 +11,9 @@ from src.team import load_team_config  # noqa: E402
 
 
 MILESTONE_TITLES = {
-    "M1": "M1. 공통 실행환경",
-    "M4": "M4. 직무별 분석",
-    "M7": "M7. 최종 검수",
+    "M1": "M1. 개발환경·작업공간",
+    "M4": "M4. 직무별 데이터 분석",
+    "M7": "M7. 개인·팀 포트폴리오",
 }
 
 
@@ -24,10 +24,10 @@ def team_plan():
 def proposed_issues():
     """Return candidate tasks only; these are not created GitHub Issues."""
     tasks = [
-        ("onboard", "M1", "Python 3.13.8 환경 및 Git 검수"),
-        ("analysis", "M4", "분석 질문 및 선택적 교차 검토"),
-        ("module", "M4", "재사용 모듈 및 테스트"),
-        ("evidence", "M7", "재현 실행 및 기여 증빙"),
+        ("onboard", "M1", "Python 3.13.8 환경 및 GitHub 사용 준비"),
+        ("analysis", "M4", "직무별 분석 질문·EDA·통계 분석"),
+        ("module", "M4", "다른 팀원도 재사용할 공통 Python 함수 작성"),
+        ("portfolio", "M7", "개인 기여와 팀 성과 기록"),
     ]
     return [
         {

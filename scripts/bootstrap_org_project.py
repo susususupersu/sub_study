@@ -25,29 +25,41 @@ except ModuleNotFoundError:
 ORG = "susususupersu"
 REPO = "sub_study"
 TITLE = "중견기업 종합 분석 프로젝트"
-STATUS = ["Backlog", "Ready", "In Progress", "Review", "Approval", "Done"]
+STATUS = ["Backlog", "In Progress", "Done"]
 AREA = ["common", "structure", "management", "finance", "employment", "innovation", "market", "integration"]
+MEMBER_BY_AREA = {
+    "common": "Common", "integration": "Common",
+    "structure": "M1", "management": "M2", "employment": "M3",
+    "innovation": "M4", "market": "M5", "finance": "M6",
+}
+WORK_TYPES = ["Operation", "Data", "Analysis", "Development", "Visualization", "Documentation", "Portfolio"]
+TYPE_BY_LABEL = {
+    "task": "Operation", "data": "Data", "research": "Data",
+    "analysis": "Analysis", "bug": "Development", "ai": "Development",
+    "docs": "Documentation", "portfolio": "Portfolio", "review": "Portfolio",
+}
+PRIORITY_BY_LABEL = {"critical": "High", "high": "High", "normal": "Normal", "low": "Low"}
 FIELDS = {
-    "Review owner": ("TEXT", []),
+    "Member": ("SINGLE_SELECT", ["Common", "M1", "M2", "M3", "M4", "M5", "M6"]),
     "Priority": ("SINGLE_SELECT", ["High", "Normal", "Low"]),
     "Area": ("SINGLE_SELECT", AREA),
-    "Start date": ("DATE", []),
-    "Due date": ("DATE", []),
-    "Effort": ("NUMBER", []),
-    "Blocker": ("TEXT", []),
-    "Evidence": ("TEXT", []),
+    "Work type": ("SINGLE_SELECT", WORK_TYPES),
+    "KOSIS table ID": ("TEXT", []),
+    "Data path": ("TEXT", []),
+    "Output link": ("TEXT", []),
+    "Note": ("TEXT", []),
 }
+LEGACY_FIELDS = {"Review owner", "Start date", "Due date", "Effort", "Blocker", "Evidence"}
+LEGACY_VIEWS = {"4주 로드맵", "검수·승인", "장애 업무"}
 VIEWS = {
     "전체 업무": ("TABLE_LAYOUT", ""),
-    "진행 보드": ("BOARD_LAYOUT", ""),
-    "4주 로드맵": ("ROADMAP_LAYOUT", ""),
-    "검수·승인": ("TABLE_LAYOUT", 'status:Review,Approval'),
-    "장애 업무": ("TABLE_LAYOUT", 'label:blocked'),
+    "진척도 보드": ("BOARD_LAYOUT", ""),
+    "단계별 로드맵": ("BOARD_LAYOUT", ""),
 }
 SEEDS = {
-    5: "Ready", 6: "In Progress", 7: "In Progress", 8: "In Progress",
-    9: "In Progress", 10: "In Progress", 11: "In Progress",
-    **{n: "Backlog" for n in range(12, 21)}, 21: "Done",
+    5: "Backlog", 6: "In Progress", 7: "In Progress", 8: "In Progress",
+    9: "Backlog", 10: "Backlog", 11: "Backlog",
+    **{n: "Backlog" for n in range(12, 21)}, 21: "Done", 45: "Backlog",
 }
 FIELD_SELECT = """... on ProjectV2FieldCommon {id name dataType}
 ... on ProjectV2SingleSelectField { options {id name color description} }"""
@@ -60,6 +72,8 @@ items(first:100){pageInfo{hasNextPage} totalCount nodes{id isArchived content{..
 status:fieldValueByName(name:"Status"){... on ProjectV2ItemFieldSingleSelectValue{name}}
 area:fieldValueByName(name:"Area"){... on ProjectV2ItemFieldSingleSelectValue{name}}
 priority:fieldValueByName(name:"Priority"){... on ProjectV2ItemFieldSingleSelectValue{name}}
+member:fieldValueByName(name:"Member"){... on ProjectV2ItemFieldSingleSelectValue{name}}
+workType:fieldValueByName(name:"Work type"){... on ProjectV2ItemFieldSingleSelectValue{name}}
 }}
 """
 
@@ -70,8 +84,9 @@ def plan():
             "expected_issue_areas": {n: ISSUES[n][2] for n in SEEDS if n in ISSUES},
             "team": team_plan(), "proposed_issues": proposed_issues(),
             "manual": ["Confirm project visibility/team permissions",
-                       "Configure roadmap dates, board grouping and native auto-add workflow",
-                       "Review assigned owners, dates, blocker/evidence fields and existing items"]}
+                       "Group the progress board by Status and the stage roadmap board by Milestone",
+                       "Leave all milestone due dates blank; this is a progress roadmap, not a calendar",
+                       "Existing Project #1 requires a separate manual migration; this bootstrap refuses legacy fields/views and never deletes existing data"]}
 
 def nodes(connection):
     if connection["pageInfo"]["hasNextPage"]:
@@ -90,22 +105,31 @@ def index_unique(items, key):
 def issue_defaults(issue):
     n = issue["number"]
     if n not in SEEDS:
-        raise ValueError("Issue is outside the approved initial scope")
+        raise ValueError("Issue is outside the configured initial scope")
     labels = [x["name"] for x in nodes(issue["labels"])]
     area = [x.split(": ",1)[1] for x in labels if x.startswith("area: ")]
-    priority = [x.split(": ",1)[1].capitalize() for x in labels if x.startswith("priority: ")]
-    if len(area) != 1 or area[0] not in AREA or len(priority) != 1 or priority[0] not in FIELDS["Priority"][1]:
-        raise ValueError(f"Issue #{n} requires unambiguous area/priority labels")
+    priority_labels = [x.split(": ",1)[1].lower() for x in labels if x.startswith("priority: ")]
+    type_labels = [x.split(": ",1)[1].lower() for x in labels if x.startswith("type: ")]
+    if (len(area) != 1 or area[0] not in AREA or len(priority_labels) != 1
+            or priority_labels[0] not in PRIORITY_BY_LABEL or len(type_labels) != 1
+            or type_labels[0] not in TYPE_BY_LABEL):
+        raise ValueError(f"Issue #{n} requires one valid area, priority and type label")
     expected = ISSUES.get(n)
     if expected is not None and area[0] != expected[2]:
         raise ValueError(
-            f"Issue #{n} area label is {area[0]!r}; approved local mapping expects {expected[2]!r}. "
-            "Stop before Project synchronization and review the Issue label first."
+            f"Issue #{n} area label is {area[0]!r}; configured mapping expects {expected[2]!r}. "
+            "Stop before Project synchronization and review the Issue label."
         )
     status = "Done" if issue["state"] == "CLOSED" else SEEDS[n]
     if issue["state"] != "CLOSED" and status == "Done":
-        status = "Ready"
-    return {"Status": status, "Area": area[0], "Priority": priority[0]}
+        status = "Backlog"
+    return {
+        "Status": status,
+        "Area": area[0],
+        "Priority": PRIORITY_BY_LABEL[priority_labels[0]],
+        "Member": MEMBER_BY_AREA[area[0]],
+        "Work type": TYPE_BY_LABEL[type_labels[0]],
+    }
 
 def status_options(field, empty):
     old = index_unique(field["options"], "name")
@@ -201,6 +225,19 @@ def apply(api, resume_number=None, check_only=False):
     fields=index_unique(nodes(p["fields"]),"name")
     if "Status" not in fields:
         raise ValueError("Default Status field missing")
+    legacy_fields = sorted(LEGACY_FIELDS.intersection(fields))
+    legacy_views = sorted(LEGACY_VIEWS.intersection({x["name"] for x in nodes(p["views"])}))
+    if legacy_fields or legacy_views:
+        raise ValueError(
+            "Existing Project uses the previous dated/review/blocker schema. "
+            f"Legacy fields={legacy_fields}; legacy views={legacy_views}. "
+            "This bootstrap will not delete or migrate existing Project data; use the manual migration plan."
+        )
+    for name,(kind,opts) in FIELDS.items():
+        existing = fields.get(name)
+        if existing and (existing["dataType"] != kind or
+                         (opts and [x["name"] for x in existing["options"]] != opts)):
+            raise ValueError("Existing field conflict: "+name)
     options=status_options(fields["Status"],p["items"]["totalCount"]==0)
     if options:
         api.mutation("updateProjectV2Field","UpdateProjectV2FieldInput",
@@ -290,7 +327,8 @@ def verify_project(p, repo, issues, defaults, newly_added=()):
             problems.append(f"Issue #{n} missing or archived")
             continue
         before = len(problems)
-        for name,alias in (("Status","status"),("Area","area"),("Priority","priority")):
+        for name,alias in (("Status","status"),("Area","area"),("Priority","priority"),
+                           ("Member","member"),("Work type","workType")):
             value = (item.get(alias) or {}).get("name")
             allowed = STATUS if name=="Status" else FIELDS[name][1]
             if value not in allowed:
