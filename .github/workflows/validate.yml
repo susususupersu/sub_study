@@ -21,6 +21,8 @@ jobs:
         run: |
           for /f "delims=" %%P in ('python -c "import sys; print(sys.executable)"') do call scripts\setup.bat "%%P"
       - name: Check code style
+        shell: cmd
         run: .venv\Scripts\python.exe -m ruff check src scripts dashboard analysis tests
       - name: Run tests
+        shell: cmd
         run: .venv\Scripts\python.exe -m pytest -q
