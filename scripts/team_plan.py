@@ -43,7 +43,6 @@ def proposed_issues():
             "title": f"{member['id']} · {member['job_function']} · {title}",
             "status": "Backlog",
             "assignee": member["assignee"],
-            "review_owner": None,
             "creation_status": "proposal_only",
         }
         for member in team_plan()["members"]
