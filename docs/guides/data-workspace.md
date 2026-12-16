@@ -1,8 +1,8 @@
 # 데이터 작업공간
 
 ```powershell
-python scripts/setup_data_workspace.py init
-python scripts/setup_data_workspace.py status
+\.venv\Scripts\python.exe scripts/setup_data_workspace.py init
+\.venv\Scripts\python.exe scripts/setup_data_workspace.py status
 ```
 
 초기화 명령은 6개 직무별 `data/original/`·`data/processed/` 폴더를 만들고 빈 `data/metadata/dataset_register.csv`를 준비합니다. 기존 파일은 덮어쓰지 않습니다.

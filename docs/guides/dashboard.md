@@ -2,7 +2,7 @@
 
 ## 실행
 ```powershell
-python -m streamlit run dashboard/app.py
+\.venv\Scripts\python.exe -m streamlit run dashboard/app.py
 ```
 
 ## 구성
