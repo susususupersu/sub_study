@@ -217,11 +217,6 @@ def apply(api, resume_number=None, check_only=False):
             raise ValueError("Read-only verification found incomplete settings")
         return
     pid=p["id"]
-    linked=nodes(p["repositories"])
-    if any(x["id"]!=repo["id"] for x in linked):
-        raise ValueError("Unexpected linked repository; stop")
-    if not linked:
-        api.mutation("linkProjectV2ToRepository","LinkProjectV2ToRepositoryInput",{"projectId":pid,"repositoryId":repo["id"]},"repository{id}")
     fields=index_unique(nodes(p["fields"]),"name")
     if "Status" not in fields:
         raise ValueError("Default Status field missing")
@@ -233,6 +228,11 @@ def apply(api, resume_number=None, check_only=False):
             f"Legacy fields={legacy_fields}; legacy views={legacy_views}. "
             "This bootstrap will not delete or migrate existing Project data; use the manual migration plan."
         )
+    linked=nodes(p["repositories"])
+    if any(x["id"]!=repo["id"] for x in linked):
+        raise ValueError("Unexpected linked repository; stop")
+    if not linked:
+        api.mutation("linkProjectV2ToRepository","LinkProjectV2ToRepositoryInput",{"projectId":pid,"repositoryId":repo["id"]},"repository{id}")
     for name,(kind,opts) in FIELDS.items():
         existing = fields.get(name)
         if existing and (existing["dataType"] != kind or
