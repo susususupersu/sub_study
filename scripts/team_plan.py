@@ -24,10 +24,10 @@ def team_plan():
 def proposed_issues():
     """Return candidate tasks only; these are not created GitHub Issues."""
     tasks = [
-        ("onboard", "M1", "환경·커널 및 Git 검수"),
-        ("analysis", "M4", "분석 질문 및 동료 리뷰"),
+        ("onboard", "M1", "Python 3.13.8 환경 및 Git 검수"),
+        ("analysis", "M4", "분석 질문 및 선택적 교차 검토"),
         ("module", "M4", "재사용 모듈 및 테스트"),
-        ("evidence", "M7", "교차 실행 및 기여 증빙"),
+        ("evidence", "M7", "재현 실행 및 기여 증빙"),
     ]
     return [
         {

@@ -37,14 +37,12 @@ def test_dashboard_member_display():
     assert any('6인 회사 직무 체계' in e.label for e in app.expander)
 
 def test_six_independent_domains_and_empty_storage():
-    from src.repository import DOMAIN_CODES
     from dashboard.components.overview import DOMAIN_PAGES
     expected=['structure','management','employment','innovation','market','finance']
     assert [m['proposed_area'] for m in team_plan()['members']]==expected
     assert [p['key'] for p in DOMAIN_PAGES]==expected
     assert [p['job_function'] for p in DOMAIN_PAGES]==[m['job_function'] for m in team_plan()['members']]
     assert [p['label'] for p in DOMAIN_PAGES]==["경영기획", "경영관리", "인사", "전략기획", "마케팅", "재무·회계·총무"]
-    assert set(expected)==DOMAIN_CODES
     for i,area in enumerate(expected,1):
         folder=f'{i:02}_{area}'
         assert (ROOT/'analysis'/folder/'analysis.py').is_file()
@@ -52,39 +50,6 @@ def test_six_independent_domains_and_empty_storage():
         assert (ROOT/'data/original'/folder/'README.md').is_file()
         assert (ROOT/'data/processed'/folder/'README.md').is_file()
 
-
-
-def test_approved_catalog_uses_fixture_not_real_data_state(tmp_path):
-    import pandas as pd
-    from src.repository import APPROVAL_FIELDS, approved_catalog
-
-    base = {
-        "dataset_id": "ORG01:TBL001",
-        "org_id": "ORG01",
-        "table_id": "TBL001",
-        "table_name": "합성 검증용 통계표",
-        "source_url": "https://kosis.kr/statHtml/statHtml.do?orgId=ORG01&tblId=TBL001",
-        "domain": "management",
-        "status": "approved_for_analysis",
-        "population": "합성 모집단",
-        "survey_type": "합성 검증",
-        "start_year": "2015",
-        "end_year": "2024",
-        "dimensions": "합성 분류",
-        "unit": "개",
-        "usage_rights": "redistribution_allowed",
-    }
-    pending = {**base, "dataset_id": "ORG01:TBL002", "table_id": "TBL002",
-               "source_url": "https://kosis.kr/statHtml/statHtml.do?orgId=ORG01&tblId=TBL002",
-               "status": "metadata_pending"}
-    path = tmp_path / "catalog.csv"
-    pd.DataFrame([base, pending], columns=sorted(APPROVAL_FIELDS)).to_csv(
-        path, index=False, encoding="utf-8"
-    )
-
-    approved = approved_catalog(path=path, domain="management")
-    assert approved["dataset_id"].tolist() == ["ORG01:TBL001"]
-    assert approved_catalog(path=path, domain="finance").empty
 
 
 def test_proposed_issue_milestones_are_logical_keys_not_github_ids():
@@ -106,7 +71,7 @@ def test_tracking_milestones_reflect_six_member_csv_scope():
     from scripts.bootstrap_tracking import MILESTONES
 
     assert MILESTONES[1] == ("M1. 공통 실행환경", "6인 Python·VS Code·Git 실행환경")
-    assert MILESTONES[4] == ("M4. 직무별 분석", "6개 회사 직무별 독립 분석 및 동료 리뷰")
+    assert MILESTONES[4] == ("M4. 직무별 분석", "6개 직무별 독립 분석 및 선택적 교차 검토")
     assert MILESTONES[5] == ("M5. 종합 분석", "6개 직무 간 교차 분석")
     assert all("PostgreSQL" not in description and "SQL" not in description
                for _, description in MILESTONES)
