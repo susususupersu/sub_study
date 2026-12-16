@@ -43,3 +43,10 @@ def test_workspace_init_creates_only_blank_register_and_folders(tmp_path):
     report = workspace_status(tmp_path)
     assert report["metadata_rows"] == 0
     assert report["raw_csvs"] == 0
+
+def test_load_csv_string_mode_preserves_leading_zero_and_literal_na(tmp_path):
+    path = tmp_path / "codes.csv"
+    path.write_bytes("코드,상태\n00123,NA\n".encode("cp949"))
+    frame = load_csv(path, dtype="string", keep_default_na=False)
+    assert frame.loc[0, "코드"] == "00123"
+    assert frame.loc[0, "상태"] == "NA"

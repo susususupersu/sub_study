@@ -24,7 +24,7 @@ def main():
     if output.exists():
         raise FileExistsError(f"Output already exists; choose a new filename: {output}")
 
-    frame = load_csv(source, encoding=args.encoding)
+    frame = load_csv(source, encoding=args.encoding, dtype="string", keep_default_na=False)
     if frame.empty:
         raise ValueError("Input CSV contains no data rows")
 

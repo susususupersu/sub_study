@@ -220,17 +220,18 @@ def combine_observations(frames):
     return out.sort_values(KEY).reset_index(drop=True)
 
 
-def load_csv(path, encoding=None):
-    """Read CSV with UTF-8 BOM then CP949 fallback when encoding is not specified."""
+def load_csv(path, encoding=None, dtype=None, keep_default_na=True):
+    """Read CSV; auto-detect UTF-8 BOM or CP949 unless an encoding is supplied."""
     source = Path(path)
     if not source.is_file():
         raise FileNotFoundError(source)
+    options = {"dtype": dtype, "keep_default_na": keep_default_na}
     if encoding:
-        return pd.read_csv(source, encoding=encoding)
+        return pd.read_csv(source, encoding=encoding, **options)
     last_error = None
     for candidate in ("utf-8-sig", "cp949"):
         try:
-            return pd.read_csv(source, encoding=candidate)
+            return pd.read_csv(source, encoding=candidate, **options)
         except UnicodeDecodeError as exc:
             last_error = exc
     raise UnicodeError(
