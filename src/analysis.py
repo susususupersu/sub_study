@@ -26,7 +26,8 @@ def preview_domain(domain):
 
     for path in files:
         frame = load_csv(path)
-        print(f"\\n{path.name}: {len(frame):,} rows × {len(frame.columns):,} columns")
+        print()
+        print(f"{path.name}: {len(frame):,} rows × {len(frame.columns):,} columns")
         print("Columns:", ", ".join(map(str, frame.columns)))
         numeric = frame.select_dtypes(include="number")
         if not numeric.empty:
