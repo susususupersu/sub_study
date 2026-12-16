@@ -3,7 +3,7 @@ python_default: "3.13.8"
 python_supported: ["3.13.8"]
 alpha: 0.05
 random_seed: 42
-data_status: pending_catalog
+data_status: manual_collection
 domains: [structure, management, employment, innovation, market, finance]
 
 team_contract: config/team.json

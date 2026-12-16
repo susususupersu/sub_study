@@ -1,3 +1,5 @@
+> **현재 기준 안내 (2026-12-16):** 아래 체크리스트는 과거 clean-start 구축·복구 기록입니다. 현재 팀 운영은 Python 3.13.8 단일 기준, 수동 KOSIS 수집, 최소 메타데이터 템플릿, 단일 CI, PR 작성자 직접 Merge로 간소화되었습니다. 과거의 3.12/3.13 병행, 동료 승인 1명, CI 4개, 137개 메타데이터 자동화 기록은 현재 요구사항이 아닙니다. 새 팀원은 [README](../../README.md)와 [첫 시작](../start-here.md)을 따르세요.
+
 # 관리자용 착수 전환·정리 검수표
 
 [Repository 구조도](../visuals/repository-architecture.md) · [GitHub 협업 흐름](../visuals/git-workflow.md) · [품질 게이트](../visuals/quality-gates.md)

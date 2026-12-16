@@ -1,12 +1,15 @@
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+"""Check the one supported project environment."""
 import importlib
+import sys
 
-SUPPORTED_PYTHON = {(3, 13, 8)}
+SUPPORTED_PYTHON = (3, 13, 8)
 REQUIRED_MODULES = (
-    "pandas", "numpy", "scipy", "matplotlib", "streamlit", "plotly",
+    "numpy",
+    "pandas",
+    "scipy",
+    "matplotlib",
+    "plotly",
+    "streamlit",
     "yaml",
 )
 
@@ -22,20 +25,20 @@ def find_missing_modules(importer=importlib.import_module):
 
 
 def main():
-    current = sys.version_info[:3]
-    if current not in SUPPORTED_PYTHON:
-        supported = ", ".join(".".join(map(str, version)) for version in sorted(SUPPORTED_PYTHON))
-        found = ".".join(map(str, current))
-        raise SystemExit(f"Supported Python version: {supported}; found {found}.")
+    if sys.version_info[:3] != SUPPORTED_PYTHON:
+        expected = ".".join(map(str, SUPPORTED_PYTHON))
+        actual = ".".join(map(str, sys.version_info[:3]))
+        raise SystemExit(f"Python {expected} is required; found {actual}.")
+
     missing = find_missing_modules()
     if missing:
         raise SystemExit(
-            "Missing required project packages: " + ", ".join(missing) +
-            ". Run scripts/setup.bat (Windows) or bash scripts/setup.sh (Linux/macOS)."
+            "Missing packages: " + ", ".join(missing)
+            + ". Run scripts/setup.bat (Windows) or bash scripts/setup.sh (Linux/macOS)."
         )
-    from src.visualization import configure
-    print("Python:", sys.version.split()[0], "font:", configure() or "NOT VERIFIED")
-    print("Import check passed. Real data and actual team PCs are separate tests.")
+
+    print(f"Environment OK: Python {'.'.join(map(str, SUPPORTED_PYTHON))}")
+    print("Required packages are installed.")
 
 
 if __name__ == "__main__":

@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.13.8'
       - run: python scripts/bootstrap_tracking.py --dry-run
         env:
           GH_TOKEN: ${{ github.token }}

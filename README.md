@@ -1,60 +1,97 @@
-# sub_study — 6인 중견기업 분석 프로젝트
+# sub_study — 6인 중견기업 데이터 분석 프로젝트
 
-6명이 KOSIS 중견기업 기본통계를 직무별로 조사·분석하고, 검수된 결과를 통합해 Dashboard·보고서·발표·포트폴리오를 완성하는 4주 공동 프로젝트입니다.
+6명이 KOSIS 중견기업 통계를 각자 직무 관점에서 분석하고, 비교 가능한 결과를 모아 Dashboard·보고서·포트폴리오를 만드는 프로젝트입니다.
 
-- **현재 기반:** VS Code + Python 3.13.8(공통 고정 버전) + CSV + GitHub + Streamlit
-- **데이터 상태:** KOSIS 통계표 137개는 조사 후보 메타데이터입니다. 실제 관측값 수집·권리 검수·분석 승인은 아직 완료되지 않았습니다.
-- **현행 제외:** Jupyter/Notebook, SQL/PostgreSQL, 공통 Ollama·로컬 AI, 초기 ML
-- **AI 사용:** 무료 AI는 선택 사항이며, AI 없이도 전 과정을 수행할 수 있습니다. 관리자 개인 로컬 AI는 별도 프로젝트입니다.
+## 1. 처음 시작할 때
 
-## 가장 먼저 열 파일
+Windows 기준:
 
-| 누구 | 첫 파일 | 다음 문서 |
+1. Python **3.13.8**과 VS Code를 설치합니다.
+2. GitHub에서 `susususupersu/sub_study`를 Clone합니다.
+3. 저장소 루트에서 `scripts\setup.bat`을 실행합니다.
+4. `.venv` Python을 VS Code 인터프리터로 선택합니다.
+5. `python scripts/setup_data_workspace.py init`을 실행합니다.
+
+설치와 실행은 [첫 시작 안내](docs/start-here.md)를 따르세요.
+
+## 2. 공통 개발환경
+
+- VS Code + Python **3.13.8**
+- CSV + Python
+- Git + GitHub
+- Streamlit
+- AI는 선택 사항이며, 무료 AI 또는 AI 없이도 모든 작업을 수행할 수 있습니다.
+
+Jupyter, SQL/PostgreSQL, 공통 Ollama·로컬 AI, 초기 ML은 사용하지 않습니다.
+
+## 3. 6개 직무
+
+| 멤버 | 직무 | 분석 영역 |
 |---|---|---|
-| 신규 팀원 | [팀원 통합 착수 가이드](docs/team-onboarding.md) | [첫날 시작](docs/start-here.md) · [팀원 통합 사용 설명서](docs/team-manual.md) |
-| 직무 담당자 | [6인 직무·책임표](docs/guides/six-member-operation.md) | [데이터 착수 가이드](docs/guides/data-acquisition.md) |
-| 코드 구조 확인 | [저장소 구조도](docs/repository-map.md) | [코드 읽기 가이드](docs/code-reading-guide.md) |
-| Git 작업 | [Git 협업 워크플로](docs/guides/git-workflow.md) | [기여 규칙](CONTRIBUTING.md) |
-| 관리자 | [GitHub 관리자 가이드](docs/guides/github-admin.md) | [Project 현황](docs/guides/project-board.md) |
-| AI 에이전트 | [AGENTS.md](AGENTS.md) | [AI 활용 가이드](docs/guides/ai.md) |
+| M1 | 경영기획 | 기업구조 |
+| M2 | 경영관리 | 경영 |
+| M3 | 인사 | 고용·인재 |
+| M4 | 전략기획 | 투자·혁신 |
+| M5 | 마케팅 | 시장·성장 |
+| M6 | 재무·회계·총무 | 재무·회계 |
 
-## 팀원이 실제로 진행하는 순서
+직무·폴더·고정 브랜치의 기준은 `config/team.json`입니다. GitHub 계정과 담당자는 팀 합의 전까지 임의로 지정하지 않습니다.
 
-```mermaid
-flowchart LR
-    A["README"] --> B["첫날 시작"]
-    B --> C["Clone · 설치"]
-    C --> D["환경 · 테스트 검수"]
-    D --> E["담당 직무 · Issue 확인"]
-    E --> F["work/member-XX"]
-    F --> G["분석 · 테스트"]
-    G --> H["PR · 동료 리뷰 · CI"]
-    H --> I["승인된 main"]
+## 4. 데이터 흐름
+
+1. 각자 필요한 KOSIS 통계표를 선택합니다.
+2. KOSIS에서 CSV를 직접 내려받아 `data/original/01_structure` 등 본인 영역에 보관합니다.
+3. 실제로 내려받은 표만 `data/metadata/dataset_register.csv`에 기록합니다.
+4. `scripts/convert_csv.py`로 필요한 경우 UTF-8 CSV로 변환합니다.
+5. Python으로 정제·분석하고 결과를 `data/processed/`와 `outputs/`에 저장합니다.
+6. Dashboard와 포트폴리오에 결과를 반영합니다.
+
+137개 또는 117개 후보를 미리 채워 넣지 않습니다. 선택한 통계표만 기록하며, 원본 CSV는 로컬에 보존합니다. 재배포 권리가 확인되지 않은 데이터는 GitHub에 올리지 않습니다.
+
+## 5. 자주 쓰는 명령
+
+```powershell
+# 데이터 폴더와 메타데이터 양식 준비
+python scripts/setup_data_workspace.py init
+
+# 현재 데이터 파일 현황
+python scripts/setup_data_workspace.py status
+
+# CSV를 UTF-8로 변환해 processed 폴더에 저장
+python scripts/convert_csv.py --input data/original/01_structure/source.csv --output data/processed/01_structure/source.csv
+
+# 기본 실행 파일 점검
+python scripts/run_all.py --mode starter
+
+# Dashboard 실행
+python -m streamlit run dashboard/app.py
 ```
 
-## 프로젝트 구조 한눈에 보기
+## 6. GitHub 협업
 
-- `config/`: 직무·경로·환경의 기준 설정
-- `data/`: 원본·메타데이터·매핑·승인 CSV
-- `src/`, `scripts/`, `tests/`: 공통 Python 모듈·실행·자동 검수
-- `analysis/`: 6개 직무별 분석과 통합 분석
-- `dashboard/`, `outputs/`, `portfolio/`: 시각화·결과물·기여 증거
-- `docs/`, `ai/`, `.github/`: 운영 문서·AI 지침·협업 자동화
+- 각자 고정 브랜치 `work/member-01`~`work/member-06`만 사용합니다.
+- main 직접 Push는 금지하고 PR을 통해 통합합니다.
+- 작성자는 자기 PR을 직접 Merge할 수 있습니다. 동료 승인이나 CI 성공은 필수 병합 조건이 아닙니다.
+- CI는 오류를 미리 알려주는 참고 검사입니다.
+- Force Push, 공유 이력 재작성, 타인 브랜치 삭제는 금지합니다.
 
-자세한 경로는 [저장소 구조도](docs/repository-map.md), 실제 파일 전체 목록은 [저장소 파일 색인](docs/repository-file-index.md)을 확인하세요.
+자세한 절차는 [Git 협업 안내](docs/guides/git-workflow.md)를 확인하세요.
 
-## 공통 안전 원칙
+## 7. 주요 폴더
 
-1. 원본 CSV는 수정하지 않고 로컬에서 보호합니다.
-2. 권리·정의·모집단·단위·최신성 검수 전 데이터는 공개 저장소에 올리지 않습니다.
-3. 승인된 CSV만 분석·Dashboard·통합 결과에 사용합니다.
-4. 137개 후보 목록을 실제 관측값이나 분석 완료 실적으로 표현하지 않습니다.
-5. 개인 고정 브랜치 `work/member-01`~`work/member-06`에서 작업하고, main은 PR·동료 리뷰·CI를 거쳐 통합합니다.
+| 경로 | 용도 |
+|---|---|
+| `config/` | 6인 직무·프로젝트 설정 |
+| `data/original/` | KOSIS 원본 CSV, 로컬 보존 |
+| `data/metadata/` | 실제 수집한 표만 기록하는 간단한 목록 |
+| `data/reference/` | 출처 정의·분류 참고자료 및 선택적 매핑 양식 |
+| `data/processed/` | 정제된 CSV |
+| `src/` | 공통 데이터 로더·병합·분석 함수 |
+| `scripts/` | 설치·데이터 준비·실행 자동화 |
+| `analysis/` | 6개 직무별 분석과 통합 분석 |
+| `dashboard/` | Streamlit Dashboard |
+| `outputs/` | 표·그래프·보고서 |
+| `portfolio/` | 개인별 기여와 팀 결과물 |
+| `.github/` | Issue·PR 양식과 CI |
 
-## 시각 자료로 빠르게 이해하기
-
-[시각 가이드 전체](docs/visuals/README.md)에서 저장소 구조, 6인 역할, 데이터 수명주기, GitHub 협업, Dashboard, 4주 로드맵 및 품질 게이트를 Mermaid 다이어그램으로 확인할 수 있습니다.
-
-## 주요 참고 문서
-
-[4주 업무 계획](docs/workplan.md) · [데이터 규격](docs/specification/data.md) · [프로젝트 명세](docs/specification/project.md) · [검수 대장](docs/qa.md) · [백업·복원](docs/guides/backup-restore.md) · [역사 기록 색인](docs/decisions/archive/README.md)
+기존에 구축된 카탈로그·승인·자동 수집 등 복잡한 보조 모듈은 일반 작업 흐름에서 사용하지 않습니다. 12월 17일 팀 구조 검토 후 불필요한 항목의 최종 정리 범위를 확정합니다.

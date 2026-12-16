@@ -1,43 +1,26 @@
-name: Initial validation
+name: CI
 on:
   push:
     branches: [main]
   pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  validate:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-24.04, windows-latest]
-        python-version: ["3.13.8"]
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: ${{ matrix.python-version }}
-      - name: Install project environment (Windows)
-        if: runner.os == 'Windows'
+          python-version: "3.13.8"
+      - name: Install project environment
         shell: cmd
         run: |
           for /f "delims=" %%P in ('python -c "import sys; print(sys.executable)"') do call scripts\setup.bat "%%P"
-      - name: Install project environment (Linux)
-        if: runner.os == 'Linux'
-        shell: bash
-        run: bash scripts/setup.sh "$(python -c 'import sys; print(sys.executable)')"
-      - name: Reject invalid explicit interpreter without modifying existing venv
-        if: runner.os == 'Windows'
-        shell: pwsh
-        run: |
-          $before = (Get-FileHash .venv\pyvenv.cfg).Hash
-          cmd /d /c 'call scripts\setup.bat "Z:\nonexistent-sub-study\python.exe"'
-          if ($LASTEXITCODE -eq 0) { throw "Invalid interpreter accepted" }
-          if ((Get-FileHash .venv\pyvenv.cfg).Hash -ne $before) { throw "Existing venv changed" }
-          $actual = & .venv\Scripts\python.exe -c "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}')"
-          if ($actual -ne "${{ matrix.python-version }}") { throw "Existing venv changed or wrong Python version: $actual" }
-      - name: Validate isolated environment and Python scripts
-        run: python scripts/ci_validate.py
+      - name: Check code style
+        run: .venv\Scripts\python.exe -m ruff check src scripts dashboard analysis tests
+      - name: Run tests
+        run: .venv\Scripts\python.exe -m pytest -q
