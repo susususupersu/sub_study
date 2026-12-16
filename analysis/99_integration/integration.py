@@ -1,4 +1,4 @@
-"""List processed CSVs for human-reviewed integration; never merge automatically."""
+"""List processed CSVs for manual integration; do not merge automatically."""
 from pathlib import Path
 import sys
 

@@ -405,7 +405,8 @@ company_df = M1_company_size_employees(
   <tr><td><code>src.repository</code></td><td>승인형 후보 게시·조회</td><td>현재 업무 흐름에서 제외</td></tr>
   <tr><td><code>src.backup_restore</code></td><td>CSV 백업·복원</td><td>별도 백업 프로젝트에서 관리</td></tr>
   <tr><td><code>src.data</code>의 <code>checked_merge</code>, <code>approved_merge_rows</code> 등</td><td>승인 대장 기반 병합·표준화</td><td>현재 기본 업무 흐름에서 제외</td></tr></table>
-  <p class="note">이 모듈들의 물리적 삭제 여부는 전체 참조·의존성 확인과 팀 합의 후 결정합니다. 이번 작업에서는 삭제하지 않았습니다.</p>
+  <p>이 모듈들은 완전히 고립된 파일이 아니라 과거 실행 스크립트가 여전히 import합니다. 예를 들어 <code>collect_catalog.py</code>·<code>discover_kosis_scope.py</code>는 collection, <code>build_domain_candidates.py</code>는 domain_assignment, <code>prepare_data.py</code>·<code>import_candidate.py</code>는 repository, <code>backup_restore_csv.py</code>·<code>verify_snapshot.py</code>는 backup_restore를 사용합니다. 이 파일들은 현재 팀 기본 실행 흐름에서는 실행하지 않습니다.</p>
+  <p class="note">따라서 모듈을 바로 삭제하면 구형 스크립트가 깨집니다. 먼저 구형 스크립트를 폐기·보관할 범위를 정하고, 참조를 정리한 뒤 별도 결정으로 삭제해야 합니다. 이번 작업에서는 소스와 구형 스크립트를 삭제하지 않았습니다.</p>
  </details>
 </section>
 
