@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   snapshot:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -15,7 +15,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13.8"
       - name: Archive tracked source and verify paths
         run: python scripts/verify_snapshot.py --output-dir "${{ runner.temp }}/starter-snapshot"
       - name: Restore source into a different directory
