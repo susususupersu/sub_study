@@ -1,61 +1,34 @@
 import pandas as pd
 import pytest
-from src.data import checked_merge
+
+from src.data import safe_merge
 
 
-def registry(tmp_path, **overrides):
-    row = {
-        "left_table": "A", "right_table": "B", "keys": "year",
-        "population_match": "same", "grain_match": "same",
-        "classification_match": "harmonized", "unit_review": "compatible",
-        "denominator_review": "not_applicable", "cardinality": "one_to_one",
-        "status": "approved", "reviewer": "peer-reviewer", "reason": "synthetic fixture only",
-    }
-    row.update(overrides)
-    path = tmp_path / "merge_registry.csv"
-    pd.DataFrame([row]).to_csv(path, index=False)
-    return path
+def test_explicit_one_to_one_merge():
+    left = pd.DataFrame({"year": [2023, 2024], "sales": [10, 12]})
+    right = pd.DataFrame({"year": [2023, 2024], "employees": [5, 6]})
+    merged = safe_merge(left, right, on="year", validate="one_to_one")
+    assert merged.to_dict("records") == [
+        {"year": 2023, "sales": 10, "employees": 5},
+        {"year": 2024, "sales": 12, "employees": 6},
+    ]
 
 
-def test_approved_join_and_unmatched(tmp_path):
-    a = pd.DataFrame({"year": [2024], "a": [1]})
-    b = pd.DataFrame({"year": [2025], "b": [2]})
-    path = registry(tmp_path)
-    out = checked_merge(a, b, ["year"], approved=True, registry_path=path,
-                        left_table="A", right_table="B")
-    assert len(out) == 2
-    assert set(out["_merge"]) == {"left_only", "right_only"}
-
-
-def test_merge_requires_approval_record_and_unambiguous_keys(tmp_path):
-    a = pd.DataFrame({"year": [2024], "a": [1]})
-    b = pd.DataFrame({"year": [2024], "b": [2]})
-    with pytest.raises(ValueError, match="Human approval"):
-        checked_merge(a, b, ["year"])
-    with pytest.raises(ValueError, match="canonical"):
-        checked_merge(a, b, ["year"], approved=True)
-    path = registry(tmp_path, status="pending")
-    with pytest.raises(ValueError, match="No unique approved"):
-        checked_merge(a, b, ["year"], approved=True, registry_path=path,
-                      left_table="A", right_table="B")
-    path = registry(tmp_path, keys="year;year")
-    with pytest.raises(ValueError, match="invalid or duplicate keys"):
-        checked_merge(a, b, ["year"], approved=True, registry_path=path,
-                      left_table="A", right_table="B")
-
-
-def test_merge_rejects_duplicate_null_and_unsupported_cardinality(tmp_path):
-    a = pd.DataFrame({"year": [2024, 2024], "a": [1, 2]})
-    b = pd.DataFrame({"year": [2024], "b": [2]})
-    path = registry(tmp_path, cardinality="one_to_one")
-    with pytest.raises(Exception):
-        checked_merge(a, b, ["year"], approved=True, registry_path=path,
-                      left_table="A", right_table="B")
-    a = pd.DataFrame({"year": [None], "a": [1]})
+def test_merge_rejects_null_keys_and_duplicate_cardinality():
+    left = pd.DataFrame({"year": [2024], "sales": [10]})
+    null_right = pd.DataFrame({"year": [None], "employees": [5]})
     with pytest.raises(ValueError, match="null values"):
-        checked_merge(a, b, ["year"], approved=True, registry_path=path,
-                      left_table="A", right_table="B")
-    path = registry(tmp_path, cardinality="many_to_many")
-    with pytest.raises(ValueError, match="Unsupported"):
-        checked_merge(pd.DataFrame({"year": [2024]}), b, ["year"], approved=True,
-                      registry_path=path, left_table="A", right_table="B")
+        safe_merge(left, null_right, on="year")
+
+    duplicate_right = pd.DataFrame({"year": [2024, 2024], "employees": [5, 6]})
+    with pytest.raises(pd.errors.MergeError):
+        safe_merge(left, duplicate_right, on="year", validate="one_to_one")
+
+
+def test_merge_requires_explicit_supported_keys():
+    left = pd.DataFrame({"year": [2024]})
+    right = pd.DataFrame({"other": [2024]})
+    with pytest.raises(ValueError, match="Join keys missing"):
+        safe_merge(left, right, on="year")
+    with pytest.raises(ValueError, match="Choose one_to_one"):
+        safe_merge(left, right, on="year", validate="many_to_many")
