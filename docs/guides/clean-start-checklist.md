@@ -1,10 +1,10 @@
-> **현재 기준 안내 (2026-12-16):** 아래 체크리스트는 과거 clean-start 구축·복구 기록입니다. 현재 팀 운영은 Python 3.13.8 단일 기준, 수동 KOSIS 수집, 최소 메타데이터 템플릿, 단일 CI, PR 작성자 직접 Merge로 간소화되었습니다. 과거의 3.12/3.13 병행, 동료 승인 1명, CI 4개, 137개 메타데이터 자동화 기록은 현재 요구사항이 아닙니다. 새 팀원은 [README](../../README.md)와 [첫 시작](../start-here.md)을 따르세요.
+> **현재 기준 안내 (2026-12-16):** 아래 체크리스트는 과거 clean-start 구축·복구 기록입니다. 현재 팀 운영은 Python 3.13.8 단일 기준, 수동 KOSIS 수집, 최소 메타데이터, CI·tests 제거, PR 작성자 직접 Merge로 운영합니다. 과거의 3.12/3.13 병행, 동료 승인 1명, CI 4개, pytest·Ruff 실행, 137개 메타데이터 자동화 기록은 현재 요구사항이 아닙니다. 새 팀원은 [팀 사용 설명서](../team-manual.md), [README](../../README.md), [첫 시작](../start-here.md)를 따르세요.
 
 # 관리자용 착수 전환·정리 검수표
 
 [Repository 구조도](../visuals/repository-architecture.md) · [GitHub 협업 흐름](../visuals/git-workflow.md) · [품질 게이트](../visuals/quality-gates.md)
 
-> **현행 기준(2026-12-14):** main `e46190ec`. PR #44 최초 통합과 PR #46 운영 문서 현행화는 병합 완료. 최신 main CI는 [4/4 성공](https://github.com/susususupersu/sub_study/actions/runs/49131124315)입니다. 현재 고정 브랜치는 `work/member-01`~`work/member-06`이며, recovery/member-02~04 원격 refs는 백업·복원 검증 후 삭제되어 로컬 관리자 백업에만 보존합니다. 아래 날짜별 `tasks/member` 기록은 당시 변경 이력이지 현재 작업 지침이 아닙니다. Project #1의 19개 카드·5개 View·21개 필드·7개 Workflow(4개 활성)와 16개 열린 업무 일정 표시 검수는 완료했습니다.
+> **과거 스냅샷(2026-12-14):** 아래 main·CI·테스트 기록은 당시 상태입니다. 2026-12-16 사용자 결정으로 현재 PR #56에서 CI·tests를 제거하고 수동 실행 확인으로 전환했습니다. 현재 고정 브랜치는 `work/member-01`~`work/member-06`이며, recovery/member-02~04 원격 refs는 백업·복원 검증 후 삭제되어 로컬 관리자 백업에만 보존합니다. 아래 날짜별 `tasks/member` 기록은 당시 변경 이력이지 현재 작업 지침이 아닙니다. Project #1의 19개 카드·5개 View·21개 필드·7개 Workflow(4개 활성)와 16개 열린 업무 일정 표시 검수는 완료했습니다.
 
 목적: 최종 팀 운영 소스와 구축 과정의 임시 산출물을 분리한다. 기존 Git 이력, 사람의 기여, 복구 근거를 보존한다. 아래는 최초 통합의 검수 결과 및 남은 업무를 구분한 기록이며 새로운 원격 변경을 승인하는 문서가 아니다.
 

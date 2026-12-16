@@ -8,7 +8,7 @@ flowchart TB
       CFG["config/\n6인·프로젝트 설정"]
       SCR["scripts/\n설치·환경검사·폴더준비·CSV변환"]
       DOC["docs/ · AGENTS.md\n사용법·규칙·설명"]
-      TEST["tests/ · .github/\n기능 검수·PR·선택적 CI"]
+      GH[".github/\nIssue·PR 템플릿·관리자 Actions"]
     end
     subgraph DATA["② 데이터 축적"]
       K["KOSIS 공식 통계표"]
@@ -85,4 +85,4 @@ analysis/members/member_01/data_loader.py는 실제 표를 선정한 후 만들 
 - 재배포 권리를 확인하기 전 원본을 GitHub에 올리지 않습니다.
 - data/processed/는 재현 가능한 코드와 함께 관리하고 권리 확인 후에만 공유합니다.
 - src/의 과거 승인·자동수집·백업 모듈은 현재 기본 흐름에서 사용하지 않습니다.
-- GitHub CI는 진단용입니다. 직접 Merge 정책은 실제 Ruleset 설정과 함께 확인합니다.
+- 2026-12-16 결정으로 CI와 tests/는 제거했습니다. 현재는 변경한 파일을 직접 실행하고 결과를 확인합니다. GitHub Actions의 관리자용 수동 도구와 Project Workflow는 별도 기능입니다.
