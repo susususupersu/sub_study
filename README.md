@@ -8,9 +8,9 @@ Windows 기준:
 
 1. Python **3.13.8**과 VS Code를 설치합니다.
 2. GitHub에서 `susususupersu/sub_study`를 Clone합니다.
-3. 저장소 루트에서 `.\scripts\setup.bat`을 실행합니다.
+3. 저장소 루트에서 `.\\scripts\\setup.bat`을 실행합니다.
 4. `.venv` Python을 VS Code 인터프리터로 선택합니다.
-5. `.\.venv\Scripts\python.exe scripts/setup_data_workspace.py init`을 실행합니다.
+5. `.\\.venv\\Scripts\\python.exe scripts/setup_data_workspace.py init`을 실행합니다.
 
 설치와 실행은 [첫 시작 안내](docs/start-here.md)를 따르세요.
 
@@ -50,22 +50,22 @@ Jupyter, SQL/PostgreSQL, 공통 Ollama·로컬 AI, 초기 ML은 사용하지 않
 
 ## 5. 자주 쓰는 명령
 
-```powershell
+~~~powershell
 # 데이터 폴더와 메타데이터 양식 준비
-.\.venv\Scripts\python.exe scripts/setup_data_workspace.py init
+.\\.venv\\Scripts\\python.exe scripts/setup_data_workspace.py init
 
 # 현재 데이터 파일 현황
-.\.venv\Scripts\python.exe scripts/setup_data_workspace.py status
+.\\.venv\\Scripts\\python.exe scripts/setup_data_workspace.py status
 
 # CSV를 UTF-8로 변환해 processed 폴더에 저장
-.\.venv\Scripts\python.exe scripts/convert_csv.py --input data/original/01_structure/source.csv --output data/processed/01_structure/source.csv
+.\\.venv\\Scripts\\python.exe scripts/convert_csv.py --input data/original/01_structure/source.csv --output data/processed/01_structure/source.csv
 
 # 기본 실행 파일 점검
-.\.venv\Scripts\python.exe scripts/run_all.py --mode starter
+.\\.venv\\Scripts\\python.exe scripts/run_all.py --mode starter
 
 # Dashboard 실행
-.\.venv\Scripts\python.exe -m streamlit run dashboard/app.py
-```
+.\\.venv\\Scripts\\python.exe -m streamlit run dashboard/app.py
+~~~
 
 ## 6. GitHub 협업
 
@@ -77,21 +77,28 @@ Jupyter, SQL/PostgreSQL, 공통 Ollama·로컬 AI, 초기 ML은 사용하지 않
 
 자세한 절차는 [Git 협업 안내](docs/guides/git-workflow.md)를 확인하세요.
 
-## 7. 주요 폴더
+## 7. 구조와 코드 사용 안내
+
+- [저장소 구조 지도](docs/repository-map.md): 큰 폴더별 역할과 실제 사용 시점
+- [시각 자료](docs/visuals/README.md): 폴더·데이터·Dashboard·Git 흐름도
+- [코드 읽기·import 안내](docs/code-reading-guide.md): `from src import` 사용과 공통 함수 설명
+
+## 8. 주요 폴더
 
 | 경로 | 용도 |
 |---|---|
 | `config/` | 6인 직무·프로젝트 설정 |
 | `data/original/` | KOSIS 원본 CSV, 로컬 보존 |
 | `data/metadata/` | 실제 수집한 표만 기록하는 간단한 목록 |
-| `data/reference/` | 출처 정의·분류 참고자료 및 선택적 매핑 양식 |
+| `data/reference/` | 출처 정의·분류 참고자료 및 선택적 매핑 |
 | `data/processed/` | 정제된 CSV |
 | `src/` | 공통 데이터 로더·병합·분석 함수 |
 | `scripts/` | 설치·데이터 준비·실행 자동화 |
-| `analysis/` | 6개 직무별 분석과 통합 분석 |
+| `analysis/` | 6개 직무별 분석과 통합 확인 |
 | `dashboard/` | Streamlit Dashboard |
 | `outputs/` | 표·그래프·보고서 |
 | `portfolio/` | 개인별 기여와 팀 결과물 |
-| `.github/` | Issue·PR 양식과 CI |
+| `docs/` | 시작·데이터·코드·협업 설명서 |
+| `tests/` | 핵심 기능·회귀 검수 |
 
-기존에 구축된 카탈로그·승인·자동 수집 등 복잡한 보조 모듈은 일반 작업 흐름에서 사용하지 않습니다. 12월 17일 팀 구조 검토 후 불필요한 항목의 최종 정리 범위를 확정합니다.
+기존 자동 수집·137개 사전 분류·승인 대장·백업/복원 기능은 기본 작업 흐름에서 제외되어 있습니다. 과거 모듈의 물리적 삭제는 의존성 검토와 별도 결정 후 진행합니다.
