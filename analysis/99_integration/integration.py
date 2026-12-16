@@ -1,5 +1,3 @@
-from pathlib import Path
-
 from src.config import ROOT
 
 if __name__ == "__main__":
