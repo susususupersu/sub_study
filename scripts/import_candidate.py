@@ -1,14 +1,9 @@
-import argparse
-from pathlib import Path
-import sys
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from src.config import ROOT
-from src.repository import publish_candidate
+"""Retired entry point: 승인 대장 기반 후보 발행 절차는 종료되었습니다. 재배포 권리를 확인한 CSV만 팀 규칙에 따라 공유하세요."""
+
+
+def main():
+    raise SystemExit("승인 대장 기반 후보 발행 절차는 종료되었습니다. 재배포 권리를 확인한 CSV만 팀 규칙에 따라 공유하세요.")
+
+
 if __name__ == "__main__":
-    p=argparse.ArgumentParser()
-    for flag in ("csv","evidence","table-id"):
-        p.add_argument("--"+flag,required=True)
-    p.add_argument("--reviewed-local-only",action="store_true",required=True)
-    a=p.parse_args()
-    print(publish_candidate(ROOT,a.csv,a.evidence,a.table_id,a.reviewed_local_only))
-    print("Review and register manifest before enabling lookup.")
+    main()

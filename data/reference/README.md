@@ -1,9 +1,5 @@
-# reference
+# 참고자료와 선택적 매핑
 
-KOSIS 원문 구조를 확인한 후 표별 mapping YAML을 보관합니다.
+KOSIS 통계표의 정의·분류·단위·헤더 구조를 확인할 때 필요한 참고자료만 보관합니다.
 
-- mapping.template.yaml은 공통 템플릿입니다.
-- 6개 직무별 하위 폴더에 통계표별 YAML을 생성합니다.
-- python scripts/setup_data_workspace.py mapping-template --dataset-id <dataset_id> 명령으로 선택한 통계표의 매핑 초안을 생성할 수 있습니다.
-- 자동 생성된 초안은 placeholder를 포함하며 실행 가능한 매핑이 아닙니다.
-- 실제 원본 헤더, 단위, 모집단, 분류 버전, 결측코드를 확인한 후 사람이 완성해야 합니다.
+`mapping.template.yaml`은 여러 헤더나 연도 가로형 자료를 명시적으로 변환해야 할 때만 선택적으로 사용합니다. 모든 통계표에 매핑 파일을 만들 필요는 없습니다.

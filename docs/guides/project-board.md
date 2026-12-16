@@ -1,8 +1,15 @@
-# GitHub Projects 운영 및 검수 상태
+# GitHub Projects — 현행 단순 운영 기준
+
+> **현재 기준(2026-12-16):** 기간·날짜 중심의 4주 로드맵, 검수·승인 View, 장애 업무 View를 사용하지 않습니다. 팀원용 사용법은 단일 문서 [sub_study 팀 사용 가이드](../team-guide.html)를 기준으로 합니다.
+>
+> **목표 구성:** Status 3개(Backlog / In Progress / Done), View 3개(전체 업무 / 진척도 보드 / 단계별 로드맵), 사용자 정의 필드 8개(Member / Priority / Area / Work type / KOSIS table ID / Data path / Output link / Note), Milestone M0~M7 대분류. Due date는 사용하지 않습니다.
+>
+> **중요:** 아래 날짜가 붙은 Project UI 검수·변경 내역은 과거 이력 보존용입니다. 이번 작업에서는 Organization Project #1의 실제 View·Status·Field·Milestone을 수정하지 않았습니다. 새 구성은 저장소 문서와 설정 스크립트에 반영했으며, 실제 UI 적용은 별도 작업입니다.
+
 
 [4주 로드맵 시각 자료](../visuals/four-week-roadmap.md) · [품질·승인 게이트](../visuals/quality-gates.md)
 
-> **현행 기준(2026-12-14):** main `e46190ec`; PR #44·#46 병합 완료, 최신 main CI [4/4 성공](https://github.com/susususupersu/sub_study/actions/runs/49131124315). Project #1은 카드 19개·View 5개·전체 필드 21개·Workflow 7개(활성 4개)입니다. P1~P4 정비와 열린 업무 16개의 일정 32개 입력, 로드맵 16/16 표시 확인을 완료했습니다. 날짜별 이전 기록은 당시 상태이며 현재 기준은 이 요약과 마지막 최신 검수 섹션을 따릅니다.
+> **역사적 검수 기록:** 이 문서는 2026-12-14까지의 Project UI 확인·변경 이력을 보존합니다. 2026-12-16 현재 팀원이 따라야 할 Project 사용법은 [Project 보드 사용 안내](project-board-howto.md)와 [팀 사용 설명서](../team-manual.md)입니다. 현재 CI·tests는 제거 결정되었으며 과거 CI 성공·리뷰 필수 기록은 역사 자료입니다. Project #1의 마지막 확인 구성은 카드 19개·View 5개·전체 필드 21개·Workflow 7개(활성 4개)입니다.
 
 Project #1: https://github.com/orgs/susususupersu/projects/1
 
@@ -35,7 +42,7 @@ Project #1: https://github.com/orgs/susususupersu/projects/1
 
 ## 남은 검수
 - 팀원 6명 실제 PC에서 Clone·Python 환경 설치·Python 스크립트 실행·PR 절차 교차 실행.
-- 최초 PR #44의 병합 및 main CI 검수는 완료했다. 이후 일반 PR은 동료 승인 1명 이상과 CI 4개를 요구한다.
+- 2026-12-14 당시 PR #44 병합·CI 검수 및 동료 승인 정책을 기록한 항목이다. 2026-12-16 이후 현행 정책은 PR 작성자 직접 Merge, 동료 Approve 필수 아님, CI·tests 제거다.
 - 계정 초대·담당자 배정·권한 변경·Release·외부 공개는 별도 승인 대상.
 
 ## 2026-12-11 최신 Project #1 실사 — 읽기 전용

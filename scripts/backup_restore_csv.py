@@ -1,11 +1,9 @@
-"""Command-line interface for the reviewed CSV backup/restore workflow."""
-from pathlib import Path
-import sys
+"""Retired entry point: 백업·복원 기능은 별도 백업 프로젝트에서 관리합니다. 이 저장소의 표준 작업에서는 실행하지 마세요."""
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src.backup_restore import main  # noqa: E402
+def main():
+    raise SystemExit("백업·복원 기능은 별도 백업 프로젝트에서 관리합니다. 이 저장소의 표준 작업에서는 실행하지 마세요.")
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
