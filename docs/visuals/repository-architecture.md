@@ -1,49 +1,88 @@
-# Repository Architecture — 저장소 구조
+# Repository Architecture — 저장소 구조와 실제 사용 흐름
 
-## 전체 계층
+## 1. 폴더 그룹과 연결
 
 ```mermaid
 flowchart TB
-    U["6인 팀원 · VS Code"] --> G["GitHub · main / work/member-01~06"]
-    G --> C["config/ · 공통 계약"]
-    G --> D["data/ · 원본·메타데이터·매핑·승인 CSV"]
-    G --> S["src/ · 공통 Python 모듈"]
-    G --> R["scripts/ · 설치·실행·검수"]
-    G --> T["tests/ · 회귀 검수"]
-    S --> A["analysis/ · 6개 직무 + 통합"]
-    D --> A
-    A --> V["dashboard/ · 통합 1 + 직무 6"]
-    A --> O["outputs/ · 표·그림·보고서"]
-    V --> O
-    O --> P["portfolio/ · 개인·팀 기여 증거"]
-    G --> M["docs/ · 명세·운영·시각 가이드"]
-    G --> AI["ai/ + .github/skills/ · 프롬프트·스킬"]
+    subgraph SETUP["① 환경 구축·운영"]
+      CFG["config/\n6인·프로젝트 설정"]
+      SCR["scripts/\n설치·환경검사·폴더준비·CSV변환"]
+      DOC["docs/ · AGENTS.md\n사용법·규칙·설명"]
+      TEST["tests/ · .github/\n기능 검수·PR·선택적 CI"]
+    end
+    subgraph DATA["② 데이터 축적"]
+      K["KOSIS 공식 통계표"]
+      META["data/metadata/\n실제 수집 표 기록"]
+      RAW["data/original/\n원본 CSV · 로컬 보존"]
+      REF["data/reference/\n정의·선택적 YAML"]
+      PROC["data/processed/\n변환·정제 CSV"]
+      K --> META
+      K --> RAW
+      RAW --> REF
+      RAW --> PROC
+      META -.출처·기간·단위.-> PROC
+    end
+    subgraph CODE["③ 공통 코드"]
+      SRC["src/\nconfig · team · data · analysis · visualization"]
+    end
+    subgraph WORK["④ 실제 분석"]
+      A1["analysis/01~06/\n직무별 Python 분석"]
+      A2["analysis/99_integration/\n비교 가능한 결과 통합"]
+      PROC --> A1
+      SRC --> A1
+      A1 --> A2
+      SRC --> A2
+    end
+    subgraph DELIVERY["⑤ 결과 활용"]
+      OUT["outputs/\n표·그림·보고서"]
+      DASH["dashboard/\n통합 홈 + 직무별 6페이지"]
+      PORT["portfolio/\n개인·팀 기여 증거"]
+      A1 --> OUT
+      A2 --> OUT
+      A1 --> DASH
+      A2 --> DASH
+      OUT --> PORT
+      DASH --> PORT
+    end
 ```
 
-## 폴더별 책임
+## 2. 처음 설치와 실제 분석은 다른 구간
 
-| 경로 | 책임 | 변경 주체 |
+- 환경 구축: scripts/setup.bat → .venv/ 생성 → check_environment.py → setup_data_workspace.py init
+- 실제 작업: KOSIS 선택 → data/original/ → data/metadata/ → 필요 시 data/reference/ → data/processed/ → analysis/ → outputs/·dashboard/ → portfolio/
+- src/는 공통 함수로 연결되는 코드 패키지입니다.
+- analysis/members/member_XX/는 개인 초안·재사용 loader 모듈 공간입니다. 기본 starter 실행에는 포함하지 않습니다.
+
+## 3. 핵심 Python import 연결
+
+```mermaid
+flowchart LR
+  F["analysis/01_structure/analysis.py"] -->|"from src.data import load_csv"| D["src/data.py"]
+  F -->|"from src.analysis import preview_domain"| A["src/analysis.py"]
+  A -->|"from src.config import ROOT"| C["src/config.py"]
+  A -->|"from src.team import load_team_config"| T["src/team.py"]
+  M["analysis/members/member_01/data_loader.py"] -->|"from src.data import load_csv"| D
+  OTHER["다른 팀원 분석 코드"] -->|"from analysis.members.member_01.data_loader import M1_..."| M
+```
+
+analysis/members/member_01/data_loader.py는 실제 표를 선정한 후 만들 파일입니다. 현재는 import 구조를 이해하기 위한 예시입니다.
+
+## 4. 실행 진입점
+
+| 명령·파일 | 언제 | 하는 일 |
 |---|---|---|
-| config/ | 직무·경로·프로젝트·데이터 계약 | 공통 Issue 담당자 |
-| data/original/ | 원본 CSV 보존, 로컬 전용 | 해당 데이터 담당자 |
-| data/metadata/ | 137개 후보·권리·최신성·수집·승인 대장 | 데이터 담당자 + 리뷰어 |
-| data/reference/ | 표별 YAML 매핑 | 해당 데이터 담당자 |
-| data/processed/ | 승인된 표준 CSV | 승인 담당자 |
-| src/ | 공통 데이터·승인·시각화·백업 모듈 | 별도 공통 Issue 담당자 |
-| scripts/ | 환경 설치·실행·데이터 준비·검수 | 공통 Issue 담당자 |
-| tests/ | 계약·회귀·UI 검수 | 변경 작성자 + 리뷰어 |
-| analysis/ | 직무별·통합 Python 분석 | 직무 담당자 |
-| dashboard/ | 통합 홈과 6개 직무 화면 | 직무 담당자 + 통합 담당자 |
-| outputs/ | 검수된 표·그림·보고서 | 해당 분석 담당자 |
-| portfolio/ | 직접 기여·팀 성과 증거 | 각 팀원 |
-| docs/, ai/, .github/ | 운영 규칙·교육·자동화 | 문서/운영 담당자 |
+| scripts/setup.bat | PC 최초 설치 | Python 3.13.8 가상환경과 패키지 설치 |
+| scripts/check_environment.py | 설치 후 | Python·필수 패키지 검사 |
+| scripts/setup_data_workspace.py init | 데이터 작업 시작 전 | 직무별 폴더·빈 수집 목록 준비 |
+| scripts/convert_csv.py | CSV 인코딩이 필요할 때 | 원본을 읽고 processed에 UTF-8 새 파일 생성 |
+| scripts/run_all.py --mode starter | 환경/진입점 점검 | 공통 9개 스크립트 실행, 개인 초안 제외 |
+| analysis/NN_domain/analysis.py | 일상 분석 | 담당 직무 EDA·통계 코드 |
+| dashboard/app.py | 결과 공유 | Streamlit 통합 홈·직무 페이지 |
 
-## 데이터·코드 경계
+## 5. 보존 경계
 
-- 원본 CSV는 수정하지 않고 data/original/에 보존합니다.
-- 미승인 후보는 .work/candidates/에만 둡니다.
-- 승인된 CSV만 data/processed/ 및 manifest를 통해 조회합니다.
-- Python 실행환경은 Python 3.12 기본, 3.13 지원입니다.
-- Jupyter/Notebook, SQL/PostgreSQL, 공통 Ollama/로컬 AI는 현행 공통 환경에서 제외합니다.
-
-[전체 파일 색인](../repository-file-index.md) · [코드 읽기 가이드](../code-reading-guide.md)
+- data/original/ 원본 CSV는 수정·덮어쓰기하지 않습니다.
+- 재배포 권리를 확인하기 전 원본을 GitHub에 올리지 않습니다.
+- data/processed/는 재현 가능한 코드와 함께 관리하고 권리 확인 후에만 공유합니다.
+- src/의 과거 승인·자동수집·백업 모듈은 현재 기본 흐름에서 사용하지 않습니다.
+- GitHub CI는 진단용입니다. 직접 Merge 정책은 실제 Ruleset 설정과 함께 확인합니다.

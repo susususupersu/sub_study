@@ -1,36 +1,44 @@
-# Data Lifecycle — KOSIS 데이터 수명주기
+# Data Lifecycle — KOSIS 데이터 수집부터 분석까지
 
-## 원문에서 분석까지
+## 전체 순서
 
 ```mermaid
 flowchart TD
-    A["KOSIS 공식 통계표"] --> B["ID·작성기관·기간·모집단·조사방법"]
-    B --> C["단위·분모·분류·결측·주석"]
-    C --> D["최신성·권리 검수"]
-    D --> E["data/original · 원본 불변"]
-    E --> F["data/reference · YAML 매핑"]
-    F --> G["Python 표준화"]
-    G --> H[".work/candidates · CSV + JSON + SHA256"]
-    H --> I["독립 동료 검수"]
-    I --> J{"승인 여부"}
-    J -->|보완| F
-    J -->|승인| K["catalog + processed + manifest"]
-    K --> L["직무별 분석"]
-    L --> M["Dashboard·보고서·통합"]
+  A["분석 질문·직무 범위 정하기"] --> B["KOSIS에서 필요한 통계표 선택"]
+  B --> C["원문 확인\ntable_id · 정의 · 모집단 · 기간 · 단위 · 이용조건"]
+  C --> D["CSV 직접 다운로드"]
+  D --> E["data/original/직무/\n원본 불변·로컬 보존"]
+  D --> F["data/metadata/dataset_register.csv\n실제 수집 표만 한 행 기록"]
+  E --> G{"인코딩/헤더 형태 확인"}
+  G -->|단순 CSV| H["scripts/convert_csv.py\n필요할 때 UTF-8 변환"]
+  G -->|복수 헤더·가로형| I["data/reference/\n필요한 표만 YAML 매핑"]
+  I --> J["직무별 Python 정제"]
+  H --> J
+  J --> K["data/processed/직무/\n분석용 CSV"]
+  K --> L["EDA·통계·시각화"]
+  L --> M["outputs/ · dashboard/"]
+  M --> N["통합 결과·포트폴리오"]
 ```
 
-## 반드시 구분할 상태
+## 데이터가 들어가는 폴더
 
-| 상태 | 의미 | 공개/분석 |
+| 위치 | 의미 | 주의 |
 |---|---|---|
-| 후보 메타데이터 | 통계표가 목록에 존재 | 분석 데이터 아님 |
-| 원본 수령 | 원문 CSV 확보·해시 기록 | 권리·정의 검수 전 사용 금지 |
-| 후보 생성 | 표준화 CSV/JSON 생성 | 비공개·미승인 |
-| 승인 | 권리·정의·품질·해시 확인 | manifest 연결 후 조회 가능 |
-| 통합 승인 | 모집단·단위·분모·cardinality 적합성 검수 | 승인 조합만 병합 |
+| data/original/NN_domain/ | KOSIS에서 받은 원본 CSV | 수정·덮어쓰기 금지, 기본 Git 제외 |
+| data/metadata/dataset_register.csv | 실제 다운로드한 표의 최소 정보 | table_id·출처·날짜·기간·모집단·단위·경로·담당자·이용조건 |
+| data/reference/NN_domain/ | 표 정의와 필요한 표별 매핑 | 모든 표에 YAML을 만들지 않음 |
+| data/processed/NN_domain/ | 변환·정제 후 분석용 CSV | 권리 확인 전 공개 저장소 업로드 금지 |
 
-## 현재 상태
+## 최소 메타데이터 작성법
 
-2026-12-14 확인 기준 후보 137개입니다. 원본 수령·매핑·후보 생성·최신성·단위·모집단·권리 검수 및 최종 결정은 대기 상태입니다. 이는 프로젝트 준비 상태이며 실제 분석 결과가 아닙니다.
+- KOSIS에서 실제로 내려받은 표만 기록합니다.
+- 137개와 117개 후보 목록은 원본 대조 전까지 통합하거나 확정하지 않습니다.
+- 확인하지 못한 값은 추측하지 말고 확인 필요로 둡니다.
+- convert_csv.py는 인코딩 변환만 합니다. 의미·단위·모집단·분류를 자동 추정하지 않습니다.
+- data/reference/mapping.template.yaml은 복수 헤더나 연도 가로형 등 구조 변환이 필요한 표에만 사용합니다.
 
-[데이터 수집 가이드](../guides/data-acquisition.md) · [처리·승인 가이드](../guides/data-processing.md) · [데이터 명세](../specification/data.md)
+## 품질 확인
+
+분석 전에 행·열 수, 중복, 결측, 0과 결측의 차이, 단위, 모집단, 기간, 분모, 분류 기준, 총계 중복, 표 간 결합키를 확인합니다. 단위·모집단·기간이 맞지 않는 표는 억지로 합치지 않습니다.
+
+[데이터 수집 가이드](../guides/data-acquisition.md) · [처리 가이드](../guides/data-processing.md) · [메타데이터 양식](../../data/metadata/README.md)
