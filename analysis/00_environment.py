@@ -1,7 +1,8 @@
 from pathlib import Path
 import sys
 
-ROOT = next(p for p in Path(__file__).resolve().parents if (p / "pyproject.toml").is_file())
+# analysis/의 상위 폴더가 저장소 루트입니다. pyproject.toml은 현재 저장소에 없습니다.
+ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 

@@ -1,3 +1,11 @@
+# QA 및 검수 이력
+
+> **중요:** 이 문서는 과거 작업의 검수·변경 기록을 보존하는 역사 대장입니다. 아래의 3.12/3.13 병행, 4개 CI, 동료 승인 필수, 137개 사전 목록, Notebook, 복잡한 승인 대장 등의 기록은 당시 상태를 설명할 뿐 현재 운영 지침이 아닙니다.
+>
+> **현재 운영 기준(2026-12-16):** Python 3.13.8 단일 버전, 수동 KOSIS 수집, 실제 수집 표만 기록하는 최소 메타데이터, CI·tests 제거, PR 작성자 직접 Merge입니다. 현재 절차는 [팀 사용 설명서](team-manual.md), [README](../README.md), [첫 시작](start-here.md), [Git 협업](guides/git-workflow.md)을 따릅니다. 아래 pytest·Ruff·CI 실행 기록은 과거에 실제 수행한 역사적 증거이며 현재 실행 요구사항이 아닙니다.
+>
+> 과거 기록은 감사·이력 보존을 위해 삭제하지 않았습니다.
+
 # 팀 검수 대장
 
 > **현재 운영 스냅샷(2026-12-14):** main `e46190ec`. `work/member-01`은 문서 정비 PR #47 진행 브랜치이며, `work/member-02`~`work/member-06`은 main `e46190ec` 기준이다. 별도 문서 브랜치 `docs/onboarding-governance-cleanup`은 PR #48로 열려 있다. recovery/member-02~04 원격 refs는 검증된 관리자 백업 이후 삭제되어 현재 0개. PR #47/#48은 미병합. Project #1은 19개 카드(Backlog 9 / In Progress 7 / Done 3), 5개 View, 7개 Workflow(활성 4), 열린 업무 일정 표시 16/16. KOSIS 137개는 후보 목록이며 실제 원본 수집·권리·최신성·분석 승인은 아직 완료되지 않음.

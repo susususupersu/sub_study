@@ -1,11 +1,12 @@
-from pathlib import Path
-import sys
+"""Optional personal scratchpad for M5; not part of the shared starter run."""
 
-ROOT = next(p for p in Path(__file__).resolve().parents if (p / "pyproject.toml").is_file())
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
 
-from src.repository import approved_catalog  # noqa: E402
+def main():
+    print("M5 / 마케팅 — 시장·성장 personal scratch space")
+    print("Official shared analysis: analysis/05_market/analysis.py")
+    print("Keep original files in data/original/05_market/, not in this folder.")
+    print("Create data_loader.py here only after selecting a real KOSIS table.")
+
 
 if __name__ == "__main__":
-    print("Approved tables:", len(approved_catalog(domain="market")))
+    main()

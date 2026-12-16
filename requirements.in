@@ -6,8 +6,6 @@ scipy
 statsmodels
 plotly
 streamlit
-pytest
-ruff
 PyYAML
 python-dotenv
 openpyxl

@@ -1,2 +1,8 @@
-# processed
-Use documented transformations and preserve provenance.
+# 정제 데이터
+
+원본을 확인하고 Python으로 필요한 정제·인코딩 변환을 수행한 CSV를 직무별 폴더에 저장합니다.
+
+- 원본 `data/original/`은 수정하지 않습니다.
+- 정제 결과는 재현 가능한 코드와 함께 관리합니다.
+- KOSIS 이용조건과 재배포 가능 여부를 확인한 파일만 GitHub에 공유합니다.
+- 이용조건이 불명확하면 로컬에서만 보관합니다.
