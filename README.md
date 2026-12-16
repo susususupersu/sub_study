@@ -8,7 +8,7 @@ Windows 기준:
 
 1. Python **3.13.8**과 VS Code를 설치합니다.
 2. GitHub에서 `susususupersu/sub_study`를 Clone합니다.
-3. 저장소 루트에서 `scripts\setup.bat`을 실행합니다.
+3. 저장소 루트에서 `.\scripts\setup.bat`을 실행합니다.
 4. `.venv` Python을 VS Code 인터프리터로 선택합니다.
 5. `.\.venv\Scripts\python.exe scripts/setup_data_workspace.py init`을 실행합니다.
 

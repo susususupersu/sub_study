@@ -27,7 +27,7 @@ KOSIS 표 선택 → CSV 수동 다운로드 → 원본 보존
 
 ## 기본 실행
 ```powershell
-scripts\setup.bat
+.\scripts\setup.bat
 .\.venv\Scripts\python.exe scripts/setup_data_workspace.py init
 .\.venv\Scripts\python.exe scripts/setup_data_workspace.py status
 .\.venv\Scripts\python.exe scripts/run_all.py --mode starter

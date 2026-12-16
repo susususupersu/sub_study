@@ -45,7 +45,7 @@ bash scripts/setup.sh
 ## 6. Dashboard
 
 ```powershell
-.\\.venv\\Scripts\\python.exe -m streamlit run dashboard/app.py
+.\.venv\Scripts\python.exe -m streamlit run dashboard/app.py
 ```
 
 정제 CSV가 아직 없으면 빈 상태 안내가 표시되는 것이 정상입니다.
