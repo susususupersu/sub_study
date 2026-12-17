@@ -218,3 +218,41 @@ def combine_observations(frames):
     out = pd.concat([f[FIELDS] for f in frames], ignore_index=True)
     validate_observations(out)
     return out.sort_values(KEY).reset_index(drop=True)
+
+
+def load_csv(path, encoding=None, dtype=None, keep_default_na=True):
+    """Read CSV; auto-detect UTF-8 BOM or CP949 unless an encoding is supplied."""
+    source = Path(path)
+    if not source.is_file():
+        raise FileNotFoundError(source)
+    options = {"dtype": dtype, "keep_default_na": keep_default_na}
+    if encoding:
+        return pd.read_csv(source, encoding=encoding, **options)
+    last_error = None
+    for candidate in ("utf-8-sig", "cp949"):
+        try:
+            return pd.read_csv(source, encoding=candidate, **options)
+        except UnicodeDecodeError as exc:
+            last_error = exc
+    raise UnicodeError(
+        f"Could not decode {source.name}; specify the source encoding explicitly."
+    ) from last_error
+
+
+def safe_merge(left, right, on, how="inner", validate="one_to_one"):
+    """Merge frames with explicit non-null keys and checked cardinality."""
+    keys = [on] if isinstance(on, str) else list(on)
+    allowed = {"one_to_one", "one_to_many", "many_to_one"}
+    if not keys or len(set(keys)) != len(keys):
+        raise ValueError("Specify distinct join keys.")
+    if validate not in allowed:
+        raise ValueError("Choose one_to_one, one_to_many or many_to_one.")
+    if how not in {"inner", "left", "right", "outer"}:
+        raise ValueError("Unsupported merge type.")
+    for frame in (left, right):
+        missing = set(keys) - set(frame.columns)
+        if missing:
+            raise ValueError(f"Join keys missing: {', '.join(sorted(missing))}")
+        if frame[keys].isna().any().any():
+            raise ValueError("Join keys cannot contain null values.")
+    return left.merge(right, on=keys, how=how, validate=validate)
