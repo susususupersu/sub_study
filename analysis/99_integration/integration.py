@@ -1,12 +1,22 @@
+"""List processed CSVs for manual integration; do not merge automatically."""
 from pathlib import Path
 import sys
 
-ROOT = next(p for p in Path(__file__).resolve().parents if (p / "pyproject.toml").is_file())
+ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.repository import approved_catalog  # noqa: E402
+from src.config import ROOT  # noqa: E402
+
+
+def main():
+    files = sorted((ROOT / "data" / "processed").glob("*/*.csv"))
+    print(f"Processed CSV files available for integration: {len(files)}")
+    for path in files:
+        print("-", path.relative_to(ROOT).as_posix())
+    print("Before combining, compare population, period, classification, unit and join keys.")
+    print("Use src.data.safe_merge() only with explicit keys and justified cardinality.")
+
 
 if __name__ == "__main__":
-    print("Approved tables:", len(approved_catalog()))
-    print("Cross-domain merge requires the existing merge approval gate.")
+    main()
