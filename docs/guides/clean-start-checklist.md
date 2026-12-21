@@ -2,7 +2,7 @@
 
 # 관리자용 착수 전환·정리 검수표
 
-[Repository 구조도](../visuals/repository-architecture.md) · [GitHub 협업 흐름](../visuals/git-workflow.md) · [품질 게이트](../visuals/quality-gates.md)
+[Repository 구조도](../team-guide.html#repository) · [GitHub 협업 흐름](../visuals/git-workflow.md) · [품질 게이트](../visuals/quality-gates.md)
 
 > **과거 스냅샷(2026-12-14):** 아래 main·CI·테스트 기록은 당시 상태입니다. 2026-12-16 사용자 결정으로 현재 PR #56에서 CI·tests를 제거하고 수동 실행 확인으로 전환했습니다. 현재 고정 브랜치는 `work/member-01`~`work/member-06`이며, recovery/member-02~04 원격 refs는 백업·복원 검증 후 삭제되어 로컬 관리자 백업에만 보존합니다. 아래 날짜별 `tasks/member` 기록은 당시 변경 이력이지 현재 작업 지침이 아닙니다. Project #1의 19개 카드·5개 View·21개 필드·7개 Workflow(4개 활성)와 16개 열린 업무 일정 표시 검수는 완료했습니다.
 
