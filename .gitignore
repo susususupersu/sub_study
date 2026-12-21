@@ -15,26 +15,3 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Original KOSIS exports are local-only.
-data/original/*
-!data/original/README.md
-!data/original/*/
-data/original/*/*
-!data/original/*/README.md
-!data/original/*/csv_xlsx/
-!data/original/*/metadata/
-data/original/*/csv_xlsx/*
-data/original/*/metadata/*
-!data/original/*/csv_xlsx/[Rr][Ee][Aa][Dd][Mm][Ee].md
-!data/original/*/metadata/[Rr][Ee][Aa][Dd][Mm][Ee].md
-
-# Processed CSVs may be shared only after redistribution rights are checked.
-data/processed/*
-!data/processed/README.md
-!data/processed/*/
-data/processed/*/*
-!data/processed/*/README.md
-!data/processed/*/*.csv
-
-outputs/*/*/*
-!outputs/*/*/README.md
