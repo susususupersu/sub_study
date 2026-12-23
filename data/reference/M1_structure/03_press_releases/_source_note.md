@@ -16,3 +16,7 @@
 - **2023년 [별첨] 결과 PDF**: 게시물([motir.go.kr 170007](https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/170007/view))에서 존재 확인(약 1.12MB), 첨부 직링크 미확인으로 수동 확보 필요.
 - **2021년·2020년 공식 보도자료 PDF**: 공식 직링크 미확인(`kopack.re.kr` 제3자 게시본은 공식 원문 대조 전 보류).
 - **주의**: 본 폴더의 PDF는 참고용 외부자료이며, 내부 11개 KOSIS 표(`data/original/01_structure/`)와 별도로 관리합니다.
+## 추가 확보·검증 (2026-12-23)
+- `motir_2021_result.pdf` (1,187,156 bytes, `%PDF-` 헤더 검증 완료): 2021년 중견기업 기본통계 결과 (게시물: https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/166557/view?mno=&pageIndex=518, 첨부: https://www.motir.go.kr/attach/down/095a2dda9c864e1d90d751f7668a1117/c9b3b2dd90d98261b9c389cf73a41a77)
+- 2020년 공식 보도자료 게시물 확인(PDF 미확보): https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/164993/view?mno=&pageIndex=678 / https://www.korea.kr/briefing/pressReleaseView.do?newsId=156485983 (5,526개사, 대기업 성장 7개 그룹 107개사)
+- 2023년 `[별첨]` 결과 PDF는 게시물(https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/170007/view) 내 수동 확인 필요(직링크 `1353fda5...`는 기존 `motir_2023_press.pdf` 361,042 bytes와 SHA-256 동일 중복으로 삭제).
