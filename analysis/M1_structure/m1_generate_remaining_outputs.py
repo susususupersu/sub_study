@@ -1,0 +1,269 @@
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+sys.stdout.reconfigure(encoding="utf-8")
+plt.rcParams["font.family"] = "Malgun Gothic"
+plt.rcParams["axes.unicode_minus"] = False
+
+ROOT = Path(__file__).resolve().parents[2]
+ORIG_CSV = ROOT / "data" / "original" / "01_structure" / "csv"
+OUT_TABLES = ROOT / "outputs" / "M1_structure" / "tables"
+OUT_FIGS = ROOT / "outputs" / "M1_structure" / "figures"
+OUT_TABLES.mkdir(parents=True, exist_ok=True)
+OUT_FIGS.mkdir(parents=True, exist_ok=True)
+
+TABLE_FILES = {
+    "001": ("DT_14217MBS_001", "중견기업 기본현황_중견기업_산업별_기업_수__종사자_수_및_평균_업력.csv", 2),
+    "002": ("DT_14217MBS_002", "중견기업_산업별_매출액__영업이익__자산_및_부채_20261222142005.csv", 2),
+    "003": ("DT_14217MBS_003", "중견기업 기본현황_중견기업_제조업_중분류__기업_수__종사자_수_및_매출액.csv", 2),
+    "004": ("DT_14217MBS_004", "중견기업 기본현황_중견기업_매출액_구간별_기업_수__종사자_수_및_매출액.csv", 2),
+    "005": ("DT_14217MBS_005", "중견기업 기본현황_중견기업_종사자_구간별_기업_수__종사자_수_및_매출액.csv", 2),
+    "006": ("DT_14217MBS_006", "중견기업 기본현황_중견기업_자산_구간별_기업_수__종사자_수_및_매출액.csv", 2),
+    "007": ("DT_14217MBS_007", "중견기업 기본현황_중견기업_업력별_기업_수__종사자_수_및_매출액.csv", 2),
+    "008": ("DT_14217MBS_008", "중견기업 기본현황_중견기업_판정기준__매출액_구간별_기업_수__종사자_수_및_매출액.csv", 3),
+    "009": ("DT_14217MBS_009", "중견기업 기본현황_중견기업_판정기준__종사자_구간별_기업_수__종사자_수_및_매출액.csv", 3),
+    "010": ("DT_14217MBS_010", "중견기업 기본현황_중견기업_판정기준__산업별_기업_수__종사자_수_및_매출액.csv", 3),
+    "011": ("DT_14217MBS_011", "중견기업 기본현황_중견기업_판정기준__제조업_중분류__기업_수__종사자_수_및_매출액.csv", 3),
+}
+
+METRIC_MAP = {
+    "기업수 (개)": "firm_count",
+    "종사자수 (명)": "worker_count",
+    "매출액 (십억원)": "sales_billion_krw",
+    "평균업력 (년)": "avg_age_years",
+    "영업이익 (십억원)": "operating_profit_billion_krw",
+    "자산 (십억원)": "assets_billion_krw",
+    "부채 (십억원)": "liabilities_billion_krw",
+}
+
+
+def load_long(tno: str) -> pd.DataFrame:
+    tid, fname, nh = TABLE_FILES[tno]
+    raw = pd.read_csv(ORIG_CSV / fname, header=list(range(nh)), dtype=str, encoding="utf-8-sig")
+    cats = raw[raw.columns[0]].astype(str).str.strip()
+    rows = []
+    for col in raw.columns[1:]:
+        yr = int(str(col[0]).strip())
+        metric = METRIC_MAP.get(str(col[1]).strip(), str(col[1]).strip())
+        crit = str(col[2]).strip() if nh == 3 else None
+        for idx, vraw in enumerate(raw[col].astype(str)):
+            v = vraw.strip()
+            is_dash = v == "-"
+            num = None if is_dash or v == "" else float(v.replace(",", ""))
+            rows.append({
+                "table_no": tno, "table_id": tid,
+                "category": cats.iloc[idx], "category_order": idx, "is_total": idx == 0,
+                "year": yr, "criterion": crit, "metric": metric,
+                "value": num, "is_dash": is_dash,
+            })
+    return pd.DataFrame(rows)
+
+
+def main() -> None:
+    d = {k: load_long(k) for k in TABLE_FILES}
+
+    # T1: Criteria definitions
+    t1 = pd.DataFrame([
+        ("규모기준", "주된 업종별 평균매출액등 규모기준 초과 또는 자산총액 5천억 원 이상", "중견기업법 제2조, 한국중견기업연합회 안내", "검증 완료"),
+        ("피출자기업", "자산총액 5,000억 원 이상 법인(외국법인 포함)이 주식 30% 이상을 직·간접 소유하며 최다출자자인 기업", "중견기업법 시행령, 한국중견기업연합회 안내", "검증 완료"),
+        ("관계기업", "외부감사 대상 기업이 국내 기업을 지배하는 관계기업 집단에서 출자비율 합산으로 규모기준 충족", "중견기업법 시행령, 한국중견기업연합회 안내", "검증 완료"),
+        ("공시기업", "공시대상기업집단 소속회사 중 상출집단 제외 기업 대응 추정(통계표 직접 정의 미확인)", "공식 보도자료(요약 시 피출자·관계 합산), eda_plan.md", "미확인"),
+        ("중복 배정 우선순위", "4범주는 배타적이고 합계가 총계와 일치하나 중복 시 배정 순서 문서 미확인", "KOSIS 메타데이터(.txt) 미기재", "미확인"),
+    ], columns=["category", "definition", "source", "status"])
+    t1.to_csv(OUT_TABLES / "T1_criteria_definition_summary.csv", index=False, encoding="utf-8-sig")
+
+    # Overall 5-year trend (001 + 002 total row)
+    o1 = d["001"][d["001"]["is_total"]].pivot(index="year", columns="metric", values="value")
+    o2 = d["002"][d["002"]["is_total"]].pivot(index="year", columns="metric", values="value")
+    overall = pd.concat([o1, o2], axis=1).reset_index()
+    overall.to_csv(OUT_TABLES / "T2_overall_5yr_trend.csv", index=False, encoding="utf-8-sig")
+    print("=== OVERALL 5-YEAR TREND ===")
+    print(overall.to_string(index=False))
+
+    # T3: Size buckets (004 sales, 005 workers, 006 assets) with shares & gap_pp
+    t3_parts = []
+    for tno, axis_name in (("004", "sales_bucket"), ("005", "worker_bucket"), ("006", "asset_bucket")):
+        df = d[tno].pivot(index=["category_order", "category", "is_total", "year"], columns="metric", values="value").reset_index()
+        tot = df[df["is_total"]].set_index("year")[["firm_count", "worker_count", "sales_billion_krw"]]
+        df["axis"] = axis_name
+        for m in ("firm_count", "worker_count", "sales_billion_krw"):
+            df[f"share_{m}"] = df.apply(lambda r: round(r[m] / tot.loc[r["year"], m] * 100, 2) if pd.notna(r[m]) else np.nan, axis=1)
+        df["gap_pp_worker"] = (df["share_worker_count"] - df["share_firm_count"]).round(2)
+        df["gap_pp_sales"] = (df["share_sales_billion_krw"] - df["share_firm_count"]).round(2)
+        t3_parts.append(df)
+    t3 = pd.concat(t3_parts, ignore_index=True)
+    t3.to_csv(OUT_TABLES / "T3_size_buckets_2020_2024.csv", index=False, encoding="utf-8-sig")
+
+    # T4: Age buckets (007)
+    t4 = d["007"].pivot(index=["category_order", "category", "is_total", "year"], columns="metric", values="value").reset_index()
+    tot07 = t4[t4["is_total"]].set_index("year")[["firm_count", "worker_count", "sales_billion_krw"]]
+    for m in ("firm_count", "worker_count", "sales_billion_krw"):
+        t4[f"share_{m}"] = (t4[m] / t4["year"].map(tot07[m]) * 100).round(2)
+    t4.to_csv(OUT_TABLES / "T4_age_buckets_2020_2024.csv", index=False, encoding="utf-8-sig")
+
+    # T6: 2023->2024 firm_count delta decomposition by sales bucket x criteria (008)
+    f08 = d["008"][(d["008"]["metric"] == "firm_count") & (d["008"]["year"].isin([2023, 2024])) & (~d["008"]["is_total"])].copy()
+    f08["val"] = f08["value"].fillna(0).astype(int)
+    t6 = f08.pivot(index=["category_order", "category", "criterion"], columns="year", values="val").reset_index()
+    t6["delta_23_24"] = t6[2024] - t6[2023]
+    t6["contrib_pct"] = (t6["delta_23_24"] / 606.0 * 100).round(2)
+    t6.to_csv(OUT_TABLES / "T6_delta_2023_2024_sales_criteria.csv", index=False, encoding="utf-8-sig")
+    print("\n=== T6: TOP 2023->2024 SALES x CRITERIA DELTAS ===")
+    print(t6.sort_values("delta_23_24", ascending=False).head(8).to_string(index=False))
+
+    # T7: Manufacturing divisions (003)
+    t7 = d["003"].pivot(index=["category_order", "category", "is_total", "year"], columns="metric", values="value").reset_index()
+    tot03 = t7[t7["is_total"]].set_index("year")[["firm_count", "worker_count", "sales_billion_krw"]]
+    for m in ("firm_count", "worker_count", "sales_billion_krw"):
+        t7[f"share_mfg_{m}"] = (t7[m].fillna(0) / t7["year"].map(tot03[m]) * 100).round(2)
+    t7.to_csv(OUT_TABLES / "T7_manufacturing_divisions_2020_2024.csv", index=False, encoding="utf-8-sig")
+    t7_24 = t7[(t7["year"] == 2024) & (~t7["is_total"])].sort_values("sales_billion_krw", ascending=False)
+    print("\n=== T7: TOP 5 MANUFACTURING DIVISIONS (2024 SALES) ===")
+    print(t7_24[["category", "firm_count", "worker_count", "sales_billion_krw", "share_mfg_sales_billion_krw"]].head(5).to_string(index=False))
+
+    # T8: Spike flags (|pct_change| >= 0.25) for 001, 002, and 010 total
+    spikes = []
+    for tno in ("001", "002"):
+        sub = d[tno][d[tno]["metric"] != "avg_age_years"].sort_values(["category", "metric", "year"])
+        sub["prev"] = sub.groupby(["category", "metric"])["value"].shift(1)
+        sub["pct_chg"] = (sub["value"] - sub["prev"]) / sub["prev"].abs().replace(0, np.nan)
+        for _, r in sub[sub["pct_chg"].abs() >= 0.25].iterrows():
+            spikes.append({
+                "table_id": r["table_id"], "category": r["category"], "criterion": "",
+                "metric": r["metric"], "year": int(r["year"]),
+                "prev_value": r["prev"], "value": r["value"],
+                "pct_change": round(float(r["pct_chg"]) * 100, 1),
+            })
+    s10 = d["010"][(d["010"]["is_total"]) & (d["010"]["metric"] == "firm_count")].sort_values(["criterion", "year"])
+    s10["prev"] = s10.groupby("criterion")["value"].shift(1)
+    s10["pct_chg"] = (s10["value"] - s10["prev"]) / s10["prev"].abs().replace(0, np.nan)
+    for _, r in s10[s10["pct_chg"].abs() >= 0.25].iterrows():
+        spikes.append({
+            "table_id": r["table_id"], "category": "전체", "criterion": r["criterion"],
+            "metric": "firm_count", "year": int(r["year"]),
+            "prev_value": r["prev"], "value": r["value"],
+            "pct_change": round(float(r["pct_chg"]) * 100, 1),
+        })
+    t8 = pd.DataFrame(spikes).sort_values(["year", "table_id", "category"])
+    t8.to_csv(OUT_TABLES / "T8_spike_flags_2020_2024.csv", index=False, encoding="utf-8-sig")
+    print(f"\n=== T8 SPIKE FLAGS COUNT: {len(t8)} ===")
+
+    # Industry 2024 summary print
+    i1 = d["001"][(d["001"]["year"] == 2024) & (~d["001"]["is_total"])].pivot(index="category", columns="metric", values="value")
+    i2 = d["002"][(d["002"]["year"] == 2024) & (~d["002"]["is_total"])].pivot(index="category", columns="metric", values="value")
+    ind24 = pd.concat([i1, i2], axis=1)
+    ind24["share_firm"] = ind24["firm_count"] / ind24["firm_count"].sum() * 100
+    ind24["share_worker"] = ind24["worker_count"] / ind24["worker_count"].sum() * 100
+    ind24["share_sales"] = ind24["sales_billion_krw"] / ind24["sales_billion_krw"].sum() * 100
+    print("\n=== TOP 5 INDUSTRIES (2024 SALES SHARE) ===")
+    print(ind24[["firm_count", "share_firm", "share_worker", "sales_billion_krw", "share_sales"]].sort_values("share_sales", ascending=False).head(5).round(2).to_string())
+
+    # F1: Industry scatter (firm share vs sales share, 2024)
+    fig, ax = plt.subplots(figsize=(8.2, 5.2), dpi=200)
+    ax.scatter(ind24["share_firm"], ind24["share_sales"], s=ind24["share_worker"] * 18 + 25, alpha=0.78, color="#1f4e79", edgecolor="white")
+    lim = max(ind24["share_firm"].max(), ind24["share_sales"].max()) * 1.12
+    ax.plot([0, lim], [0, lim], "--", color="#999999", linewidth=1, label="동일 비중선(y=x)")
+    for name, r in ind24.iterrows():
+        if r["share_firm"] > 4 or r["share_sales"] > 4:
+            ax.annotate(name, (r["share_firm"], r["share_sales"]), textcoords="offset points", xytext=(5, 4), fontsize=8)
+    ax.set_title("2024년 산업별 기업 수 비중 vs 매출액 비중 (원 크기: 종사자 비중)", fontsize=11.5, fontweight="bold")
+    ax.set_xlabel("기업 수 비중 (%)")
+    ax.set_ylabel("매출액 비중 (%)")
+    ax.grid(alpha=0.3, linestyle="--")
+    ax.legend(frameon=False)
+    fig.tight_layout()
+    fig.savefig(OUT_FIGS / "F1_industry_share_scatter_2024.png", dpi=200)
+    plt.close(fig)
+
+    # F2: Industry x Year sales share heatmap
+    s2 = d["002"][(~d["002"]["is_total"]) & (d["002"]["metric"] == "sales_billion_krw")]
+    tot_s = d["002"][(d["002"]["is_total"]) & (d["002"]["metric"] == "sales_billion_krw")].set_index("year")["value"]
+    s2 = s2.copy()
+    s2["share"] = s2["value"] / s2["year"].map(tot_s) * 100
+    hm = s2.pivot(index="category", columns="year", values="share").sort_values(2024, ascending=False)
+    fig, ax = plt.subplots(figsize=(8.0, 5.8), dpi=200)
+    im = ax.imshow(hm.values, aspect="auto", cmap="Blues")
+    ax.set_xticks(range(len(hm.columns)))
+    ax.set_xticklabels(hm.columns)
+    ax.set_yticks(range(len(hm.index)))
+    ax.set_yticklabels(hm.index, fontsize=8.5)
+    for i in range(hm.shape[0]):
+        for j in range(hm.shape[1]):
+            val = hm.values[i, j]
+            ax.text(j, i, f"{val:.1f}", ha="center", va="center", fontsize=7.5, color="white" if val > 25 else "#222222")
+    ax.set_title("산업별 매출액 비중 변화 히트맵 (2020~2024, %)", fontsize=11.5, fontweight="bold")
+    fig.colorbar(im, ax=ax, shrink=0.8)
+    fig.tight_layout()
+    fig.savefig(OUT_FIGS / "F2_industry_sales_share_heatmap.png", dpi=200)
+    plt.close(fig)
+
+    # F3: Sales bucket firm share vs sales share (2024)
+    sb24 = t3[(t3["axis"] == "sales_bucket") & (t3["year"] == 2024) & (~t3["is_total"])].sort_values("category_order")
+    x = np.arange(len(sb24))
+    w = 0.38
+    fig, ax = plt.subplots(figsize=(9.5, 4.8), dpi=200)
+    ax.bar(x - w / 2, sb24["share_firm_count"], w, label="기업 수 비중 (%)", color="#4472c4")
+    ax.bar(x + w / 2, sb24["share_sales_billion_krw"], w, label="매출액 비중 (%)", color="#ed7d31")
+    ax.set_xticks(x)
+    ax.set_xticklabels(sb24["category"], rotation=25, ha="right", fontsize=8)
+    ax.set_ylabel("비중 (%)")
+    ax.set_title("2024년 매출액 구간별 기업 수 비중 vs 매출액 비중 (DT_14217MBS_004)", fontsize=11.5, fontweight="bold")
+    ax.legend(frameon=False)
+    ax.grid(axis="y", alpha=0.3, linestyle="--")
+    fig.tight_layout()
+    fig.savefig(OUT_FIGS / "F3_sales_bucket_gap_2024.png", dpi=200)
+    plt.close(fig)
+
+    # F5: Criteria share comparison (2024)
+    c24 = d["010"][(d["010"]["is_total"]) & (d["010"]["year"] == 2024)].pivot(index="criterion", columns="metric", values="value").fillna(0)
+    order = ["규모기준", "피출자기업", "관계기업", "공시기업"]
+    c24 = c24.loc[order]
+    c24_sh = c24.div(c24.sum(axis=0), axis=1) * 100
+    x = np.arange(len(order))
+    w = 0.25
+    fig, ax = plt.subplots(figsize=(8.0, 4.6), dpi=200)
+    ax.bar(x - w, c24_sh["firm_count"], w, label="기업 수 비중 (%)", color="#1f4e79")
+    ax.bar(x, c24_sh["worker_count"], w, label="종사자 비중 (%)", color="#2e75b6")
+    ax.bar(x + w, c24_sh["sales_billion_krw"], w, label="매출액 비중 (%)", color="#ed7d31")
+    for idx, col, off in [(0, "firm_count", -w), (1, "worker_count", 0), (2, "sales_billion_krw", w)]:
+        for i, v in enumerate(c24_sh[col]):
+            ax.text(i + off, v + 1.2, f"{v:.1f}", ha="center", fontsize=7.5)
+    ax.set_xticks(x)
+    ax.set_xticklabels(order)
+    ax.set_ylim(0, 108)
+    ax.set_ylabel("비중 (%)")
+    ax.set_title("2024년 판정기준별 기업 수·종사자·매출액 비중 (DT_14217MBS_010)", fontsize=11.5, fontweight="bold")
+    ax.legend(frameon=False, ncol=3, loc="upper right")
+    ax.grid(axis="y", alpha=0.3, linestyle="--")
+    fig.tight_layout()
+    fig.savefig(OUT_FIGS / "F5_criteria_share_comparison_2024.png", dpi=200)
+    plt.close(fig)
+
+    # F7: Manufacturing divisions bubble chart (2024)
+    m24 = t7_24.dropna(subset=["firm_count", "worker_count", "sales_billion_krw"]).copy()
+    fig, ax = plt.subplots(figsize=(8.8, 5.4), dpi=200)
+    ax.scatter(m24["firm_count"], m24["worker_count"] / 1000.0, s=m24["sales_billion_krw"] / 120.0 + 18, alpha=0.72, color="#2e75b6", edgecolor="white")
+    for _, r in m24.head(8).iterrows():
+        lbl = str(r["category"]).split(",")[0][:10]
+        ax.annotate(lbl, (r["firm_count"], r["worker_count"] / 1000.0), textcoords="offset points", xytext=(5, 4), fontsize=7.5)
+    ax.set_title("2024년 제조업 중분류 구조 버블차트 (원 크기: 매출액, DT_14217MBS_003)", fontsize=11.5, fontweight="bold")
+    ax.set_xlabel("기업 수 (개)")
+    ax.set_ylabel("종사자 수 (천 명)")
+    ax.grid(alpha=0.3, linestyle="--")
+    fig.tight_layout()
+    fig.savefig(OUT_FIGS / "F7_manufacturing_bubble_2024.png", dpi=200)
+    plt.close(fig)
+
+    print("=== ALL REMAINING TABLES & FIGURES GENERATED ===")
+
+
+if __name__ == "__main__":
+    main()

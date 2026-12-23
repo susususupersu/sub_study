@@ -1,0 +1,7 @@
+﻿year,avg_age_years,firm_count,worker_count,assets_billion_krw,liabilities_billion_krw,operating_profit_billion_krw,sales_billion_krw,sales_per_firm_bkrw,workers_per_firm,assets_per_firm_bkrw,op_profit_per_firm_bkrw,operating_margin_pct,debt_ratio_pct,firm_count_yoy_pct,worker_count_yoy_pct,sales_billion_krw_yoy_pct,operating_profit_billion_krw_yoy_pct,assets_billion_krw_yoy_pct,liabilities_billion_krw_yoy_pct
+2020,19.2,5526.0,1577532.0,988863.0,482670.0,37143.0,770029.0,139.35,285.47,178.95,6.72,4.82,48.81,,,,,,
+2021,20.4,5480.0,1593785.0,1034082.0,492574.0,53192.0,852744.0,155.61,290.84,188.7,9.71,6.24,47.63,-0.83,1.03,10.74,43.21,4.57,2.05
+2022,21.6,5576.0,1586903.0,1096679.0,522629.0,57985.0,961389.0,172.42,284.6,196.68,10.4,6.03,47.66,1.75,-0.43,12.74,9.01,6.05,6.1
+2023,22.8,5868.0,1703659.0,1227346.0,575256.0,47521.0,984274.0,167.74,290.33,209.16,8.1,4.83,46.87,5.24,7.36,2.38,-18.05,11.91,10.07
+2024,22.2,6474.0,1757089.0,1322632.0,632991.0,50341.0,1030545.0,159.18,271.41,204.3,7.78,4.88,47.86,10.33,3.14,4.7,5.93,7.76,10.04
+CAGR_20_24(%),,4.04,2.73,7.54,7.01,7.9,7.56,3.38,-1.25,3.37,3.73,,,,,,,,
