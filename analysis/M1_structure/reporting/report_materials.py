@@ -14,6 +14,7 @@ import pandas as pd
 
 # 같은 폴더의 전처리 코드에서 실제 원본 표 목록을 재사용한다.
 from preprocess import TABLES
+from question_plan import read_question_plan
 
 ROOT = Path(__file__).resolve().parents[3]
 OUTPUT_DIR = ROOT / "outputs" / "M1_structure"
@@ -23,8 +24,7 @@ REPORT_DIR = OUTPUT_DIR / "reports"
 QUESTION_ROWS = (
     {
         "question_id": "Q1",
-        "question": "법령·공식 안내에서 중견기업은 어떤 요건으로 정해지는가?",
-        "output_tables": "T1_criteria_definition_summary.csv (부분 확인)",
+        "output_tables": "T1_criteria_definition_summary.csv",
         "output_figures": "해당 없음",
         "status": "부분 확인; 2020~2024 시행령 연혁·공시기업 정의·범주 중복은 미확인",
         "interpretation_limit": "법 제2조와 2024년 기준은 1차 확인; 연도별 시행령 연혁·공시기업 정의·범주 배정 규칙은 미확인",
@@ -32,7 +32,6 @@ QUESTION_ROWS = (
     },
     {
         "question_id": "Q2",
-        "question": "산업별 기업 수·고용·재무 집계는 2020~2024년에 어떻게 분포하고 변했는가?",
         "output_tables": "B1_annual_overview.csv; T2_industry_structure.csv",
         "output_figures": "F2_industry_share_heatmap.png",
         "status": "내부 자료 산출 완료",
@@ -41,7 +40,6 @@ QUESTION_ROWS = (
     },
     {
         "question_id": "Q3",
-        "question": "산업별 기업 수 비중과 고용·매출 비중은 어떻게 다른가?",
         "output_tables": "T2_industry_structure.csv",
         "output_figures": "F1_industry_share_scatter.png",
         "status": "내부 자료 산출 완료",
@@ -50,8 +48,7 @@ QUESTION_ROWS = (
     },
     {
         "question_id": "Q4",
-        "question": "산업별 기업 수 변화와 고용·매출 변화는 어떤 양상을 보이는가?",
-        "output_tables": "T2_industry_structure.csv; T8_spike_review.csv",
+        "output_tables": "T2_industry_structure.csv",
         "output_figures": "F8_industry_change_scatter.png",
         "status": "탐색적 내부 비교 산출 완료",
         "interpretation_limit": "산업별 집계 변화의 시각 비교이며 상관·인과·유의성 결론이 아님",
@@ -59,7 +56,6 @@ QUESTION_ROWS = (
     },
     {
         "question_id": "Q5",
-        "question": "기업 규모 구간별 기업 수와 고용·매출 구성은 어떻게 다른가?",
         "output_tables": "T3_size_distribution.csv",
         "output_figures": "F3_size_share_gaps.png",
         "status": "내부 자료 산출 완료",
@@ -68,7 +64,6 @@ QUESTION_ROWS = (
     },
     {
         "question_id": "Q6",
-        "question": "제조업 중분류별 고용·매출 구조는 어떻게 나타나는가?",
         "output_tables": "T7_manufacturing_structure.csv",
         "output_figures": "F7_manufacturing_bubble.png",
         "status": "내부 분석 완료; 제조업 관련 외부 시계열·연구 미확보",
@@ -77,7 +72,6 @@ QUESTION_ROWS = (
     },
     {
         "question_id": "Q7",
-        "question": "전체 기업 규모·산업 통계와 비교하면 중견기업의 상대적 위치는 어떠한가?",
         "output_tables": "호환 가능한 외부자료 확보 후 추가",
         "output_figures": "호환성 확인 후 결정",
         "status": "후보 출처만 기록; 비교용 외부 KOSIS CSV 미다운로드·호환성 미확인",
@@ -86,10 +80,9 @@ QUESTION_ROWS = (
     },
     {
         "question_id": "Q8",
-        "question": "관찰된 구조가 정책·기업 사업구조 판단에 주는 후속 질문은 무엇인가?",
-        "output_tables": "Q1~Q7의 확인된 근거 종합 후 작성",
+        "output_tables": "B1_annual_overview.csv; T2_industry_structure.csv; T3_size_distribution.csv; T7_manufacturing_structure.csv",
         "output_figures": "해당 분석의 근거 그림 참조",
-        "status": "내부 근거 종합 가능; Q1·Q6·Q7 외부 근거는 미완료",
+        "status": "내부 근거 종합 완료; Q1·Q6·Q7 보완 필요",
         "interpretation_limit": "자료가 보여주는 사실과 정책 효과·기업 전략 판단을 구분함",
         "source_references": "Q1·Q6·Q7의 출처 및 확보 상태 참고",
     },
@@ -130,6 +123,18 @@ QUESTION_ROWS = (
         "source_references": "-",
     },
 )
+
+INTERNAL_SCOPE = "KOSIS 「중견기업 기본통계」의 중견기업 공표 집계, 2020~2024년"
+QUESTION_SCOPE = {
+    "Q1": "법령·공식 안내와 2024년 지정기준 참고. 2020~2024년 전체 시행령 연혁은 미확인. 수치 비교 분모는 해당 없음.",
+    "Q2": "DT_14217MBS_001·002. 기업 수(개), 종사자 수(명), 평균 업력(년), 재무 금액(명목 십억원). 비중 분모는 같은 표·연도 공표 총계.",
+    "Q3": "DT_14217MBS_001·002. 내부 구성비(%), 비중 차이(%p), 종사자 수/기업 수(명/개), 매출/기업 수(명목 십억원/개). 구성비 분모는 같은 표·연도 공표 총계.",
+    "Q4": "DT_14217MBS_001·002. 산업별 2020→2024년 상대 변화율(%). 분모는 동일 산업·지표의 2020년 공표값. 매출은 명목액.",
+    "Q5": "DT_14217MBS_004·005·006. 기업 수(개), 종사자 수(명), 명목 매출(십억원), 구성비(%), 비중 차이(%p). 분모는 해당 구간표·연도의 공표 총계.",
+    "Q6": "DT_14217MBS_003의 제조업 중분류 공표값. T7에서 011 판정기준별 행에 반복된 기본 집계는 중분류·연도당 한 번만 사용. 단위는 개·명·명목 십억원. 구성비의 분모는 003 제조업 공표 합계.",
+    "Q7": "외부 비교 CSV 미확보. 비교 기간, 모집단, 기업체/사업체 단위, KSIC 분류, 지표 단위와 전체 분모는 원문 확인 후 확정.",
+    "Q8": "Q1~Q7의 확인 범위와 출처를 따름. 내부 근거는 001~006의 중견기업 집계이며 추가 기여율·공통 분모는 적용하지 않음.",
+}
 
 ANNUAL_COLUMNS = (
     "year",
@@ -218,8 +223,40 @@ def _question_observations(analysis_outputs, annual, size_line,
     """질문별 관찰 사실을 만들고 표·그림 연결표에 추가한다."""
     first = annual.iloc[0]
     last = annual.iloc[-1]
+    industry = analysis_outputs["T2"]
+    latest = industry.loc[industry["year"].eq(last["year"]) & ~industry["is_total"]]
+    worker_leader = latest.loc[latest["worker_per_firm"].idxmax()]
+    sales_leader = latest.loc[latest["sales_per_firm_billion_krw"].idxmax()]
+    divergence = latest.loc[
+        latest["pct_change_2020_2024_firm_count"].gt(0)
+        & latest["pct_change_2020_2024_worker_count"].lt(0)
+    ].sort_values("pct_change_2020_2024_worker_count")
+    divergence_line = "기업 수 증가와 고용 감소가 함께 나타난 산업은 없습니다."
+    if not divergence.empty:
+        row = divergence.iloc[0]
+        divergence_line = (
+            f"{row['category']}의 기업 수는 {_format_percent(row['pct_change_2020_2024_firm_count'])}, "
+            f"종사자 수는 {_format_percent(row['pct_change_2020_2024_worker_count'])}, "
+            f"명목 매출은 {_format_percent(row['pct_change_2020_2024_sales_billion_krw'])} 변했습니다."
+        )
+    size = analysis_outputs["T3"]
+    sales_bins = size.loc[size["source_table_no"].astype(str).eq("004") & ~size["is_total"]]
+    largest_bin = sales_bins.sort_values("category_order").iloc[-1]["category"]
+    bin_start = sales_bins.loc[sales_bins["category"].eq(largest_bin) & sales_bins["year"].eq(first["year"])].iloc[0]
+    bin_end = sales_bins.loc[sales_bins["category"].eq(largest_bin) & sales_bins["year"].eq(last["year"])].iloc[0]
+    sales_share_change = (bin_end["share_sales_billion_krw"] - bin_start["share_sales_billion_krw"]) * 100
+    manufacturing_total = analysis_outputs["T7"].loc[
+        analysis_outputs["T7"]["is_total"], ["year", "base_worker_count", "base_sales_billion_krw"]
+    ].drop_duplicates().set_index("year")
+    mfg_start = manufacturing_total.loc[first["year"]]
+    mfg_end = manufacturing_total.loc[last["year"]]
     observations = {
-        "Q1": "T1과 법령 참고 노트에서 법 제2조·2024년 상호출자제한기업집단 기준을 1차 확인했습니다. 2020~2024년 시행령 연혁, 공시기업 정의, 판정 범주 중복 배정은 미확인입니다.",
+        "Q1": (
+            "EDA 계획과 법령 참고 노트는 주된 업종의 중소기업 규모 기준과 평균매출액등, "
+            "자산총액, 출자·지배 관계에 따른 독립성 요건을 확인 항목으로 정리합니다. "
+            "중소기업 유예기간, 공공기관 및 상호출자제한기업집단 소속 등 제외 요건도 함께 확인합니다. "
+            "2020~2024년 시행령 전체 연혁, 통계표의 공시기업 정의와 범주 중복 배정 규칙은 미확인입니다."
+        ),
         "Q2": (
             f"2020~2024년 공표 총계에서 기업 수는 {_format_number(first['firm_count'])}개에서 "
             f"{_format_number(last['firm_count'])}개, 종사자 수는 "
@@ -227,26 +264,46 @@ def _question_observations(analysis_outputs, annual, size_line,
             f"매출액은 {_format_number(first['sales_billion_krw'])}십억원에서 "
             f"{_format_number(last['sales_billion_krw'])}십억원으로 변했습니다."
         ),
-        "Q3": "; ".join(
+        "Q3": ". ".join(
             _top_industries(analysis_outputs["T2"], metric, label).removeprefix("- ")
             for metric, label in (
                 ("firm_count", "기업 수"),
                 ("worker_count", "종사자 수"),
                 ("sales_billion_krw", "매출액"),
             )
+        ) + (
+            f". 집계 기반 기업당 종사자 수는 {worker_leader['category']} "
+            f"{_format_number(worker_leader['worker_per_firm'])}명/개, 기업당 명목 매출은 "
+            f"{sales_leader['category']} {_format_number(sales_leader['sales_per_firm_billion_krw'])}십억원/개가 가장 높았습니다."
         ),
         "Q4": (
-            "F8에서 산업별 2020~2024년 기업 수 변화율과 고용·매출 변화율을 탐색적으로 비교합니다. "
-            "집계 변화의 시각 비교이며 상관계수·인과·통계적 유의성을 뜻하지 않습니다."
+            f"2020→2024년 {divergence_line} "
+            f"기업 수 증가와 고용 감소가 함께 나타난 산업은 {len(divergence)}개입니다."
         ),
-        "Q5": f"2024년 매출액 구간별 상위 구성은 {size_line}입니다.",
+        "Q5": (
+            f"매출액 {largest_bin} 구간의 2024년 기업 수 비중은 "
+            f"{_format_percent(bin_end['share_firm_count'] * 100)}, 명목 매출 비중은 "
+            f"{_format_percent(bin_end['share_sales_billion_krw'] * 100)}입니다. "
+            f"이 구간의 명목 매출 비중은 2020년 대비 {sales_share_change:+.2f}%p 변했습니다. "
+            f"2024년 매출 비중 상위 구간은 {size_line}입니다."
+        ),
         "Q6": (
             f"2024년 제조업 중분류별 종사자 수 상위는 {manufacturing_worker_line}, "
-            f"매출액 상위는 {manufacturing_sales_line}입니다. 제조업 외부 통계·연구는 "
+            f"매출액 상위는 {manufacturing_sales_line}입니다. 2020→2024년 제조업 공표 합계의 "
+            f"고용은 {_format_number(mfg_start['base_worker_count'])}명에서 {_format_number(mfg_end['base_worker_count'])}명으로, "
+            f"명목 매출은 {_format_number(mfg_start['base_sales_billion_krw'])}십억원에서 "
+            f"{_format_number(mfg_end['base_sales_billion_krw'])}십억원으로 변했습니다. 제조업 외부 통계·연구는 "
             "출처 후보만 기록되어 있고 실제 수치 분석에는 사용하지 않았습니다."
         ),
         "Q7": "DT_BR_A002와 DT_BR_A001 등 비교 후보만 기록되어 있습니다. 외부 KOSIS CSV를 확보하지 않아 중견기업의 상대적 위치는 계산하지 않았습니다.",
-        "Q8": "현재 내부 관찰은 정리할 수 있지만 Q1·Q6·Q7의 외부 근거는 미완료입니다. 정책 효과나 기업 전략의 인과 판단은 미확정입니다.",
+        "Q8": (
+            f"공표 기업 수는 {_format_number(first['firm_count'])}개에서 {_format_number(last['firm_count'])}개로 늘었고, "
+            f"기업 수가 늘면서 고용이 줄어든 산업도 {len(divergence)}개였습니다(Q2~Q4). "
+            f"정책 검토에서는 산업별 고용 변화가 신규 편입·이탈, 기존 기업의 고용 변동, 판정기준 중 무엇과 관련되는지 질문할 수 있습니다(Q1·Q4). "
+            f"사업구조 검토에서는 {largest_bin} 구간의 기업 수와 매출 비중 차이, 제조업 중분류별 고용·매출 구성이 "
+            "개별 기업의 사업 포트폴리오와 어떻게 다른지 확인할 수 있습니다(Q5·Q6). "
+            "이를 판단하려면 기업별 장기자료와 내부 사업부 자료가 필요하고, 경제 전체에서의 역할을 판단하려면 Q7의 호환 분모가 필요합니다."
+        ),
     }
 
     age_groups = _require_rows(
@@ -295,10 +352,19 @@ def _question_observations(analysis_outputs, annual, size_line,
         "후보 수는 오류 건수나 원인 확인 건수가 아닙니다."
     )
 
-    rows = [
-        {**row, "current_observation": observations[row["question_id"]]}
-        for row in QUESTION_ROWS
-    ]
+    _, questions = read_question_plan()
+    rows = []
+    for row in QUESTION_ROWS:
+        question_id = row["question_id"]
+        scope = QUESTION_SCOPE.get(question_id, "")
+        if question_id in {"Q2", "Q3", "Q4", "Q5", "Q6", "Q8"}:
+            scope = f"{INTERNAL_SCOPE}. {scope}"
+        rows.append({
+            **row,
+            "question": questions.get(question_id, row.get("question")),
+            "current_observation": observations[question_id],
+            "data_scope": scope,
+        })
     return pd.DataFrame(rows).copy(deep=True)
 
 
@@ -368,6 +434,7 @@ def _report_markdown(source_tables, analysis_outputs, validation, annual, questi
                 "output_tables",
                 "output_figures",
                 "status",
+                "data_scope",
                 "interpretation_limit",
                 "source_references",
             )
@@ -419,8 +486,8 @@ def _report_markdown(source_tables, analysis_outputs, validation, annual, questi
         "",
         "## 4. 분석질문별 산출물 연결",
         "",
-        "| 번호 | 질문 | 표 | 그림 | 진행 구분 | 해석 주의 | 외부 근거 파일·상태 |",
-        "| --- | --- | --- | --- | --- | --- | --- |",
+        "| 번호 | 질문 | 표 | 그림 | 진행 구분 | 출처·기간·단위·분모 | 해석 주의 | 참고 파일 |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- |",
         *question_lines,
         "",
         "전체 결과표는 [`tables/`](../tables/)에서, 그림은 [`figures/`](../figures/)에서 확인합니다. `R1_question_output_map.csv`도 함께 생성됩니다.",
@@ -477,6 +544,74 @@ def _report_markdown(source_tables, analysis_outputs, validation, annual, questi
     ])
 
 
+def _final_report(question_map, annual, validation):
+    """Write the reader-facing report from the same rows used by the app."""
+    integrated, questions = read_question_plan()
+    lines = [
+        "# 대한민국 중견기업의 산업·규모 구조와 변화",
+        "",
+        f"> {integrated}",
+        "",
+        "## 데이터와 검증",
+        "",
+        "산업통상부 KOSIS 「중견기업 기본통계」 2020~2024년 공표 집계를 사용했습니다. "
+        "산업 표 001·002는 연도와 산업으로 일대일 결합했습니다. 비중은 해당 표와 연도의 공표 총계로 계산했습니다. "
+        "대시의 원문은 보존했고, 공표 정합성 검증 후 합산·내부 비중 계산에서만 임시 0을 사용했습니다. "
+        "공표 총계와 세부 합계 차이는 검증표에 기록했습니다.",
+        "",
+        f"검증표 기준 통과 {validation['status'].eq('passed').sum()}건, "
+        f"검토 메모 {validation['status'].eq('review_note').sum()}건, "
+        f"해당 없음 {validation['status'].eq('not_applicable').sum()}건입니다.",
+        "",
+        "[검증표](../tables/V_data_validation.csv) · [EDA 계획](../../../analysis/M1_structure/eda_plan.md) "
+        "· [구현 명세](../../../analysis/M1_structure/eda_spec.md) · [보고서 작성 자료](./analysis_report_materials.md)",
+        "",
+        "## 질문별 결과",
+        "",
+    ]
+    for row in question_map.itertuples(index=False):
+        if row.question_id not in questions:
+            continue
+        lines.extend([
+            f"### {row.question_id}. {row.question}", "",
+            f"**진행 상태** · {row.status}", "",
+            f"**자료와 분모** · {row.data_scope}", "",
+            f"**관찰** · {row.current_observation}", "",
+            f"**해석 범위** · {row.interpretation_limit}", "",
+        ])
+        if row.question_id == "Q2":
+            lines.extend([
+                "| 연도 | 기업 수(개) | 종사자 수(명) | 평균 업력(년) | 매출(십억원) | 영업이익(십억원) | 자산(십억원) | 부채(십억원) |",
+                "| --- | --- | --- | --- | --- | --- | --- | --- |",
+                *[
+                    "| " + " | ".join([str(int(values[0])), *map(_format_number, values[1:])]) + " |"
+                    for values in annual[list(ANNUAL_COLUMNS)].itertuples(index=False, name=None)
+                ],
+                "",
+            ])
+        table_links = [
+            f"[`{name}`](../tables/{name})"
+            for name in row.output_tables.split("; ") if name.endswith(".csv")
+        ]
+        if table_links:
+            lines.extend(["**근거 표** · " + " · ".join(table_links), ""])
+        for figure in row.output_figures.split("; "):
+            if figure.endswith(".png"):
+                lines.extend([f"![{figure}](../figures/{figure})", ""])
+        if row.source_references != "-":
+            lines.extend([f"**참고** · {row.source_references}", ""])
+    lines.extend(["## 보조 분석", ""])
+    for row in question_map.itertuples(index=False):
+        if row.question_id in questions:
+            continue
+        lines.extend([
+            f"- **{row.question_id}. {row.question}** · {row.current_observation} "
+            f"{row.interpretation_limit} [결과표](../tables/{row.output_tables})",
+        ])
+    lines.extend(["", "[질문·근거 연결표](../tables/R1_question_output_map.csv)", ""])
+    return "\n".join(lines)
+
+
 def write_report_materials(source_tables, analysis_outputs, validation):
     """보고서용 기초통계·질문 연결표·관찰 자료를 생성한다."""
     TABLE_DIR.mkdir(parents=True, exist_ok=True)
@@ -518,5 +653,8 @@ def write_report_materials(source_tables, analysis_outputs, validation):
             manufacturing_sales_line,
         ) + "\n",
         encoding="utf-8",
+    )
+    (REPORT_DIR / "M1_structure_analysis_report.md").write_text(
+        _final_report(question_map, annual, validation), encoding="utf-8"
     )
     return annual, question_map, report_path

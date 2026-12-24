@@ -80,19 +80,22 @@ def load_long(tno: str) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def main() -> None:
-    """판정기준·분포·급변 검토 표와 보고서용 그림을 저장한다."""
-    d = {k: load_long(k) for k in TABLE_FILES}
-
-    # 기준별 정의와 확인 상태를 표로 정리한다.
+def write_criteria_summary() -> None:
+    """확인한 판정기준과 미확인 정의를 T1에 기록한다."""
     t1 = pd.DataFrame([
         ("규모기준", "주된 업종별 평균매출액등 규모기준 초과 또는 자산총액 5천억 원 이상", "중견기업법 제2조, 한국중견기업연합회 안내", "검증 완료"),
         ("피출자기업", "자산총액 5,000억 원 이상 법인(외국법인 포함)이 주식 30% 이상을 직·간접 소유하며 최다출자자인 기업", "중견기업법 시행령, 한국중견기업연합회 안내", "검증 완료"),
         ("관계기업", "외부감사 대상 기업이 국내 기업을 지배하는 관계기업 집단에서 출자비율 합산으로 규모기준 충족", "중견기업법 시행령, 한국중견기업연합회 안내", "검증 완료"),
-        ("공시기업", "공시대상기업집단 소속회사 중 상출집단 제외 기업 대응 추정(통계표 직접 정의 미확인)", "공식 보도자료(요약 시 피출자·관계 합산), eda_plan.md", "미확인"),
-        ("중복 배정 우선순위", "4범주는 배타적이고 합계가 총계와 일치하나 중복 시 배정 순서 문서 미확인", "KOSIS 메타데이터(.txt) 미기재", "미확인"),
+        ("공시기업", "통계표의 공시기업이 공시대상기업집단 소속회사에 어떻게 대응하는지 미확인", "법령 참고 노트, eda_plan.md", "미확인"),
+        ("중복 배정 우선순위", "공표 집계에서 범주별 합을 대조할 수 있으며, 기업 단위 범주 중복 여부와 배정 순서는 미확인", "KOSIS 메타데이터(.txt) 미기재", "미확인"),
     ], columns=["category", "definition", "source", "status"])
-    t1.to_csv(OUT_TABLES / "T1_criteria_definition_summary.csv", index=False, encoding="utf-8-sig")
+    t1.to_csv(OUT_TABLES / "T1_criteria_definition_summary.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
+
+
+def main() -> None:
+    """판정기준·분포·급변 검토 표와 보고서용 그림을 저장한다."""
+    d = {k: load_long(k) for k in TABLE_FILES}
+    write_criteria_summary()
 
     # 표 001·002의 총계 행을 이어 전체 5개년 추이를 만든다.
     o1 = d["001"][d["001"]["is_total"]].pivot(index="year", columns="metric", values="value")

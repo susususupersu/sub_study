@@ -18,7 +18,7 @@ st.title("보고서와 해석 범위")
 st.caption("분석 질문의 진행 상태, 근거 자료와 해석 한계를 함께 확인합니다.")
 
 st.info(
-    "질문표의 '외부 근거 파일·상태'는 출처 노트와 후보 표를 가리킵니다. "
+    "질문표의 'source_references'는 출처 노트와 후보 표를 가리킵니다. "
     "후보 노트는 다운로드된 데이터가 아니며, 호환성을 확인하기 전까지 "
     "외부 비교 수치는 계산하지 않습니다."
 )
@@ -28,6 +28,7 @@ show_table(
     "분석 질문과 산출물 연결",
     "외부자료가 필요한 질문은 확보 상태를 확인하고, 미확인 결과를 추정하지 않습니다.",
 )
+show_report("M1_structure_analysis_report.md", "M1 최종 보고서")
 show_report("eda_run_summary.md", "실행 기록과 검증 요약")
 show_report("analysis_report_materials.md", "보고서 작성 자료")
 

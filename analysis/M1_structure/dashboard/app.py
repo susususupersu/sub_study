@@ -3,6 +3,8 @@
 # 실행 (저장소 루트 PowerShell): uv run --no-sync python -m streamlit run analysis\M1_structure\dashboard\app.py
 # pathlib은 Python 기본 라이브러리로 앱 폴더와 프로젝트 경로를 찾는다.
 from pathlib import Path
+from functools import partial
+from runpy import run_path
 import sys
 
 # Streamlit은 결과를 웹 화면으로 표시하는 외부 패키지다.
@@ -12,8 +14,12 @@ import streamlit as st
 APP_DIR = Path(__file__).resolve().parent
 if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
+if str(APP_DIR.parent) not in sys.path:
+    sys.path.insert(0, str(APP_DIR.parent))
 
-from ui_helpers import FIGURE_DIR, ORIGINAL_CSV_DIR, PROCESSED_DIR, TABLE_DIR, load_table
+from question_plan import read_question_plan
+from question_pages import render_question
+from ui_helpers import show_table
 
 # 브라우저 탭과 화면 폭을 M1 대시보드에 맞춘다.
 st.set_page_config(
@@ -22,34 +28,48 @@ st.set_page_config(
     layout="wide",
 )
 
-st.title("M1 경영기획 · 기업구조")
-st.caption("중견기업 통계를 바탕으로 산업·규모·업력 구조를 살펴봅니다.")
-st.info(
-    "왼쪽 메뉴에서 데이터·전처리 현황이나 분석 주제별 화면을 선택하세요. "
-    "이 앱은 결과를 읽기만 하며 원본·정제 자료를 수정하지 않습니다."
+integrated, questions = read_question_plan()
+
+
+def show_home():
+    st.title("M1 기업구조 분석 방향")
+    st.markdown(f"> {integrated}")
+    show_table("B1_annual_overview.csv", "연도별 공표 총계", "KOSIS DT_14217MBS_001·002, 2020~2024년. 개·명·년·명목 십억원.")
+    for question_id, question in questions.items():
+        st.page_link(question_pages[question_id], label=f"{question_id}. {question}")
+
+
+menu_labels = (
+    "중견기업 판정 요건", "산업별 구조와 추이", "기업 수 대비 고용·매출",
+    "산업별 변화 비교", "규모 구간별 구성", "제조업 중분류",
+    "외부 통계 비교", "종합 및 후속 질문",
 )
-
-# 준비된 자료와 산출물 수를 보여주되 없는 자료를 임의로 채우지 않는다.
-metrics = st.columns(4)
-metrics[0].metric("원본 CSV", f"{len(list(ORIGINAL_CSV_DIR.glob('*.csv')))}개")
-metrics[1].metric("정제 CSV", f"{len(list(PROCESSED_DIR.glob('*_clean.csv')))}개")
-metrics[2].metric("결과표", f"{len(list(TABLE_DIR.glob('*.csv')))}개")
-metrics[3].metric("그림", f"{len(list(FIGURE_DIR.glob('F*.png')))}개")
-
-# 핵심 연도별 기초통계표가 있으면 첫 화면에서 바로 확인할 수 있다.
-overview = load_table("B1_annual_overview.csv")
-if overview is not None:
-    st.subheader("연도별 기초통계")
-    st.dataframe(overview, use_container_width=True, hide_index=True)
-else:
-    st.warning(
-        "핵심 분석 결과가 없습니다. 저장소 루트에서 preprocess.py와 analysis.py를 "
-        "실행한 뒤 이 화면을 새로고침하세요."
+question_pages = {
+    question_id: st.Page(
+        partial(render_question, question_id, question),
+        title=f"{question_id}. {label}",
+        url_path=question_id.lower(),
     )
+    for (question_id, question), label in zip(questions.items(), menu_labels, strict=True)
+}
 
-st.subheader("분석 흐름")
-st.markdown(
-    "1. `preprocess.py`가 원본을 보존하고 정제 CSV를 만듭니다.\n"
-    "2. `analysis.py`가 분석 표·그림·보고자료를 생성합니다.\n"
-    "3. 이 앱은 생성된 결과를 주제별 메뉴에서 보여줍니다."
-)
+
+def existing_page(filename, title, route):
+    """Run an existing M1 screen on each visit with the same navigation as Q1–Q8."""
+    return st.Page(partial(run_path, str(APP_DIR / "pages" / filename)), title=title, url_path=route)
+
+
+page = st.navigation({
+    "개요": [
+        st.Page(show_home, title="분석 개요", default=True),
+        existing_page("1_data_preprocessing.py", "데이터·전처리", "data"),
+    ],
+    "핵심 분석 질문": list(question_pages.values()),
+    "보조 분석과 보고서": [
+        existing_page("3_size_and_business_age.py", "S1. 업력", "age"),
+        existing_page("4_eligibility_criteria_and_changes.py", "S2~S4. 판정기준·급변 후보", "criteria"),
+        existing_page("6_descriptive_statistics_and_concentration.py", "기술통계·집중도", "descriptive"),
+        existing_page("7_report_and_interpretation.py", "보고서", "report"),
+    ],
+})
+page.run()

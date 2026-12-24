@@ -1,6 +1,6 @@
 # M1 프로젝트 증거 기록
 
-> 분석 실행으로 자동 갱신: 2026-12-24 15:07
+> 분석 실행으로 자동 갱신: 2026-12-24 18:28
 
 ## 프로젝트 요약
 
@@ -30,6 +30,7 @@
 
 ## M1 커밋 근거
 
+- 2026-12-24 · `c2e12b2` · M1 수정 완료
 - 2026-12-21 · `4700c7a` · 데이터 분석 시작
 - 2026-12-21 · `b4d7781` · 파일명 수정
 - 2026-12-21 · `e80693b` · 데이터 제목 영문 변경
@@ -39,7 +40,6 @@
 - 2026-12-12 · `20d9bc5` · feat: switch shared study workflow to Python scripts without Jupyter or AI
 - 2026-12-11 · `0a19e7f` · feat: integrate clean six-role collaboration workspace
 - 2026-12-11 · `f49e2af` · chore: remove completed Git practice artifacts from active tree
-- 2026-12-10 · `00c76be` · docs: add member 01 introduction
 
 ## 자동 기록 범위와 한계
 
