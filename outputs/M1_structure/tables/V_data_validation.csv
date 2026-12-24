@@ -1,0 +1,89 @@
+﻿check,status,max_abs_difference,tolerance,note
+V-01_annual_firm_totals,passed,0.0,0.0,001·004-007 공표 총계가 명세의 연도별 기준값과 일치
+001_detail_vs_total_firm_count,passed,0.0,0.0,
+001_detail_vs_total_worker_count,passed,0.0,0.0,
+002_detail_vs_total_sales_billion_krw,review_note,1.0,3.0,"2021: 총계 852744, 세부합 852743, 차이 1; 2022: 총계 961389, 세부합 961388, 차이 1; 2023: 총계 984274, 세부합 984275, 차이 1; 2024: 총계 1.03054e+06, 세부합 1.03054e+06, 차이 1"
+002_detail_vs_total_operating_profit_billion_krw,review_note,1.0,3.0,"2020: 총계 37143, 세부합 37144, 차이 1; 2021: 총계 53192, 세부합 53193, 차이 1; 2023: 총계 47521, 세부합 47522, 차이 1; 2024: 총계 50341, 세부합 50340, 차이 1"
+002_detail_vs_total_assets_billion_krw,review_note,1.0,3.0,"2020: 총계 988863, 세부합 988862, 차이 1; 2022: 총계 1.09668e+06, 세부합 1.09668e+06, 차이 1; 2023: 총계 1.22735e+06, 세부합 1.22735e+06, 차이 1"
+002_detail_vs_total_liabilities_billion_krw,review_note,2.0,3.0,"2020: 총계 482670, 세부합 482672, 차이 2; 2021: 총계 492574, 세부합 492575, 차이 1; 2023: 총계 575256, 세부합 575258, 차이 2"
+003_detail_vs_total_firm_count,passed,0.0,0.0,
+003_detail_vs_total_worker_count,passed,0.0,0.0,
+003_detail_vs_total_sales_billion_krw,review_note,3.0,3.0,"2020: 총계 390023, 세부합 390021, 차이 2; 2021: 총계 428995, 세부합 428994, 차이 1; 2022: 총계 485947, 세부합 485948, 차이 1; 2024: 총계 506215, 세부합 506218, 차이 3"
+004_detail_vs_total_firm_count,passed,0.0,0.0,
+004_detail_vs_total_worker_count,review_note,1.0,0.0,"2022: 총계 1.5869e+06, 세부합 1.5869e+06, 차이 1"
+004_detail_vs_total_sales_billion_krw,review_note,1.0,3.0,"2020: 총계 770029, 세부합 770030, 차이 1; 2021: 총계 852744, 세부합 852743, 차이 1; 2022: 총계 961389, 세부합 961390, 차이 1; 2023: 총계 984274, 세부합 984273, 차이 1"
+005_detail_vs_total_firm_count,passed,0.0,0.0,
+005_detail_vs_total_worker_count,passed,0.0,0.0,
+005_detail_vs_total_sales_billion_krw,review_note,1.0,3.0,"2022: 총계 961389, 세부합 961388, 차이 1; 2023: 총계 984274, 세부합 984273, 차이 1"
+006_detail_vs_total_firm_count,passed,0.0,0.0,
+006_detail_vs_total_worker_count,passed,0.0,0.0,
+006_detail_vs_total_sales_billion_krw,review_note,1.0,3.0,"2023: 총계 984274, 세부합 984273, 차이 1"
+007_detail_vs_total_firm_count,passed,0.0,0.0,
+007_detail_vs_total_worker_count,passed,0.0,0.0,
+007_detail_vs_total_sales_billion_krw,review_note,1.0,3.0,"2020: 총계 770029, 세부합 770028, 차이 1; 2021: 총계 852744, 세부합 852745, 차이 1; 2024: 총계 1.03054e+06, 세부합 1.03054e+06, 차이 1"
+V-05_002_total_sales_vs_004_total,passed,0.0,3.0,
+V-05_002_manufacturing_sales_vs_003_total,passed,0.0,3.0,
+008_criteria_sum_vs_004_firm_count,passed,0.0,0.0,
+008_criteria_sum_vs_004_worker_count,review_note,1.0,0.0,"KOSIS 메타데이터는 표본조사 가중치 적용으로 합계가 다를 수 있다고 명시. 관측 차이: [{'category': '100억원 미만', 'year': 2022, 'left_value': 23202.0, 'right_value': 23201, 'absolute_difference': 1.0}]"
+008_criteria_sum_vs_004_sales_billion_krw,passed,1.0,3.0,
+009_criteria_sum_vs_005_firm_count,review_note,1.0,0.0,"KOSIS 메타데이터는 표본조사 가중치 적용으로 합계가 다를 수 있다고 명시. 관측 차이: [{'category': '1,000명 이상', 'year': 2022, 'left_value': 306.0, 'right_value': 307, 'absolute_difference': 1.0}]"
+009_criteria_sum_vs_005_worker_count,passed,0.0,0.0,
+009_criteria_sum_vs_005_sales_billion_krw,passed,1.0,3.0,
+010_criteria_sum_vs_001_firm_count,passed,0.0,0.0,
+010_criteria_sum_vs_001_worker_count,passed,0.0,0.0,
+011_criteria_sum_vs_003_firm_count,passed,0.0,0.0,
+011_criteria_sum_vs_003_worker_count,passed,0.0,0.0,
+011_criteria_sum_vs_003_sales_billion_krw,passed,2.0,3.0,
+008_disclosed_detail_vs_total_firm_count,passed,0.0,0.0,
+008_disclosed_detail_vs_total_worker_count,passed,0.0,0.0,
+008_disclosed_detail_vs_total_sales_billion_krw,passed,2.0,3.0,
+008_invested_detail_vs_total_firm_count,passed,0.0,0.0,
+008_invested_detail_vs_total_worker_count,passed,0.0,0.0,
+008_invested_detail_vs_total_sales_billion_krw,passed,1.0,3.0,
+008_related_detail_vs_total_firm_count,passed,0.0,0.0,
+008_related_detail_vs_total_worker_count,passed,0.0,0.0,
+008_related_detail_vs_total_sales_billion_krw,passed,1.0,3.0,
+008_scale_detail_vs_total_firm_count,passed,0.0,0.0,
+008_scale_detail_vs_total_worker_count,passed,0.0,0.0,
+008_scale_detail_vs_total_sales_billion_krw,passed,1.0,3.0,
+009_disclosed_detail_vs_total_firm_count,passed,0.0,0.0,
+009_disclosed_detail_vs_total_worker_count,passed,0.0,0.0,
+009_disclosed_detail_vs_total_sales_billion_krw,passed,1.0,3.0,
+009_invested_detail_vs_total_firm_count,passed,0.0,0.0,
+009_invested_detail_vs_total_worker_count,passed,0.0,0.0,
+009_invested_detail_vs_total_sales_billion_krw,passed,2.0,3.0,
+009_related_detail_vs_total_firm_count,review_note,1.0,0.0,"KOSIS 메타데이터는 표본조사 가중치 적용으로 합계가 다를 수 있다고 명시. 관측 차이: [{'year': 2022, 'left_value': 1256.0, 'right_value': 1255.0, 'absolute_difference': 1.0}]"
+009_related_detail_vs_total_worker_count,passed,0.0,0.0,
+009_related_detail_vs_total_sales_billion_krw,passed,1.0,3.0,
+009_scale_detail_vs_total_firm_count,passed,0.0,0.0,
+009_scale_detail_vs_total_worker_count,passed,0.0,0.0,
+009_scale_detail_vs_total_sales_billion_krw,passed,1.0,3.0,
+010_disclosed_detail_vs_total_firm_count,passed,0.0,0.0,
+010_disclosed_detail_vs_total_worker_count,passed,0.0,0.0,
+010_disclosed_detail_vs_total_sales_billion_krw,passed,1.0,3.0,
+010_invested_detail_vs_total_firm_count,passed,0.0,0.0,
+010_invested_detail_vs_total_worker_count,passed,0.0,0.0,
+010_invested_detail_vs_total_sales_billion_krw,passed,1.0,3.0,
+010_related_detail_vs_total_firm_count,passed,0.0,0.0,
+010_related_detail_vs_total_worker_count,passed,0.0,0.0,
+010_related_detail_vs_total_sales_billion_krw,passed,1.0,3.0,
+010_scale_detail_vs_total_firm_count,passed,0.0,0.0,
+010_scale_detail_vs_total_worker_count,passed,0.0,0.0,
+010_scale_detail_vs_total_sales_billion_krw,passed,2.0,3.0,
+011_disclosed_detail_vs_total_firm_count,passed,0.0,0.0,
+011_disclosed_detail_vs_total_worker_count,passed,0.0,0.0,
+011_disclosed_detail_vs_total_sales_billion_krw,passed,2.099999999999909,3.0,
+011_invested_detail_vs_total_firm_count,passed,0.0,0.0,
+011_invested_detail_vs_total_worker_count,passed,0.0,0.0,
+011_invested_detail_vs_total_sales_billion_krw,passed,3.0,3.0,
+011_related_detail_vs_total_firm_count,passed,0.0,0.0,
+011_related_detail_vs_total_worker_count,passed,0.0,0.0,
+011_related_detail_vs_total_sales_billion_krw,passed,3.0,3.0,
+011_scale_detail_vs_total_firm_count,passed,0.0,0.0,
+011_scale_detail_vs_total_worker_count,passed,0.0,0.0,
+011_scale_detail_vs_total_sales_billion_krw,passed,2.0,3.0,
+010_total_criteria_sales_vs_002_total,passed,1.0,3.0,
+V-08_average_age_not_summed,not_applicable,0.0,0.0,avg_age_years는 평균 지표이므로 총계·세부 합산 검증에서 제외
+V-09_dash_counts,passed,0.0,0.0,정제본의 지표별 대시 셀 수가 명세와 일치
+V-12_decimal_and_negative_amount_preservation,passed,0.0,0.0,"원문 금액과 정제값 일치; 소수 금액 4건, 음수 영업이익 2건 보존"
+V-24_analysis_period,passed,0.0,0.0,전체 입력 표가 2020-2024년으로 구성됨

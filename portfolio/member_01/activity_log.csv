@@ -1,0 +1,13 @@
+﻿commit_hash,author_date,subject
+4700c7ac18cf68a58671ee8f29f5c122c6f21236,2026-12-21,데이터 분석 시작
+b4d7781c423909232971e95f159fd1b8e37473ba,2026-12-21,파일명 수정
+e80693b204cec5fa0c8e110398b4a8a59891b6b8,2026-12-21,데이터 제목 영문 변경
+7b9d9b68e42e7aa36a5586a57da9284a89277be0,2026-12-21,"'M1' 데이터,메타데이터 각 10개 추가"
+329e22ac362df0c671874f128ebf0d073784ef4e,2026-12-14,docs: finalize six persistent member branches and starter workflow
+d1c4e2b0b399e75cf169641b6b0c0b17f6f4f754,2026-12-13,feat: adopt six-member task namespaces and document approved cutover
+20d9bc5e8cc4c9be4af4204d59e48836f7eccfce,2026-12-12,feat: switch shared study workflow to Python scripts without Jupyter or AI
+0a19e7f69f8bec3d091ce2e3a8a4a409af1e5a11,2026-12-11,feat: integrate clean six-role collaboration workspace
+f49e2af4fe623fea512cc1ff2fddab60dd152946,2026-12-11,chore: remove completed Git practice artifacts from active tree
+00c76be7d7c5afc7f9f44b0d49bd4e104bd3bb4c,2026-12-10,docs: add member 01 introduction
+a47fe9657fac5caa4978354e9b5acba57bb71c84,2026-12-10,안녕
+28322c71166df489ffdba410294a7b9cee9ca955,2026-12-08,chore: bootstrap five-member KOSIS analysis workspace

@@ -3,12 +3,12 @@
     {
       "id": "member_01",
       "branch_prefix": "work/member-01",
-      "workspace": "analysis/members/member_01",
+      "workspace": "analysis/M1_structure",
       "proposed_area": "structure",
       "domain_label": "기업구조",
       "job_function": "경영기획",
       "scope": "기업 구조·기업 현황·규모·유형·산업별 기업 특성",
-      "dashboard_page": "pages/1_structure.py",
+      "dashboard_page": "pages/M1_structure.py",
       "icon": "🏢",
       "assignee": null
     },
