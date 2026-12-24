@@ -1,0 +1,201 @@
+﻿table_id,table_no,category,category_order,is_total,year,eligibility_criterion,criterion_code,firm_count,firm_count_raw,firm_count_is_dash,firm_count_missing_reason,worker_count,worker_count_raw,worker_count_is_dash,worker_count_missing_reason,sales_billion_krw,sales_billion_krw_raw,sales_billion_krw_is_dash,sales_billion_krw_missing_reason
+DT_14217MBS_008,008,합계,0,True,2020,공시기업,disclosed,249,249,False,,6583,6583,False,,2976.0,2976,False,
+DT_14217MBS_008,008,합계,0,True,2020,피출자기업,invested,1358,1358,False,,89043,89043,False,,29608.0,29608,False,
+DT_14217MBS_008,008,합계,0,True,2020,관계기업,related,1511,1511,False,,118658,118658,False,,36526.0,36526,False,
+DT_14217MBS_008,008,합계,0,True,2020,규모기준,scale,2408,2408,False,,1363248,1363248,False,,700920.0,700920,False,
+DT_14217MBS_008,008,합계,0,True,2021,공시기업,disclosed,125,125,False,,3598,3598,False,,2265.0,2265,False,
+DT_14217MBS_008,008,합계,0,True,2021,피출자기업,invested,1407,1407,False,,95763,95763,False,,33292.0,33292,False,
+DT_14217MBS_008,008,합계,0,True,2021,관계기업,related,1492,1492,False,,121760,121760,False,,40345.0,40345,False,
+DT_14217MBS_008,008,합계,0,True,2021,규모기준,scale,2456,2456,False,,1372664,1372664,False,,776841.0,776841,False,
+DT_14217MBS_008,008,합계,0,True,2022,공시기업,disclosed,360,360,False,,12487,12487,False,,8923.0,8923,False,
+DT_14217MBS_008,008,합계,0,True,2022,피출자기업,invested,1458,1458,False,,91121,91121,False,,34233.0,34233,False,
+DT_14217MBS_008,008,합계,0,True,2022,관계기업,related,1256,1256,False,,102687,102687,False,,34809.0,34809,False,
+DT_14217MBS_008,008,합계,0,True,2022,규모기준,scale,2502,2502,False,,1380608,1380608,False,,883424.0,883424,False,
+DT_14217MBS_008,008,합계,0,True,2023,공시기업,disclosed,355,355,False,,12690,12690,False,,9664.0,9664,False,
+DT_14217MBS_008,008,합계,0,True,2023,피출자기업,invested,1565,1565,False,,120433,120433,False,,53410.0,53410,False,
+DT_14217MBS_008,008,합계,0,True,2023,관계기업,related,1318,1318,False,,123029,123029,False,,42630.0,42630,False,
+DT_14217MBS_008,008,합계,0,True,2023,규모기준,scale,2630,2630,False,,1447507,1447507,False,,878570.0,878570,False,
+DT_14217MBS_008,008,합계,0,True,2024,공시기업,disclosed,112,112,False,,2201,2201,False,,709.0,709,False,
+DT_14217MBS_008,008,합계,0,True,2024,피출자기업,invested,1838,1838,False,,103612,103612,False,,34408.0,34408,False,
+DT_14217MBS_008,008,합계,0,True,2024,관계기업,related,1606,1606,False,,109155,109155,False,,32826.0,32826,False,
+DT_14217MBS_008,008,합계,0,True,2024,규모기준,scale,2918,2918,False,,1542121,1542121,False,,962601.0,962601,False,
+DT_14217MBS_008,008,100억원 미만,1,False,2020,공시기업,disclosed,180,180,False,,1595,1595,False,,290.0,290,False,
+DT_14217MBS_008,008,100억원 미만,1,False,2020,피출자기업,invested,660,660,False,,14277,14277,False,,1778.0,1778,False,
+DT_14217MBS_008,008,100억원 미만,1,False,2020,관계기업,related,709,709,False,,13308,13308,False,,1962.0,1962,False,
+DT_14217MBS_008,008,100억원 미만,1,False,2020,규모기준,scale,79,79,False,,729,729,False,,216.0,216,False,
+DT_14217MBS_008,008,100억원 미만,1,False,2021,공시기업,disclosed,72,72,False,,638,638,False,,98.0,98,False,
+DT_14217MBS_008,008,100억원 미만,1,False,2021,피출자기업,invested,663,663,False,,11835,11835,False,,1733.0,1733,False,
+DT_14217MBS_008,008,100억원 미만,1,False,2021,관계기업,related,675,675,False,,12055,12055,False,,1864.0,1864,False,
+DT_14217MBS_008,008,100억원 미만,1,False,2021,규모기준,scale,72,72,False,,1291,1291,False,,221.0,221,False,
+DT_14217MBS_008,008,100억원 미만,1,False,2022,공시기업,disclosed,245,245,False,,1612,1612,False,,326.0,326,False,
+DT_14217MBS_008,008,100억원 미만,1,False,2022,피출자기업,invested,710,710,False,,11935,11935,False,,1824.0,1824,False,
+DT_14217MBS_008,008,100억원 미만,1,False,2022,관계기업,related,551,551,False,,9202,9202,False,,1542.0,1542,False,
+DT_14217MBS_008,008,100억원 미만,1,False,2022,규모기준,scale,45,45,False,,453,453,False,,115.0,115,False,
+DT_14217MBS_008,008,100억원 미만,1,False,2023,공시기업,disclosed,251,251,False,,1775,1775,False,,294.0,294,False,
+DT_14217MBS_008,008,100억원 미만,1,False,2023,피출자기업,invested,794,794,False,,13347,13347,False,,1995.0,1995,False,
+DT_14217MBS_008,008,100억원 미만,1,False,2023,관계기업,related,535,535,False,,8821,8821,False,,1494.0,1494,False,
+DT_14217MBS_008,008,100억원 미만,1,False,2023,규모기준,scale,38,38,False,,381,381,False,,99.0,99,False,
+DT_14217MBS_008,008,100억원 미만,1,False,2024,공시기업,disclosed,96,96,False,,492,492,False,,110.0,110,False,
+DT_14217MBS_008,008,100억원 미만,1,False,2024,피출자기업,invested,1006,1006,False,,15634,15634,False,,2414.0,2414,False,
+DT_14217MBS_008,008,100억원 미만,1,False,2024,관계기업,related,868,868,False,,12351,12351,False,,1971.0,1971,False,
+DT_14217MBS_008,008,100억원 미만,1,False,2024,규모기준,scale,63,63,False,,637,637,False,,170.0,170,False,
+DT_14217MBS_008,008,100억～500억원 미만,2,False,2020,공시기업,disclosed,52,52,False,,3793,3793,False,,1065.0,1065,False,
+DT_14217MBS_008,008,100억～500억원 미만,2,False,2020,피출자기업,invested,492,492,False,,47052,47052,False,,12541.0,12541,False,
+DT_14217MBS_008,008,100억～500억원 미만,2,False,2020,관계기업,related,537,537,False,,60881,60881,False,,13247.0,13247,False,
+DT_14217MBS_008,008,100억～500억원 미만,2,False,2020,규모기준,scale,107,107,False,,13000,13000,False,,3207.0,3207,False,
+DT_14217MBS_008,008,100억～500억원 미만,2,False,2021,공시기업,disclosed,42,42,False,,1941,1941,False,,825.0,825,False,
+DT_14217MBS_008,008,100억～500억원 미만,2,False,2021,피출자기업,invested,513,513,False,,51971,51971,False,,13197.0,13197,False,
+DT_14217MBS_008,008,100억～500억원 미만,2,False,2021,관계기업,related,514,514,False,,59105,59105,False,,12610.0,12610,False,
+DT_14217MBS_008,008,100억～500억원 미만,2,False,2021,규모기준,scale,85,85,False,,8663,8663,False,,2533.0,2533,False,
+DT_14217MBS_008,008,100억～500억원 미만,2,False,2022,공시기업,disclosed,73,73,False,,4488,4488,False,,1514.0,1514,False,
+DT_14217MBS_008,008,100억～500억원 미만,2,False,2022,피출자기업,invested,508,508,False,,46695,46695,False,,13036.0,13036,False,
+DT_14217MBS_008,008,100억～500억원 미만,2,False,2022,관계기업,related,446,446,False,,46912,46912,False,,11384.0,11384,False,
+DT_14217MBS_008,008,100억～500억원 미만,2,False,2022,규모기준,scale,72,72,False,,6367,6367,False,,2175.0,2175,False,
+DT_14217MBS_008,008,100억～500억원 미만,2,False,2023,공시기업,disclosed,67,67,False,,4928,4928,False,,1775.0,1775,False,
+DT_14217MBS_008,008,100억～500억원 미만,2,False,2023,피출자기업,invested,493,493,False,,45569,45569,False,,11899.0,11899,False,
+DT_14217MBS_008,008,100억～500억원 미만,2,False,2023,관계기업,related,481,481,False,,52383,52383,False,,12743.0,12743,False,
+DT_14217MBS_008,008,100억～500억원 미만,2,False,2023,규모기준,scale,85,85,False,,8819,8819,False,,2553.0,2553,False,
+DT_14217MBS_008,008,100억～500억원 미만,2,False,2024,공시기업,disclosed,12,12,False,,1205,1205,False,,297.0,297,False,
+DT_14217MBS_008,008,100억～500억원 미만,2,False,2024,피출자기업,invested,599,599,False,,55472,55472,False,,14556.0,14556,False,
+DT_14217MBS_008,008,100억～500억원 미만,2,False,2024,관계기업,related,492,492,False,,48069,48069,False,,12424.0,12424,False,
+DT_14217MBS_008,008,100억～500억원 미만,2,False,2024,규모기준,scale,100,100,False,,6300,6300,False,,3076.0,3076,False,
+DT_14217MBS_008,008,"500억원～1,000억원 미만",3,False,2020,공시기업,disclosed,11,11,False,,1047,1047,False,,710.0,710,False,
+DT_14217MBS_008,008,"500억원～1,000억원 미만",3,False,2020,피출자기업,invested,181,181,False,,24360,24360,False,,12489.0,12489,False,
+DT_14217MBS_008,008,"500억원～1,000억원 미만",3,False,2020,관계기업,related,219,219,False,,37012,37012,False,,15646.0,15646,False,
+DT_14217MBS_008,008,"500억원～1,000억원 미만",3,False,2020,규모기준,scale,302,302,False,,109330,109330,False,,23757.0,23757,False,
+DT_14217MBS_008,008,"500억원～1,000억원 미만",3,False,2021,공시기업,disclosed,4,4,False,,583,583,False,,245.0,245,False,
+DT_14217MBS_008,008,"500억원～1,000억원 미만",3,False,2021,피출자기업,invested,195,195,False,,26564,26564,False,,13918.0,13918,False,
+DT_14217MBS_008,008,"500억원～1,000억원 미만",3,False,2021,관계기업,related,228,228,False,,39439,39439,False,,16335.0,16335,False,
+DT_14217MBS_008,008,"500억원～1,000억원 미만",3,False,2021,규모기준,scale,258,258,False,,105158,105158,False,,20250.0,20250,False,
+DT_14217MBS_008,008,"500억원～1,000억원 미만",3,False,2022,공시기업,disclosed,25,25,False,,2349,2349,False,,1704.0,1704,False,
+DT_14217MBS_008,008,"500억원～1,000억원 미만",3,False,2022,피출자기업,invested,197,197,False,,26195,26195,False,,13940.0,13940,False,
+DT_14217MBS_008,008,"500억원～1,000억원 미만",3,False,2022,관계기업,related,201,201,False,,38785,38785,False,,14452.0,14452,False,
+DT_14217MBS_008,008,"500억원～1,000억원 미만",3,False,2022,규모기준,scale,238,238,False,,98214,98214,False,,18577.0,18577,False,
+DT_14217MBS_008,008,"500억원～1,000억원 미만",3,False,2023,공시기업,disclosed,22,22,False,,1912,1912,False,,1589.0,1589,False,
+DT_14217MBS_008,008,"500억원～1,000억원 미만",3,False,2023,피출자기업,invested,190,190,False,,27951,27951,False,,13556.0,13556,False,
+DT_14217MBS_008,008,"500억원～1,000억원 미만",3,False,2023,관계기업,related,244,244,False,,49164,49164,False,,17465.0,17465,False,
+DT_14217MBS_008,008,"500억원～1,000억원 미만",3,False,2023,규모기준,scale,245,245,False,,99854,99854,False,,19608.0,19608,False,
+DT_14217MBS_008,008,"500억원～1,000억원 미만",3,False,2024,공시기업,disclosed,4,4,False,,504,504,False,,302.0,302,False,
+DT_14217MBS_008,008,"500억원～1,000억원 미만",3,False,2024,피출자기업,invested,208,208,False,,29051,29051,False,,14388.0,14388,False,
+DT_14217MBS_008,008,"500억원～1,000억원 미만",3,False,2024,관계기업,related,215,215,False,,43076,43076,False,,14902.0,14902,False,
+DT_14217MBS_008,008,"500억원～1,000억원 미만",3,False,2024,규모기준,scale,290,290,False,,112268,112268,False,,23185.0,23185,False,
+DT_14217MBS_008,008,"1,000억원～2,000억원 미만",4,False,2020,공시기업,disclosed,5,5,False,,134,134,False,,566.0,566,False,
+DT_14217MBS_008,008,"1,000억원～2,000억원 미만",4,False,2020,피출자기업,invested,25,25,False,,3354,3354,False,,2800.0,2800,False,
+DT_14217MBS_008,008,"1,000억원～2,000억원 미만",4,False,2020,관계기업,related,46,46,False,,7457,7457,False,,5670.0,5670,False,
+DT_14217MBS_008,008,"1,000억원～2,000억원 미만",4,False,2020,규모기준,scale,929,929,False,,309037,309037,False,,134866.0,134866,False,
+DT_14217MBS_008,008,"1,000억원～2,000억원 미만",4,False,2021,공시기업,disclosed,7,7,False,,436,436,False,,1096.0,1096,False,
+DT_14217MBS_008,008,"1,000억원～2,000억원 미만",4,False,2021,피출자기업,invested,35,35,False,,4743,4743,False,,4241.0,4241,False,
+DT_14217MBS_008,008,"1,000억원～2,000억원 미만",4,False,2021,관계기업,related,73,73,False,,10917,10917,False,,9072.0,9072,False,
+DT_14217MBS_008,008,"1,000억원～2,000억원 미만",4,False,2021,규모기준,scale,874,874,False,,304300,304300,False,,126552.0,126552,False,
+DT_14217MBS_008,008,"1,000억원～2,000억원 미만",4,False,2022,공시기업,disclosed,10,10,False,,1277,1277,False,,1422.0,1422,False,
+DT_14217MBS_008,008,"1,000억원～2,000억원 미만",4,False,2022,피출자기업,invested,40,40,False,,5794,5794,False,,4620.0,4620,False,
+DT_14217MBS_008,008,"1,000억원～2,000억원 미만",4,False,2022,관계기업,related,55,55,False,,7625,7625,False,,6706.0,6706,False,
+DT_14217MBS_008,008,"1,000억원～2,000억원 미만",4,False,2022,규모기준,scale,837,837,False,,288054,288054,False,,123345.0,123345,False,
+DT_14217MBS_008,008,"1,000억원～2,000억원 미만",4,False,2023,공시기업,disclosed,5,5,False,,907,907,False,,638.0,638,False,
+DT_14217MBS_008,008,"1,000억원～2,000억원 미만",4,False,2023,피출자기업,invested,61,61,False,,9020,9020,False,,7845.0,7845,False,
+DT_14217MBS_008,008,"1,000억원～2,000억원 미만",4,False,2023,관계기업,related,53,53,False,,10052,10052,False,,6367.0,6367,False,
+DT_14217MBS_008,008,"1,000억원～2,000억원 미만",4,False,2023,규모기준,scale,952,952,False,,324722,324722,False,,140034.0,140034,False,
+DT_14217MBS_008,008,"1,000억원～2,000억원 미만",4,False,2024,공시기업,disclosed,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"1,000억원～2,000억원 미만",4,False,2024,피출자기업,invested,24,24,False,,3448,3448,False,,2838.0,2838,False,
+DT_14217MBS_008,008,"1,000억원～2,000억원 미만",4,False,2024,관계기업,related,31,31,False,,5659,5659,False,,3530.0,3530,False,
+DT_14217MBS_008,008,"1,000억원～2,000억원 미만",4,False,2024,규모기준,scale,1061,1061,False,,336278,336278,False,,152491.0,152491,False,
+DT_14217MBS_008,008,"2,000억원～3,000억원 미만",5,False,2020,공시기업,disclosed,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"2,000억원～3,000억원 미만",5,False,2020,피출자기업,invested,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"2,000억원～3,000억원 미만",5,False,2020,관계기업,related,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"2,000억원～3,000억원 미만",5,False,2020,규모기준,scale,409,409,False,,233577,233577,False,,99202.0,99202,False,
+DT_14217MBS_008,008,"2,000억원～3,000억원 미만",5,False,2021,공시기업,disclosed,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"2,000억원～3,000억원 미만",5,False,2021,피출자기업,invested,1,1,False,,650,650,False,,203.0,203,False,
+DT_14217MBS_008,008,"2,000억원～3,000억원 미만",5,False,2021,관계기업,related,2,2,False,,244,244,False,,465.0,465,False,
+DT_14217MBS_008,008,"2,000억원～3,000억원 미만",5,False,2021,규모기준,scale,476,476,False,,221092,221092,False,,114415.0,114415,False,
+DT_14217MBS_008,008,"2,000억원～3,000억원 미만",5,False,2022,공시기업,disclosed,3,3,False,,372,372,False,,721.0,721,False,
+DT_14217MBS_008,008,"2,000억원～3,000억원 미만",5,False,2022,피출자기업,invested,2,2,False,,374,374,False,,482.0,482,False,
+DT_14217MBS_008,008,"2,000억원～3,000억원 미만",5,False,2022,관계기업,related,3,3,False,,163,163,False,,726.0,726,False,
+DT_14217MBS_008,008,"2,000억원～3,000억원 미만",5,False,2022,규모기준,scale,506,506,False,,229310,229310,False,,123061.0,123061,False,
+DT_14217MBS_008,008,"2,000억원～3,000억원 미만",5,False,2023,공시기업,disclosed,3,3,False,,1013,1013,False,,845.0,845,False,
+DT_14217MBS_008,008,"2,000억원～3,000억원 미만",5,False,2023,피출자기업,invested,8,8,False,,1358,1358,False,,1858.0,1858,False,
+DT_14217MBS_008,008,"2,000억원～3,000억원 미만",5,False,2023,관계기업,related,2,2,False,,621,621,False,,432.0,432,False,
+DT_14217MBS_008,008,"2,000억원～3,000억원 미만",5,False,2023,규모기준,scale,529,529,False,,231642,231642,False,,128663.0,128663,False,
+DT_14217MBS_008,008,"2,000억원～3,000억원 미만",5,False,2024,공시기업,disclosed,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"2,000억원～3,000억원 미만",5,False,2024,피출자기업,invested,1,1,False,,7,7,False,,212.0,212,False,
+DT_14217MBS_008,008,"2,000억원～3,000억원 미만",5,False,2024,관계기업,related,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"2,000억원～3,000억원 미만",5,False,2024,규모기준,scale,576,576,False,,254760,254760,False,,140184.0,140184,False,
+DT_14217MBS_008,008,"3,000억원～4,000억원 미만",6,False,2020,공시기업,disclosed,1,1,False,,14,14,False,,345.0,345,False,
+DT_14217MBS_008,008,"3,000억원～4,000억원 미만",6,False,2020,피출자기업,invested,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"3,000억원～4,000억원 미만",6,False,2020,관계기업,related,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"3,000억원～4,000억원 미만",6,False,2020,규모기준,scale,183,183,False,,137595,137595,False,,62797.0,62797,False,
+DT_14217MBS_008,008,"3,000억원～4,000억원 미만",6,False,2021,공시기업,disclosed,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"3,000억원～4,000억원 미만",6,False,2021,피출자기업,invested,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"3,000억원～4,000억원 미만",6,False,2021,관계기업,related,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"3,000억원～4,000억원 미만",6,False,2021,규모기준,scale,226,226,False,,166038,166038,False,,77863.0,77863,False,
+DT_14217MBS_008,008,"3,000억원～4,000억원 미만",6,False,2022,공시기업,disclosed,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"3,000억원～4,000억원 미만",6,False,2022,피출자기업,invested,1,1,False,,128,128,False,,331.0,331,False,
+DT_14217MBS_008,008,"3,000억원～4,000억원 미만",6,False,2022,관계기업,related,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"3,000억원～4,000억원 미만",6,False,2022,규모기준,scale,246,246,False,,136497,136497,False,,84747.0,84747,False,
+DT_14217MBS_008,008,"3,000억원～4,000억원 미만",6,False,2023,공시기업,disclosed,1,1,False,,212,212,False,,358.0,358,False,
+DT_14217MBS_008,008,"3,000억원～4,000억원 미만",6,False,2023,피출자기업,invested,7,7,False,,3210,3210,False,,2222.0,2222,False,
+DT_14217MBS_008,008,"3,000억원～4,000억원 미만",6,False,2023,관계기업,related,1,1,False,,643,643,False,,397.0,397,False,
+DT_14217MBS_008,008,"3,000억원～4,000억원 미만",6,False,2023,규모기준,scale,252,252,False,,159987,159987,False,,86480.0,86480,False,
+DT_14217MBS_008,008,"3,000억원～4,000억원 미만",6,False,2024,공시기업,disclosed,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"3,000억원～4,000억원 미만",6,False,2024,피출자기업,invested,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"3,000억원～4,000억원 미만",6,False,2024,관계기업,related,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"3,000억원～4,000억원 미만",6,False,2024,규모기준,scale,267,267,False,,170303,170303,False,,92042.0,92042,False,
+DT_14217MBS_008,008,"4,000억원～5,000억원 미만",7,False,2020,공시기업,disclosed,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"4,000억원～5,000억원 미만",7,False,2020,피출자기업,invested,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"4,000억원～5,000억원 미만",7,False,2020,관계기업,related,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"4,000억원～5,000억원 미만",7,False,2020,규모기준,scale,112,112,False,,81495,81495,False,,49621.0,49621,False,
+DT_14217MBS_008,008,"4,000억원～5,000억원 미만",7,False,2021,공시기업,disclosed,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"4,000억원～5,000억원 미만",7,False,2021,피출자기업,invested,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"4,000억원～5,000억원 미만",7,False,2021,관계기업,related,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"4,000억원～5,000억원 미만",7,False,2021,규모기준,scale,122,122,False,,67675,67675,False,,54218.0,54218,False,
+DT_14217MBS_008,008,"4,000억원～5,000억원 미만",7,False,2022,공시기업,disclosed,1,1,False,,217,217,False,,424.0,424,False,
+DT_14217MBS_008,008,"4,000억원～5,000억원 미만",7,False,2022,피출자기업,invested,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"4,000억원～5,000억원 미만",7,False,2022,관계기업,related,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"4,000억원～5,000억원 미만",7,False,2022,규모기준,scale,138,138,False,,112933,112933,False,,60922.0,60922,False,
+DT_14217MBS_008,008,"4,000억원～5,000억원 미만",7,False,2023,공시기업,disclosed,3,3,False,,371,371,False,,1325.0,1325,False,
+DT_14217MBS_008,008,"4,000억원～5,000억원 미만",7,False,2023,피출자기업,invested,3,3,False,,5796,5796,False,,1370.0,1370,False,
+DT_14217MBS_008,008,"4,000억원～5,000억원 미만",7,False,2023,관계기업,related,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"4,000억원～5,000억원 미만",7,False,2023,규모기준,scale,130,130,False,,95774,95774,False,,57882.0,57882,False,
+DT_14217MBS_008,008,"4,000억원～5,000억원 미만",7,False,2024,공시기업,disclosed,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"4,000억원～5,000억원 미만",7,False,2024,피출자기업,invested,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"4,000억원～5,000억원 미만",7,False,2024,관계기업,related,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"4,000억원～5,000억원 미만",7,False,2024,규모기준,scale,125,125,False,,99134,99134,False,,55821.0,55821,False,
+DT_14217MBS_008,008,"5,000억원～1조원 미만",8,False,2020,공시기업,disclosed,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"5,000억원～1조원 미만",8,False,2020,피출자기업,invested,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"5,000억원～1조원 미만",8,False,2020,관계기업,related,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"5,000억원～1조원 미만",8,False,2020,규모기준,scale,180,180,False,,169155,169155,False,,119970.0,119970,False,
+DT_14217MBS_008,008,"5,000억원～1조원 미만",8,False,2021,공시기업,disclosed,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"5,000억원～1조원 미만",8,False,2021,피출자기업,invested,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"5,000억원～1조원 미만",8,False,2021,관계기업,related,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"5,000억원～1조원 미만",8,False,2021,규모기준,scale,228,228,False,,209506,209506,False,,153460.0,153460,False,
+DT_14217MBS_008,008,"5,000억원～1조원 미만",8,False,2022,공시기업,disclosed,2,2,False,,436,436,False,,1230.0,1230,False,
+DT_14217MBS_008,008,"5,000억원～1조원 미만",8,False,2022,피출자기업,invested,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"5,000억원～1조원 미만",8,False,2022,관계기업,related,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"5,000억원～1조원 미만",8,False,2022,규모기준,scale,268,268,False,,223189,223189,False,,182291.0,182291,False,
+DT_14217MBS_008,008,"5,000억원～1조원 미만",8,False,2023,공시기업,disclosed,2,2,False,,706,706,False,,1738.0,1738,False,
+DT_14217MBS_008,008,"5,000억원～1조원 미만",8,False,2023,피출자기업,invested,4,4,False,,1362,1362,False,,2754.0,2754,False,
+DT_14217MBS_008,008,"5,000억원～1조원 미만",8,False,2023,관계기업,related,1,1,False,,1303,1303,False,,785.0,785,False,
+DT_14217MBS_008,008,"5,000억원～1조원 미만",8,False,2023,규모기준,scale,258,258,False,,253602,253602,False,,177185.0,177185,False,
+DT_14217MBS_008,008,"5,000억원～1조원 미만",8,False,2024,공시기업,disclosed,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"5,000억원～1조원 미만",8,False,2024,피출자기업,invested,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"5,000억원～1조원 미만",8,False,2024,관계기업,related,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,"5,000억원～1조원 미만",8,False,2024,규모기준,scale,276,276,False,,253218,253218,False,,188237.0,188237,False,
+DT_14217MBS_008,008,1조원 이상,9,False,2020,공시기업,disclosed,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,1조원 이상,9,False,2020,피출자기업,invested,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,1조원 이상,9,False,2020,관계기업,related,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,1조원 이상,9,False,2020,규모기준,scale,107,107,False,,309330,309330,False,,207285.0,207285,False,
+DT_14217MBS_008,008,1조원 이상,9,False,2021,공시기업,disclosed,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,1조원 이상,9,False,2021,피출자기업,invested,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,1조원 이상,9,False,2021,관계기업,related,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,1조원 이상,9,False,2021,규모기준,scale,115,115,False,,288941,288941,False,,227328.0,227328,False,
+DT_14217MBS_008,008,1조원 이상,9,False,2022,공시기업,disclosed,1,1,False,,1736,1736,False,,1583.0,1583,False,
+DT_14217MBS_008,008,1조원 이상,9,False,2022,피출자기업,invested,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,1조원 이상,9,False,2022,관계기업,related,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,1조원 이상,9,False,2022,규모기준,scale,152,152,False,,285591,285591,False,,288190.0,288190,False,
+DT_14217MBS_008,008,1조원 이상,9,False,2023,공시기업,disclosed,1,1,False,,866,866,False,,1100.0,1100,False,
+DT_14217MBS_008,008,1조원 이상,9,False,2023,피출자기업,invested,5,5,False,,12820,12820,False,,9912.0,9912,False,
+DT_14217MBS_008,008,1조원 이상,9,False,2023,관계기업,related,1,1,False,,42,42,False,,2947.0,2947,False,
+DT_14217MBS_008,008,1조원 이상,9,False,2023,규모기준,scale,141,141,False,,272726,272726,False,,266065.0,266065,False,
+DT_14217MBS_008,008,1조원 이상,9,False,2024,공시기업,disclosed,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,1조원 이상,9,False,2024,피출자기업,invested,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,1조원 이상,9,False,2024,관계기업,related,,-,True,dash_unresolved,,-,True,dash_unresolved,,-,True,dash_unresolved
+DT_14217MBS_008,008,1조원 이상,9,False,2024,규모기준,scale,160,160,False,,309223,309223,False,,307396.0,307396,False,

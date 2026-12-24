@@ -1,37 +1,46 @@
+"""보고서 작성용 M1 보조 표와 그림을 원본 CSV에서 생성한다.
+
+Python 기본 라이브러리 pathlib·sys와 외부 패키지 numpy·pandas·matplotlib가
+필요하다. 외부 패키지는 저장소 루트의 requirements.txt로 준비한다.
+"""
+# 실행 (저장소 루트 PowerShell): uv run --no-sync python analysis\M1_structure\reporting\m1_generate_remaining_outputs.py
 from __future__ import annotations
 
+# 수치 계산·자료 조작에는 numpy와 pandas, 그림에는 matplotlib를 사용한다.
 import sys
 from pathlib import Path
 
 import matplotlib
+# 화면 창 없이 PNG 그림을 저장하는 백엔드를 선택한다.
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+# 콘솔 출력에 한글이 깨지지 않도록 UTF-8 인코딩을 사용한다.
 sys.stdout.reconfigure(encoding="utf-8")
 plt.rcParams["font.family"] = "Malgun Gothic"
 plt.rcParams["axes.unicode_minus"] = False
 
-ROOT = Path(__file__).resolve().parents[2]
-ORIG_CSV = ROOT / "data" / "original" / "01_structure" / "csv"
+ROOT = Path(__file__).resolve().parents[3]
+ORIG_CSV = ROOT / "data" / "original" / "M1_structure" / "csv_xlsx"
 OUT_TABLES = ROOT / "outputs" / "M1_structure" / "tables"
 OUT_FIGS = ROOT / "outputs" / "M1_structure" / "figures"
 OUT_TABLES.mkdir(parents=True, exist_ok=True)
 OUT_FIGS.mkdir(parents=True, exist_ok=True)
 
 TABLE_FILES = {
-    "001": ("DT_14217MBS_001", "중견기업 기본현황_중견기업_산업별_기업_수__종사자_수_및_평균_업력.csv", 2),
-    "002": ("DT_14217MBS_002", "중견기업_산업별_매출액__영업이익__자산_및_부채_20261222142005.csv", 2),
-    "003": ("DT_14217MBS_003", "중견기업 기본현황_중견기업_제조업_중분류__기업_수__종사자_수_및_매출액.csv", 2),
-    "004": ("DT_14217MBS_004", "중견기업 기본현황_중견기업_매출액_구간별_기업_수__종사자_수_및_매출액.csv", 2),
-    "005": ("DT_14217MBS_005", "중견기업 기본현황_중견기업_종사자_구간별_기업_수__종사자_수_및_매출액.csv", 2),
-    "006": ("DT_14217MBS_006", "중견기업 기본현황_중견기업_자산_구간별_기업_수__종사자_수_및_매출액.csv", 2),
-    "007": ("DT_14217MBS_007", "중견기업 기본현황_중견기업_업력별_기업_수__종사자_수_및_매출액.csv", 2),
-    "008": ("DT_14217MBS_008", "중견기업 기본현황_중견기업_판정기준__매출액_구간별_기업_수__종사자_수_및_매출액.csv", 3),
-    "009": ("DT_14217MBS_009", "중견기업 기본현황_중견기업_판정기준__종사자_구간별_기업_수__종사자_수_및_매출액.csv", 3),
-    "010": ("DT_14217MBS_010", "중견기업 기본현황_중견기업_판정기준__산업별_기업_수__종사자_수_및_매출액.csv", 3),
-    "011": ("DT_14217MBS_011", "중견기업 기본현황_중견기업_판정기준__제조업_중분류__기업_수__종사자_수_및_매출액.csv", 3),
+    "001": ("DT_14217MBS_001", "by_industry_firms_workers_avg_age.csv", 2),
+    "002": ("DT_14217MBS_002", "finance_by_industry_sales_operating_profit_assets_liabilities.csv", 2),
+    "003": ("DT_14217MBS_003", "by_manufacturing_division_firms_workers_sales.csv", 2),
+    "004": ("DT_14217MBS_004", "by_sales_firms_workers_sales.csv", 2),
+    "005": ("DT_14217MBS_005", "by_employee_count_firms_workers_sales.csv", 2),
+    "006": ("DT_14217MBS_006", "by_asset_firms_workers_sales.csv", 2),
+    "007": ("DT_14217MBS_007", "by_business_age_firms_workers_sales.csv", 2),
+    "008": ("DT_14217MBS_008", "by_sales_criteria_firms_workers_sales.csv", 3),
+    "009": ("DT_14217MBS_009", "by_employee_count_criteria_firms_workers_sales.csv", 3),
+    "010": ("DT_14217MBS_010", "by_industry_criteria_firms_workers_sales.csv", 3),
+    "011": ("DT_14217MBS_011", "by_manufacturing_division_criteria_firms_workers_sales.csv", 3),
 }
 
 METRIC_MAP = {
@@ -46,6 +55,10 @@ METRIC_MAP = {
 
 
 def load_long(tno: str) -> pd.DataFrame:
+    """표 번호에 해당하는 원본 CSV를 긴 형식으로 읽는다.
+
+    대시와 빈칸은 수치 결측으로 남기고, 대시 여부를 별도 열에 보존한다.
+    """
     tid, fname, nh = TABLE_FILES[tno]
     raw = pd.read_csv(ORIG_CSV / fname, header=list(range(nh)), dtype=str, encoding="utf-8-sig")
     cats = raw[raw.columns[0]].astype(str).str.strip()
@@ -67,20 +80,24 @@ def load_long(tno: str) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def main() -> None:
-    d = {k: load_long(k) for k in TABLE_FILES}
-
-    # T1: Criteria definitions
+def write_criteria_summary() -> None:
+    """확인한 판정기준과 미확인 정의를 T1에 기록한다."""
     t1 = pd.DataFrame([
         ("규모기준", "주된 업종별 평균매출액등 규모기준 초과 또는 자산총액 5천억 원 이상", "중견기업법 제2조, 한국중견기업연합회 안내", "검증 완료"),
         ("피출자기업", "자산총액 5,000억 원 이상 법인(외국법인 포함)이 주식 30% 이상을 직·간접 소유하며 최다출자자인 기업", "중견기업법 시행령, 한국중견기업연합회 안내", "검증 완료"),
         ("관계기업", "외부감사 대상 기업이 국내 기업을 지배하는 관계기업 집단에서 출자비율 합산으로 규모기준 충족", "중견기업법 시행령, 한국중견기업연합회 안내", "검증 완료"),
-        ("공시기업", "공시대상기업집단 소속회사 중 상출집단 제외 기업 대응 추정(통계표 직접 정의 미확인)", "공식 보도자료(요약 시 피출자·관계 합산), eda_plan.md", "미확인"),
-        ("중복 배정 우선순위", "4범주는 배타적이고 합계가 총계와 일치하나 중복 시 배정 순서 문서 미확인", "KOSIS 메타데이터(.txt) 미기재", "미확인"),
+        ("공시기업", "통계표의 공시기업이 공시대상기업집단 소속회사에 어떻게 대응하는지 미확인", "법령 참고 노트, eda_plan.md", "미확인"),
+        ("중복 배정 우선순위", "공표 집계에서 범주별 합을 대조할 수 있으며, 기업 단위 범주 중복 여부와 배정 순서는 미확인", "KOSIS 메타데이터(.txt) 미기재", "미확인"),
     ], columns=["category", "definition", "source", "status"])
-    t1.to_csv(OUT_TABLES / "T1_criteria_definition_summary.csv", index=False, encoding="utf-8-sig")
+    t1.to_csv(OUT_TABLES / "T1_criteria_definition_summary.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
 
-    # Overall 5-year trend (001 + 002 total row)
+
+def main() -> None:
+    """판정기준·분포·급변 검토 표와 보고서용 그림을 저장한다."""
+    d = {k: load_long(k) for k in TABLE_FILES}
+    write_criteria_summary()
+
+    # 표 001·002의 총계 행을 이어 전체 5개년 추이를 만든다.
     o1 = d["001"][d["001"]["is_total"]].pivot(index="year", columns="metric", values="value")
     o2 = d["002"][d["002"]["is_total"]].pivot(index="year", columns="metric", values="value")
     overall = pd.concat([o1, o2], axis=1).reset_index()
@@ -88,7 +105,7 @@ def main() -> None:
     print("=== OVERALL 5-YEAR TREND ===")
     print(overall.to_string(index=False))
 
-    # T3: Size buckets (004 sales, 005 workers, 006 assets) with shares & gap_pp
+    # 매출·종사자·자산 구간별 비중과 기업 수 대비 차이를 계산한다.
     t3_parts = []
     for tno, axis_name in (("004", "sales_bucket"), ("005", "worker_bucket"), ("006", "asset_bucket")):
         df = d[tno].pivot(index=["category_order", "category", "is_total", "year"], columns="metric", values="value").reset_index()
@@ -102,14 +119,14 @@ def main() -> None:
     t3 = pd.concat(t3_parts, ignore_index=True)
     t3.to_csv(OUT_TABLES / "T3_size_buckets_2020_2024.csv", index=False, encoding="utf-8-sig")
 
-    # T4: Age buckets (007)
+    # 업력 구간별 기업 수·고용·매출의 내부 비중을 계산한다.
     t4 = d["007"].pivot(index=["category_order", "category", "is_total", "year"], columns="metric", values="value").reset_index()
     tot07 = t4[t4["is_total"]].set_index("year")[["firm_count", "worker_count", "sales_billion_krw"]]
     for m in ("firm_count", "worker_count", "sales_billion_krw"):
         t4[f"share_{m}"] = (t4[m] / t4["year"].map(tot07[m]) * 100).round(2)
     t4.to_csv(OUT_TABLES / "T4_age_buckets_2020_2024.csv", index=False, encoding="utf-8-sig")
 
-    # T6: 2023->2024 firm_count delta decomposition by sales bucket x criteria (008)
+    # 매출 구간과 판정기준별 기업 수의 2023→2024년 증감을 계산한다.
     f08 = d["008"][(d["008"]["metric"] == "firm_count") & (d["008"]["year"].isin([2023, 2024])) & (~d["008"]["is_total"])].copy()
     f08["val"] = f08["value"].fillna(0).astype(int)
     t6 = f08.pivot(index=["category_order", "category", "criterion"], columns="year", values="val").reset_index()
@@ -119,7 +136,7 @@ def main() -> None:
     print("\n=== T6: TOP 2023->2024 SALES x CRITERIA DELTAS ===")
     print(t6.sort_values("delta_23_24", ascending=False).head(8).to_string(index=False))
 
-    # T7: Manufacturing divisions (003)
+    # 제조업 중분류별 기업 수·고용·매출과 제조업 내부 비중을 계산한다.
     t7 = d["003"].pivot(index=["category_order", "category", "is_total", "year"], columns="metric", values="value").reset_index()
     tot03 = t7[t7["is_total"]].set_index("year")[["firm_count", "worker_count", "sales_billion_krw"]]
     for m in ("firm_count", "worker_count", "sales_billion_krw"):
@@ -129,7 +146,7 @@ def main() -> None:
     print("\n=== T7: TOP 5 MANUFACTURING DIVISIONS (2024 SALES) ===")
     print(t7_24[["category", "firm_count", "worker_count", "sales_billion_krw", "share_mfg_sales_billion_krw"]].head(5).to_string(index=False))
 
-    # T8: Spike flags (|pct_change| >= 0.25) for 001, 002, and 010 total
+    # 지정된 표 범위에서 전년 대비 절대 변화율 25% 이상인 값을 표시한다.
     spikes = []
     for tno in ("001", "002"):
         sub = d[tno][d[tno]["metric"] != "avg_age_years"].sort_values(["category", "metric", "year"])
@@ -156,7 +173,7 @@ def main() -> None:
     t8.to_csv(OUT_TABLES / "T8_spike_flags_2020_2024.csv", index=False, encoding="utf-8-sig")
     print(f"\n=== T8 SPIKE FLAGS COUNT: {len(t8)} ===")
 
-    # Industry 2024 summary print
+    # 2024년 산업별 기업 수·고용·매출 비중 상위 결과를 콘솔에 표시한다.
     i1 = d["001"][(d["001"]["year"] == 2024) & (~d["001"]["is_total"])].pivot(index="category", columns="metric", values="value")
     i2 = d["002"][(d["002"]["year"] == 2024) & (~d["002"]["is_total"])].pivot(index="category", columns="metric", values="value")
     ind24 = pd.concat([i1, i2], axis=1)
@@ -166,7 +183,7 @@ def main() -> None:
     print("\n=== TOP 5 INDUSTRIES (2024 SALES SHARE) ===")
     print(ind24[["firm_count", "share_firm", "share_worker", "sales_billion_krw", "share_sales"]].sort_values("share_sales", ascending=False).head(5).round(2).to_string())
 
-    # F1: Industry scatter (firm share vs sales share, 2024)
+    # 산업별 기업 수 비중과 매출 비중을 비교하는 산점도를 그린다.
     fig, ax = plt.subplots(figsize=(8.2, 5.2), dpi=200)
     ax.scatter(ind24["share_firm"], ind24["share_sales"], s=ind24["share_worker"] * 18 + 25, alpha=0.78, color="#1f4e79", edgecolor="white")
     lim = max(ind24["share_firm"].max(), ind24["share_sales"].max()) * 1.12
@@ -183,7 +200,7 @@ def main() -> None:
     fig.savefig(OUT_FIGS / "F1_industry_share_scatter_2024.png", dpi=200)
     plt.close(fig)
 
-    # F2: Industry x Year sales share heatmap
+    # 연도별 산업 매출 비중을 히트맵으로 비교한다.
     s2 = d["002"][(~d["002"]["is_total"]) & (d["002"]["metric"] == "sales_billion_krw")]
     tot_s = d["002"][(d["002"]["is_total"]) & (d["002"]["metric"] == "sales_billion_krw")].set_index("year")["value"]
     s2 = s2.copy()
@@ -205,7 +222,7 @@ def main() -> None:
     fig.savefig(OUT_FIGS / "F2_industry_sales_share_heatmap.png", dpi=200)
     plt.close(fig)
 
-    # F3: Sales bucket firm share vs sales share (2024)
+    # 매출 구간별 기업 수 비중과 매출 비중을 비교한다.
     sb24 = t3[(t3["axis"] == "sales_bucket") & (t3["year"] == 2024) & (~t3["is_total"])].sort_values("category_order")
     x = np.arange(len(sb24))
     w = 0.38
@@ -222,7 +239,7 @@ def main() -> None:
     fig.savefig(OUT_FIGS / "F3_sales_bucket_gap_2024.png", dpi=200)
     plt.close(fig)
 
-    # F5: Criteria share comparison (2024)
+    # 판정기준별 기업 수·종사자 수·매출 비중을 비교한다.
     c24 = d["010"][(d["010"]["is_total"]) & (d["010"]["year"] == 2024)].pivot(index="criterion", columns="metric", values="value").fillna(0)
     order = ["규모기준", "피출자기업", "관계기업", "공시기업"]
     c24 = c24.loc[order]
@@ -247,7 +264,7 @@ def main() -> None:
     fig.savefig(OUT_FIGS / "F5_criteria_share_comparison_2024.png", dpi=200)
     plt.close(fig)
 
-    # F7: Manufacturing divisions bubble chart (2024)
+    # 제조업 중분류별 기업 수·고용·매출을 버블 차트로 나타낸다.
     m24 = t7_24.dropna(subset=["firm_count", "worker_count", "sales_billion_krw"]).copy()
     fig, ax = plt.subplots(figsize=(8.8, 5.4), dpi=200)
     ax.scatter(m24["firm_count"], m24["worker_count"] / 1000.0, s=m24["sales_billion_krw"] / 120.0 + 18, alpha=0.72, color="#2e75b6", edgecolor="white")

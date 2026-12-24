@@ -1,5 +1,12 @@
+"""M1 Markdown 보고서와 그림을 브라우저용 단일 HTML 파일로 내보낸다.
+
+Python 기본 라이브러리와 같은 폴더의 m1_export_pdf.py 변환 함수를 사용한다.
+외부 Python 패키지 설치는 필요하지 않다.
+"""
+# 실행 (저장소 루트 PowerShell): uv run --no-sync python analysis\M1_structure\reporting\m1_export_html.py
 from __future__ import annotations
 
+# html·re·sys·pathlib는 Python 기본 라이브러리이며 PDF 변환기는 로컬 모듈이다.
 import html
 import re
 import sys
@@ -7,11 +14,11 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-# Reuse markdown-to-HTML parsing helpers from m1_export_pdf.py
+# 공통 Markdown 변환기를 재사용해 HTML과 PDF의 표·그림 처리를 맞춘다.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import m1_export_pdf as pdf_mod
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 REP_DIR = ROOT / "outputs" / "M1_structure" / "reports"
 MD_PATH = REP_DIR / "M1_structure_analysis_report.md"
 HTML_PATH = REP_DIR / "M1_structure_analysis_report.html"
@@ -191,10 +198,12 @@ footer {
 
 
 def add_heading_ids_and_toc(body_html: str) -> tuple[str, str]:
+    """제목에 이동용 ID를 붙이고 h2 목차 HTML을 만든다."""
     toc_items: list[str] = []
     idx = 0
 
     def repl(match: re.Match[str]) -> str:
+        """제목 번호를 매기고 h2 항목을 목차에 추가한다."""
         nonlocal idx
         idx += 1
         tag, attrs, inner = match.group(1), match.group(2), match.group(3)
@@ -218,13 +227,14 @@ def add_heading_ids_and_toc(body_html: str) -> tuple[str, str]:
 
 
 def main() -> None:
+    """최종 보고서 Markdown을 읽어 그림 내장형 HTML을 생성한다."""
     if not MD_PATH.exists():
         raise FileNotFoundError(f"Source report not found: {MD_PATH}")
     md_text = MD_PATH.read_text(encoding="utf-8")
     body_html, img_count = pdf_mod.md_to_html_body(md_text)
     body_html, toc_html = add_heading_ids_and_toc(body_html)
 
-    # Insert TOC immediately after the first h1 block
+    # 목차가 있으면 첫 번째 보고서 제목 바로 뒤에 배치한다.
     if toc_html:
         body_html = re.sub(r"(</h1>)", r"\1\n" + toc_html, body_html, count=1)
 

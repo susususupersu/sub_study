@@ -1,27 +1,35 @@
+"""M1 전체·산업·규모·업력·판정기준의 기술통계 표를 생성한다.
+
+Python 기본 라이브러리 pathlib·sys와 외부 패키지 numpy·pandas가 필요하다.
+외부 패키지는 저장소 루트의 requirements.txt로 준비한다.
+"""
+# 실행 (저장소 루트 PowerShell): uv run --no-sync python analysis\M1_structure\reporting\m1_descriptive_stats.py
 from __future__ import annotations
 
+# 계산 보조에는 numpy, CSV 처리·기술통계에는 pandas를 사용한다.
 import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+# 콘솔 출력에 한글이 깨지지 않도록 UTF-8 인코딩을 사용한다.
 sys.stdout.reconfigure(encoding="utf-8")
 
-ROOT = Path(__file__).resolve().parents[2]
-ORIG_CSV = ROOT / "data" / "original" / "01_structure" / "csv"
+ROOT = Path(__file__).resolve().parents[3]
+ORIG_CSV = ROOT / "data" / "original" / "M1_structure" / "csv_xlsx"
 OUT_TABLES = ROOT / "outputs" / "M1_structure" / "tables"
 OUT_TABLES.mkdir(parents=True, exist_ok=True)
 
 TABLE_FILES = {
-    "001": ("DT_14217MBS_001", "중견기업 기본현황_중견기업_산업별_기업_수__종사자_수_및_평균_업력.csv", 2),
-    "002": ("DT_14217MBS_002", "중견기업_산업별_매출액__영업이익__자산_및_부채_20261222142005.csv", 2),
-    "003": ("DT_14217MBS_003", "중견기업 기본현황_중견기업_제조업_중분류__기업_수__종사자_수_및_매출액.csv", 2),
-    "004": ("DT_14217MBS_004", "중견기업 기본현황_중견기업_매출액_구간별_기업_수__종사자_수_및_매출액.csv", 2),
-    "005": ("DT_14217MBS_005", "중견기업 기본현황_중견기업_종사자_구간별_기업_수__종사자_수_및_매출액.csv", 2),
-    "006": ("DT_14217MBS_006", "중견기업 기본현황_중견기업_자산_구간별_기업_수__종사자_수_및_매출액.csv", 2),
-    "007": ("DT_14217MBS_007", "중견기업 기본현황_중견기업_업력별_기업_수__종사자_수_및_매출액.csv", 2),
-    "010": ("DT_14217MBS_010", "중견기업 기본현황_중견기업_판정기준__산업별_기업_수__종사자_수_및_매출액.csv", 3),
+    "001": ("DT_14217MBS_001", "by_industry_firms_workers_avg_age.csv", 2),
+    "002": ("DT_14217MBS_002", "finance_by_industry_sales_operating_profit_assets_liabilities.csv", 2),
+    "003": ("DT_14217MBS_003", "by_manufacturing_division_firms_workers_sales.csv", 2),
+    "004": ("DT_14217MBS_004", "by_sales_firms_workers_sales.csv", 2),
+    "005": ("DT_14217MBS_005", "by_employee_count_firms_workers_sales.csv", 2),
+    "006": ("DT_14217MBS_006", "by_asset_firms_workers_sales.csv", 2),
+    "007": ("DT_14217MBS_007", "by_business_age_firms_workers_sales.csv", 2),
+    "010": ("DT_14217MBS_010", "by_industry_criteria_firms_workers_sales.csv", 3),
 }
 
 METRIC_MAP = {
@@ -36,6 +44,7 @@ METRIC_MAP = {
 
 
 def load_long(tno: str) -> pd.DataFrame:
+    """원본 표를 긴 형식으로 읽고 대시 여부를 보존한다."""
     tid, fname, nh = TABLE_FILES[tno]
     raw = pd.read_csv(ORIG_CSV / fname, header=list(range(nh)), dtype=str, encoding="utf-8-sig")
     cats = raw[raw.columns[0]].astype(str).str.strip()
@@ -58,10 +67,12 @@ def load_long(tno: str) -> pd.DataFrame:
 
 
 def safe_div(a, b):
+    """분모가 0이거나 결측인 경우 결과를 결측으로 두고 나눗셈한다."""
     return np.where((pd.notna(a)) & (pd.notna(b)) & (b != 0), a / b, np.nan)
 
 
 def desc_row(s: pd.Series, name: str, scope: str, unit: str) -> dict:
+    """결측을 제외한 분포 요약을 단일 결과 행으로 만든다."""
     s_clean = pd.to_numeric(s, errors="coerce").dropna()
     n = int(s_clean.count())
     if n == 0:
@@ -83,6 +94,7 @@ def desc_row(s: pd.Series, name: str, scope: str, unit: str) -> dict:
 
 
 def concentration_metrics(values: pd.Series) -> dict:
+    """양의 합계가 있는 값에서 CR2·CR5·HHI를 계산한다."""
     v = pd.to_numeric(values, errors="coerce").fillna(0)
     tot = v.sum()
     if tot <= 0:
@@ -96,9 +108,10 @@ def concentration_metrics(values: pd.Series) -> dict:
 
 
 def main() -> None:
+    """기초 파생지표와 기술통계·집중도 보조표를 저장한다."""
     d = {k: load_long(k) for k in TABLE_FILES}
 
-    # D1: Overall 5-year derived metrics + YoY + 2020-2024 CAGR
+    # 전체 총계에서 기업당 지표·재무비율·전년 대비 변화를 계산한다.
     o1 = d["001"][d["001"]["is_total"]].pivot(index="year", columns="metric", values="value")
     o2 = d["002"][d["002"]["is_total"]].pivot(index="year", columns="metric", values="value")
     d1 = pd.concat([o1, o2], axis=1).sort_index()
@@ -112,7 +125,7 @@ def main() -> None:
         d1[f"{col}_yoy_pct"] = (d1[col].pct_change() * 100).round(2)
 
     d1_out = d1.reset_index()
-    # Add CAGR 2020->2024 row
+    # 시작·종료 값이 양수인 지표에 한해 2020~2024년 연평균 변화율을 계산한다.
     cagr_row = {"year": "CAGR_20_24(%)"}
     for col in ("firm_count", "worker_count", "sales_billion_krw", "operating_profit_billion_krw", "assets_billion_krw", "liabilities_billion_krw",
                 "sales_per_firm_bkrw", "workers_per_firm", "assets_per_firm_bkrw", "op_profit_per_firm_bkrw"):
@@ -123,7 +136,7 @@ def main() -> None:
     print("=== D1: OVERALL DERIVED METRICS ===")
     print(d1_final[["year", "firm_count", "sales_per_firm_bkrw", "workers_per_firm", "operating_margin_pct", "debt_ratio_pct", "firm_count_yoy_pct", "sales_billion_krw_yoy_pct"]].to_string(index=False))
 
-    # D2: Industry (14) descriptive stats (pooled 2020-2024 n=70, and 2024 n=14) + concentration
+    # 산업별 5개년·2024년 기술통계와 집중도를 계산한다.
     i1 = d["001"][~d["001"]["is_total"]].pivot(index=["category", "year"], columns="metric", values="value")
     i2 = d["002"][~d["002"]["is_total"]].pivot(index=["category", "year"], columns="metric", values="value")
     ind = pd.concat([i1, i2], axis=1).reset_index()
@@ -146,7 +159,7 @@ def main() -> None:
         for m in ("firm_count", "worker_count", "sales_billion_krw"):
             cm = concentration_metrics(sub[m])
             conc_rows.append({"scope": "산업14", "year": yr, "metric": m, **cm})
-    # D3: Manufacturing divisions (25) descriptive stats + concentration
+    # 제조업 중분류별 기술통계와 매출 집중도를 계산한다.
     mfg = d["003"][~d["003"]["is_total"]].pivot(index=["category", "year"], columns="metric", values="value").reset_index()
     mfg24 = mfg[mfg["year"] == 2024]
     d3_rows = []
@@ -165,7 +178,7 @@ def main() -> None:
     print("\n=== CONCENTRATION (2020 vs 2024) ===")
     print(conc_df[conc_df["year"].isin([2020, 2024])].to_string(index=False))
 
-    # D4: Buckets (004~007) & Criteria (010 total) summary stats (2020 vs 2024)
+    # 규모·업력 구간과 판정기준의 2020·2024년 요약을 만든다.
     d4_rows = []
     for tno, axis_name in (("004", "매출구간"), ("005", "종사자구간"), ("006", "자산구간"), ("007", "업력구간")):
         df = d[tno][~d[tno]["is_total"]].pivot(index=["category_order", "category", "year"], columns="metric", values="value").reset_index()

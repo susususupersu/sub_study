@@ -1,37 +1,45 @@
+"""M1 원본 표의 구조·합계 검증과 보조 요약표·그림을 생성한다.
+
+Python 기본 라이브러리 pathlib·sys와 외부 패키지 pandas·matplotlib가 필요하다.
+외부 패키지는 저장소 루트의 requirements.txt로 준비한다.
+"""
+# 실행 (저장소 루트 PowerShell): uv run --no-sync python analysis\M1_structure\reporting\m1_verify_and_summarize.py
 from __future__ import annotations
 
-import json
+# 표 읽기·집계에는 pandas, 보조 그림에는 matplotlib를 사용한다.
 import sys
 from pathlib import Path
 
 import matplotlib
+# 화면 창 없이 PNG 그림을 저장하는 백엔드를 선택한다.
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
+# 콘솔 출력에 한글이 깨지지 않도록 UTF-8 인코딩을 사용한다.
 sys.stdout.reconfigure(encoding="utf-8")
 plt.rcParams["font.family"] = "Malgun Gothic"
 plt.rcParams["axes.unicode_minus"] = False
 
-ROOT = Path(__file__).resolve().parents[2]
-ORIG_CSV = ROOT / "data" / "original" / "01_structure" / "csv"
+ROOT = Path(__file__).resolve().parents[3]
+ORIG_CSV = ROOT / "data" / "original" / "M1_structure" / "csv_xlsx"
 OUT_TABLES = ROOT / "outputs" / "M1_structure" / "tables"
 OUT_FIGS = ROOT / "outputs" / "M1_structure" / "figures"
 OUT_TABLES.mkdir(parents=True, exist_ok=True)
 OUT_FIGS.mkdir(parents=True, exist_ok=True)
 
 TABLE_FILES = {
-    "001": ("DT_14217MBS_001", "중견기업 기본현황_중견기업_산업별_기업_수__종사자_수_및_평균_업력.csv", 2),
-    "002": ("DT_14217MBS_002", "중견기업_산업별_매출액__영업이익__자산_및_부채_20261222142005.csv", 2),
-    "003": ("DT_14217MBS_003", "중견기업 기본현황_중견기업_제조업_중분류__기업_수__종사자_수_및_매출액.csv", 2),
-    "004": ("DT_14217MBS_004", "중견기업 기본현황_중견기업_매출액_구간별_기업_수__종사자_수_및_매출액.csv", 2),
-    "005": ("DT_14217MBS_005", "중견기업 기본현황_중견기업_종사자_구간별_기업_수__종사자_수_및_매출액.csv", 2),
-    "006": ("DT_14217MBS_006", "중견기업 기본현황_중견기업_자산_구간별_기업_수__종사자_수_및_매출액.csv", 2),
-    "007": ("DT_14217MBS_007", "중견기업 기본현황_중견기업_업력별_기업_수__종사자_수_및_매출액.csv", 2),
-    "008": ("DT_14217MBS_008", "중견기업 기본현황_중견기업_판정기준__매출액_구간별_기업_수__종사자_수_및_매출액.csv", 3),
-    "009": ("DT_14217MBS_009", "중견기업 기본현황_중견기업_판정기준__종사자_구간별_기업_수__종사자_수_및_매출액.csv", 3),
-    "010": ("DT_14217MBS_010", "중견기업 기본현황_중견기업_판정기준__산업별_기업_수__종사자_수_및_매출액.csv", 3),
-    "011": ("DT_14217MBS_011", "중견기업 기본현황_중견기업_판정기준__제조업_중분류__기업_수__종사자_수_및_매출액.csv", 3),
+    "001": ("DT_14217MBS_001", "by_industry_firms_workers_avg_age.csv", 2),
+    "002": ("DT_14217MBS_002", "finance_by_industry_sales_operating_profit_assets_liabilities.csv", 2),
+    "003": ("DT_14217MBS_003", "by_manufacturing_division_firms_workers_sales.csv", 2),
+    "004": ("DT_14217MBS_004", "by_sales_firms_workers_sales.csv", 2),
+    "005": ("DT_14217MBS_005", "by_employee_count_firms_workers_sales.csv", 2),
+    "006": ("DT_14217MBS_006", "by_asset_firms_workers_sales.csv", 2),
+    "007": ("DT_14217MBS_007", "by_business_age_firms_workers_sales.csv", 2),
+    "008": ("DT_14217MBS_008", "by_sales_criteria_firms_workers_sales.csv", 3),
+    "009": ("DT_14217MBS_009", "by_employee_count_criteria_firms_workers_sales.csv", 3),
+    "010": ("DT_14217MBS_010", "by_industry_criteria_firms_workers_sales.csv", 3),
+    "011": ("DT_14217MBS_011", "by_manufacturing_division_criteria_firms_workers_sales.csv", 3),
 }
 
 METRIC_MAP = {
@@ -46,6 +54,10 @@ METRIC_MAP = {
 
 
 def parse_table(tno: str, tid: str, fname: str, n_hdr: int) -> tuple[pd.DataFrame, dict]:
+    """원본 CSV를 긴 형식 데이터와 표 구조 정보로 변환한다.
+
+    대시와 빈칸은 숫자 0으로 바꾸지 않고 원문 상태를 별도 표시한다.
+    """
     path = ORIG_CSV / fname
     raw = pd.read_csv(path, header=list(range(n_hdr)), dtype=str, encoding="utf-8-sig")
     cat_col = raw.columns[0]
@@ -96,6 +108,7 @@ def parse_table(tno: str, tid: str, fname: str, n_hdr: int) -> tuple[pd.DataFram
 
 
 def main() -> None:
+    """표별 정합성 요약과 보조 표·그림을 생성한다."""
     parsed = {}
     infos = []
     for tno, (tid, fname, nh) in TABLE_FILES.items():
@@ -108,7 +121,7 @@ def main() -> None:
     print("=== T0: TABLE STRUCTURE SUMMARY ===")
     print(info_df[["table_no", "table_id", "header_rows", "data_rows", "cols", "years", "dash_cells", "total_label"]].to_string(index=False))
 
-    # V-01: Total firm count across 001, 004, 005, 006, 007
+    # 여러 표의 공표 기업 수 총계를 연도별로 나란히 확인한다.
     print("\n=== V-01: FIRM COUNT TOTALS (2020~2024) ===")
     v01 = {}
     for tno in ("001", "004", "005", "006", "007"):
@@ -117,7 +130,7 @@ def main() -> None:
         v01[tno] = tot
         print(f"  {tno}: {tot}")
 
-    # V-02 / V-03 / V-04: Detail sum vs total
+    # 평균 업력을 제외하고 세부 항목의 합과 공표 총계 차이를 확인한다.
     print("\n=== V-02/03/04: DETAIL SUM MINUS TOTAL (non-zero diffs) ===")
     diffs = []
     for tno in ("001", "002", "003", "004", "005", "006", "007"):
@@ -135,7 +148,7 @@ def main() -> None:
         print(f"  {d}")
     print(f"  total non-zero diffs: {len(diffs)}")
 
-    # V-06: Criteria 4-sum vs non-criteria table
+    # 판정기준 네 범주의 합을 기준별 비판정 표와 대조한다.
     print("\n=== V-06: CRITERIA 4-SUM VS NON-CRITERIA (non-zero diffs) ===")
     v06_diffs = []
     for c_tno, b_tno in (("008", "004"), ("009", "005"), ("010", "001"), ("011", "003")):
@@ -150,7 +163,7 @@ def main() -> None:
         print(f"  {d}")
     print(f"  total V-06 non-zero diffs: {len(v06_diffs)}")
 
-    # V-17: 010 total row 4 criteria firm counts
+    # 표 010의 총계 행에서 판정기준별 기업 수와 합계를 만든다.
     p010 = parsed["010"]
     t5 = p010[(p010["is_total"]) & (p010["metric"] == "firm_count")].pivot(index="criterion", columns="year", values="value").fillna(0).astype(int)
     order = [c for c in ["규모기준", "피출자기업", "관계기업", "공시기업"] if c in t5.index]
@@ -160,7 +173,7 @@ def main() -> None:
     print("\n=== V-17: T5 CRITERIA FIRM COUNTS (010 전체) ===")
     print(t5.to_string())
 
-    # Known values check
+    # 주요 구간의 2024년 값이 원본에 있는지 확인한다.
     p004 = parsed["004"]
     p005 = parsed["005"]
     r_1t = p004[(p004["year"] == 2024) & (p004["category"].str.contains("1조", na=False))].set_index("metric")["value"].to_dict()
@@ -169,14 +182,14 @@ def main() -> None:
     print("  004 1조원 이상:", r_1t)
     print("  005 1,000명 이상:", r_1k)
 
-    # T2: Industry 001 x 002 combined table
+    # 산업·연도 키로 표 001과 002를 연결해 보조 통합표를 만든다.
     t001_w = parsed["001"].pivot(index=["category_order", "category", "is_total", "year"], columns="metric", values="value").reset_index()
     t002_w = parsed["002"].pivot(index=["category_order", "category", "is_total", "year"], columns="metric", values="value").reset_index()
     t2 = t001_w.merge(t002_w, on=["category_order", "category", "is_total", "year"], how="inner")
     t2.to_csv(OUT_TABLES / "T2_industry_overview_2020_2024.csv", index=False, encoding="utf-8-sig")
     print(f"\n=== T2 SAVED: {len(t2)} rows ===")
 
-    # F4: Criteria trend chart
+    # 판정기준별 기업 수의 5개년 추이를 그린다.
     fig, ax = plt.subplots(figsize=(8.5, 4.8), dpi=200)
     years_list = [2020, 2021, 2022, 2023, 2024]
     colors = {"규모기준": "#1f4e79", "피출자기업": "#2e75b6", "관계기업": "#ed7d31", "공시기업": "#70ad47"}
@@ -194,7 +207,7 @@ def main() -> None:
     fig.savefig(OUT_FIGS / "F4_criteria_trend_2020_2024.png", dpi=200)
     plt.close(fig)
 
-    # F6: 2023->2024 firm count change by criteria
+    # 판정기준별 2023년에서 2024년까지 기업 수 증감을 그린다.
     fig, ax = plt.subplots(figsize=(7.5, 4.2), dpi=200)
     deltas = [int(t5.loc[c, 2024] - t5.loc[c, 2023]) for c in order]
     bar_colors = ["#1f4e79" if d >= 0 else "#c0504d" for d in deltas]
