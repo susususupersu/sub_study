@@ -1,6 +1,6 @@
 # M1 프로젝트 증거 기록
 
-> 분석 실행으로 자동 갱신: 2026-12-24 18:28
+> 분석 실행으로 자동 갱신: 2026-12-25 21:49
 
 ## 프로젝트 요약
 
@@ -16,7 +16,7 @@
 - 기초통계: [B1_annual_overview.csv](../../outputs/M1_structure/tables/B1_annual_overview.csv)
 - 질문별 결과표: [R1_question_output_map.csv](../../outputs/M1_structure/tables/R1_question_output_map.csv)
 - 검증 메모: 13개 항목이 추가 확인 대상으로 기록됨
-- 분석 결과 CSV: 25개
+- 분석 결과 CSV: 26개
 - 분석 그림: 18개
 
 ## 기초 수치 확인
@@ -30,6 +30,7 @@
 
 ## M1 커밋 근거
 
+- 2026-12-24 · `539c943` · 대시보드 수정
 - 2026-12-24 · `c2e12b2` · M1 수정 완료
 - 2026-12-21 · `4700c7a` · 데이터 분석 시작
 - 2026-12-21 · `b4d7781` · 파일명 수정
@@ -39,7 +40,6 @@
 - 2026-12-13 · `d1c4e2b` · feat: adopt six-member task namespaces and document approved cutover
 - 2026-12-12 · `20d9bc5` · feat: switch shared study workflow to Python scripts without Jupyter or AI
 - 2026-12-11 · `0a19e7f` · feat: integrate clean six-role collaboration workspace
-- 2026-12-11 · `f49e2af` · chore: remove completed Git practice artifacts from active tree
 
 ## 자동 기록 범위와 한계
 

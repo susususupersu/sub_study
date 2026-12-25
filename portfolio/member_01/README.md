@@ -2,6 +2,27 @@
 
 중견기업 통계를 산업·규모·업력별로 비교해 경영기획에 필요한 구조 변화와 근거의 범위를 정리합니다. 기업별 자료가 아닌 집계 통계이므로 기업 단위 이동이나 인과관계는 주장하지 않습니다.
 
+## 파일 사용 순서
+
+| 하려는 일 | 열 파일 | 갱신 방식 |
+| --- | --- | --- |
+| 분석 결과와 근거 확인 | [프로젝트 근거](./project_evidence.md) · [최종 보고서](../../outputs/M1_structure/reports/README.md) | 분석 실행으로 갱신 |
+| 내가 작성한 커밋 확인 | [활동 로그](./activity_log.csv) | 본인 브랜치의 Git 기록에서 갱신 |
+| 판단·디버깅·학습 내용 기록 | [작업·회고 기록](./writing/contribution_notes.md) | 직접 작성 |
+| 면접 설명이나 공개용 포트폴리오 준비 | [포트폴리오 템플릿](./writing/template.md) | 복사해 직접 작성 |
+
+`writing/`에는 직접 작성하는 자료를 둡니다. 자동으로 만들어지는 `project_evidence.md`와 `activity_log.csv`는 분석 스크립트에서 사용하는 경로에 있습니다.
+
+```text
+member_01/
+├─ README.md               개인 작업대 안내와 기여 링크
+├─ project_evidence.md     분석 실행으로 갱신되는 자료·산출물 근거
+├─ activity_log.csv        Git 작성자 기준 활동 기록
+└─ writing/                직접 작성하는 회고와 포트폴리오 템플릿
+```
+
+발표나 면접 설명은 최종 보고서의 **최종 결론과 경영기획 제안**에서 시작합니다. 주장에 사용한 질문 번호를 `project_evidence.md`의 질문별 결과표와 연결하고, 직접 기여한 결정·수정·검수는 `writing/contribution_notes.md`에 기록합니다.
+
 ## 기여 근거
 
 | 역량 | 실제 작업 근거 |
@@ -70,7 +91,7 @@ uv run --no-sync python -m streamlit run analysis\M1_structure\dashboard\app.py
 
 현재 기록은 팀 저장소 안의 [`portfolio/member_01/`](./)에 쌓입니다. 개인 저장소를 만들더라도 이 자동화가 그곳으로 보내지는 것은 아닙니다. 현재 브랜치를 개인 저장소에 그대로 Push하면 포트폴리오 폴더뿐 아니라 프로젝트 전체가 올라갈 수 있으므로, 개인용 자료만 골라 별도로 옮겨야 합니다. 원본 데이터는 이용·재배포 조건을 확인하기 전에는 복사하거나 공개하지 않습니다.
 
-개인 경험·배운 점·실제 판단은 자동으로 알 수 없으므로 [기여·회고 기록](./contribution_notes.md) 또는 [템플릿](./template.md)에 직접 적습니다.
+개인 경험·배운 점·실제 판단은 [기여·회고 기록](./writing/contribution_notes.md) 또는 [템플릿](./writing/template.md)에 직접 적습니다.
 
 ## 소개 문장 초안
 

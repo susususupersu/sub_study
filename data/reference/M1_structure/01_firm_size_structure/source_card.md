@@ -6,6 +6,8 @@
 
 ## 후보 통계표 목록
 
+2026-12-25 재검증. [중기부 2024년 기준 공표](https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1070853&cbIdx=86)에서 중소기업 8,499,552개와 종사자 19,124,806명을 확인했다. [중소기업중앙회 전체 기업 표](https://www.kbiz.or.kr/ko/contents/contents/contents.do?mnSeq=321)에서 같은 통계의 전체 기업 8,511,712개와 종사자 23,779,805명을 확인했다. [중기부 전산업 통계 안내](https://mss.go.kr/site/smba/contents/view.do?menuCd=20304030100002024122852&siteCd=smba)의 기업규모는 전체·중소기업·중소기업 외로 구성된다. 중소기업 외 수치를 법정 대기업 수치로 해석하거나 외부 전체에서 중견기업을 빼서 같은 모집단의 대기업을 역산하지 않는다. 산업부 2024년 공표치는 출처별 전국 집계로 나란히 제시한다. 아래 표 ID별 최신 수록 기간과 분류는 별도 확인 대상이다.
+
 | 표 ID | 통계명 / 제공기관 | 공식 URL | 수록기간 | 산업분류 | 관측단위 | 이용조건 | 분류 상태 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `DT_BR_A002` | 산업대분류별·조직형태별·기업규모별 기업수 (중소벤처기업부, `orgId=142`) | [KOSIS](https://kosis.kr/statHtml/statHtml.do?sso=ok&returnurl=https%3A%2F%2Fkosis.kr%3A443%2FstatHtml%2FstatHtml.do%3Fmode%3D%26conn_path%3D%26list_id%3D%26dbUser%3DNSI.%26tblId%3DDT_BR_A002%26vw_cd%3DMT_ZTIT%26itm_id%3D%26language%3Dko%26pub%3D%26orgId%3D142%26) | 2019~2023년 (2024년 수록 여부 미확인) | KSIC 10차·11차 병행 | 기업체(원문 메타 확인 필요) | 공공누리 제1유형(출처표시) 원칙, 개별 표 조건 미확인 | **조건부 비교 가능** (KSIC 10차·2020~2023 한정) |

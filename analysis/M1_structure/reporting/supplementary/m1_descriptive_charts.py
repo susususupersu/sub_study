@@ -3,8 +3,8 @@
 입력 표는 m1_descriptive_stats.py가 먼저 생성해야 한다. 이 파일은 입력 표를
 수정하지 않고 그림 3개만 outputs/M1_structure/figures/에 저장한다.
 """
-# 실행 순서: 먼저 uv run --no-sync python analysis\M1_structure\reporting\m1_descriptive_stats.py
-# 그다음 실행 (저장소 루트 PowerShell): uv run --no-sync python analysis\M1_structure\reporting\m1_descriptive_charts.py
+# 실행 순서: 먼저 uv run --no-sync python analysis\M1_structure\reporting\supplementary\m1_descriptive_stats.py
+# 그다음 실행 (저장소 루트 PowerShell): uv run --no-sync python analysis\M1_structure\reporting\supplementary\m1_descriptive_charts.py
 from __future__ import annotations
 # 형식 표기를 실제 계산 전에 평가하지 않도록 해 타입 힌트를 쓸 수 있게 한다.
 
@@ -26,9 +26,9 @@ sys.stdout.reconfigure(encoding="utf-8")
 plt.rcParams["font.family"] = "Malgun Gothic"
 plt.rcParams["axes.unicode_minus"] = False
 
-# parents[3]은 reporting 폴더에서 세 단계 위인 저장소 루트다.
+# parents[4]은 reporting 폴더에서 세 단계 위인 저장소 루트다.
 # 그래서 PowerShell의 현재 폴더가 달라도 입력·출력 경로를 같은 기준으로 찾는다.
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 # 기술통계 표는 읽기만 하고, 완성한 그림은 figures 폴더에 저장한다.
 OUT_TABLES = ROOT / "outputs" / "M1_structure" / "tables"
 OUT_FIGS = ROOT / "outputs" / "M1_structure" / "figures"

@@ -17,7 +17,7 @@
 | 분석 구현 명세 | `analysis/M1_structure/eda_spec.md` | 스키마·처리 규칙·검증·산출물 기준 |
 | 표·그림·보고 기록 | `outputs/M1_structure/{tables,figures,reports}/` | 원본·정제본을 대신하지 않는 재현 결과 |
 | 통합 대시보드의 M1 페이지 | `dashboard/pages/M1_structure.py` | 공용 대시보드에서 M1 결과를 읽기 전용으로 표시 |
-| 독립 M1 대시보드 | `analysis/M1_structure/dashboard/app.py` | M1 주제별 메뉴와 화면; 공용 dashboard 코드와 분리 |
+| 독립 M1 대시보드 | `analysis/M1_structure/dashboard/app.py` | Q1~Q8 개별 메뉴, 데이터·전처리 및 보조 화면 |
 | 개인 포트폴리오 | `portfolio/member_01/` | 개인 기여·근거·한계를 팀 결과와 구분 |
 
 Windows 가상환경에서 전처리와 핵심 분석을 실행한다.
@@ -33,7 +33,7 @@ M1 결과를 화면으로만 확인하려면 결과 파일 생성 후 대시보�
 .\.venv\Scripts\python.exe -m streamlit run analysis\M1_structure\dashboard\app.py
 ```
 
-분석 후 새 커밋을 활동 로그에 반영해야 할 때만 포트폴리오 갱신 명령을 별도로 실행한다.
+핵심 분석이 끝나면 member_01 포트폴리오가 자동 갱신된다. 분석 결과를 다시 만들 필요 없이 새 커밋만 반영할 때는 갱신 스크립트를 직접 실행할 수 있다.
 
 ```powershell
 .\.venv\Scripts\python.exe scripts\update_member_portfolio.py
@@ -114,13 +114,13 @@ M1 결과를 화면으로만 확인하려면 결과 파일 생성 후 대시보�
 | 상황 | 규칙 |
 | --- | --- |
 | 결측 기호 `-` | 의미가 공식적으로 확인되기 전까지 결측으로 유지한다. 0·평균·인접값으로 대치하지 않는다. |
-| 합계 검증용 대시 | `analysis.py`가 아래 대조 기준을 통과한 표에서만 계산용 복사본의 대시 셀을 0으로 취급한다. 정제 원본 열은 변경하지 않고 대치로 표현하지 않는다. 이는 공표 정합을 위한 제한된 합산 관례이며 `-`의 통계적 정의가 0이라고 확정하는 뜻이 아니다. |
+| 합계·내부 구성비 검증용 대시 | 정합성 기준에 따라 합계 대조 또는 내부 비중을 계산할 때만 복사본의 대시 셀을 임시 0으로 취급한다. 절대 수치와 기간 변화에 쓰는 원문 결측은 유지한다. 이는 공표 정합을 위한 제한된 계산 관례다. |
 | 숫자 0·음수 | 숫자 0은 `-`와 구분해 보존한다. 영업이익 음수는 가능한 관측값으로 유지한다. |
 | 다른 대치·제외 | 기본적으로 하지 않는다. 꼭 필요한 경우 질문상 이유, 방법·가정, 대상·건수, 원본 보존, 민감도와 결과 영향을 함께 문서화한다. |
 | 이상값 | 크기만으로 제거·윈저화하지 않는다. 원출처 정정 등 오류 근거가 없으면 유지하고 확인 필요로 표시한다. |
 | 가중치·합계 | 표본조사 가중치로 공표 총계와 세부 합계가 다를 수 있다. 비중은 표의 공표 총계를 분모로 사용한다. 세부 합계를 총계로 대체하거나 차이를 강제로 맞추지 않는다. |
 | 평균 업력 | 평균은 합산 검증에 넣지 않는다. 2020~2021 산업별 값은 정밀도가 낮아 보일 수 있으므로 0.5년 이하의 작은 변화를 해석하지 않는다. |
-| 증감률 | 기준연도가 0·결측이면 계산하지 않고 미계산 사유를 남긴다. 비중 변화는 `%p`, 상대 증감률은 `%`로 구분한다. 금액은 명목액이다. |
+| 증감률 | 기준값이 양수이고 종료값이 0 이상이며 두 값이 모두 있을 때만 계산한다. 그 외에는 미산출 사유를 기록하고 두 값이 있으면 절대 변화량을 표시한다. 평균 업력은 년 단위 절대 변화만 표시한다. 비중 변화는 `%p`, 상대 증감률은 `%`로 구분한다. |
 
 계산 전 대시 외의 결측이 발견되면 스크립트는 추정으로 채우지 않고 중단한다. 결측·제외 판단이 결과 크기나 방향을 바꿀 수 있으면 처리 전후 영향 또는 계산 불가 범위를 명시한다.
 
@@ -166,17 +166,21 @@ CSV는 `outputs/M1_structure/tables/` 아래 UTF-8-SIG와 LF로 저장한다. PN
 | B1 | `B1_annual_overview.csv` | 2020~2024년 기업 수·고용·평균 업력·재무 총계 기초표 |
 | R1 | `R1_question_output_map.csv` | `eda_plan.md` 질문별 표·그림·진행 상태·해석 한계·외부 근거 파일 연결표 |
 | T2 | `T2_industry_structure.csv` | 001×002 산업별 수치, 내부 비중, 집계 기반 기업당 값, 2020→2024 변화 |
-| T3 | `T3_size_distribution.csv` | 004~006 규모 구간별 기업 수·고용·매출 비중과 비중 차이 |
-| T4 | `T4_business_age.csv` | 007 업력 구간 구성과 001 공표 산업별 평균 업력 |
+| T3 | `T3_size_distribution.csv` | 004~006 규모 구간별 기업 수·고용·매출 비중, 비중 차이, 기간 변화 |
+| T4 | `T4_business_age.csv` | 007 업력 구간 구성·기간 변화와 001 공표 산업별 평균 업력 |
 | T5 | `T5_eligibility_criteria.csv` | 008~010 판정기준별 구성·비중 |
 | T6 | `T6_firm_count_change_decomposition.csv` | 004·008·010의 2023→2024 기업 수 변화 |
-| T7 | `T7_manufacturing_structure.csv` | 003×011 제조업 중분류와 판정기준별 집계값 |
-| T8 | `T8_spike_review.csv` | 전년 대비 25% 이상 변한 값. 원인 칸은 확인 전 `미확인` |
+| T7 | `T7_manufacturing_structure.csv` | 003×011 제조업 중분류·판정기준별 집계. 기본 구성비·기간 변화는 표 003으로 계산하고 표시 시 중분류·연도당 한 번 사용 |
+| T8 | `T8_spike_review.csv` | 유효한 전년 대비 변화율의 절댓값이 25% 이상인 관측. 원인 칸은 확인 전 `미확인` |
+| Q7 공표치 | `Q7_published_context_2024.csv` | 2024년 전국 기업체·종사자 수를 출처와 모집단별로 병렬 제시 |
 | V | `V_data_validation.csv` | 실행 시 정합성 검증 결과 |
 | 요약 | `../reports/eda_run_summary.md` | 입력·검증·생성물 수와 해석 한계 |
 | 보고서 작성 자료 | `../reports/analysis_report_materials.md` | 데이터 개요·전처리·기초통계·질문별 산출물·현재 관찰과 미확인 사항 |
+| 최종 보고서 | `../reports/M1_structure_analysis_report.md` 및 HTML·PDF | 질문 연결표로 Markdown을 생성하고 개별 내보내기 명령으로 HTML·PDF를 갱신 |
 
 법령상 정의 T1은 대상 연도의 법령·공식 자료를 사람이 확인해 문서화하며 분석 스크립트에서 법적 정의를 추정하지 않는다. 외부자료 비교 T9는 실제 확보 자료의 메타데이터·호환성 검토 후 추가한다. 현재 외부 CSV가 없으면 T9를 만들거나 가상 자료를 표시하지 않는다.
+
+Q6은 한국은행 국민계정과 고용노동부 사업체노동력조사 공표를 제조업 전체의 맥락으로 사용한다. Q7 공표치 표도 출처별 범위를 유지한다. 산업 내 비중과 경제 기여율은 별도 호환성 확인을 거친 T9의 범위다.
 
 보고서 보조 스크립트가 만드는 표는 핵심 파이프라인 표와 이름이 비슷해도 별도 산출물이다. 특히 급변 후보 수는 대상 표가 다르면 서로 비교 가능한 하나의 수치가 아니다.
 
@@ -218,12 +222,12 @@ uv run --no-sync python analysis\M1_structure\analysis.py
 전처리는 M1 정제 CSV를 새로 쓰거나 갱신한다. 보고서 보조 표·그림을 새로 만들 때만 다음을 이어 실행한다. 이 단계는 M1 보고서 산출물을 갱신한다.
 
 ```powershell
-uv run --no-sync python analysis\M1_structure\reporting\m1_verify_and_summarize.py
-uv run --no-sync python analysis\M1_structure\reporting\m1_generate_remaining_outputs.py
-uv run --no-sync python analysis\M1_structure\reporting\m1_descriptive_stats.py
-uv run --no-sync python analysis\M1_structure\reporting\m1_descriptive_charts.py
-uv run --no-sync python analysis\M1_structure\reporting\m1_export_html.py
-uv run --no-sync python analysis\M1_structure\reporting\m1_export_pdf.py
+uv run --no-sync python analysis\M1_structure\reporting\supplementary\m1_verify_and_summarize.py
+uv run --no-sync python analysis\M1_structure\reporting\supplementary\m1_generate_remaining_outputs.py
+uv run --no-sync python analysis\M1_structure\reporting\supplementary\m1_descriptive_stats.py
+uv run --no-sync python analysis\M1_structure\reporting\supplementary\m1_descriptive_charts.py
+uv run --no-sync python analysis\M1_structure\reporting\export\m1_export_html.py
+uv run --no-sync python analysis\M1_structure\reporting\export\m1_export_pdf.py
 ```
 
 원본 CSV는 읽기 전용 입력이다. 산출물을 갱신하기 전에는 Git 상태를 확인하고, 기존 결과를 보존해야 한다면 출력 파일을 별도 보관한 뒤 실행한다. 전처리와 분석은 M1 경로만 대상으로 한다.
@@ -231,8 +235,18 @@ uv run --no-sync python analysis\M1_structure\reporting\m1_export_pdf.py
 ## 9. Streamlit·포트폴리오
 
 - `dashboard/pages/M1_structure.py`는 정제본을 수정하지 않고 `outputs/M1_structure/` 결과만 읽는다. 결과가 없으면 실행 순서를 안내하는 빈 상태를 보여준다.
-- `analysis/M1_structure/dashboard/app.py`는 M1 결과를 주제별 메뉴로 보여주는 독립 앱이다. 기존 결과를 읽기만 하며 분석·포트폴리오 갱신은 실행하지 않는다. `dashboard/pages/M1_structure.py`는 통합 앱용으로 별도 유지한다.
+- `analysis/M1_structure/dashboard/app.py`는 Q1~Q8을 각각 표시하는 독립 앱이다. 데이터·전처리와 보조 분석은 별도 메뉴에서 기존 결과를 읽는다. `dashboard/pages/M1_structure.py`는 통합 앱용으로 별도 유지한다.
 - 테이블·그림에 기간·출처·분모를 표시한다. 누락 파일은 정상 데이터처럼 대신할 값을 만들지 않는다.
+- 개요는 연도를 선택해 B1 공표 총계와 전년 대비 절대 차이를 확인한다. Q2의 산업 선택은 추이 그래프에 적용되고, 기간 변화표는 전체 산업을 포함한다. Q3의 점선은 두 내부 비중이 같은 경우이며 Q4의 점선은 변화율 0%다. 산점도·버블의 점 클릭은 강조 표시이며 산식에 영향을 주지 않는다.
+- Q5는 구간 기준과 기준연도별 구성·차이, 선택 구간 추이를 표시한다. Q6은 중분류·연도별 기본 집계를 한 번씩 표시하며, 원의 크기는 기업 수다. Q7의 전국 공표값은 표로 제시한다. 출처와 해석 한계, 보고서용 원본 그림은 질문의 근거 영역에서 조회한다.
+- 화면의 CSV 받기는 선택 또는 정렬한 화면 표를 내보낸다. 저장소 생성물은 R1에 연결된 원래 CSV를 사용한다. 보고서 화면에서는 Markdown·HTML·PDF 세 가지 형식을 받을 수 있다.
+- Q1~Q8의 결론은 R1의 `statistical_conclusion`, `practical_conclusion`, `interpretation_limit`에 구분해 저장한다. 대시보드·질의 요약·보고서에서 같은 결론을 읽는다. Q1처럼 추론통계 대상이 아닌 질문에는 자료의 성격과 확인 범위를 설명한다.
+- Q1~Q8의 실행 제안은 `planning/management_actions.py`에서 관리한다. R1의 `suggested_owner`, `recommendation`, `follow_up_check`에 담당 제안·첫 조치·후속 확인을 담아 화면과 보고서에 동일하게 표시한다. 종합 화면과 보고서는 산업 변화 점검, 규모·제조업 구조 검토, 외부 비교 조건 확인 순서로 검토 과제를 제시한다.
+- 대시보드 변경 검수에서는 질문 원문·분모·기간을 대조하고, 정상 및 빈 화면, 연도·지표·구간 변경, 자료 누락 안내, 클릭 강조가 설정된 그래프 명세, 다운로드와 탐색 링크를 확인한다. 브라우저 실동작 검수는 앱 실행 검수와 구분해 기록한다.
+- Q1~Q8마다 유효한 결과 파일이 있으면 근거표와 그래프를 각각 한 개 이상 보여준다. Q1은 상태별 T1 검토 항목 수, Q7은 같은 연도의 중기부 중소기업 수치 ÷ 전체 공표 수치, Q8은 B1 공표 추이다. Q2~Q6의 기초통계는 총계를 제외한 관측을 집계하고 유효·결측 수, 평균, 표본 표준편차, 사분위·중앙값과 범위를 표시한다. D2·D3는 별도로 생성된 원표이며 동적 단면과 범위를 비교할 수 있다.
+- Q4 상관분석은 T2의 산업당 한 쌍(2020→2024년 기업 수·고용 또는 매출 변화율)을 사용한다. 두 값이 유효한 산업이 셋 이상이고 양 지표가 모두 변동할 때만 Pearson 및 동률 평균 순위 기반 Spearman을 계산한다. 유의성·인과·예측은 평가하지 않고, 화면의 방향 필터는 상관 계산 대상에 적용하지 않는다.
+- 질의 화면은 로컬 R1과 T2를 읽는다. 명시한 Q 번호는 R1의 검증된 요약으로, 단일 연도·산업·지표가 명시된 조회는 T2 공표값으로 연결한다. 2020→2024년 변화율은 양 끝 연도가 명시된 경우에만 조회한다. 모호하거나 지원하지 않는 입력에는 가능한 질문 링크 또는 입력 안내를 보여준다. 외부 LLM 호출이나 예측 모델 실행은 하지 않는다.
+- 질의 화면의 데이터 비교 작업대는 T2 산업, T7 제조업 중분류, T3 규모 구간(004·005·006 중 택일) 안에서 최대 5개 분류를 비교한다. T7은 중분류·연도별 표 003 기본 집계를 한 번 사용하고 불일치하는 중복을 차단한다. T3과 T7의 비중은 해당 표의 같은 연도 공표 총계가 분모이며, 기간 차이는 %p로 표시한다. 절대 수치의 변화율은 4절을 따르고 평균 업력은 년 단위 절대 변화만 표시한다. 양 끝 값·추이·변화와 함께 결과 CSV에 집계 범위·지표·단위·출처를 기록한다. 연도 누락은 결측으로 보존한다.
 - `analysis.py`는 분석 결과와 보고서 작성 자료를 생성한 뒤 `scripts/update_member_portfolio.py`를 실행해 member_01의 프로젝트 증거·커밋 로그와 README 자동 영역을 갱신한다.
 - 포트폴리오 자동화는 실제 분석 산출물과 로컬 Git 작성자 이메일에 맞는 커밋만 반영한다. 개인의 판단·학습·AI 검증은 자동 추론하지 않으며, 선택 기록에 사실대로 보충한다.
 - 실행하지 않은 분석 결과, 타인 기여, 측정하지 않은 성과 수치는 적지 않는다.

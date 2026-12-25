@@ -3,7 +3,7 @@
 Python 기본 라이브러리 pathlib·sys와 외부 패키지 numpy·pandas·matplotlib가
 필요하다. 외부 패키지는 저장소 루트의 requirements.txt로 준비한다.
 """
-# 실행 (저장소 루트 PowerShell): uv run --no-sync python analysis\M1_structure\reporting\m1_generate_remaining_outputs.py
+# 실행 (저장소 루트 PowerShell): uv run --no-sync python analysis\M1_structure\reporting\supplementary\m1_generate_remaining_outputs.py
 from __future__ import annotations
 
 # 수치 계산·자료 조작에는 numpy와 pandas, 그림에는 matplotlib를 사용한다.
@@ -22,7 +22,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 plt.rcParams["font.family"] = "Malgun Gothic"
 plt.rcParams["axes.unicode_minus"] = False
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 ORIG_CSV = ROOT / "data" / "original" / "M1_structure" / "csv_xlsx"
 OUT_TABLES = ROOT / "outputs" / "M1_structure" / "tables"
 OUT_FIGS = ROOT / "outputs" / "M1_structure" / "figures"
@@ -101,7 +101,7 @@ def main() -> None:
     o1 = d["001"][d["001"]["is_total"]].pivot(index="year", columns="metric", values="value")
     o2 = d["002"][d["002"]["is_total"]].pivot(index="year", columns="metric", values="value")
     overall = pd.concat([o1, o2], axis=1).reset_index()
-    overall.to_csv(OUT_TABLES / "T2_overall_5yr_trend.csv", index=False, encoding="utf-8-sig")
+    overall.to_csv(OUT_TABLES / "T2_overall_5yr_trend.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
     print("=== OVERALL 5-YEAR TREND ===")
     print(overall.to_string(index=False))
 
@@ -117,14 +117,14 @@ def main() -> None:
         df["gap_pp_sales"] = (df["share_sales_billion_krw"] - df["share_firm_count"]).round(2)
         t3_parts.append(df)
     t3 = pd.concat(t3_parts, ignore_index=True)
-    t3.to_csv(OUT_TABLES / "T3_size_buckets_2020_2024.csv", index=False, encoding="utf-8-sig")
+    t3.to_csv(OUT_TABLES / "T3_size_buckets_2020_2024.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
 
     # 업력 구간별 기업 수·고용·매출의 내부 비중을 계산한다.
     t4 = d["007"].pivot(index=["category_order", "category", "is_total", "year"], columns="metric", values="value").reset_index()
     tot07 = t4[t4["is_total"]].set_index("year")[["firm_count", "worker_count", "sales_billion_krw"]]
     for m in ("firm_count", "worker_count", "sales_billion_krw"):
         t4[f"share_{m}"] = (t4[m] / t4["year"].map(tot07[m]) * 100).round(2)
-    t4.to_csv(OUT_TABLES / "T4_age_buckets_2020_2024.csv", index=False, encoding="utf-8-sig")
+    t4.to_csv(OUT_TABLES / "T4_age_buckets_2020_2024.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
 
     # 매출 구간과 판정기준별 기업 수의 2023→2024년 증감을 계산한다.
     f08 = d["008"][(d["008"]["metric"] == "firm_count") & (d["008"]["year"].isin([2023, 2024])) & (~d["008"]["is_total"])].copy()
@@ -132,7 +132,7 @@ def main() -> None:
     t6 = f08.pivot(index=["category_order", "category", "criterion"], columns="year", values="val").reset_index()
     t6["delta_23_24"] = t6[2024] - t6[2023]
     t6["contrib_pct"] = (t6["delta_23_24"] / 606.0 * 100).round(2)
-    t6.to_csv(OUT_TABLES / "T6_delta_2023_2024_sales_criteria.csv", index=False, encoding="utf-8-sig")
+    t6.to_csv(OUT_TABLES / "T6_delta_2023_2024_sales_criteria.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
     print("\n=== T6: TOP 2023->2024 SALES x CRITERIA DELTAS ===")
     print(t6.sort_values("delta_23_24", ascending=False).head(8).to_string(index=False))
 
@@ -141,7 +141,7 @@ def main() -> None:
     tot03 = t7[t7["is_total"]].set_index("year")[["firm_count", "worker_count", "sales_billion_krw"]]
     for m in ("firm_count", "worker_count", "sales_billion_krw"):
         t7[f"share_mfg_{m}"] = (t7[m].fillna(0) / t7["year"].map(tot03[m]) * 100).round(2)
-    t7.to_csv(OUT_TABLES / "T7_manufacturing_divisions_2020_2024.csv", index=False, encoding="utf-8-sig")
+    t7.to_csv(OUT_TABLES / "T7_manufacturing_divisions_2020_2024.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
     t7_24 = t7[(t7["year"] == 2024) & (~t7["is_total"])].sort_values("sales_billion_krw", ascending=False)
     print("\n=== T7: TOP 5 MANUFACTURING DIVISIONS (2024 SALES) ===")
     print(t7_24[["category", "firm_count", "worker_count", "sales_billion_krw", "share_mfg_sales_billion_krw"]].head(5).to_string(index=False))
@@ -149,9 +149,11 @@ def main() -> None:
     # 지정된 표 범위에서 전년 대비 절대 변화율 25% 이상인 값을 표시한다.
     spikes = []
     for tno in ("001", "002"):
-        sub = d[tno][d[tno]["metric"] != "avg_age_years"].sort_values(["category", "metric", "year"])
+        sub = d[tno].loc[
+            ~d[tno]["is_total"] & d[tno]["metric"].ne("avg_age_years")
+        ].sort_values(["category", "metric", "year"]).copy()
         sub["prev"] = sub.groupby(["category", "metric"])["value"].shift(1)
-        sub["pct_chg"] = (sub["value"] - sub["prev"]) / sub["prev"].abs().replace(0, np.nan)
+        sub["pct_chg"] = sub["value"] / sub["prev"].where(sub["prev"].gt(0) & sub["value"].ge(0)) - 1
         for _, r in sub[sub["pct_chg"].abs() >= 0.25].iterrows():
             spikes.append({
                 "table_id": r["table_id"], "category": r["category"], "criterion": "",
@@ -159,9 +161,9 @@ def main() -> None:
                 "prev_value": r["prev"], "value": r["value"],
                 "pct_change": round(float(r["pct_chg"]) * 100, 1),
             })
-    s10 = d["010"][(d["010"]["is_total"]) & (d["010"]["metric"] == "firm_count")].sort_values(["criterion", "year"])
+    s10 = d["010"][(d["010"]["is_total"]) & (d["010"]["metric"] == "firm_count")].sort_values(["criterion", "year"]).copy()
     s10["prev"] = s10.groupby("criterion")["value"].shift(1)
-    s10["pct_chg"] = (s10["value"] - s10["prev"]) / s10["prev"].abs().replace(0, np.nan)
+    s10["pct_chg"] = s10["value"] / s10["prev"].where(s10["prev"].gt(0) & s10["value"].ge(0)) - 1
     for _, r in s10[s10["pct_chg"].abs() >= 0.25].iterrows():
         spikes.append({
             "table_id": r["table_id"], "category": "전체", "criterion": r["criterion"],
@@ -170,7 +172,7 @@ def main() -> None:
             "pct_change": round(float(r["pct_chg"]) * 100, 1),
         })
     t8 = pd.DataFrame(spikes).sort_values(["year", "table_id", "category"])
-    t8.to_csv(OUT_TABLES / "T8_spike_flags_2020_2024.csv", index=False, encoding="utf-8-sig")
+    t8.to_csv(OUT_TABLES / "T8_spike_flags_2020_2024.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
     print(f"\n=== T8 SPIKE FLAGS COUNT: {len(t8)} ===")
 
     # 2024년 산업별 기업 수·고용·매출 비중 상위 결과를 콘솔에 표시한다.
