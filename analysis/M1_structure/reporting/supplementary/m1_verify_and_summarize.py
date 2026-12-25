@@ -3,7 +3,7 @@
 Python 기본 라이브러리 pathlib·sys와 외부 패키지 pandas·matplotlib가 필요하다.
 외부 패키지는 저장소 루트의 requirements.txt로 준비한다.
 """
-# 실행 (저장소 루트 PowerShell): uv run --no-sync python analysis\M1_structure\reporting\m1_verify_and_summarize.py
+# 실행 (저장소 루트 PowerShell): uv run --no-sync python analysis\M1_structure\reporting\supplementary\m1_verify_and_summarize.py
 from __future__ import annotations
 
 # 표 읽기·집계에는 pandas, 보조 그림에는 matplotlib를 사용한다.
@@ -21,7 +21,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 plt.rcParams["font.family"] = "Malgun Gothic"
 plt.rcParams["axes.unicode_minus"] = False
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 ORIG_CSV = ROOT / "data" / "original" / "M1_structure" / "csv_xlsx"
 OUT_TABLES = ROOT / "outputs" / "M1_structure" / "tables"
 OUT_FIGS = ROOT / "outputs" / "M1_structure" / "figures"
@@ -117,7 +117,7 @@ def main() -> None:
         infos.append(info)
 
     info_df = pd.DataFrame(infos)
-    info_df.to_csv(OUT_TABLES / "T0_validation_summary.csv", index=False, encoding="utf-8-sig")
+    info_df.to_csv(OUT_TABLES / "T0_validation_summary.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
     print("=== T0: TABLE STRUCTURE SUMMARY ===")
     print(info_df[["table_no", "table_id", "header_rows", "data_rows", "cols", "years", "dash_cells", "total_label"]].to_string(index=False))
 
@@ -169,7 +169,7 @@ def main() -> None:
     order = [c for c in ["규모기준", "피출자기업", "관계기업", "공시기업"] if c in t5.index]
     t5 = t5.loc[order]
     t5.loc["합계"] = t5.sum(axis=0)
-    t5.to_csv(OUT_TABLES / "T5_criteria_firm_counts_2020_2024.csv", encoding="utf-8-sig")
+    t5.to_csv(OUT_TABLES / "T5_criteria_firm_counts_2020_2024.csv", encoding="utf-8-sig", lineterminator="\n")
     print("\n=== V-17: T5 CRITERIA FIRM COUNTS (010 전체) ===")
     print(t5.to_string())
 
@@ -186,7 +186,7 @@ def main() -> None:
     t001_w = parsed["001"].pivot(index=["category_order", "category", "is_total", "year"], columns="metric", values="value").reset_index()
     t002_w = parsed["002"].pivot(index=["category_order", "category", "is_total", "year"], columns="metric", values="value").reset_index()
     t2 = t001_w.merge(t002_w, on=["category_order", "category", "is_total", "year"], how="inner")
-    t2.to_csv(OUT_TABLES / "T2_industry_overview_2020_2024.csv", index=False, encoding="utf-8-sig")
+    t2.to_csv(OUT_TABLES / "T2_industry_overview_2020_2024.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
     print(f"\n=== T2 SAVED: {len(t2)} rows ===")
 
     # 판정기준별 기업 수의 5개년 추이를 그린다.

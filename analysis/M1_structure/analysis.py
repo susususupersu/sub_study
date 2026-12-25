@@ -507,28 +507,35 @@ def _add_shares(frame, metrics, total_columns=("year",)):
     return result.copy(deep=True)
 
 
-def _add_period_changes(frame, metrics, group_columns=("category",)):
-    """그룹별 2020년 대비 2024년 절대 변화와 변화율을 계산한다."""
+def _add_period_changes(frame, metrics):
+    """분류별 기간 변화량과 변화율, 비중 변화 및 미산출 사유를 기록한다."""
     result = frame.copy(deep=True)
-    baseline = result.loc[result["year"].eq(2020)].copy(deep=True)
-    final = result.loc[result["year"].eq(2024)].copy(deep=True)
-    keys = list(group_columns)
-    if baseline.duplicated(keys).any() or final.duplicated(keys).any():
-        raise ValueError(f"기간 변화 계산에서 그룹별 값이 하나가 아닙니다: {keys}")
-    baseline = baseline.set_index(keys)
-    final = final.set_index(keys)
-    if not baseline.index.equals(final.index):
-        raise ValueError(f"2020년과 2024년의 분류 항목이 서로 다릅니다: {keys}")
+    baseline = result.loc[result["year"].eq(2020)].set_index("category", verify_integrity=True)
+    final = result.loc[result["year"].eq(2024)].set_index("category", verify_integrity=True)
+    if baseline.empty or not baseline.index.equals(final.index):
+        raise ValueError("2020년과 2024년의 분류 항목이 서로 다릅니다.")
+
+    # 관측값이 있는 때만 절대 차이를 계산하고 평균 업력은 년 단위로 설명한다.
     for metric in metrics:
         start = pd.to_numeric(baseline[metric], errors="coerce")
         end = pd.to_numeric(final[metric], errors="coerce")
-        result[f"delta_2020_2024_{metric}"] = result["category"].map(
-            (end - start).to_dict()
-        )
-        pct = (end / start.where(start.ne(0)) - 1) * 100
+        result[f"delta_2020_2024_{metric}"] = result["category"].map(end - start)
+        if metric == "avg_age_years":
+            continue
+        # 적자 또는 적자 전환에 증가율을 붙이면 변화 방향을 오해할 수 있다.
+        valid = start.gt(0) & end.ge(0)
         result[f"pct_change_2020_2024_{metric}"] = result["category"].map(
-            pct.to_dict()
+            (end / start.where(valid) - 1) * 100
         )
+        reason = pd.Series("", index=start.index, dtype="string")
+        reason.loc[start.le(0).fillna(False)] = "기준값 0 이하"
+        reason.loc[end.lt(0).fillna(False)] = "종료값 음수"
+        reason.loc[start.isna() | end.isna()] = "기준값 또는 종료값 결측"
+        result[f"pct_change_reason_{metric}"] = result["category"].map(reason)
+        share_column = f"share_{metric}"
+        if share_column in frame:
+            share_delta = (final[share_column] - baseline[share_column]) * 100
+            result[f"delta_pp_2020_2024_share_{metric}"] = result["category"].map(share_delta)
     return result.copy(deep=True)
 
 
@@ -539,23 +546,7 @@ def build_industry_table(tables):
         "firm_count", "worker_count", "sales_billion_krw",
         "operating_profit_billion_krw", "assets_billion_krw", "liabilities_billion_krw",
     )
-    result = _add_shares(frame, metrics)
-    for metric in metrics:
-        result[f"delta_2020_2024_{metric}"] = np.nan
-        result[f"pct_change_2020_2024_{metric}"] = np.nan
-    for metric in metrics:
-        values = result[["category", "year", metric]].copy(deep=True)
-        values[metric] = _numeric_for_reconciled_sum(result, metric).to_numpy()
-        wide = values.pivot(index="category", columns="year", values=metric)
-        if 2020 not in wide or 2024 not in wide:
-            raise ValueError(f"{metric}의 시작 연도 또는 종료 연도가 없습니다.")
-        result[f"delta_2020_2024_{metric}"] = result["category"].map(
-            (wide[2024] - wide[2020]).to_dict()
-        )
-        pct = (wide[2024] / wide[2020].where(wide[2020].ne(0)) - 1) * 100
-        result[f"pct_change_2020_2024_{metric}"] = result["category"].map(
-            pct.to_dict()
-        )
+    result = _add_period_changes(_add_shares(frame, metrics), (*metrics, "avg_age_years"))
     result["worker_per_firm"] = pd.to_numeric(
         result["worker_count"], errors="coerce"
     ) / pd.to_numeric(result["firm_count"], errors="coerce").where(
@@ -585,7 +576,7 @@ def build_distribution_table(tables, table_nos=("004", "005", "006")):
             frame["gap_pp_sales"] = (
                 frame["share_sales_billion_krw"] - frame["share_firm_count"]
             ) * 100
-        sections.append(frame)
+        sections.append(_add_period_changes(frame, metrics))
     result = pd.concat(sections, ignore_index=True, sort=False).copy(deep=True)
     return result
 
@@ -634,6 +625,8 @@ def build_criteria_table(tables, table_nos=("008", "009", "010")):
             frame[f"share_{metric}"] = frame[metric] / frame[f"denominator_{metric}"].where(
                 frame[f"denominator_{metric}"].ne(0)
             )
+            # 비중 계산에 사용한 임시 0을 공개 절대값에 남기지 않는다.
+            frame[metric] = frame[metric].mask(frame[f"{metric}_is_dash"])
             frame = frame.drop(columns=[f"denominator_{metric}"])
         if "share_worker_count" in frame:
             frame["gap_pp_worker"] = (
@@ -715,13 +708,18 @@ def build_manufacturing_table(tables):
     base = tables["003"].copy(deep=True)
     criteria = tables["011"].copy(deep=True)
     metrics = [metric for metric in DEFAULT_METRICS if metric in base.columns]
-    base_values = _wide_values(base, metrics, [
-        "category", "year", "category_order", "is_total"
-    ])
+    base = _add_period_changes(_add_shares(base, metrics), metrics)
+    base_columns = ["category", "year", "category_order", "is_total", *metrics]
+    base_columns += [
+        column for column in base.columns
+        if column.startswith(("share_", "delta_2020_2024_", "delta_pp_", "pct_change_"))
+    ]
+    base_values = base[base_columns].copy(deep=True)
     criteria_values = _wide_values(
         criteria,
         metrics,
-        ["category", "year", "criterion_code", "eligibility_criterion"],
+        ["category", "year", "criterion_code", "eligibility_criterion",
+         *[f"{metric}_is_dash" for metric in metrics]],
     )
     joined = safe_merge(
         base_values,
@@ -751,7 +749,8 @@ def build_manufacturing_table(tables):
         joined[f"criterion_share_{metric}"] = joined[criterion_metric] / joined[
             f"denominator_{metric}"
         ].where(joined[f"denominator_{metric}"].ne(0))
-        joined = joined.drop(columns=[f"denominator_{metric}"])
+        joined[criterion_metric] = joined[criterion_metric].mask(joined[f"{metric}_is_dash"])
+        joined = joined.drop(columns=[f"denominator_{metric}", f"{metric}_is_dash"])
     result = joined.rename(
         columns={f"{metric}_x": f"base_{metric}" for metric in metrics}
         | {f"{metric}_y": f"criterion_{metric}" for metric in metrics}
@@ -765,11 +764,9 @@ def build_spike_table(tables):
     """전년 대비 25% 이상 변한 관측을 원인 미확인 검토 목록으로 만든다."""
     rows = []
     for table_no in ("001", "002", "004", "005", "006", "007"):
-        frame = tables[table_no].copy(deep=True)
-        if table_no in ("001", "002"):
-            frame = frame.loc[~frame["is_total"]].copy(deep=True)
-        else:
-            frame = frame.loc[~frame["is_total"]].copy(deep=True)
+        frame = tables[table_no].loc[~tables[table_no]["is_total"]].sort_values(
+            ["category", "year"]
+        ).copy(deep=True)
         metrics = [
             metric for metric in frame.columns
             if metric in COUNT_METRICS + AMOUNT_METRICS + ("avg_age_years",)
@@ -792,13 +789,14 @@ def build_spike_table(tables):
                 validate="many_to_one",
             )
         for metric in metrics:
-            frame[f"__calc_{metric}"] = _numeric_for_reconciled_sum(frame, metric)
+            # 급변율은 공표 수치만 사용한다. 결측과 음수 기준값은 계산에서 제외한다.
+            frame[f"__calc_{metric}"] = pd.to_numeric(frame[metric], errors="raise")
             frame[f"__previous_{metric}"] = frame.groupby("category")[
                 f"__calc_{metric}"
             ].shift(1)
             frame[f"__pct_change_{metric}"] = (
                 frame[f"__calc_{metric}"] / frame[f"__previous_{metric}"].where(
-                    frame[f"__previous_{metric}"].ne(0)
+                    frame[f"__previous_{metric}"].gt(0) & frame[f"__calc_{metric}"].ge(0)
                 ) - 1
             )
             spikes = frame.loc[
@@ -829,10 +827,11 @@ def build_spike_table(tables):
     for criterion_code, group in criteria_total.groupby("criterion_code"):
         group = group.sort_values("year").copy(deep=True)
         for metric in ("firm_count",):
-            values = _numeric_for_reconciled_sum(group, metric)
-            changes = values.pct_change()
+            values = pd.to_numeric(group[metric], errors="raise")
+            previous = values.shift()
+            changes = values / previous.where(previous.gt(0) & values.ge(0)) - 1
             for position in range(1, len(group)):
-                if abs(changes.iloc[position]) >= 0.25:
+                if pd.notna(changes.iloc[position]) and abs(changes.iloc[position]) >= 0.25:
                     observation = group.iloc[position]
                     rows.append({
                         "table_id": observation["table_id"],

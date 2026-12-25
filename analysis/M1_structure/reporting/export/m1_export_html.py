@@ -3,7 +3,7 @@
 Python 기본 라이브러리와 같은 폴더의 m1_export_pdf.py 변환 함수를 사용한다.
 외부 Python 패키지 설치는 필요하지 않다.
 """
-# 실행 (저장소 루트 PowerShell): uv run --no-sync python analysis\M1_structure\reporting\m1_export_html.py
+# 실행 (저장소 루트 PowerShell): uv run --no-sync python analysis\M1_structure\reporting\export\m1_export_html.py
 from __future__ import annotations
 
 # html·re·sys·pathlib는 Python 기본 라이브러리이며 PDF 변환기는 로컬 모듈이다.
@@ -18,7 +18,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import m1_export_pdf as pdf_mod
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 REP_DIR = ROOT / "outputs" / "M1_structure" / "reports"
 MD_PATH = REP_DIR / "M1_structure_analysis_report.md"
 HTML_PATH = REP_DIR / "M1_structure_analysis_report.html"

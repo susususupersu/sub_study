@@ -3,7 +3,7 @@
 Python 기본 라이브러리만 사용한다. PDF 출력에는 Windows에 설치된 Chrome 또는
 Edge가 필요하며, 별도 Python 패키지를 설치하지 않는다.
 """
-# 실행 (저장소 루트 PowerShell): uv run --no-sync python analysis\M1_structure\reporting\m1_export_pdf.py
+# 실행 (저장소 루트 PowerShell): uv run --no-sync python analysis\M1_structure\reporting\export\m1_export_pdf.py
 from __future__ import annotations
 
 # base64·html·re·subprocess·tempfile·pathlib·sys는 모두 Python 기본 라이브러리다.
@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 REP_DIR = ROOT / "outputs" / "M1_structure" / "reports"
 MD_PATH = REP_DIR / "M1_structure_analysis_report.md"
 PDF_PATH = REP_DIR / "M1_structure_analysis_report.pdf"
@@ -204,7 +204,7 @@ CSS = """
 body {
   font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
   font-size: 9.2pt;
-  line-height: 1.52;
+  line-height: 1.49;
   color: #1f2937;
   margin: 0;
   padding: 0;
@@ -232,7 +232,7 @@ h3 {
   margin: 14px 0 6px 0;
   page-break-after: avoid;
 }
-p { margin: 4px 0 6px 0; }
+p { margin: 3px 0 5px 0; }
 ul, ol { margin: 4px 0 8px 0; padding-left: 20px; }
 li { margin: 2px 0; }
 hr { border: none; border-top: 1px solid #d1d5db; margin: 12px 0; }

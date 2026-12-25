@@ -3,7 +3,7 @@
 Python 기본 라이브러리 pathlib·sys와 외부 패키지 numpy·pandas가 필요하다.
 외부 패키지는 저장소 루트의 requirements.txt로 준비한다.
 """
-# 실행 (저장소 루트 PowerShell): uv run --no-sync python analysis\M1_structure\reporting\m1_descriptive_stats.py
+# 실행 (저장소 루트 PowerShell): uv run --no-sync python analysis\M1_structure\reporting\supplementary\m1_descriptive_stats.py
 from __future__ import annotations
 
 # 계산 보조에는 numpy, CSV 처리·기술통계에는 pandas를 사용한다.
@@ -16,7 +16,7 @@ import pandas as pd
 # 콘솔 출력에 한글이 깨지지 않도록 UTF-8 인코딩을 사용한다.
 sys.stdout.reconfigure(encoding="utf-8")
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[4]
 ORIG_CSV = ROOT / "data" / "original" / "M1_structure" / "csv_xlsx"
 OUT_TABLES = ROOT / "outputs" / "M1_structure" / "tables"
 OUT_TABLES.mkdir(parents=True, exist_ok=True)
@@ -132,7 +132,7 @@ def main() -> None:
         v0, v1 = d1.loc[2020, col], d1.loc[2024, col]
         cagr_row[col] = round(((v1 / v0) ** (1 / 4) - 1) * 100, 2) if v0 > 0 and v1 > 0 else np.nan
     d1_final = pd.concat([d1_out, pd.DataFrame([cagr_row])], ignore_index=True)
-    d1_final.to_csv(OUT_TABLES / "D1_overall_derived_metrics_2020_2024.csv", index=False, encoding="utf-8-sig")
+    d1_final.to_csv(OUT_TABLES / "D1_overall_derived_metrics_2020_2024.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
     print("=== D1: OVERALL DERIVED METRICS ===")
     print(d1_final[["year", "firm_count", "sales_per_firm_bkrw", "workers_per_firm", "operating_margin_pct", "debt_ratio_pct", "firm_count_yoy_pct", "sales_billion_krw_yoy_pct"]].to_string(index=False))
 
@@ -151,7 +151,7 @@ def main() -> None:
     for m, u in metric_units:
         d2_rows.append(desc_row(ind[m], m, "산업14×5년(n=70)", u))
         d2_rows.append(desc_row(ind24[m], m, "산업14_2024(n=14)", u))
-    pd.DataFrame(d2_rows).to_csv(OUT_TABLES / "D2_industry_descriptive_stats.csv", index=False, encoding="utf-8-sig")
+    pd.DataFrame(d2_rows).to_csv(OUT_TABLES / "D2_industry_descriptive_stats.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
 
     conc_rows = []
     for yr in (2020, 2021, 2022, 2023, 2024):
@@ -166,7 +166,7 @@ def main() -> None:
     for m, u in (("firm_count", "개"), ("worker_count", "명"), ("sales_billion_krw", "십억원")):
         d3_rows.append(desc_row(mfg[m], m, "제조업중분류25×5년", u))
         d3_rows.append(desc_row(mfg24[m], m, "제조업중분류25_2024", u))
-    pd.DataFrame(d3_rows).to_csv(OUT_TABLES / "D3_mfg_division_descriptive_stats.csv", index=False, encoding="utf-8-sig")
+    pd.DataFrame(d3_rows).to_csv(OUT_TABLES / "D3_mfg_division_descriptive_stats.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
 
     for yr in (2020, 2021, 2022, 2023, 2024):
         sub = mfg[mfg["year"] == yr]
@@ -174,7 +174,7 @@ def main() -> None:
             cm = concentration_metrics(sub[m])
             conc_rows.append({"scope": "제조업중분류25", "year": yr, "metric": m, **cm})
     conc_df = pd.DataFrame(conc_rows)
-    conc_df.to_csv(OUT_TABLES / "D2_D3_concentration_CR_HHI.csv", index=False, encoding="utf-8-sig")
+    conc_df.to_csv(OUT_TABLES / "D2_D3_concentration_CR_HHI.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
     print("\n=== CONCENTRATION (2020 vs 2024) ===")
     print(conc_df[conc_df["year"].isin([2020, 2024])].to_string(index=False))
 
@@ -229,7 +229,7 @@ def main() -> None:
             "workers_per_firm_2024": round(w24 / f24, 2) if f24 > 0 else np.nan,
         })
     d4_df = pd.DataFrame(d4_rows)
-    d4_df.to_csv(OUT_TABLES / "D4_buckets_and_criteria_summary_stats.csv", index=False, encoding="utf-8-sig")
+    d4_df.to_csv(OUT_TABLES / "D4_buckets_and_criteria_summary_stats.csv", index=False, encoding="utf-8-sig", lineterminator="\n")
     print("\n=== D4: CRITERIA SUMMARY STATS (2024) ===")
     print(d4_df[d4_df["axis"] == "판정기준"].to_string(index=False))
     print("\n=== ALL DESCRIPTIVE STATS TABLES SAVED ===")

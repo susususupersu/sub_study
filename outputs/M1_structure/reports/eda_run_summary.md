@@ -114,7 +114,7 @@
 - T5: 620행
 - T6: 109행
 - T7: 520행
-- T8: 80행
+- T8: 77행
 - B1_annual_overview.csv: 2020~2024년 전체 기초통계
 - R1_question_output_map.csv: 분석질문·표·그림 연결표
 - V_data_validation.csv: 88개 검증 항목
