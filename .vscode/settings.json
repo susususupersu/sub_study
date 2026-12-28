@@ -1,5 +1,6 @@
 {
   "python.defaultInterpreterPath": "${workspaceFolder}/.venv",
+  "workbench.iconTheme": "office-material-icon-theme",
   "files.encoding": "utf8",
   "files.eol": "\n"
 }
