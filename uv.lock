@@ -10,6 +10,17 @@ resolution-markers = [
     "python_full_version < '3.14' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 
+[manifest]
+members = [
+    "analysis",
+    "sub-study",
+]
+
+[[package]]
+name = "analysis"
+version = "0.1.0"
+source = { editable = "analysis" }
+
 [[package]]
 name = "cloudpickle"
 version = "3.1.3"
