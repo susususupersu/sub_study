@@ -3,7 +3,7 @@
 import pandas as pd
 import streamlit as st
 
-from charts import trend
+from charts import ranking, trend
 from ui_helpers import load_table
 
 COMPARISON_METRICS = {
@@ -93,8 +93,10 @@ def build_comparison(frame, categories, metric, start, end):
 
 def show_comparison_workspace(pages):
     """비교 작업대의 선택값과 연결된 그래프·표·CSV를 보여준다."""
-    st.title("데이터 비교 작업대")
+    # 조건은 화면을 떠날 때 정리되는 위젯 키와 별도로 보관한다.
+    st.session_state.setdefault("workbench_scope", st.session_state.get("comparison_scope", COMPARISON_SCOPES[0]))
     scope = st.selectbox("비교할 집계 범위", COMPARISON_SCOPES, key="workbench_scope")
+    st.session_state["comparison_scope"] = scope
     industry = load_table("T2_industry_structure.csv") if scope == "산업" else None
     frame, metrics, question_id, source, category_label = comparison_source(scope, industry)
     if frame is None:
@@ -108,15 +110,25 @@ def show_comparison_workspace(pages):
     if len(years) < 2 or not categories:
         st.info("세부 분류와 두 개 이상의 관측 연도가 필요합니다.")
         return
-    st.subheader(f"{scope} · 기간과 지표 비교")
-    st.caption("같은 집계 범위에서 최대 5개 분류를 비교합니다.")
+    saved_filters = st.session_state.setdefault("comparison_filters", {})
+    saved_metric, saved_period, saved_categories = saved_filters.get(scope, (None, None, None))
+    metric_options = list(metrics)
+    metric_key = f"workbench_metric_{scope}"
+    years_key = f"workbench_years_{scope}"
+    categories_key = f"workbench_categories_{scope}"
+    st.session_state.setdefault(metric_key, saved_metric if saved_metric in metrics else metric_options[0])
     metric_col, years_col = st.columns(2)
-    metric = metric_col.selectbox("비교 지표", list(metrics), format_func=lambda key: metrics[key][0],
-                                  key=f"workbench_metric_{scope}")
-    start, end = years_col.select_slider("비교 기간", options=years, value=(years[0], years[-1]), key="workbench_years")
-    defaults = [name for name in ("제조업", "도소매업", "사업서비스업") if name in categories]
-    selected = st.multiselect(f"비교할 {category_label}", categories, default=defaults or categories[:3],
-                              max_selections=5, key=f"workbench_categories_{scope}")
+    metric = metric_col.selectbox("비교 지표", metric_options, format_func=lambda key: metrics[key][0], key=metric_key)
+    period = saved_period if saved_period and all(year in years for year in saved_period) else (years[0], years[-1])
+    st.session_state.setdefault(years_key, period)
+    start, end = years_col.select_slider("비교 기간", options=years, value=(years[0], years[-1]), key=years_key)
+    defaults = [name for name in ("제조업", "도소매업", "사업서비스업") if name in categories] or categories[:3]
+    if saved_categories is not None:
+        defaults = [name for name in saved_categories if name in categories]
+    st.session_state.setdefault(categories_key, defaults)
+    selected = st.multiselect(f"비교할 {category_label}", categories,
+                              max_selections=5, key=categories_key, help="최대 5개까지 선택할 수 있습니다.")
+    saved_filters[scope] = (metric, (start, end), selected)
     if not selected or start == end:
         st.info("분류를 하나 이상 선택하고 시작·종료 연도를 다르게 지정하세요.")
         return
@@ -127,9 +139,21 @@ def show_comparison_workspace(pages):
         return
     label, unit = metrics[metric]
     summary = summary.rename(columns={"분류": category_label})
-    st.caption(f"{start}~{end}년 · {label} ({unit}) · 출처: {source}")
-    trend(observations, "category", category_label, metric, f"{label} ({unit})")
-    st.markdown(f"**{category_label}별 시작·종료 비교 · {unit}**")
+    st.caption(f"{start}~{end}년 · {label} ({unit}) · {source}")
+    change = "비중 변화 (%p)" if metric.startswith("share_") else "절대 변화"
+    if summary[change].notna().sum() >= 2:
+        timeline, changes = st.columns([3, 2], gap="medium")
+        with timeline, st.container(border=True):
+            st.subheader("연도별 추이")
+            trend(observations, "category", category_label, metric, f"{label} ({unit})")
+        with changes, st.container(border=True):
+            st.subheader("어디가 많이 변했나")
+            ranking(summary, category_label, category_label, change,
+                    "비중 변화 (%p)" if metric.startswith("share_") else f"절대 변화 ({unit})", signed=True)
+    else:
+        st.subheader("연도별 추이")
+        trend(observations, "category", category_label, metric, f"{label} ({unit})")
+    st.subheader("시작·종료 수치와 변화")
     st.dataframe(summary.round(2), hide_index=True, use_container_width=True)
     if metric.startswith("share_"):
         st.caption("비중 변화는 종료연도와 시작연도의 구성비 차이(%p)입니다. 분모는 같은 표의 해당 연도 공표 총계입니다.")
@@ -140,6 +164,16 @@ def show_comparison_workspace(pages):
                    "평균 업력은 년 단위 절대 변화만 제시합니다.")
     # CSV를 단독으로 열어도 선택한 지표·단위와 출처를 알 수 있게 기록한다.
     export = summary.assign(집계_범위=scope, 지표=label, 단위=unit, 출처=source)
-    st.download_button("현재 비교 CSV 받기", export.to_csv(index=False, lineterminator="\n").encode("utf-8-sig"),
-                       file_name=f"M1_{COMPARISON_SCOPES.index(scope) + 1}_{metric}_{start}_{end}.csv", mime="text/csv")
+    suffix = f"{COMPARISON_SCOPES.index(scope) + 1}_{metric}_{start}_{end}.csv"
+    summary_col, annual_col = st.columns(2)
+    with summary_col:
+        st.download_button("현재 비교 CSV 받기", export.to_csv(index=False, lineterminator="\n").encode("utf-8-sig"),
+                           file_name=f"M1_{suffix}", mime="text/csv")
+    # 그래프가 읽는 값과 결측 행을 그대로 내보낸다. 비중은 그래프와 같은 % 단위다.
+    annual = observations.rename(columns={"category": category_label, "year": "연도", metric: "값"})
+    annual = annual.assign(집계_범위=scope, 지표=label, 단위=unit, 출처=source)
+    with annual_col:
+        st.download_button("연도별 그래프 데이터 CSV 받기",
+                           annual.to_csv(index=False, lineterminator="\n").encode("utf-8-sig"),
+                           file_name=f"M1_annual_{suffix}", mime="text/csv")
     st.page_link(pages[question_id], label=f"결론과 한계 보기 · {pages[question_id].title}")

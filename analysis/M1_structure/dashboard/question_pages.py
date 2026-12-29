@@ -353,9 +353,13 @@ def _render_table(question_id, filename):
                     "Q1_criteria_evidence.csv")
 
 
-def render_question(question_id, question):
+def render_question(question_id, question, *, heading=None):
     """질문 원문과 최신 연결표가 일치할 때 관찰·제약·근거 파일을 표시한다."""
-    st.title(f"{question_id}. {question}")
+    if heading is None:
+        st.title(f"{question_id}. {question}")
+    else:
+        st.header(heading)
+        st.caption(question)
     mapping = load_table("R1_question_output_map.csv")
     if mapping is None:
         return
@@ -376,16 +380,8 @@ def render_question(question_id, question):
     row = rows.iloc[0].fillna("")
     with st.container(border=True):
         st.caption(row["status"])
-        st.markdown("**통계적 결론**")
         st.write(row["statistical_conclusion"])
-        st.markdown("**실무 해석**")
         st.write(row["practical_conclusion"])
-        st.markdown("**한계**")
-        st.write(row["interpretation_limit"])
-        if set(ACTION_COLUMNS).issubset(mapping.columns):
-            show_recommendation(row)
-        else:
-            st.caption("최신 제안과 후속 확인 항목을 표시하려면 M1 분석을 다시 실행하세요.")
     st.caption(row["data_scope"])
 
     tables = [name for name in row["output_tables"].split("; ") if name.endswith(".csv")]
@@ -394,7 +390,13 @@ def render_question(question_id, question):
     else:
         for filename in tables:
             _render_table(question_id, filename)
-    with st.expander("출처·해석 범위·보고서 재현 근거"):
+    with st.expander("한계, 제안, 출처"):
+        st.markdown("**한계**")
+        st.write(row["interpretation_limit"])
+        if set(ACTION_COLUMNS).issubset(mapping.columns):
+            show_recommendation(row)
+        else:
+            st.caption("제안을 보려면 M1 분석을 다시 실행하세요.")
         st.markdown("**세부 관찰**")
         st.write(row["current_observation"])
         if row["source_references"] and row["source_references"] != "-":

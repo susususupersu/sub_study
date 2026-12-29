@@ -267,6 +267,17 @@ def _question_observations(analysis_outputs, annual, size_line,
     ].drop_duplicates().set_index("year")
     mfg_start = manufacturing_total.loc[first["year"]]
     mfg_end = manufacturing_total.loc[last["year"]]
+    # 판정기준별로 반복되는 기본 집계에서 중분류의 연도별 고용을 읽는다.
+    motor_workers = analysis_outputs["T7"].loc[
+        analysis_outputs["T7"]["category"].eq("자동차 및 트레일러"), ["year", "base_worker_count"]
+    ].drop_duplicates().set_index("year")["base_worker_count"]
+    motor_start, motor_end = motor_workers.get(first["year"]), motor_workers.get(last["year"])
+    motor_example = ""
+    if pd.notna(motor_start) and pd.notna(motor_end):
+        motor_example = (
+            f" 자동차 및 트레일러 중분류의 종사자는 {_format_number(motor_start)}명에서 "
+            f"{_format_number(motor_end)}명으로 변했습니다. 사내에서는 같은 기간 관련 사업부의 인원과 생산량을 함께 확인합니다."
+        )
     # 화면과 같은 산업 표본·산식을 사용해 Q4의 결론 수치를 계산한다.
     associations = growth_associations(latest, "pct_change_2020_2024_firm_count", {
         "pct_change_2020_2024_worker_count": "고용",
@@ -313,7 +324,8 @@ def _question_observations(analysis_outputs, annual, size_line,
             f"2020→2024년 중견 제조업 고용은 {_format_number(mfg_end['base_worker_count'] - mfg_start['base_worker_count'])}명, "
             f"명목 매출은 {_format_number(mfg_end['base_sales_billion_krw'] - mfg_start['base_sales_billion_krw'])}십억원 증가했습니다. "
             "중분류별 고용 순위와 매출 순위는 서로 달랐습니다.",
-            "제조업 중분류 비교에서 고용과 매출을 따로 살피면 인력 수요 검토와 사업 포트폴리오 검토의 우선순위를 구분할 수 있습니다.",
+            "제조업 중분류 비교에서 고용과 매출을 따로 살피면 인력 수요 검토와 사업 포트폴리오 검토의 우선순위를 구분할 수 있습니다."
+            + motor_example,
         ),
         "Q7": (
             "같은 2024년 중기부 집계에서 중소기업은 기업 수의 99.9%, 종사자 수의 80.4%입니다. "
@@ -321,8 +333,8 @@ def _question_observations(analysis_outputs, annual, size_line,
             "전국 공표 수치는 기업 규모별 배경 설명에 사용할 수 있습니다. 산업 내 중견기업 비중을 보고하려면 동일 연도·산업의 호환 분모를 확보해야 합니다.",
         ),
         "Q8": (
-            f"전체 중견기업 수·고용·명목 매출은 2020년보다 2024년에 컸습니다. 기업 수가 늘어도 고용이 줄어든 산업은 {len(divergence)}개였고, "
-            f"2024년 {largest_bin} 구간의 매출 비중이 기업 수 비중을 {bin_end['gap_pp_sales']:.2f}%p 웃돌았습니다.",
+            f"2020~2024년에 중견기업 수가 늘면서 고용이 줄어든 업종이 {len(divergence)}개였습니다. "
+            f"2024년 매출액 {largest_bin} 구간은 매출에서 차지하는 비중이 기업 수 비중보다 {bin_end['gap_pp_sales']:.2f}%p 높았습니다.",
             "정책 검토에서는 기업 편입·이탈과 기존 기업의 고용 변화를 구분할 자료가 필요합니다. 사업구조 검토에서는 업종과 규모를 맞춘 외부 집계에 사내 사업부 자료를 연결할 수 있습니다.",
         ),
     }
@@ -682,9 +694,9 @@ def _final_report(question_map, annual, validation, context):
         "",
         f"**구조적 차이** · {by_question.at['Q8', 'statistical_conclusion']}",
         "",
-        "**결정에 쓸 범위** · 산업·규모별 변화에서 검토 대상을 고르고 비교 기준을 정할 수 있습니다. "
-        "사업부 투자·인력 배분을 결정하려면 사내 수익성·현금흐름·인력 자료를 같은 범위로 맞춰 검토해야 합니다. "
-        "산업 내 중견기업 비중, 경제 기여율, 정책 효과는 자료 확보와 검증 후 별도로 판단합니다.",
+        "**어디에 쓸 수 있나** · 연간 사업계획을 검토할 때 먼저 살펴볼 업종과 규모 구간을 고르는 데 쓸 수 있습니다. "
+        "투자나 인력 배분까지 결정하려면 사내 수익성·현금흐름·인력 자료를 같은 기준으로 비교해야 합니다. "
+        "산업 내 중견기업 비중과 경제 기여율, 정책 효과도 각각에 맞는 자료가 필요합니다.",
         "",
         "| 검토 과제 | 담당 제안 | 조치 | 다음 검토에서 확인할 사항 |",
         "| --- | --- | --- | --- |",

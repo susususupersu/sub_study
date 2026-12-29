@@ -1,6 +1,6 @@
 # M1 프로젝트 증거 기록
 
-> 분석 실행으로 자동 갱신: 2026-12-25 21:49
+> 분석 실행으로 자동 갱신: 2026-12-26 03:29
 
 ## 프로젝트 요약
 
@@ -30,6 +30,7 @@
 
 ## M1 커밋 근거
 
+- 2026-12-25 · `de8ab4f` · 최종 검수 진행중
 - 2026-12-24 · `539c943` · 대시보드 수정
 - 2026-12-24 · `c2e12b2` · M1 수정 완료
 - 2026-12-21 · `4700c7a` · 데이터 분석 시작
@@ -39,7 +40,6 @@
 - 2026-12-14 · `329e22a` · docs: finalize six persistent member branches and starter workflow
 - 2026-12-13 · `d1c4e2b` · feat: adopt six-member task namespaces and document approved cutover
 - 2026-12-12 · `20d9bc5` · feat: switch shared study workflow to Python scripts without Jupyter or AI
-- 2026-12-11 · `0a19e7f` · feat: integrate clean six-role collaboration workspace
 
 ## 자동 기록 범위와 한계
 
