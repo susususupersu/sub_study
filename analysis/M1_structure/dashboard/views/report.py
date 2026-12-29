@@ -14,32 +14,23 @@ if str(APP_DIR) not in sys.path:
 
 from ui_helpers import REPORT_DIR, show_report, show_table
 
-st.title("보고서와 해석 범위")
-st.caption("분석 질문의 진행 상태, 근거 자료와 해석 한계를 함께 확인합니다.")
 
-for column, extension, label, mime in zip(
-    st.columns(3), ("md", "html", "pdf"), ("Markdown", "HTML", "PDF"),
-    ("text/markdown", "text/html", "application/pdf"), strict=True,
-):
-    # 팀 앱과 무관하게 M1 최종 보고서의 세 형식을 내려받을 수 있게 한다.
+def download_report(extension, label, mime):
+    """지정한 형식을 내려받고 파일이 없을 때 안내한다."""
     path = REPORT_DIR / f"M1_structure_analysis_report.{extension}"
-    with column:
-        try:
-            payload = path.read_bytes()
-        except OSError:
-            st.caption(f"{label} 보고서가 없습니다.")
-        else:
-            st.download_button(f"{label} 보고서 받기", payload, file_name=path.name, mime=mime,
-                               use_container_width=True)
+    try:
+        payload = path.read_bytes()
+    except OSError:
+        st.caption(f"{label} 파일이 없습니다.")
+    else:
+        st.download_button(f"{label} 받기", payload, file_name=path.name, mime=mime)
 
-show_report("M1_structure_analysis_report.md", "M1 최종 보고서")
-show_report("eda_run_summary.md", "실행 기록과 검증 요약")
-show_report("analysis_report_materials.md", "보고서 작성 자료")
-with st.expander("질문별 표·그림·출처 연결표"):
-    show_table("R1_question_output_map.csv", "질문별 근거",
-               "출처 노트와 후보 표의 확보·비교 가능 상태는 각 질문의 해석 범위에서 확인할 수 있습니다.")
 
-st.warning(
-    "현재 M1 내부 집계만으로 경제 전체 기여율, 기업 단위 이동, "
-    "정책·경영 효과의 인과관계를 결론 내릴 수 없습니다."
-)
+st.title("보고서")
+st.caption("대한민국 중견기업의 산업·규모 구조와 변화 · 2020~2024년")
+download_report("pdf", "최종 보고서 PDF", "application/pdf")
+show_report("M1_structure_analysis_report.md", "이 화면에서 보고서 읽기")
+with st.expander("다른 파일 형식과 근거표"):
+    download_report("html", "HTML", "text/html")
+    download_report("md", "Markdown", "text/markdown")
+    show_table("R1_question_output_map.csv", "질문별 표·그림·출처")
