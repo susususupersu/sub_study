@@ -28,7 +28,9 @@ pd.set_option("display.max_columns", 30)     # 열을 생략하지 않고 보여
 import os                                   # 폴더 위치를 다루는 도구를 가져오기
 
 if "__file__" in globals():                 # 파이썬 파일로 실행한 경우라면
-    os.chdir(os.path.dirname(os.path.abspath(__file__)))
+    # 프로젝트 폴더(sub_study)를 찾아 원본 엑셀이 있는 폴더로 이동
+    project_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    os.chdir(os.path.join(project_dir, "data", "original", "M3_employment", "csv_xlsx"))
 
 
 # %% 0-1. 엑셀 읽는 함수 만들기 (12개 파일이 모양이 비슷해서 한 번만 만들면 됨)
